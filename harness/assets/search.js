@@ -113,7 +113,7 @@
       list.innerHTML = years.map((y, i) => `
         <div class="ex-item ${pick && y.year === pick.year ? "on" : ""}" data-i="${i}">
           <b>${y.year}년 <em>STR ${num(y.total)}건</em></b>
-          <span>VASP ${num((D.stats.vasp.find((v) => v.year === y.year) || {}).str || 0)}건 · 전년 대비 ${i ? (y.total / years[i - 1].total > 1 ? "+" : "") + ((y.total / years[i - 1].total - 1) * 100).toFixed(1) + "%" : "-"}</span>
+          <span>VASP ${(D.stats.vasp.find((v) => v.year === y.year) || {}).str ? num((D.stats.vasp.find((v) => v.year === y.year) || {}).str) + "건" : "—"} · 전년 대비 ${i ? (y.total / years[i - 1].total > 1 ? "+" : "") + ((y.total / years[i - 1].total - 1) * 100).toFixed(1) + "%" : "-"}</span>
         </div>`).join("");
       list.querySelectorAll("[data-i]").forEach((el) => el.addEventListener("click", () => {
         active = +el.dataset.i; chip = String(years[active].year); render();
