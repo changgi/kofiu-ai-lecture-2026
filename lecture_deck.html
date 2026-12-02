@@ -207,7 +207,7 @@ table.bench td.l em.badge{display:inline-block;font-style:normal;font-size:11px;
 .source.tight{padding-top:14px}
 
 /* ---------- harness ---------- */
-.har-grid{display:grid;grid-template-columns:840px 1fr;gap:44px;flex:1;min-height:0}
+.har-grid{display:grid;grid-template-columns:840px 1fr;gap:44px;align-items:start}
 .code{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px 26px 22px}
 .code .label{display:block;color:var(--soft);letter-spacing:2px;font-size:11.5px;margin-bottom:10px}
 .code .cm{display:block;font-family:var(--mono);font-size:14.5px;color:var(--soft);margin-top:6px}
@@ -226,7 +226,7 @@ table.bench td.l em.badge{display:inline-block;font-style:normal;font-size:11px;
 .structure{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin-top:4px}
 .structure span{font-size:11.5px;font-weight:700;letter-spacing:1.4px;color:var(--soft)}
 .structure p{font-size:13.5px;color:var(--body);margin-top:6px}
-.todo{margin-top:auto;display:flex;align-items:center;gap:40px;background:var(--surf);border:1px solid var(--line);
+.todo{margin-top:44px;display:flex;align-items:center;gap:40px;background:var(--surf);border:1px solid var(--line);
   border-radius:12px;padding:16px 26px}
 .todo>span{font-size:12px;font-weight:700;letter-spacing:1.2px;color:var(--teal);white-space:nowrap}
 .todo ul{list-style:none;display:flex;justify-content:space-between;flex:1;gap:30px}
@@ -645,7 +645,7 @@ table.bench td.l em.badge{display:inline-block;font-style:normal;font-size:11px;
       <h1>클로드 코드 하네스: 나만의 &#x27;FIU 금융분석 팀&#x27;을 만든다</h1>
       <p class="sub">revfactory/harness 마켓플레이스 + harness-100 레퍼런스로 30분 안에 구성</p>
       <div class="rule"></div>
-      <div class="content">
+      <div class="content mid">
         <div class="har-grid">
           <div class="har-left">
             <div class="code"><span class="label">CLAUDE CODE</span><span class="cm"># 1. 마켓플레이스 등록</span><span class="cmd">/plugin marketplace add revfactory/harness</span><span class="cm"># 2. 하네스 플러그인 설치</span><span class="cmd">/plugin install harness@harness-marketplace</span><span class="cm"># 3. 대화로 팀 구성</span><span class="cmd">&quot;하네스 구성해줘&quot;</span><span class="cm"># 4. 반복 개선</span><span class="cmd">/harness:evolve</span></div>
