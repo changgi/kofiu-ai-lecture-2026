@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>조선시대 금융 고문서 디지털 전시관 | 소문기(疎文記) 한 장으로 보는 금융 대차</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #0f131c;
+    --card-bg: #1a2233;
+    --card-border: #2a374f;
+    --accent-gold: #e6b450;
+    --accent-blue: #3b82f6;
+    --accent-red: #ef4444;
+    --accent-green: #10b981;
+    --text-white: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  
+  /* Header & Navigation */
+  header {
+    background: rgba(15, 19, 28, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, var(--accent-blue), #1d4ed8);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+  .brand-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-white);
+  }
+  .brand-title span { color: var(--accent-gold); }
+
+  nav {
+    display: flex;
+    gap: 8px;
+  }
+  nav button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  nav button:hover {
+    color: var(--text-white);
+    background: rgba(255, 255, 255, 0.05);
+  }
+  nav button.active {
+    color: var(--text-white);
+    background: var(--card-bg);
+    border-color: var(--accent-blue);
+    font-weight: 700;
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* Tab View Control */
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Section 1: Interactive Document Viewer */
+  .viewer-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  @media (max-width: 1024px) {
+    .viewer-layout { grid-template-columns: 1fr; }
+  }
+
+  .doc-stage {
+    background: #0b0d14;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  }
+  .doc-wrapper {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: crosshair;
+  }
+  .doc-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  /* Hotspot Pins */
+  .hotspot {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(230, 180, 80, 0.9);
+    color: #0f131c;
+    font-weight: 900;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(230, 180, 80, 0.8), 0 0 0 4px rgba(230, 180, 80, 0.3);
+    transition: all 0.2s ease;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+  }
+  .hotspot:hover, .hotspot.active {
+    transform: translate(-50%, -50%) scale(1.25);
+    background: #ffdb70;
+    box-shadow: 0 0 25px rgba(255, 219, 112, 1), 0 0 0 6px rgba(255, 219, 112, 0.5);
+  }
+  .hotspot-pulse {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--accent-gold);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+
+  /* Detail Panel */
+  .detail-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  }
+  .detail-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--accent-blue);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    margin-bottom: 12px;
+  }
+  .detail-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 8px;
+  }
+  .detail-subtitle {
+    font-size: 15px;
+    color: var(--accent-gold);
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .box-quote {
+    background: rgba(15, 19, 28, 0.6);
+    border-left: 4px solid var(--accent-gold);
+    border-radius: 0 8px 8px 0;
+    padding: 16px;
+    margin-bottom: 20px;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 16px;
+    color: #e2e8f0;
+  }
+  .box-quote .hanja {
+    font-weight: 700;
+    color: var(--accent-gold);
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .fact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .fact-card {
+    background: rgba(15, 19, 28, 0.5);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .fact-label { font-size: 12px; color: var(--text-muted); }
+  .fact-val { font-size: 15px; font-weight: 700; color: var(--text-white); margin-top: 2px; }
+
+  .hotspot-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .hotspot-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    color: var(--text-muted);
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .hotspot-btn:hover, .hotspot-btn.active {
+    background: var(--accent-gold);
+    color: #0f131c;
+    font-weight: 700;
+    border-color: var(--accent-gold);
+  }
+
+  /* Tab 2: Comparison & STR Analysis */
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 900px) {
+    .analysis-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .card-title { font-size: 18px; font-weight: 700; }
+  .card-body p { color: var(--text-muted); font-size: 14px; margin-bottom: 12px; }
+
+  /* Fund Flow Lifecycle Steps */
+  .flow-steps {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  @media (max-width: 768px) {
+    .flow-steps { flex-direction: column; }
+  }
+  .flow-step {
+    flex: 1;
+    background: rgba(15, 19, 28, 0.6);
+    border-radius: 10px;
+    padding: 16px;
+    border-left: 4px solid var(--accent-blue);
+  }
+  .flow-step:nth-child(2) { border-left-color: var(--accent-gold); }
+  .flow-step:nth-child(3) { border-left-color: var(--accent-red); }
+  .flow-step-tag { font-size: 12px; font-weight: 700; color: var(--accent-gold); margin-bottom: 4px; }
+  .flow-step-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .flow-step-desc { font-size: 13px; color: var(--text-muted); }
+
+  /* Tab 3: Carousel Gallery */
+  .carousel-viewport {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+  .carousel-img-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 20px;
+  }
+  .carousel-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .carousel-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+  }
+  .carousel-btn {
+    background: var(--card-border);
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    padding: 10px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background 0.2s;
+  }
+  .carousel-btn:hover { background: var(--accent-blue); }
+  .carousel-dots {
+    display: flex;
+    gap: 8px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dot.active { background: var(--accent-gold); transform: scale(1.3); }
+
+  /* Tab 4: Video Player */
+  .video-container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  video {
+    width: 100%;
+    border-radius: 10px;
+    outline: none;
+    background: #000;
+  }
+
+  /* Tab 5: AI Simulator */
+  .ai-console {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #131a29;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .ai-header {
+    background: #1e293b;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .ai-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--accent-green);
+  }
+  .ai-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    animation: blink 1.5s infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .ai-body {
+    padding: 24px;
+    min-height: 280px;
+  }
+  .ai-prompt-btns {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .ai-prompt-btn {
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    color: var(--text-white);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .ai-prompt-btn:hover {
+    background: var(--accent-blue);
+  }
+  .ai-response-box {
+    background: #0b0f17;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 20px;
+    font-family: 'Noto Sans KR', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-badge">KoFIU 특별 기획</div>
+    <div class="brand-title">조선시대 금융 고문서 <span>디지털 전시관</span></div>
+  </div>
+  <nav id="nav">
+    <button class="active" onclick="switchTab('viewer')">🏛️ 인터랙티브 뷰어</button>
+    <button onclick="switchTab('analysis')">📊 계약 구조 & STR</button>
+    <button onclick="switchTab('carousel')">🖼️ 카드뉴스 갤러리</button>
+    <button onclick="switchTab('video')">🎬 30초 모션 영상</button>
+    <button onclick="switchTab('ai')">🤖 AI 심사 시뮬레이터</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- TAB 1: INTERACTIVE DOCUMENT VIEWER -->
+  <div id="tab-viewer" class="tab-pane active">
+    <div class="viewer-layout">
+      
+      <!-- Document Stage -->
+      <div class="doc-stage">
+        <div class="doc-wrapper">
+          <img id="doc-img" src="../joseon_loan_contract_somungi.png" alt="1870년 소문기 실물 도판">
+          
+          <!-- Hotspots -->
+          <!-- Pin 1: Title 疎文記 -->
+          <div class="hotspot" style="top: 14%; left: 88%;" onclick="showHotspot(0)" title="문서명">
+            1<div class="hotspot-pulse"></div>
+          </div>
+          <!-- Pin 2: Principal 銀兩五十兩 -->
+          <div class="hotspot" style="top: 24%; left: 70%;" onclick="showHotspot(1)" title="대출 원금">
+            2<div class="hotspot-pulse"></div>
+          </div>
+          <!-- Pin 3: Interest Rate 年利三分五厘 -->
+          <div class="hotspot" style="top: 35%; left: 62%;" onclick="showHotspot(2)" title="약정 이자율">
+            3<div class="hotspot-pulse"></div>
+          </div>
+          <!-- Pin 4: Default Penalty 年利依外成加 -->
+          <div class="hotspot" style="top: 48%; left: 54%;" onclick="showHotspot(3)" title="디폴트 가산이자">
+            4<div class="hotspot-pulse"></div>
+          </div>
+          <!-- Pin 5: Signatures 3-Party -->
+          <div class="hotspot" style="top: 80%; left: 22%;" onclick="showHotspot(4)" title="3자 서명(수결)">
+            5<div class="hotspot-pulse"></div>
+          </div>
+        </div>
+
+        <div class="hotspot-nav">
+          <span style="font-size: 13px; color: var(--text-muted); align-self: center;">핵심 핫스팟:</span>
+          <button class="hotspot-btn active" onclick="showHotspot(0)">1. 문서명</button>
+          <button class="hotspot-btn" onclick="showHotspot(1)">2. 원금 50냥</button>
+          <button class="hotspot-btn" onclick="showHotspot(2)">3. 연리 35%</button>
+          <button class="hotspot-btn" onclick="showHotspot(3)">4. 연체 조항</button>
+          <button class="hotspot-btn" onclick="showHotspot(4)">5. 3자 수결</button>
+        </div>
+      </div>
+
+      <!-- Detail Panel -->
+      <div class="detail-panel" id="detail-panel">
+        <div class="detail-tag" id="panel-tag">핫스팟 1 / 5</div>
+        <div class="detail-title" id="panel-title">疎文記 (소문기)</div>
+        <div class="detail-subtitle" id="panel-sub">조선시대 사적 금전·곡식 차용증서의 공식 명칭</div>
+
+        <div class="box-quote">
+          <div class="hanja" id="panel-hanja">右疏文爲臨時資用而...</div>
+          <div id="panel-korean">위 문서는 일시적 긴급 자금(臨時資用)을 마련하기 위하여 작성한 차용증서입니다.</div>
+        </div>
+
+        <div class="fact-grid">
+          <div class="fact-card">
+            <div class="fact-label">작성 시점</div>
+            <div class="fact-val" id="fact-1">1870년 (고종 7년) 2월 1일</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-label">계약 성격</div>
+            <div class="fact-val" id="fact-2">사금융 신용 차용증서</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-label">대출 규모</div>
+            <div class="fact-val" id="fact-3">은화 50냥 (수천만 원 상당)</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-label">현대적 대응</div>
+            <div class="fact-val" id="fact-4">단기 긴급 신용대출 계약서</div>
+          </div>
+        </div>
+
+        <div style="font-size: 14px; color: var(--text-muted); line-height: 1.7;" id="panel-desc">
+          '소문기(疎文記)'는 조선 후기 민간에서 돈이나 곡식을 빌릴 때 가장 널리 쓰인 차용증서입니다. 양반 유생 간의 사적 대차로서 신분적 신용과 가문의 평판을 담보로 긴급 자금을 융통한 역사적 실물 기록입니다.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB 2: CONTRACT & STR ANALYSIS -->
+  <div id="tab-analysis" class="tab-pane">
+    <div class="analysis-grid">
+      <!-- Legal Comparison -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📜 『경국대전』 vs 1870년 소문기 금리 대조</div>
+          <span style="font-size: 12px; color: var(--accent-gold); font-weight: 700;">법률 규제 분석</span>
+        </div>
+        <div class="card-body">
+          <div style="margin-bottom: 16px;">
+            <strong style="color: var(--accent-blue);">『경국대전』 호전(戶典) 사채 규정 :</strong>
+            <p style="margin-top: 4px;">· 최고 이자율: 월 3푼 (연 30% 상한)<br>· <strong>본리상칭(本利相稱)</strong>: 누적 이자가 원금을 초과하지 못함 (원금 50냥 시 최대 이자는 50냥)<br>· 불법 고리대 처벌: 장(杖) 80대 처형 및 초과 이자 몰수 후 차주 환급</p>
+          </div>
+          <div>
+            <strong style="color: var(--accent-red);">1870년 실제 소문기 계약 실측 :</strong>
+            <p style="margin-top: 4px;">· 약정 이율: <strong>연 3푼 5리 (연 35%)</strong> 👉 <em>법정 상한선(30%)을 5% 초과한 고리대!</em><br>· 만기 1년 일시 상환 (원금 50냥 + 이자 17.5냥 = 총 67.5냥)<br>· 연체 시 추가 가산이자(年利依外成加) 부과 조항 명시</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modern STR Connection -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔍 KoFIU(금융정보분석원) STR 분석 시사점</div>
+          <span style="font-size: 12px; color: var(--accent-green); font-weight: 700;">실무 연결</span>
+        </div>
+        <div class="card-body">
+          <p><strong>1. 법정 최고금리 초과 이상거래 탐지 :</strong><br>현대의 법정 최고금리(연 20%)를 회피하는 미등록 불법 대부업과 유사하게, 19세기 말 사금융 시장의 높은 금리 부담과 취약계층 착취 구조를 보여줍니다.</p>
+          <p><strong>2. 채무 불이행과 담보 대물변제 탈취 수법 :</strong><br>기한 내 미변제 시 추가 가산이자를 물려 결국 전답이나 초가를 강제로 빼앗는 사금융 수탈 구조는 현대의 횡령·갈취 STR 이상 징후와 일맥상통합니다.</p>
+          <p><strong>3. 다자 연서를 통한 블록체인형 검증 :</strong><br>차주, 입회인, 작성자의 3자 분립 서명은 현대 금융의 공증 및 스마트 컨트랙트 원형입니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fund Flow Lifecycle -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🔄 자금의 생애주기(Life Cycle) 추적 다이어그램</div>
+        <span style="font-size: 12px; color: var(--accent-gold); font-weight: 700;">돈의 출발과 종결</span>
+      </div>
+      <div class="card-body">
+        <p>KoFIU의 심사분석은 단건 계좌 이체만 보지 않고, <strong>"돈이 어디서 흘러나와 누구를 거쳐 최종 어떻게 종결되었는가"</strong>를 끝까지 규명합니다.</p>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-step-tag">1단계 : 자금 유입</div>
+            <div class="flow-step-title">대주 김응제의 유휴 자금</div>
+            <div class="flow-step-desc">양반 지주 계층의 유휴 은화 50냥이 사금융 시장으로 대여 융통됨. (자금의 원천)</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-tag">2단계 : 자금 소비</div>
+            <div class="flow-step-title">차주 박치원의 긴급 지출</div>
+            <div class="flow-step-desc">임시자용(臨時資用) 목적으로 긴급 가계 소비 (생계비, 관혼상제, 흉년 대비 지출).</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-tag">3단계 : 자금 종결</div>
+            <div class="flow-step-title">원리금 상환 or 연체 채권화</div>
+            <div class="flow-step-desc">1년 후 추수 결실로 원리금(67.5냥) 회수 또는 가산이자 누적으로 대물변제 처분 종결.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: CAROUSEL GALLERY -->
+  <div id="tab-carousel" class="tab-pane">
+    <div class="carousel-viewport">
+      <div class="carousel-img-wrap">
+        <img id="carousel-img" src="../carousel/card_1.png" alt="카드뉴스">
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" onclick="prevCard()">◀ 이전</button>
+        <div class="carousel-dots" id="carousel-dots">
+          <div class="dot active" onclick="goCard(1)"></div>
+          <div class="dot" onclick="goCard(2)"></div>
+          <div class="dot" onclick="goCard(3)"></div>
+          <div class="dot" onclick="goCard(4)"></div>
+          <div class="dot" onclick="goCard(5)"></div>
+        </div>
+        <button class="carousel-btn" onclick="nextCard()">다음 ▶</button>
+      </div>
+      <div style="margin-top: 16px; font-size: 14px; color: var(--accent-gold); font-weight: 700;" id="carousel-caption">
+        [1/5] 1870년, 조선의 유생은 왜 은 50냥을 빌렸을까?
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: VIDEO PLAYER -->
+  <div id="tab-video" class="tab-pane">
+    <div class="video-container">
+      <div style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h2 style="font-size: 22px; font-weight: 700;">🎬 30초 고문서 금융 분석 시연 영상</h2>
+          <p style="font-size: 14px; color: var(--text-muted);">실물 고문서 줌인과 타이포그래피 모션으로 풀어낸 1870년 소문기 해부</p>
+        </div>
+        <a href="../video/joseon_finance_teaser.mp4" download class="brand-badge" style="text-decoration: none; padding: 8px 16px;">다운로드 (MP4)</a>
+      </div>
+      <video controls poster="../video/frame_scene1_fixed.png">
+        <source src="../video/joseon_finance_teaser.mp4" type="video/mp4">
+        브라우저가 비디오 태그를 지원하지 않습니다.
+      </video>
+    </div>
+  </div>
+
+  <!-- TAB 5: AI SIMULATOR -->
+  <div id="tab-ai" class="tab-pane">
+    <div class="ai-console">
+      <div class="ai-header">
+        <div style="font-weight: 700; font-size: 16px;">🤖 KoFIU 공직자를 위한 생성형 AI 계약 심사 콘솔</div>
+        <div class="ai-status">
+          <div class="ai-status-dot"></div>
+          AI 엔진 준비 완료 (Claude 3.7 / GPT-4o 연동 모델)
+        </div>
+      </div>
+      <div class="ai-body">
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px;">원하는 실무 프롬프트 버튼을 클릭해 보세요. AI가 3초 만에 분석 결과를 도출합니다:</p>
+        <div class="ai-prompt-btns">
+          <button class="ai-prompt-btn" onclick="runAiDemo(1)">📊 1. 계약 핵심 5대 조건 요약</button>
+          <button class="ai-prompt-btn" onclick="runAiDemo(2)">⚖️ 2. 경국대전 법정최고금리 위반 검토</button>
+          <button class="ai-prompt-btn" onclick="runAiDemo(3)">🔍 3. 자금 생애주기 및 STR 리스크 평가</button>
+          <button class="ai-prompt-btn" onclick="runAiDemo(4)">✍️ 4. 공문 붙임용 3줄 브리핑 작성</button>
+        </div>
+        <div class="ai-response-box" id="ai-output">👆 위의 프롬프트 버튼을 누르면 AI 심사 결과가 실시간으로 출력됩니다.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>2026년도 금융정보분석원(KoFIU) 전직원 생성형 인공지능(AI) 활용 역량 강화 특강</p>
+  <p style="margin-top: 4px;">기획 및 연구 : 국가기록원 기록관리교육센터 송창기 연구사</p>
+</footer>
+
+<script>
+  // Hotspot Data
+  const hotspots = [
+    {
+      tag: "핫스팟 1 / 5",
+      title: "疎文記 (소문기)",
+      sub: "조선시대 사적 금전·곡식 차용증서의 공식 명칭",
+      hanja: "疎文記 (소문기)",
+      korean: "위 문서는 일시적 긴급 자금(臨時資用)을 마련하기 위하여 작성한 차용증서입니다.",
+      facts: ["1870년 (고종 7년)", "사금융 신용 차용증서", "은화 50냥 (수천만 원 상당)", "단기 긴급 신용대출"],
+      desc: "'소문기(疎文記)'는 조선 후기 민간에서 돈이나 곡식을 빌릴 때 가장 널리 쓰인 차용증서입니다. 양반 유생 간의 사적 대차로서 신분적 신용과 가문의 평판을 담보로 긴급 자금을 융통한 역사적 실물 기록입니다."
+    },
+    {
+      tag: "핫스팟 2 / 5",
+      title: "銀兩五十兩 (은화 50냥)",
+      sub: "차용 대출 원금 (본전, 本錢)",
+      hanja: "銀兩五十兩以同治十年二月初一日...",
+      korean: "은화 50냥을 동치 10년 2월 1일을 기한으로 빌립니다.",
+      facts: ["은화(銀兩) 50냥", "쌀 수십 석 상당 목돈", "일시적 가계 긴급자금", "수천만 원 상당 가치"],
+      desc: "당시 은화 50냥은 엽전(상평통보) 수백 냥에 해당하는 거액의 목돈이었습니다. 일반 백성이 아닌 양반 유생 간의 큰 규모 거래로, 관혼상제나 흉년 극복, 과거 시험 준비 등 긴급 가계 목적으로 발생했습니다."
+    },
+    {
+      tag: "핫스팟 3 / 5",
+      title: "年利三分五厘 (연리 35%)",
+      sub: "약정 이자율 (이식, 利息)",
+      hanja: "約定年利三分五厘計一年後依數成還...",
+      korean: "연리는 3푼 5리(35%)로 계산하여 1년 후 본전과 이자를 약속대로 상환하기로 합니다.",
+      facts: ["연 35% (월 2.9%)", "1년 이자 17.5냥", "총 상환액 67.5냥", "법정 상한(30%) 초과"],
+      desc: "『경국대전』에 규정된 조선의 법정 최고이자율은 월 3푼(연 30%)입니다. 그러나 이 문서는 연 35%로 약정되어 법정 상한을 5% 초과했습니다. 19세기 말 화폐 불안과 농촌 사금융의 실질 시장금리를 생생하게 증명합니다."
+    },
+    {
+      tag: "핫스팟 4 / 5",
+      title: "年利依外成加 (연체 가산이자)",
+      sub: "채무 불이행 디폴트 조항",
+      hanja: "爾期而不還則年利依外成加凡爲去乎事...",
+      korean: "만약 기한 내에 갚지 못할 경우에는 약정한 연리 외에 추가 연체이자를 가산합니다.",
+      facts: ["연체 페널티 조항", "가산이자 추가 부과", "채무 불이행 방어", "대물변제 압박 수단"],
+      desc: "만기(1년) 내에 원리금을 갚지 못할 경우 추가적인 페널티 가산이자를 물린다는 디폴트 조항입니다. 오늘날 은행의 연체 가산금리와 동일한 리스크 통제 장치이며, 불이행 시 담보물을 빼앗는 압박 수단이었습니다."
+    },
+    {
+      tag: "핫스팟 5 / 5",
+      title: "借主·證人·筆執 3자 연서 (수결)",
+      sub: "위조 방지 및 법적 증빙 체계",
+      hanja: "借主 幼學 朴致遠 [手] / 證人 大山 申泰佐 [手] / 筆執 幼學 李源濟 [手]",
+      korean: "차주 유학 박치원, 증인 대산 신태좌, 필집 유학 이원제가 각자 서명(수결) 날인함.",
+      facts: ["3자 분립 서명", "수결(사인) 및 수수인", "일방적 위조 차단", "블록체인 스마트 컨트랙트 원형"],
+      desc: "채무자 혼자 쓰는 것이 아니라, 제3자인 필사자(이원제)가 공정하게 대필하고 입회 보증인(신태좌)이 입회하여 세 사람이 각자 서명(수결/수수인)했습니다. 분쟁 시 관아에 제출할 완벽한 법적 증빙력을 갖춘 다자 서명 시스템입니다."
+    }
+  ];
+
+  function showHotspot(idx) {
+    const data = hotspots[idx];
+    document.getElementById('panel-tag').innerText = data.tag;
+    document.getElementById('panel-title').innerText = data.title;
+    document.getElementById('panel-sub').innerText = data.sub;
+    document.getElementById('panel-hanja').innerText = data.hanja;
+    document.getElementById('panel-korean').innerText = data.korean;
+    document.getElementById('fact-1').innerText = data.facts[0];
+    document.getElementById('fact-2').innerText = data.facts[1];
+    document.getElementById('fact-3').innerText = data.facts[2];
+    document.getElementById('fact-4').innerText = data.facts[3];
+    document.getElementById('panel-desc').innerText = data.desc;
+
+    // Update active states
+    document.querySelectorAll('.hotspot').forEach((el, i) => {
+      el.classList.toggle('active', i === idx);
+    });
+    document.querySelectorAll('.hotspot-btn').forEach((el, i) => {
+      el.classList.toggle('active', i === idx);
+    });
+  }
+
+  // Tab Switcher
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+
+    document.querySelectorAll('nav button').forEach(el => el.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // Carousel Controls
+  let curCard = 1;
+  const cardCaptions = [
+    "[1/5] 1870년, 조선의 유생은 왜 은 50냥을 빌렸을까?",
+    "[2/5] 원금 50냥, 이자는 연리 35%! 150년 전 조선의 대출 계약서 구조",
+    "[3/5] 조선시대에도 법정 최고금리가 있었다! 경국대전 호전 vs 1870년 소문기",
+    "[4/5] 단순한 빚문서가 아닌 '자금의 생애주기' 추적 (KoFIU STR 연계)",
+    "[5/5] 난해한 고문서 한문, 생성형 AI는 3초 만에 푼다!"
+  ];
+  function updateCard() {
+    document.getElementById('carousel-img').src = `../carousel/card_${curCard}.png`;
+    document.getElementById('carousel-caption').innerText = cardCaptions[curCard - 1];
+    document.querySelectorAll('.dot').forEach((el, i) => {
+      el.classList.toggle('active', i === curCard - 1);
+    });
+  }
+  function prevCard() {
+    curCard = curCard > 1 ? curCard - 1 : 5;
+    updateCard();
+  }
+  function nextCard() {
+    curCard = curCard < 5 ? curCard + 1 : 1;
+    updateCard();
+  }
+  function goCard(n) {
+    curCard = n;
+    updateCard();
+  }
+
+  // AI Simulator Demos
+  const aiResponses = {
+    1: `[AI 계약 핵심 5대 조건 심사 결과]
+--------------------------------------------------
+1. 대주 (채권자) : 유학 김응제 (金應濟)
+2. 차주 (채무자) : 유학 박치원 (朴致遠)
+3. 대출 원금     : 은화 50냥 (銀兩 五十兩)
+4. 약정 이자율   : 연리 3푼 5리 (年利 35%)
+5. 상환 기한     : 1년 만기 일시 상환 (1870.2.1 ~ 1871.2.1)
+--------------------------------------------------
+* 특약 사항: 기한 내 미변제 시 추가 연체이자 가산 (年利依外成加)
+* 계약 형태: 3자 연서(차주 박치원, 증인 신태좌, 필집 이원제)를 통한 다자 공증 완료`,
+
+    2: `[『경국대전』 법정 최고이자율 위반 규제 검토]
+--------------------------------------------------
+· 규정 법령 : 『경국대전』 호전(戶典) 사채(私債) 조항
+· 법정 상한 : 월 3푼 (연 30% 또는 36%)
+· 본 계약률 : 연 35% (三分五厘)
+· 판정 결과 : [규제 위반 혐의 식별]
+  -> 법정 최고이자율(30%)을 5% 초과한 고리대 계약으로 분류됨.
+· 법적 제재 : 초과 수취한 이자는 몰수하여 차주에게 반환해야 하며, 채권자는 장(杖) 80대 처형 대상에 해당함.
+· 현대적 접점: 현행 법정 최고금리(연 20%)를 초과 수취하는 불법 대부업 STR 지표와 동일.`,
+
+    3: `[KoFIU 관점: 자금 생애주기 및 STR 리스크 평가]
+--------------------------------------------------
+1. 자금 유입 단계 : 대주 김응제의 유휴 자금 50냥 사금융 시장 대여
+2. 자금 소비 단계 : 차주 박치원의 '임시자용(긴급 가계자금)' 소비
+3. 자금 종결 단계 : 1년 만기 시 원리금(67.5냥) 일시 회수 or 연체 채권화
+[STR 이상거래 징후 평가]
+- 고금리(연 35%) 부담으로 인해 만기 채무 불이행 위험이 매우 높음.
+- 미변제 시 연체이자 가산을 통해 담보 부동산(전답·초가)을 영구 탈취하는 전형적인 고리대 착취 수법 가능성 식별.`,
+
+    4: `[공문 붙임용 3줄 브리핑 요약]
+--------------------------------------------------
+1. 1870년 소문기(차용증서)는 양반 유생 간 은화 50냥을 연 35% 고리로 빌린 사금융 실물 계약서입니다.
+2. 경국대전 법정 상한(30%)을 초과한 이자율과 연체 가산이자 조항을 통해 19세기 말 사금융 시장의 높은 리스크를 보여줍니다.
+3. 생성형 AI를 활용하면 이 난해한 한문 고문서의 계약 조건과 규제 위반 쟁점을 3초 만에 구조화하여 실무 보고서로 도출할 수 있습니다.`
+  };
+
+  function runAiDemo(type) {
+    const outBox = document.getElementById('ai-output');
+    outBox.innerText = "⏳ AI 엔진이 문서를 판독하고 규제 데이터와 대조하는 중...";
+    setTimeout(() => {
+      outBox.innerText = aiResponses[type];
+    }, 400);
+  }
+</script>
+
+</body>
+</html>

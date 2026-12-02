@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생성형 AI로 바뀌는 공직 실무 | 2026 KoFIU 전직원 특강 · 송창기</title>
+<meta name="description" content="2026년 12월 21일 금융정보분석원(KoFIU) 전 직원 대상 생성형 AI 활용 역량 강화 특강 — 인터랙티브 웹 키노트, 1870년 소문기 디지털 전시관, 교육계획서·PPTX·카드뉴스·영상 자료실.">
+<meta property="og:title" content="생성형 AI로 바뀌는 공직 실무 | 2026 KoFIU 전직원 특강">
+<meta property="og:description" content="2026.12.21 14:00–16:00 · 금융정보분석원(KoFIU) 전 직원 · 강사 송창기(국가기록원 기록관리교육센터)">
+<meta property="og:image" content="ai-tools-guide/slide_1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0E16; --bg2:#0C111B; --panel:#0E1522; --panel2:#111926;
+    --line:#202A3E; --line-soft:#18212F;
+    --ink:#E9EDF4; --ink-2:#B7C1D1; --muted:#7E8BA0;
+    --gold:#E2B857; --gold-soft:rgba(226,184,87,.13);
+    --cyan:#38BDF8; --cyan-soft:rgba(56,189,248,.12);
+    --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --serif:'Noto Serif KR','Apple SD Gothic Neo',serif;
+    --mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+    --max:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--sans);
+    font-weight:400; line-height:1.72; letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(900px 520px at 78% -8%, rgba(56,189,248,.09), transparent 60%),
+      radial-gradient(760px 480px at 8% 4%, rgba(226,184,87,.075), transparent 62%),
+      linear-gradient(180deg,#0A0E16 0%,#080B12 100%);
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 32px}
+  .mono{font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase}
+
+  /* ---------- top bar ---------- */
+  header.top{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,14,22,.82); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .top-in{max-width:var(--max);margin:0 auto;padding:15px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:baseline;gap:12px;font-size:13px}
+  .brand b{font-weight:500;letter-spacing:.02em}
+  .brand span{font-size:11px;color:var(--muted)}
+  .top nav{display:flex;gap:26px;font-size:12.5px;color:var(--ink-2)}
+  .top nav a{padding:2px 0;border-bottom:1px solid transparent;transition:.2s}
+  .top nav a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+  @media(max-width:760px){.top nav{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:96px 0 78px;border-bottom:1px solid var(--line-soft)}
+  .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:11px;color:var(--gold)}
+  .eyebrow .dot{width:4px;height:4px;border-radius:50%;background:var(--line)}
+  .eyebrow .live{color:var(--cyan);display:inline-flex;align-items:center;gap:7px}
+  .eyebrow .live i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px var(--cyan-soft)}
+  h1{
+    font-family:var(--serif); font-weight:600; letter-spacing:-.028em;
+    font-size:clamp(2.15rem,5.2vw,3.6rem); line-height:1.26; margin:26px 0 0;
+    text-wrap:balance;
+  }
+  h1 em{font-style:normal;color:var(--gold)}
+  .lead{
+    margin-top:22px;max-width:640px;font-size:15.5px;color:var(--ink-2);font-weight:300;line-height:1.85;
+  }
+  .lead b{color:var(--ink);font-weight:500}
+  .meta{
+    margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .meta div{padding:20px 22px 22px;border-right:1px solid var(--line-soft)}
+  .meta div:first-child{padding-left:0}
+  .meta div:last-child{border-right:0}
+  .meta dt{font-size:10px;color:var(--muted);margin-bottom:7px}
+  .meta dd{font-size:13.5px;color:var(--ink);line-height:1.55}
+  .meta dd small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+  @media(max-width:860px){
+    .hero{padding:66px 0 54px}
+    .meta{grid-template-columns:1fr 1fr}
+    .meta div:nth-child(2){border-right:0}
+    .meta div:nth-child(3){padding-left:0}
+    .meta div:nth-child(-n+2){border-bottom:1px solid var(--line-soft)}
+  }
+
+  /* ---------- section heading ---------- */
+  .sec{padding:78px 0;border-bottom:1px solid var(--line-soft)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px}
+  .kicker{font-size:10.5px;color:var(--gold);margin-bottom:14px}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.35rem,2.6vw,1.85rem);letter-spacing:-.02em;line-height:1.4}
+  .sec-head p{font-size:13px;color:var(--muted);max-width:340px;text-align:right;line-height:1.7}
+  @media(max-width:780px){.sec-head{flex-direction:column;align-items:flex-start}.sec-head p{text-align:left}}
+
+  /* ---------- action cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:900px){.cards{grid-template-columns:1fr}}
+  .card{
+    position:relative;display:flex;flex-direction:column;min-height:286px;
+    background:linear-gradient(165deg,var(--panel2) 0%,var(--panel) 62%);
+    border:1px solid var(--line);border-radius:3px;padding:28px 26px 26px;
+    transition:border-color .28s,transform .28s,background .28s;
+  }
+  .card::after{
+    content:"";position:absolute;left:0;top:0;width:0;height:1px;background:var(--gold);transition:width .45s ease;
+  }
+  .card:hover{border-color:#2C3A52;transform:translateY(-3px);background:linear-gradient(165deg,#131B29 0%,#0F1623 62%)}
+  .card:hover::after{width:100%}
+  .card .no{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.18em}
+  .card h3{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.02em;margin:20px 0 0;line-height:1.5}
+  .card p{font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:11px;font-weight:300}
+  .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .tag{font-size:10px;font-family:var(--mono);letter-spacing:.08em;color:var(--ink-2);border:1px solid var(--line);border-radius:2px;padding:3px 7px}
+  .card .go{
+    margin-top:auto;padding-top:22px;font-size:12px;color:var(--cyan);
+    display:flex;align-items:center;gap:9px;
+  }
+  .card .go i{transition:transform .28s}
+  .card:hover .go i{transform:translateX(5px)}
+  .card .go.alt{color:var(--gold)}
+
+  /* ---------- program ---------- */
+  .prog{border-top:1px solid var(--line)}
+  .row{
+    display:grid;grid-template-columns:112px 128px 1fr;gap:26px;padding:26px 0;
+    border-bottom:1px solid var(--line-soft);align-items:start;
+  }
+  .row:hover .r-time{color:var(--gold)}
+  .r-time{font-family:var(--mono);font-size:12px;color:var(--ink-2);letter-spacing:.04em;transition:.2s;padding-top:2px}
+  .r-part{font-size:11px;line-height:1.6;color:var(--muted);padding-top:3px}
+  .r-part b{display:block;color:var(--ink);font-weight:500;font-size:12px;letter-spacing:.01em}
+  .r-body h4{font-size:14.5px;font-weight:500;letter-spacing:-.01em;margin-bottom:8px}
+  .r-body p{font-size:12.5px;color:var(--muted);font-weight:300;line-height:1.8}
+  .rest .r-body h4{color:var(--ink-2);font-weight:400}
+  @media(max-width:720px){
+    .row{grid-template-columns:1fr;gap:6px;padding:22px 0}
+    .r-part{order:3}
+  }
+
+  /* ---------- gallery strips ---------- */
+  .grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.grid6{grid-template-columns:repeat(2,1fr)}}
+  .shot{position:relative;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:#080C13}
+  .shot img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.9;transition:.4s}
+  .shot:hover img{opacity:1;transform:scale(1.02)}
+  .shot figcaption{
+    position:absolute;left:0;bottom:0;right:0;padding:20px 12px 9px;font-family:var(--mono);font-size:9.5px;
+    letter-spacing:.1em;color:#C9D3E2;background:linear-gradient(transparent,rgba(6,9,14,.92));
+  }
+  .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  @media(max-width:820px){.grid5{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:520px){.grid5{grid-template-columns:repeat(2,1fr)}}
+  .grid5 .shot img{aspect-ratio:1/1;object-fit:cover}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  @media(max-width:900px){.split{grid-template-columns:1fr;gap:34px}}
+  .art-box{border:1px solid var(--line);border-radius:2px;overflow:hidden;background:#070A10}
+  .art-box img{width:100%}
+  .video-box{position:relative;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:#070A10}
+  .video-box video{width:100%;display:block;background:#070A10}
+
+  /* ---------- materials list ---------- */
+  .doc-list{border-top:1px solid var(--line);margin-top:8px}
+  .doc{
+    display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+    padding:17px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .doc .t{font-size:13.5px;letter-spacing:-.01em}
+  .doc .t small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;font-weight:300}
+  .doc .dl{display:flex;gap:8px;flex-wrap:wrap}
+  .dl a{
+    font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-2);
+    border:1px solid var(--line);padding:6px 11px;border-radius:2px;transition:.2s;white-space:nowrap;
+  }
+  .dl a:hover{color:var(--gold);border-color:rgba(226,184,87,.5);background:var(--gold-soft)}
+  .note{font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.8}
+
+  /* ---------- lecturer ---------- */
+  .lect{display:grid;grid-template-columns:1fr 1.55fr;gap:52px;align-items:start}
+  @media(max-width:860px){.lect{grid-template-columns:1fr;gap:30px}}
+  .lect-name{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:-.02em}
+  .lect-name span{font-size:13px;font-family:var(--sans);color:var(--muted);font-weight:300;margin-left:10px;letter-spacing:0}
+  .lect-role{font-size:12.5px;color:var(--gold);margin-top:10px;line-height:1.7}
+  .lect ul{list-style:none;font-size:12.5px;color:var(--ink-2);font-weight:300}
+  .lect li{padding:9px 0 9px 18px;border-bottom:1px solid var(--line-soft);position:relative;line-height:1.7}
+  .lect li::before{content:"";position:absolute;left:0;top:17px;width:5px;height:1px;background:var(--gold)}
+
+  /* ---------- footer ---------- */
+  footer{padding:44px 0 56px;font-size:11.5px;color:var(--muted)}
+  .foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline}
+  footer a{color:var(--ink-2);border-bottom:1px solid var(--line)}
+  footer a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><b>송창기</b><span class="mono">KoFIU · 2026.12.21</span></div>
+    <nav>
+      <a href="#program">프로그램</a>
+      <a href="#keynote">웹 키노트</a>
+      <a href="#somungi">소문기 전시관</a>
+      <a href="#materials">자료실</a>
+      <a href="#lecturer">강사</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow mono">
+        <span>2026. 12. 21. MON</span><span class="dot"></span>
+        <span>14:00 – 16:00</span><span class="dot"></span>
+        <span class="live"><i></i>LIVE · 실시간 비대면</span>
+      </div>
+      <h1>생성형 AI로 바뀌는<br>공직 실무</h1>
+      <p class="lead">
+        금융정보분석원(KoFIU) 전 직원을 위한 <b>생성형 AI 활용 역량 강화 특강</b>.
+        복사해서 쓰는 공직자 프롬프트부터, 1870년 소문기(疎文記) 한 장으로 읽는 조선의 금융,
+        엑셀 함수 없이 말로 시키는 의심거래(STR) 분석까지 — 120분.
+      </p>
+
+      <dl class="meta">
+        <div><dt class="mono">일시</dt><dd>2026. 12. 21(월) 14:00–16:00<small>상시학습 2시간 인정</small></dd></div>
+        <div><dt class="mono">대상</dt><dd>금융정보분석원 전 직원<small>기획·심사분석·제도운영</small></dd></div>
+        <div><dt class="mono">방식</dt><dd>실시간 비대면 영상교육<small>PC 영상회의 시스템</small></dd></div>
+        <div><dt class="mono">강사</dt><dd>송창기 · 국가기록원<small>기록관리교육센터 · 인공지능</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 01 / 02 / 03 -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker mono">Materials &amp; Live Links</div>
+          <h2>세 개의 문</h2>
+        </div>
+        <p>발표 중에도, 발표가 끝난 뒤에도 같은 링크로 열립니다.</p>
+      </div>
+
+      <div class="cards">
+        <a class="card" href="ai-tools-guide/ai_tools_presentation_deck.html">
+          <div class="no">01</div>
+          <h3>AI 도구 인터랙티브<br>웹 키노트 덱</h3>
+          <p>2026년 12월 최신 모델 리더보드와 파레토 프런티어, 3대 에이전트 비교, 실행 채널 3종과 공공망 보안, Karpathy 4단계 테크트리까지 — 6장의 풀스크린 웹 덱. 발표자 대본(N) 포함.</p>
+          <div class="tags"><span class="tag">6 Slides</span><span class="tag">16:9</span><span class="tag">발표 스크립트</span></div>
+          <div class="go">웹 키노트 열기 <i>→</i></div>
+        </a>
+
+        <a class="card" href="joseon-somungi/gallery/index.html">
+          <div class="no">02</div>
+          <h3>1870년 소문기<br>딥줌 웹 전시관</h3>
+          <p>고문서 한 장에서 시작해 1870년 금융 대차의 구조를 확대해 읽는 디지털 전시. 원문 도판과 해제, 카드뉴스 5컷, 30초 모션 영상이 한 화면에 이어집니다.</p>
+          <div class="tags"><span class="tag">Digital Gallery</span><span class="tag">원문 도판</span><span class="tag">30s Film</span></div>
+          <div class="go">전시관 열기 <i>→</i></div>
+        </a>
+
+        <a class="card" href="downloads/">
+          <div class="no">03</div>
+          <h3>자료실<br>다운로드 &amp; 미리보기</h3>
+          <p>교육계획서 PDF·HWPX, 100% 네이티브 편집 가능한 와이드 PPTX, 카드뉴스 5컷, 30초 영상, 슬라이드 이미지까지 — 교육 담당자가 바로 내려받아 쓰는 원본 파일.</p>
+          <div class="tags"><span class="tag">PDF · HWPX</span><span class="tag">PPTX</span><span class="tag">MP4 · PNG</span></div>
+          <div class="go alt">자료실 열기 <i>→</i></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- program -->
+  <section class="sec" id="program">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker mono">Program · 120 min</div>
+          <h2>120분의 구성</h2>
+        </div>
+        <p>온라인 실무 눈높이에 맞춘 3부 구성, 중간 10분 휴식과 실시간 채팅 Q&amp;A.</p>
+      </div>
+
+      <div class="prog">
+        <div class="row">
+          <div class="r-time">14:00–14:50</div>
+          <div class="r-part"><b>1부 · 50분</b>클릭 몇 번으로 편해지는 생성형 AI 기초와 도구</div>
+          <div class="r-body">
+            <h4>생성형 AI 쉽게 이해하기 · 복사해서 쓰는 공직자 프롬프트 · 최신 AI 비서·멀티모달 트렌드</h4>
+            <p>ChatGPT·Claude·Gemini의 차이와 나에게 맞는 도구 고르기, 보고서 초안·장문 규정 요약에 바로 쓰는 프롬프트, 닷츠(Dots)·클링(Kling) 같은 AI 비서와 영상 도구 맛보기, 의심 법인 웹페이지 3줄 요약, 금융비밀 보호와 할루시네이션 구별법.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="r-time">14:50–15:00</div>
+          <div class="r-part"><b>중간 휴식</b>10분</div>
+          <div class="r-body rest">
+            <h4>화면 끄고 스트레칭 &amp; 질문 접수</h4>
+            <p>영상회의 접속 점검, 채팅창으로 1부 궁금한 점 자유 접수.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="r-time">15:00–15:45</div>
+          <div class="r-part"><b>2부 · 45분</b>엑셀 함수 몰라도 되는 AI 말로 시키는 STR 분석</div>
+          <div class="r-body">
+            <h4>자연어로 거래내역 정제하기 · 900만원대 쪼개기 송금 찾기 · 지역 신협·농협 ATM 분할 인출 판례</h4>
+            <p>복잡한 엑셀 함수 없이 은행 거래내역을 말로 시켜 정제하고 표로 만들기, 1천만원 보고 회피용 900만원대 반복 송금(스머핑) 포착, 차명계좌 횡령 판례 AI 검색 체험, 40개 기관 기록물 연합 검색 시연.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="r-time">15:45–16:00</div>
+          <div class="r-part"><b>3부 · 15분</b>실시간 채팅 Q&amp;A · 스타벅스 카드 퀴즈</div>
+          <div class="r-body">
+            <h4>실시간 질의응답과 퀴즈 2문항 (선착순 2명, 스타벅스 카드 2만원)</h4>
+            <p>AI를 쓰면서 답답했던 점 상담, 금융 상식·AI 상식 퀴즈, 안전하고 유용한 공공 AI 활용 맺음말.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- keynote strip -->
+  <section class="sec" id="keynote">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker mono">Part 1 · Keynote Deck</div>
+          <h2>AI 도구 트렌드 &amp; 글로벌 테크트리</h2>
+        </div>
+        <p>2026년 12월 기준 실측 벤치마크. 슬라이드 6장 전체를 웹 덱 하나로.</p>
+      </div>
+
+      <div class="grid6">
+        <figure class="shot"><a href="ai-tools-guide/ai_tools_presentation_deck.html"><img src="ai-tools-guide/slide_1.png" alt="슬라이드 1 · 실시간 AI 성능 리더보드" loading="lazy"></a><figcaption>01 · AI PERFORMANCE BENCHMARK</figcaption></figure>
+        <figure class="shot"><a href="ai-tools-guide/ai_tools_presentation_deck.html"><img src="ai-tools-guide/slide_2.png" alt="슬라이드 2 · 3대 AI 에이전트 심층 해부" loading="lazy"></a><figcaption>02 · TRI-AGENT ARCHITECTURE</figcaption></figure>
+        <figure class="shot"><a href="ai-tools-guide/ai_tools_presentation_deck.html"><img src="ai-tools-guide/slide_3.png" alt="슬라이드 3 · 실행 인터페이스와 공공망 보안" loading="lazy"></a><figcaption>03 · INTERFACE &amp; SECURITY</figcaption></figure>
+        <figure class="shot"><a href="ai-tools-guide/ai_tools_presentation_deck.html"><img src="ai-tools-guide/slide_4.png" alt="슬라이드 4 · 자율 비서 4단계 루프" loading="lazy"></a><figcaption>04 · AGENTIC AI LOOP</figcaption></figure>
+        <figure class="shot"><a href="ai-tools-guide/ai_tools_presentation_deck.html"><img src="ai-tools-guide/slide_5.png" alt="슬라이드 5 · 특화 AI 도구 3선" loading="lazy"></a><figcaption>05 · SPECIALIZED SERVICES</figcaption></figure>
+        <figure class="shot"><a href="ai-tools-guide/ai_tools_presentation_deck.html"><img src="ai-tools-guide/slide_6.png" alt="슬라이드 6 · 4단계 테크트리" loading="lazy"></a><figcaption>06 · POWER-USER TECH-TREE</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- somungi -->
+  <section class="sec" id="somungi">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker mono">Part 1 · Joseon Finance</div>
+          <h2>소문기(疎文記) 한 장,<br>조선의 금융 대차</h2>
+        </div>
+        <p>1870년대 고문서 원문에서 출발해 오늘의 의심거래 분석으로 건너갑니다.</p>
+      </div>
+
+      <div class="split">
+        <div>
+          <div class="art-box"><img src="joseon-somungi/joseon_loan_contract_somungi.png" alt="1870년 소문기(疎文記) 금융 대차 고문서 도판" loading="lazy"></div>
+          <div class="note">
+            원문 도판 · 소문기(疎文記) — 금전 대차 사실을 남긴 조선 후기 사문서.
+            <a href="joseon-somungi/gallery/index.html" style="color:var(--cyan)">딥줌 전시관에서 확대해 읽기 →</a>
+          </div>
+        </div>
+        <div>
+          <div class="video-box">
+            <video controls preload="none" poster="joseon-somungi/carousel/card_1.png">
+              <source src="joseon-somungi/video/joseon_finance_teaser.mp4" type="video/mp4">
+              브라우저가 영상을 지원하지 않습니다. <a href="joseon-somungi/video/joseon_finance_teaser.mp4">내려받기</a>
+            </video>
+          </div>
+          <div class="note" style="margin-bottom:22px">30초 고문서 금융 분석 시연 영상 (MP4 · 1920×1080)</div>
+          <div class="grid5">
+            <figure class="shot"><a href="joseon-somungi/carousel/card_1.png"><img src="joseon-somungi/carousel/card_1.png" alt="카드뉴스 1" loading="lazy"></a><figcaption>CARD 1</figcaption></figure>
+            <figure class="shot"><a href="joseon-somungi/carousel/card_2.png"><img src="joseon-somungi/carousel/card_2.png" alt="카드뉴스 2" loading="lazy"></a><figcaption>CARD 2</figcaption></figure>
+            <figure class="shot"><a href="joseon-somungi/carousel/card_3.png"><img src="joseon-somungi/carousel/card_3.png" alt="카드뉴스 3" loading="lazy"></a><figcaption>CARD 3</figcaption></figure>
+            <figure class="shot"><a href="joseon-somungi/carousel/card_4.png"><img src="joseon-somungi/carousel/card_4.png" alt="카드뉴스 4" loading="lazy"></a><figcaption>CARD 4</figcaption></figure>
+            <figure class="shot"><a href="joseon-somungi/carousel/card_5.png"><img src="joseon-somungi/carousel/card_5.png" alt="카드뉴스 5" loading="lazy"></a><figcaption>CARD 5</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- materials -->
+  <section class="sec" id="materials">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker mono">Files</div>
+          <h2>바로 내려받는 원본</h2>
+        </div>
+        <p>교육 담당자·참석자가 그대로 다시 쓸 수 있는 편집 가능한 원본입니다.</p>
+      </div>
+
+      <div class="split">
+        <div>
+          <div class="kicker mono" style="color:var(--muted)">01 · 교육계획서</div>
+          <div class="doc-list">
+            <div class="doc">
+              <div class="t">2026 FIU 기록물관리 AI교육계획서<small>2026년도 FIU 전직원 기록물관리 교육 계획서 · 개요·목적·120분 세부내용·기대효과·강사소개</small></div>
+              <div class="dl">
+                <a href="docs/plan/2026_FIU_기록물관리_AI교육계획서_송창기.pdf" download>PDF</a>
+                <a href="docs/plan/2026_FIU_기록물관리_AI교육계획서_송창기.hwpx" download>HWPX</a>
+                <a href="docs/plan/2026_FIU_기록물관리_AI교육계획서_송창기.md" download>MD</a>
+              </div>
+            </div>
+          </div>
+          <div class="grid6" style="grid-template-columns:1fr 1fr;margin-top:16px">
+            <figure class="shot"><a href="docs/plan/2026_FIU_기록물관리_AI교육계획서_송창기.pdf"><img src="docs/plan/preview/2026_FIU_기록물관리_AI교육계획서_송창기_001.png" alt="교육계획서 1쪽" loading="lazy"></a><figcaption>PAGE 01</figcaption></figure>
+            <figure class="shot"><a href="docs/plan/2026_FIU_기록물관리_AI교육계획서_송창기.pdf"><img src="docs/plan/preview/2026_FIU_기록물관리_AI교육계획서_송창기_002.png" alt="교육계획서 2쪽" loading="lazy"></a><figcaption>PAGE 02</figcaption></figure>
+          </div>
+        </div>
+
+        <div>
+          <div class="kicker mono" style="color:var(--muted)">02 · AI 도구 테크트리 가이드</div>
+          <div class="doc-list">
+            <div class="doc">
+              <div class="t">생성형 AI 최신도구 트렌드 테크트리 가이드<small>6장 와이드 PPTX · 100% 네이티브 도형·표·텍스트(모든 문구 수정 가능)</small></div>
+              <div class="dl"><a href="ai-tools-guide/생성형AI_최신도구_트렌드_테크트리_가이드.pptx" download>PPTX</a></div>
+            </div>
+            <div class="doc">
+              <div class="t">인터랙티브 웹 키노트 덱<small>단일 HTML · 키보드 진행(←/→) · N 발표대본 · F 전체화면</small></div>
+              <div class="dl"><a href="ai-tools-guide/ai_tools_presentation_deck.html">OPEN</a></div>
+            </div>
+            <div class="doc">
+              <div class="t">슬라이드 이미지 1–6<small>1920×1080 PNG · 인쇄·배포용</small></div>
+              <div class="dl"><a href="ai-tools-guide/slide_1.png" download>PNG 1</a><a href="ai-tools-guide/slide_6.png" download>PNG 6</a><a href="downloads/">전체</a></div>
+            </div>
+          </div>
+
+          <div class="kicker mono" style="color:var(--muted);margin-top:34px">03 · 1870년 소문기 금융대차 패키지</div>
+          <div class="doc-list">
+            <div class="doc">
+              <div class="t">고문서 한 장으로 보는 조선시대 금융대차 분석<small>보고서 PDF·HWPX · 발표용 PPTX · 카드뉴스 5컷 · 30초 MP4</small></div>
+              <div class="dl">
+                <a href="joseon-somungi/고문서_한_장으로_보는_조선시대_금융대차_분석.pdf" download>PDF</a>
+                <a href="joseon-somungi/고문서_한_장으로_보는_조선시대_금융대차_분석.pptx" download>PPTX</a>
+                <a href="joseon-somungi/video/joseon_finance_teaser.mp4" download>MP4</a>
+                <a href="downloads/">전체</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- lecturer -->
+  <section class="sec" id="lecturer" style="border-bottom:0">
+    <div class="wrap">
+      <div class="lect">
+        <div>
+          <div class="kicker mono">Lecturer</div>
+          <div class="lect-name">송창기<span>Song Chang-gi</span></div>
+          <div class="lect-role">국가기록원 기록관리교육센터 집합교육 담당 · 인공지능</div>
+        </div>
+        <ul>
+          <li>現 국가기록원 기록관리교육센터 집합교육 담당 (인공지능·전산교육 기획 및 운영)</li>
+          <li>前 한국저작권위원회 5급 (공공 저작권 및 SW 컴플라이언스)</li>
+          <li>2026 공공AX 언컨퍼런스 발제 (공공 기록관리 MCP 및 망분리 실전 운영)</li>
+          <li>40여 개 기관 연합 기록 검색 MCP, 고문서 지능형 분석 도구 개발</li>
+          <li>고려대학교 임베디드소프트웨어 석사 · 군산대학교 컴퓨터정보공학·영어영문학 학사</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>2026년도 금융정보분석원(KoFIU) 전직원 생성형 AI 활용 역량 강화 특강 · 강사 송창기</div>
+    <div><a href="https://github.com/changgi/kofiu-ai-lecture-2026" target="_blank" rel="noopener">GitHub Repository</a> · <a href="downloads/">자료실</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
