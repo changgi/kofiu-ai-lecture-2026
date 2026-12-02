@@ -155,20 +155,20 @@ table.bench td.l em.badge{display:inline-block;font-style:normal;font-size:11px;
 /* ---------- techtree ---------- */
 .tree-grid{display:grid;grid-template-columns:1fr 800px;gap:60px;flex:1;min-height:0}
 .tree .label,.har-right .label,.doc .label,.card .label{font-size:12.5px;font-weight:700;letter-spacing:1.8px;color:var(--blue)}
-.tree{display:flex;flex-direction:column;height:100%}
-.tree ol{list-style:none;margin-top:16px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.tree li{display:flex;gap:22px;padding:14px 0 14px;position:relative}
+.tree{display:flex;flex-direction:column}
+.tree ol{list-style:none;margin-top:16px;display:flex;flex-direction:column}
+.tree li{display:flex;gap:22px;padding:26px 0;position:relative}
 .tree li .no{flex:0 0 44px;height:44px;border-radius:50%;border:1px solid var(--blue-t2);background:var(--blue-t);
   color:var(--blue);font-size:13px;font-weight:700;display:grid;place-items:center;position:relative;z-index:1}
 .tree li:not(:last-child)::after{content:"";position:absolute;left:21px;top:58px;bottom:-6px;width:1px;background:var(--line2)}
 .tree li b{font-size:23px;display:block;margin-top:2px}
 .tree li p{font-size:15.5px;color:var(--muted);line-height:1.5;margin-top:6px;max-width:660px}
 .people{display:flex;flex-direction:column;gap:24px}
-.person{border:1px solid var(--line);border-radius:14px;padding:22px 28px;flex:1}
+.person{border:1px solid var(--line);border-radius:14px;padding:26px 28px}
 .person>b{font-size:22px;display:block}
 .person .role{font-size:13.5px;color:var(--soft);display:block;margin-top:4px}
 .person ul{list-style:none;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
-.person li{position:relative;padding-left:18px;font-size:15px;line-height:1.45;color:var(--body);margin-top:8px}
+.person li{position:relative;padding-left:18px;font-size:15.5px;line-height:1.5;color:var(--body);margin-top:12px}
 .person li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
 .quote{margin-top:auto;background:var(--teal-t);border:1px solid var(--teal-t2);border-left:4px solid var(--teal);
   border-radius:12px;padding:20px 30px;font-size:21px;font-weight:700;color:var(--teal-d);display:flex;gap:24px;align-items:center}
