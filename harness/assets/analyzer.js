@@ -595,9 +595,9 @@
     const splits = tx.filter((t) => t.direction === "출금" && t.subject === origin.subject &&
       t.dt >= origin.dt && t.dt - origin.dt <= 60 * MIN && !t.isCash)
       .sort((a, b) => b.amount - a.amount).slice(0, 4);
-    const atm = tx.filter((t) => t.isCash && t.direction === "출금" && t.dt >= origin.dt &&
-      t.dt - origin.dt <= 24 * 3600000);
-    const terms = tx.filter((t) => t.direction === "출금" && t.dt >= origin.dt &&
+    // 현금·종결 후보는 기관이 달라도 같은 기간의 것을 모아 보여준다(계좌 간 연결은 금액·시각으로 확인).
+    const atm = tx.filter((t) => t.isCash && t.direction === "출금");
+    const terms = tx.filter((t) => t.direction === "출금" &&
       (t.isVasp || FX_PATTERN.test(t.channel + " " + t.memo) || t.isCash));
     const sumBy = (arr) => arr.reduce((s, t) => s + t.amount, 0);
     return { origin, splits, atm, terms, atmSum: sumBy(atm), termSum: sumBy(terms) };
@@ -746,7 +746,7 @@
       <div class="an-stages">
         <div class="an-stage st1"><label>01 · 원천 유입</label><b>${won(L.origin.amount)}원</b><small>${dfmt(L.origin.dt)} · ${esc(L.origin.bank)} · ${esc(L.origin.counterparty || "본인")}</small></div>
         <div class="an-stage st2"><label>02 · 60분 내 분할</label><b>${L.splits.length}건 · ${won(L.splits.reduce((s,t)=>s+t.amount,0))}원</b><div class="chips">${L.splits.map(chip).join("") || '<i class="none">분할 이체 없음</i>'}</div></div>
-        <div class="an-stage st3"><label>03 · 현금 인출 (전체 기관)</label><b>${L.atm.length}회 · ${won(L.atmSum)}원</b><small>${L.atm.length ? "원천 유입 후 24시간 내 ATM·창구" : "해당 없음"}</small></div>
+        <div class="an-stage st3"><label>03 · 현금 인출 (전체 기관)</label><b>${L.atm.length}회 · ${won(L.atmSum)}원</b><small>${L.atm.length ? "ATM·창구 인출 합계 (전체 기관)" : "해당 없음"}</small></div>
         <div class="an-stage st4"><label>04 · 종결 후보</label><b>${won(L.termSum)}원</b><small>현금·가상자산·해외송금 합계 (전체 기관) — 추적 종료점</small></div>
       </div>
       <p class="an-flow-note">가장 큰 유입 1건을 기준으로 자동 추적했습니다. 기관이 달라도 금액·시각으로 연결합니다.</p>`;

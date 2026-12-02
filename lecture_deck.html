@@ -1331,21 +1331,21 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
         <span class="pg">16 / 19</span></div>
     </section>
 
-    <section class="slide" data-notes="여기서부터는 도구 이야기가 아니라 &#x27;내 업무용으로 개조한 사례&#x27;입니다. 이 하네스는 금융정보분석원 공식 PDF 75건 — 연차보고서 6개 판본(2019~2024), 제재공시 31건, 보도자료 33건 — 을 내려받아 읽고, 스캔본은 페이지 이미지로 직접 판독해 수치를 페이지 단위로 확인한 뒤 코드로 옮긴 것입니다. 에이전트 4명이 역할을 나눕니다 — str-analyst가 4개 은행 엑셀을 표준 스키마로 합쳐 13개 규칙으로 탐지하고, kofiu-legal-advisor가 7개 법령의 조문을 인용하고, cdd-sanction-checker가 고객확인과 CTR·CDD 자체감사까지 검증하고, aml-report-writer가 시행령 제7조 6항목으로 공문 초안을 씁니다. 새로 넣은 R9~R13은 은행·핀테크 서비스 구조에서 나온 규칙입니다. 가상계좌·오픈뱅킹·간편송금 경유(R9), 비대면 신규계좌의 고액 유입 후 일괄출금(R10), 해외송금·환치기 분할(R11), 그리고 제재공시에서 반복된 CTR 지연·CDD 누락(R12·R13)입니다. 법령 DB도 가상자산이용자보호법·통신사기피해환급법·전자금융거래법·외국환거래법을 더해 7개 법령으로 늘렸습니다. 숫자는 실측입니다. 4개 은행 31건은 0.25초에 통합·탐지·추적이 끝나고, 5만 건 합성 거래는 2.17초(초당 2만 3천 건)에 처리되며, 회귀 테스트 81개가 전부 통과합니다. 결과는 위험도 79/100, 경보 12건, 4개 계좌 추적입니다. 마지막으로 QR 없이 주소만 안내합니다 — changgi.github.io/kofiu-ai-lecture-2026/harness 에서 3분 시연과 kofiu-harness.zip을 바로 받을 수 있습니다.">
+    <section class="slide" data-notes="여기서부터는 도구 이야기가 아니라 &#x27;내 업무용으로 개조한 사례&#x27;입니다. 이 하네스는 금융정보분석원 공식 PDF 75건 — 연차보고서 6개 판본(2019~2024), 제재공시 31건, 보도자료 33건 — 을 내려받아 읽고, 스캔본은 페이지 이미지로 직접 판독해 수치를 페이지 단위로 확인한 뒤 코드로 옮긴 것입니다. 에이전트 4명이 역할을 나눕니다 — str-analyst가 여섯 기관(은행 4 + 가상자산거래소 + 핀테크 간편송금)의 엑셀을 표준 스키마로 합쳐 R1~R13으로 탐지하고, kofiu-legal-advisor가 7개 법령의 조문을 인용하며, cdd-sanction-checker가 고객확인과 CTR·CDD 자체감사를 검증하고, aml-report-writer가 시행령 제7조 6항목으로 공문 초안을 씁니다. R9~R13은 은행·핀테크 서비스 구조에서 나온 규칙입니다. 가상계좌·오픈뱅킹·간편송금 경유(R9), 비대면 신규계좌의 고액 유입 후 일괄출금(R10), 해외송금·환치기 분할(R11), 그리고 제재공시에서 반복된 CTR 지연·CDD 누락(R12·R13)입니다. 특히 이번 4차 버전의 핵심은 오른쪽 세 번째 카드입니다 — 포털의 &#x27;엑셀 분석기&#x27;는 파일을 서버로 보내지 않고 브라우저 안에서만 SheetJS로 읽어 R1~R13을 계산합니다. 망분리 PC에서도 그대로 돌아가고, 분석이 끝나면 STR 초안을 마크다운으로 바로 내려받습니다. 숫자는 실측입니다. 6개 기관 52건은 0.31초에 통합·탐지·추적이 끝나고(경보 23건, 위험도 100/100), 5만 건 합성 거래는 2.6초에 처리되며, 회귀 테스트 87개가 전부 통과합니다. 주소는 changgi.github.io/kofiu-ai-lecture-2026/harness — 3분 시연, kofiu-harness.zip, 샘플 6종을 바로 받을 수 있습니다.">
       
       <div class="kicker">MODULE 05 · KOFIU DOMAIN HARNESS<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
       <h1>금융정보분석원 전용 업무 하네스 (kofiu-harness)</h1>
-      <p class="sub">공식 PDF 75건 · 7개 법령(특정금융정보법 + 연관 4법)을 품은 3초 자금추적 에이전트</p>
+      <p class="sub">공식 PDF 75건 · 7개 법령 · R1~R13 — 은행 4 + 가상자산거래소 + 핀테크 6개 기관을 0.31초에</p>
       <div class="rule"></div>
       <div class="content">
         <div class="kh-grid">
           <div class="kh-left">
             <figure class="shot"><img src="assets/lecture/previews/kofiu_harness.jpg" alt="KoFIU 하네스 라이브 화면">
-              <figcaption>changgi.github.io/kofiu-ai-lecture-2026/harness — 실시간 결과 카드(위험도 79·탐지 12건·종결 625만원·0.25초)</figcaption></figure>
+              <figcaption>changgi.github.io/kofiu-ai-lecture-2026/harness — 6개 기관 52건 · 경보 23건 · 위험도 100 · 0.31초</figcaption></figure>
             <div class="kh-bench-row">
-        <div class="kh-bench b0"><b>0.25s</b><span>4개 은행 · 31건</span><em>통합 → 탐지 → 추적</em></div>
-        <div class="kh-bench b1"><b>2.17s</b><span>5만 건 벤치마크</span><em>23,085건/초 · 재현 가능</em></div>
-        <div class="kh-bench b2"><b>79/100</b><span>위험도 · 탐지 12건</span><em>4계좌 생애주기 추적</em></div></div>
+        <div class="kh-bench b0"><b>0.31s</b><span>6개 기관 · 52건</span><em>통합 → 탐지 → 추적</em></div>
+        <div class="kh-bench b1"><b>23건</b><span>경보 · 위험도 100</span><em>R1~R13 전 규칙 가동</em></div>
+        <div class="kh-bench b2"><b>0 byte</b><span>브라우저 무전송 분석기</span><em>파일은 PC를 떠나지 않음</em></div></div>
           </div>
           <div class="kh-right">
             <div class="kh-head"><span>4대 전문 에이전트</span><em>역할이 곱 품질 — 서로의 결과를 검증</em></div>
@@ -1354,19 +1354,19 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
           <span class="kno">AGENT 01</span>
           <b>의심거래 1차 분석관</b>
           <code>str-analyst</code>
-          <p>4개 은행 통합 → 13개 규칙 탐지</p>
+          <p>6개 기관 통합 → R1~R13 탐지</p>
         </article>
         <article class="kh-agent a1">
           <span class="kno">AGENT 02</span>
           <b>법률 자문관</b>
           <code>kofiu-legal-advisor</code>
-          <p>특정금융정보법 조문 인용·IRAC</p>
+          <p>7개 법령 조문 인용·IRAC</p>
         </article>
         <article class="kh-agent a2">
           <span class="kno">AGENT 03</span>
           <b>CDD·제재 검증관</b>
           <code>cdd-sanction-checker</code>
-          <p>고객확인 8항목·CTR/CDD 자체감사</p>
+          <p>고객확인 8항목·CTR/CDD 감사</p>
         </article>
         <article class="kh-agent a3">
           <span class="kno">AGENT 04</span>
@@ -1377,7 +1377,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
             <div class="kh-head"><span>5대 실행형 스킬</span><em>계산은 코드가, 판단은 에이전트가</em></div>
             <div class="kh-skills">
         <div class="kh-skill"><span class="sn">1</span><code>str-pattern-detection</code>
-          <em>13개 규칙 탐지·군집</em><b>경보 12건 · 위험도 79</b></div>
+          <em>R1~R13 탐지·군집</em><b>경보 23건 · 위험도 100</b></div>
         <div class="kh-skill"><span class="sn">2</span><code>kofiu-regulations</code>
           <em>조문·실무 포인트 조회</em><b>SFIA 제4조의2 즉시 인용</b></div>
         <div class="kh-skill"><span class="sn">3</span><code>aml-lifecycle-tracer</code>
@@ -1385,11 +1385,11 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
         <div class="kh-skill"><span class="sn">4</span><code>fiu-annual-report-insights</code>
           <em>공식 통계·유형 대조</em><b>6개년 STR·VASP 시계열</b></div>
         <div class="kh-skill"><span class="sn">5</span><code>harness-setup</code>
-          <em>설치·오케스트레이션·품질 게이트</em><b>1분 설치 · 81개 테스트</b></div></div>
-            <p class="kh-foot">* 81개 회귀 테스트 전부 통과 · 재현: python3 scripts/benchmark.py --rows 50000</p>
+          <em>설치·오케스트레이션·품질 게이트</em><b>1분 설치 · 87개 테스트</b></div></div>
+            <p class="kh-foot">* 87개 회귀 테스트 전부 통과 · 재현: python3 scripts/benchmark.py --rows 50000</p>
           </div>
         </div>
-        <div class="strip"><span>한 줄</span><p>엑셀 4개 → 0.25초 → 법조문 인용 → 공문 초안 — 공직자가 현장 문제를 정의해 직접 만든 전용 하네스</p></div>
+        <div class="strip"><span>한 줄</span><p>엑셀 6개 → 0.31초 → R1~R13 → STR 초안 — 브라우저에서 전송 없이 분석하고, 공문은 그 자리에서</p></div>
         <div class="kh-cta"><span>LIVE DEMO</span><code>https://changgi.github.io/kofiu-ai-lecture-2026/harness/</code><em>3분 시연 · kofiu-harness.zip 바로 받기</em></div>
         <p class="source">출처 · changgi.github.io/kofiu-ai-lecture-2026/harness · kofiu.go.kr 공식자료 75건(연차보고서·제재공시·보도자료) 분석</p>
       </div>
@@ -1398,12 +1398,13 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
         <span class="pg">17 / 19</span></div>
     </section>
 
-    <section class="slide" data-notes="오늘의 실습 장면입니다. 네 은행 파일은 열 이름과 날짜 형식이 모두 다릅니다. 먼저 통일하고, 그다음 입금-분할-인출-종결 네 단계로 자금의 생애를 따라갑니다. 화면의 숫자는 실습 파일 실제 값입니다 — 09:12에 국민은행으로 1,200만 원이 들어오고, 09:40부터 10:02까지 50분 안에 신한 300만·농협 295만·신협 290만·신한 288만, 네 건으로 1,173만 원이 쪼개져 나갑니다. 이어 10:12부터 10:33까지 성남 일대 ATM에서 7번에 걸쳐 644만 원을 인출하고, 11월 5일과 9일에 거래소로 625만 원이 넘어갑니다. 프롬프트는 화면에 그대로 띄워 두고 직원들이 따라 치게 합니다. 결과가 애매하면 &#x27;왜 그렇게 묶었는지 근거를 표로 보여줘&#x27;로 되묻고, 근거 없는 묶음은 버립니다.">
+    <section class="slide" data-notes="오늘의 실습 장면입니다. 여섯 파일은 열 이름과 날짜 형식이 모두 다릅니다. 먼저 통일하고, 그다음 입금-분할-인출-종결 네 단계로 자금의 생애를 따라갑니다. 화면의 숫자는 실습 파일 실제 값입니다 — 09:12에 국민은행으로 1,200만 원이 들어오고, 09:40부터 10:02까지 50분 안에 신한 300만·농협 295만·신협 290만·신한 288만, 네 건으로 1,173만 원이 쪼개져 나갑니다. 이어 10:12부터 10:33까지 성남 일대 ATM에서 7번에 걸쳐 644만 원을 인출하고, 11월 5일과 9일에 거래소로 625만 원이 넘어갑니다. 여기에 두 기관을 더 붙입니다. 가상자산거래소 원장에서는 네 명이 22분 안에 가상계좌로 1,060만 원을 집금한 뒤 38분 만에 오픈뱅킹으로 4개 계좌에 1,010만 원을 분산 출금하고(R9), 다음 날 &#x27;해외 OTC 송금대행&#x27;으로 300만 원을 빼갑니다(R11 CRITICAL). 핀테크 원장에서는 신규 개설 충전 900만 원이 26분 안에 4명에게 740만 원(82%)으로 송금되고(R10·R9), 해외송금 3건 1,330만 원이 건당 1만 불 환산 미만으로 쪼개집니다(R11 HIGH). 프롬프트는 화면에 그대로 띄워 두고 직원들이 따라 치게 합니다. 결과가 애매하면 &#x27;왜 그렇게 묶었는지 근거를 표로 보여줘&#x27;로 되묻고, 근거 없는 묶음은 버립니다. 포털의 엑셀 분석기에 이 여섯 파일을 끌어다 놓으면 같은 결과가 브라우저 안에서 0.1초대에 재현됩니다.">
       
       <div class="kicker">MODULE 05 · HANDS-ON<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
-      <h1>여러 은행 엑셀, 하나의 자금 생애주기</h1>
-      <p class="sub">국민·신한·농협·신협 4개 파일 — 입금 → 분할 → 인출 → 종결</p>
+      <h1>여섯 기관 엑셀, 하나의 자금 생애주기</h1>
+      <p class="sub">은행 4 + 가상자산거래소 + 핀테크 6개 파일 — 입금 → 분할 → 인출 → 종결</p>
       <div class="rule"></div>
+      <style>.maphead,.mrow2{grid-template-columns:300px repeat(6,1fr)}</style>
       <div class="content">
         <div class="flowwrap">
           <div class="flowbox">
@@ -1412,19 +1413,19 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
           </div>
           <div class="stages">
             <div class="stage s0"><span>01 · 입금</span><b>1,200만 원</b><em>09:12 · 국민은행 · (주)한빛물산</em></div>
-            <div class="stage s1"><span>02 · 50분 내 분할 이체</span><b>1,173만 원</b><em>4건 · 합계 1,173만 원 · 예금주 김가상</em></div>
+            <div class="stage s1"><span>02 · 50분 내 분할 이체</span><b>1,173만 원</b><em>4건 · 예금주 김가상</em></div>
             <div class="stage s2"><span>03 · ATM 쪼개기 인출</span><b>644만 원</b><em>10:12~10:33 · 7회 · 성남</em></div>
             <div class="stage s3"><span>04 · 가상자산 종결</span><b>625만 원</b><em>11-05~09 · 거래소 999-127</em></div>
           </div>
         </div>
         <div class="map">
-          <span class="label">은행별 열 이름 → 통합 필드 매핑</span>
-          <div class="maphead"><span>통합 필드</span><span>국민은행</span><span>신한은행</span><span>농협</span><span>신협</span></div>
-          <div class="mrow2"><span class="fld">날짜 · 시각</span><span>거래일시</span><span>거래일자 + 거래시간</span><span>거래일 + 시간</span><span>날짜</span></div><div class="mrow2"><span class="fld">구분 (입·출금)</span><span>입금액 · 출금액</span><span>구분</span><span>적요</span><span>적요</span></div><div class="mrow2"><span class="fld">금액</span><span>입금액 · 출금액</span><span>금액</span><span>입금 · 출금</span><span>거래금액</span></div><div class="mrow2"><span class="fld">상대방 · 계좌</span><span>상대계좌번호</span><span>상대계좌</span><span>상대계좌</span><span>계좌번호</span></div>
+          <span class="label">기관별 열 이름 → 통합 필드 매핑</span>
+          <div class="maphead"><span>통합 필드</span><span>국민은행</span><span>신한은행</span><span>농협</span><span>신협</span><span>VASP</span><span>핀테크</span></div>
+          <div class="mrow2"><span class="fld">날짜 · 시각</span><span>거래일시</span><span>거래일자+시간</span><span>거래일+시간</span><span>날짜</span><span>거래일시</span><span>거래일시</span></div><div class="mrow2"><span class="fld">구분</span><span>입금액·출금액</span><span>구분</span><span>적요</span><span>적요</span><span>구분</span><span>거래유형</span></div><div class="mrow2"><span class="fld">금액</span><span>입금액·출금액</span><span>금액</span><span>입금·출금</span><span>거래금액</span><span>원화금액</span><span>금액</span></div><div class="mrow2"><span class="fld">상대방 · 계좌</span><span>상대계좌번호</span><span>상대계좌</span><span>상대계좌</span><span>계좌번호</span><span>상대계좌</span><span>상대계좌</span></div>
         </div>
-        <div class="prompt"><span>실습 프롬프트</span><p>“4개 파일의 열 이름을 통일하고 계좌·시각·금액으로 병합해줘. 30분 내 3회 이상 분할 이체된 계좌를 표시하고, 각 묶음의 최초 입금과 최종 인출을 한 표로 정리해.”</p></div>
-        <p class="point">&#x27;누가 얼마를 받았나&#x27;가 아니라 &#x27;돈이 어디서 시작해 어디서 멈췄나&#x27;</p>
-        <p class="source">출처 · 금융정보분석원(KoFIU) 교육용 가상 거래 데이터셋 (practice/ 샘플 4개 파일)</p>
+        <div class="prompt"><span>실습 프롬프트</span><p>“6개 파일의 열 이름을 통일해 계좌·시각·금액으로 병합해줘. 30분 내 분할 이체와 ATM 인출에 더해, VASP 가상계좌 집금·핀테크 신규계좌 24시간 유출·해외송금 분할까지 표시해.”</p></div>
+        <p class="point">같은 표준 스키마로 VASP 집금(R9) · 신규계좌 24시간 유출(R10) · 해외송금 분할(R11)까지 한 줄기</p>
+        <p class="source">출처 · 금융정보분석원(KoFIU) 교육용 가상 거래 데이터셋 (practice/ 샘플 6개 파일)</p>
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
