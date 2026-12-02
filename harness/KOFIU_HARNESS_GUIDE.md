@@ -56,7 +56,7 @@
 - **AI가 한 일**: 금융정보분석원 공식 홈페이지에서 연차보고서(2024·2023), 제재공시 31건,
   유권해석 사례집 2.0, 보도자료 30건을 직접 내려받아 텍스트를 추출하고, 현행 특정금융정보법
   조문을 국가법령정보센터와 대조해 지식베이스로 구조화했다. 그 위에 pandas 벡터 연산 엔진을
-  쓰고, 4개 은행 실습 파일로 40개 회귀 테스트를 돌려 오차 0을 확인했다.
+  쓰고, 4개 은행 실습 파일과 합성 감사대장으로 81개 회귀 테스트를 돌려 오차 0을 확인했다.
 
 이 과정의 핵심은 **"요약을 믿지 않고 원문을 읽는다"** 였다. 2024년 STR 건수는 블로그마다
 1,084,142건과 1,084,143건이 섞여 있었고, 공식 연차보고서 p.056을 직접 읽어 1,084,143건으로
@@ -107,7 +107,7 @@ kofiu-harness/
 
 | 에이전트 | 역할 | 핵심 판단 기준 | 산출물 |
 |---|---|---|---|
-| **str-analyst** | 다중 은행 엑셀 통합·탐지 | R1~R8 규칙, 30분/60분 윈도, confidence | alerts.json |
+| **str-analyst** | 다중 은행 엑셀 통합·탐지 | R1~R13 규칙, 30분/60분 윈도, confidence | alerts.json |
 | **kofiu-legal-advisor** | 조문·제재 자문 | IRAC, 현행 조문만 인용, 개정 시점 명시 | legal_memo.md |
 | **cdd-sanction-checker** | CDD/EDD·제재 스크리닝 | 실소유자, PEP, 동명이인 2차 식별 | cdd_result.md |
 | **aml-report-writer** | STR·심사분석서 작성 | 시행령 제7조 6항목, 사실/추정 분리 | STR_draft.md |
@@ -122,7 +122,7 @@ kofiu-harness/
 
 | 스킬 | 명령 | 하는 일 |
 |---|---|---|
-| str-pattern-detection | `detect_smurfing.py --input <폴더>` | 9개 규칙 탐지, 군집 대표값 |
+| str-pattern-detection | `detect_smurfing.py --input <폴더>` | 13개 규칙 탐지, 군집 대표값 |
 | kofiu-regulations | `query_law.py --article "SFIA 제4조의2"` | 조문·실무 포인트 조회 |
 | aml-lifecycle-tracer | `trace_lifecycle.py --input <폴더>` | 유입→분할→종결 타임라인 |
 | fiu-annual-report-insights | `match_typology.py --input <폴더>` | 공식 통계·유형 대조 |
@@ -203,7 +203,7 @@ cdd-sanction-checker가 제한대상자 스크리닝 절차(1차 매칭 → 2차
 정확도: 사람이 놓치기 쉬운 7회 연속 ATM 인출을 누락 0건으로 적발.
 행정 품질: 적발 즉시 법집행기관 통보용 공문 초안이 완비되어 신속한 범죄수익 동결이 가능하다.
 
-성능(50,000건): 연결 0.09초 · 탐지 0.91초 · 추적 0.88초 · **합계 1.88초 (26,561건/초)**.
+성능(50,000건): 연결 0.10초 · 탐지 1.17초 · 추적 0.89초 · **합계 2.17초 (23,085건/초)**.
 
 ---
 
