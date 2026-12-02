@@ -10,6 +10,12 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const won = (n) => Math.round(Number(n) || 0).toLocaleString("ko-KR");
   const num = (n) => Number(n || 0).toLocaleString("ko-KR");
+  const wonKr = (n) => {
+    n = Math.round(Number(n) || 0);
+    if (!n) return "";
+    const eok = Math.floor(n / 1e8), man = Math.round((n % 1e8) / 1e4);
+    return [eok ? eok + "억" : "", man ? num(man) + "만" : ""].filter(Boolean).join(" ") + " 원";
+  };
 
   const TABS = [
     { id: "laws", label: "법령", count: D.laws.length, unit: "조문" },
@@ -99,7 +105,7 @@
         <div class="txt"><b>${esc(s.action)}</b></div>
         <h5>위반 유형</h5><p class="txt">${esc(s.violation)}</p>
         <h5>근거 조문</h5><p class="txt">${esc(s.basis)}</p>
-        ${s.amount ? `<div class="meta">과태료 ${won(s.amount)}원</div>` : ""}` : '<div class="empty">왼쪽에서 제재 건을 선택하세요.</div>';
+        ${s.amount ? `<div class="meta">과태료 ${wonKr(s.amount)}</div>` : ""}` : '<div class="empty">왼쪽에서 제재 건을 선택하세요.</div>';
     } else if (tab === "stats") {
       const years = D.stats.str.filter((r) => r.year >= 2019);
       const pick = years.find((y) => String(y.year) === chip) || years.find((y) => y === years[active]) || years[years.length - 1];

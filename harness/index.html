@@ -934,7 +934,7 @@ const SKILLS = [
   {name:"kofiu-regulations", cmd:'query_law.py --article "SFIA 제4조의2"', desc:"조문·실무 포인트 조회", out:"CTR 30일·1천만원·분할보고"},
   {name:"aml-lifecycle-tracer", cmd:"trace_lifecycle.py --input ./practice", desc:"유입→분할→종결 추적", out:"4계좌 · 현금 7.89M · VASP 6.25M"},
   {name:"fiu-annual-report-insights", cmd:"match_typology.py --input ./practice", desc:"공식 통계·유형 대조", out:"스머핑 65.7 · VASP 84.0"},
-  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 40개 테스트"}
+  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 87개 테스트"}
 ];
 
 const SCENARIOS = [
@@ -970,6 +970,85 @@ const SCENARIOS = [
    code:"$ python3 scripts/kofiu_analyze.py --input ./practice --audit-ctr CTR.xlsx --audit-cdd CDD.xlsx\n  R12_CTR_LATE_REPORT  지연 1·미보고 0, 최장 46일 / R13_CDD_FIELD_MISSING 1명"}
 ];
 
+
+
+/* ---------- render ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// scenarios
+const tabsEl = $("#tabs"), panelsEl = $("#panels");
+SCENARIOS.forEach((s,i)=>{
+  const b=document.createElement("button");
+  b.className="tab"+(i===0?" on":"");
+  b.innerHTML=`<b>${s.k}. ${esc(s.tag)}</b><span>${esc(s.sub)}</span>`;
+  b.addEventListener("click",()=>{
+    tabsEl.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+    panelsEl.querySelectorAll(".panel").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); document.getElementById("sc"+i).classList.add("on");
+  });
+  tabsEl.appendChild(b);
+  const p=document.createElement("div");
+  p.className="panel"+(i===0?" on":""); p.id="sc"+i;
+  p.innerHTML=`<div class="panel-grid">
+    <div>
+      <h3>${esc(s.title)}</h3>
+      <p class="situation">${esc(s.situation)}</p>
+      <div class="do"><b>하네스가 하는 일</b><p>${esc(s.do)}</p></div>
+      <div class="code">${esc(s.code)}</div>
+    </div>
+    <div>
+      <ul class="kv">${s.kv.map(([k,v])=>`<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join("")}</ul>
+      <p style="font-size:11.5px;color:var(--soft);margin-top:14px">* 실습 6개 기관 52건 실행 결과 기준. 모든 수치는 재현 가능합니다.</p>
+    </div></div>`;
+  panelsEl.appendChild(p);
+});
+
+// agents
+const ag=$("#agentGrid");
+AGENTS.forEach(a=>{
+  const el=document.createElement("button");
+  el.className="card";
+  el.innerHTML=`<span class="role">${a.role} · ${a.model}</span><h3>${esc(a.name)}</h3>
+    <p>${esc(a.desc)}</p><span class="go">프롬프트 보기 →</span>`;
+  el.addEventListener("click",()=>openModal(a,"agent"));
+  ag.appendChild(el);
+});
+
+// skills
+const sk=$("#skillGrid");
+SKILLS.forEach(s=>{
+  const el=document.createElement("button");
+  el.className="card";
+  el.innerHTML=`<span class="role">SKILL</span><h3 style="font-size:14px">${esc(s.name)}</h3>
+    <p>${esc(s.desc)}</p><span class="go">${esc(s.out)}</span>`;
+  el.addEventListener("click",()=>openModal(s,"skill"));
+  sk.appendChild(el);
+});
+
+// modal
+const modal=$("#modal"), mBody=$("#mBody");
+function openModal(o,type){
+  if(type==="agent"){
+    mBody.innerHTML=`<div class="k">${o.role} · ${o.model}</div><h3 id="mTitle">${esc(o.name)}</h3>
+      <p class="desc">${esc(o.desc)}</p>
+      <h4>핵심 규칙</h4><ul>${o.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+      <h4>시스템 프롬프트 (발췌)</h4><div class="code">${esc(o.prompt)}</div>
+      <h4>산출물</h4><p class="desc">${esc(o.out)}</p>
+      <div class="meta"><span><b>파일</b> .claude/agents/${esc(o.name)}.md</span><span><b>모델</b> ${esc(o.model)}</span></div>`;
+  }else{
+    mBody.innerHTML=`<div class="k">SKILL</div><h3 id="mTitle">${esc(o.name)}</h3>
+      <p class="desc">${esc(o.desc)}</p>
+      <h4>실행 명령</h4><div class="code">$ python3 .claude/skills/${esc(o.name)}/scripts/${esc(o.cmd)}</div>
+      <h4>실습 결과</h4><p class="desc">${esc(o.out)}</p>
+      <div class="meta"><span><b>경로</b> .claude/skills/${esc(o.name)}/</span><span><b>포함</b> SKILL.md + scripts</span></div>`;
+  }
+  modal.classList.add("on"); document.body.style.overflow="hidden";
+}
+function closeModal(){modal.classList.remove("on");document.body.style.overflow=""}
+$("#mClose").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
 
 // simulator
