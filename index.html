@@ -174,7 +174,7 @@
   .art-box{border:1px solid var(--line);border-radius:2px;overflow:hidden;background:#070A10}
   .art-box img{width:100%}
   .video-box{position:relative;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:#070A10}
-  .video-box video{width:100%;display:block;background:#070A10}
+  .video-box video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#070A10}
 
   /* ---------- materials list ---------- */
   .doc-list{border-top:1px solid var(--line);margin-top:8px}
@@ -391,7 +391,7 @@
         </div>
         <div>
           <div class="video-box">
-            <video controls preload="none" poster="joseon-somungi/carousel/card_1.png">
+            <video controls preload="none" poster="joseon-somungi/video/poster.png">
               <source src="joseon-somungi/video/joseon_finance_teaser.mp4" type="video/mp4">
               브라우저가 영상을 지원하지 않습니다. <a href="joseon-somungi/video/joseon_finance_teaser.mp4">내려받기</a>
             </video>
