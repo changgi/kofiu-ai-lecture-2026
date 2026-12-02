@@ -372,7 +372,14 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 
 /* banks */
 .flowwrap{display:grid;grid-template-columns:940px 1fr;gap:30px}
-.flowvid{width:100%;height:320px;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid var(--line);background:#0B1220}
+.flowbox{position:relative;height:320px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0B1220}
+.flowvid{width:100%;height:320px;object-fit:cover;object-position:top center;display:block}
+.playbtn{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;
+  padding:12px 24px;border-radius:40px;border:1px solid var(--gold);background:rgba(11,18,32,.86);color:#E8B24A;
+  font:inherit;font-size:15px;font-weight:700;cursor:pointer;z-index:2;letter-spacing:.3px}
+.playbtn span{font-size:15px;color:#FDE68A}
+.playbtn:hover{background:rgba(11,18,32,.96)}
+.flowbox.playing .playbtn{display:none}
 .stages{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stage{border:1px solid var(--line);border-radius:10px;padding:10px 16px;background:var(--surf)}
 .stage span{font-size:13.5px;font-weight:700;color:var(--blue-d);display:block}
@@ -1295,7 +1302,10 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       <div class="rule"></div>
       <div class="content">
         <div class="flowwrap">
-          <video class="flowvid" src="assets/lecture/lifecycle_flow.mp4" poster="assets/lecture/lifecycle_flow_poster.jpg" controls loop muted playsinline preload="metadata" title="재생을 누르면 12초 모션"></video>
+          <div class="flowbox">
+            <video class="flowvid" src="assets/lecture/lifecycle_flow.mp4" poster="assets/lecture/lifecycle_flow_poster.jpg" loop muted playsinline preload="metadata"></video>
+            <button class="playbtn" type="button"><span>▶</span>12초 모션 재생</button>
+          </div>
           <div class="stages">
             <div class="stage s0"><span>01 · 입금</span><b>1,200만 원</b><em>09:12 · 국민은행 · (주)한빛물산</em></div>
             <div class="stage s1"><span>02 · 50분 내 분할 이체</span><b>1,173만 원</b><em>4건 · 합계 1,173만 원 · 예금주 김가상</em></div>
@@ -1430,6 +1440,11 @@ function lit(n){
   });
 }
 document.addEventListener('click',e=>{
+  const box=e.target.closest('.flowbox');
+  if(box){const v=box.querySelector('video');
+    if(v.paused){v.play().catch(()=>{});box.classList.add('playing');}
+    else{v.pause();box.classList.remove('playing');}
+    return;}
   const card=e.target.closest('.dcard[data-n]');
   if(card){lit(card.dataset.n);return;}
   const q=e.target.closest('.quiz');
@@ -1439,7 +1454,7 @@ document.addEventListener('keydown',e=>{
   const card=e.target.closest?e.target.closest('.dcard[data-n]'):null;
   if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();lit(card.dataset.n);}
 });
-addEventListener('click',e=>{if(e.target.closest('.hud .home')||e.target.closest('video')||
+addEventListener('click',e=>{if(e.target.closest('.hud .home')||e.target.closest('video')||e.target.closest('.flowbox')||
   e.target.closest('.dcard')||e.target.closest('.quiz'))return;
   if(e.clientX>innerWidth*0.62)show(i+1);else if(e.clientX<innerWidth*0.38)show(i-1);});
 </script>
