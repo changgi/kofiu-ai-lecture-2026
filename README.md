@@ -15,6 +15,7 @@
 | `index.html` | 특강 포털 — 개요, 5개 모듈 커리큘럼, 바로가기, 자료실 |
 | `lecture_deck.html` | **12장 웹 덱** (단일 HTML) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면 |
 | `assets/lecture/` | 전체 강의안 **100% 네이티브 PPTX**(12장) + 고화질 PNG 12장(1920×1080) |
+| `assets/lecture/previews/` | 장표에 삽입된 실제 사이트·앱 캡처 26종 (1280×800) |
 | `assets/plan/` | 공식 교육계획서 — PDF · HWPX · MD, 페이지 미리보기 |
 | `case-somungi/` | 1870년 소문기(疎文記) 사례 — 보고서 PDF·HWPX·MD, 발표 PPTX, 카드뉴스 5컷, 30초 영상 |
 | `practice/` | 다중 은행 엑셀 실습 — 샘플 거래내역 4종(XLSX), 열 매핑표, 4단계 가이드, 프롬프트 |
