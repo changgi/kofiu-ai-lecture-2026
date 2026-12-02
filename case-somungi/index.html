@@ -150,7 +150,7 @@
 
     <div class="plate">
       <img src="joseon_loan_contract_somungi.png" alt="1870년 소문기 원문">
-      <div class="spot" data-n="1" style="left:66.80%;top:11.10%;width:4.90%;height:33.40%"><img src="joseon_loan_contract_somungi.png" alt="" style="width:2040.8%;left:-1363.3%;top:-33.2%"><i>1</i></div><div class="spot" data-n="2" style="left:59.10%;top:32.60%;width:6.20%;height:31.00%"><img src="joseon_loan_contract_somungi.png" alt="" style="width:1612.9%;left:-953.2%;top:-105.2%"><i>2</i></div><div class="spot" data-n="3" style="left:51.30%;top:77.00%;width:6.20%;height:20.80%"><img src="joseon_loan_contract_somungi.png" alt="" style="width:1612.9%;left:-827.4%;top:-370.2%"><i>3</i></div><div class="spot" data-n="4" style="left:9.00%;top:74.40%;width:22.80%;height:11.80%"><img src="joseon_loan_contract_somungi.png" alt="" style="width:438.6%;left:-39.5%;top:-630.5%"><i>4</i></div>
+      <div class="spot" data-n="1" data-x="0.668" data-y="0.111" style="left:66.80%;top:11.10%;width:4.90%;height:33.40%"><img src="joseon_loan_contract_somungi.png" alt="" style="width:2040.8%;left:-1363.3%;top:-33.2%"><i>1</i></div><div class="spot" data-n="2" data-x="0.591" data-y="0.326" style="left:59.10%;top:32.60%;width:6.20%;height:31.00%"><img src="joseon_loan_contract_somungi.png" alt="" style="width:1612.9%;left:-953.2%;top:-105.2%"><i>2</i></div><div class="spot" data-n="3" data-x="0.513" data-y="0.77" style="left:51.30%;top:77.00%;width:6.20%;height:20.80%"><img src="joseon_loan_contract_somungi.png" alt="" style="width:1612.9%;left:-827.4%;top:-370.2%"><i>3</i></div><div class="spot" data-n="4" data-x="0.09" data-y="0.744" style="left:9.00%;top:74.40%;width:22.80%;height:11.80%"><img src="joseon_loan_contract_somungi.png" alt="" style="width:438.6%;left:-39.5%;top:-630.5%"><i>4</i></div>
     </div>
     <div class="dcards"><div class="dcard" data-n="1" tabindex="0"><span class="n">1</span><ruby>銀兩五十兩<rt>은량 오십량</rt></ruby><p>은화 50냥을 빌렸다 — 긴급 가계 비상금</p><span class="bg blue">원금 50냥 · 1년 만기</span></div><div class="dcard" data-n="2" tabindex="0"><span class="n">2</span><ruby>利三分五厘<rt>이 삼분오리</rt></ruby><p>1년 이자를 35푼, 연 35%로 계산한다</p><span class="bg rose">법정 최고금리 30% 초과</span></div><div class="dcard" data-n="3" tabindex="0"><span class="n">3</span><ruby>依外成加<rt>의외성가</rt></ruby><p>기한을 넘기면 연체이자를 더 붙인다</p><span class="bg amber">연체이자 가산 약정</span></div><div class="dcard" data-n="4" tabindex="0"><span class="n">4</span><ruby>借主·證人·筆執 手<rt>차주·증인·필집 수결</rt></ruby><p>3인이 손도장을 찍어 서로를 보증했다</p><span class="bg teal">3자 연대보증 구조</span></div></div>
 
@@ -242,6 +242,25 @@
     c.addEventListener('click',()=>lit(c.dataset.n));
     c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();lit(c.dataset.n);}});
   });
+})();
+</script>
+
+<script>
+(function(){
+  const plate=document.querySelector('.plate');
+  function align(){
+    const w=plate.clientWidth, h=plate.clientHeight;
+    document.querySelectorAll('.spot[data-x]').forEach(sp=>{
+      const x=parseFloat(sp.dataset.x), y=parseFloat(sp.dataset.y);
+      const img=sp.querySelector('img');
+      if(!img) return;
+      img.style.width=w+'px'; img.style.height='auto';
+      img.style.left=(-x*w)+'px'; img.style.top=(-y*h)+'px';
+    });
+  }
+  addEventListener('resize',align);
+  addEventListener('load',align);
+  align();
 })();
 </script>
 </body>
