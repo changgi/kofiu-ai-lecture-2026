@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>생성형 인공지능(AI) 활용 역량 강화 — 2026 FIU 전직원 특강 웹 덱</title>
-<meta name="description" content="2026년 12월 21일 금융정보분석원(KoFIU) 전 직원 대상 생성형 인공지능(AI) 활용 역량 강화 특강 — 17장 웹 덱.">
+<meta name="description" content="2026년 12월 21일 금융정보분석원(KoFIU) 전 직원 대상 생성형 인공지능(AI) 활용 역량 강화 특강 — 18장 웹 덱.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -233,11 +233,19 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 .plate img{width:100%;height:100%;border-radius:0;object-fit:cover}
 .dimmer{position:absolute;inset:0;background:rgba(4,8,16,.62)}
 .spot{position:absolute;border:3px solid var(--gold);border-radius:6px;
-  background-repeat:no-repeat;background-color:transparent}
+  background-repeat:no-repeat;background-color:transparent;transition:box-shadow .25s,filter .25s}
+.spot.lit{animation:spotPulse 1.6s ease-in-out infinite;z-index:3}
+@keyframes spotPulse{
+  0%,100%{box-shadow:0 0 0 3px rgba(232,178,74,.35),0 0 18px 4px rgba(232,178,74,.25)}
+  50%{box-shadow:0 0 0 6px rgba(232,178,74,.9),0 0 40px 14px rgba(232,178,74,.55)}}
 .spot i{position:absolute;right:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--gold);
   color:#0B1220;font-size:14px;font-weight:700;font-style:normal;display:grid;place-items:center}
 .dcol{padding-left:40px;display:flex;flex-direction:column;gap:10px}
-.dcard{background:var(--dark2);border:1px solid #2A3852;border-radius:14px;padding:12px 20px 12px;height:132px;position:relative}
+.dcard{background:var(--dark2);border:1px solid #2A3852;border-radius:14px;padding:12px 20px 12px;height:132px;position:relative;
+  cursor:pointer;transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+.dcard:hover{border-color:#E8B24A;transform:translateX(-4px)}
+.dcard.on{border-color:var(--gold);background:#18233A;transform:translateX(-6px);
+  box-shadow:0 0 0 1px var(--gold),0 14px 34px -18px rgba(232,178,74,.6)}
 .dcard .dno{position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--gold);
   color:#0B1220;font-size:15px;font-weight:700;display:grid;place-items:center}
 .dcard ruby{font-size:26px;font-weight:700;color:#F8FAFC;margin-left:44px;ruby-position:over}
@@ -336,6 +344,31 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 .agents .k{font-size:14px;font-weight:700;letter-spacing:.8px;color:var(--teal);width:130px}
 .agent{border:1px solid var(--line);border-radius:10px;padding:14px 22px;font-size:20px;font-weight:700;flex:1;text-align:center}
 
+/* ana */
+.ana-grid{display:grid;grid-template-columns:580px 1fr;gap:30px}
+.ana-left .shot img{width:100%;height:358px;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid var(--line)}
+.ana-left .shot figcaption{font-size:13.5px;color:var(--soft);margin-top:10px}
+.ana-install{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;background:var(--surf);
+  padding:12px 20px 14px;margin-top:14px}
+.ana-install span{font-size:13px;font-weight:700;letter-spacing:.8px;color:var(--teal)}
+.ana-install p{font-size:14.5px;color:var(--body);margin-top:6px;line-height:1.45;font-weight:500}
+.alabel{display:block;font-size:14px;font-weight:700;letter-spacing:.8px;color:var(--blue);margin-bottom:10px}
+.prins{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prin{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:12px;padding:12px 18px 0;height:152px;position:relative}
+.prin .pno{font-size:13px;font-weight:700;color:var(--blue-d)}
+.prin b{font-size:19px;margin-left:12px}
+.prin em{display:block;font-style:normal;font-size:12.5px;color:var(--soft);margin-top:4px}
+.prin p{font-size:14.5px;line-height:1.42;color:var(--body);margin-top:10px}
+.ana-cases{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.acase{border:1px solid var(--line);border-radius:12px;background:var(--surf);padding:12px 20px;height:110px;position:relative}
+.acase .atag{position:absolute;left:20px;top:14px;font-size:11.5px;font-weight:700;letter-spacing:.6px;color:var(--teal)}
+.acase b{display:block;font-size:20px;margin-left:72px;margin-top:2px}
+.acase p{font-size:14px;line-height:1.42;color:var(--body);margin-top:8px}
+.ana-quote{display:flex;align-items:center;gap:22px;background:var(--teal-t);border:1px solid var(--teal-t2);
+  border-left:4px solid var(--teal);border-radius:12px;padding:12px 26px;margin-top:12px;height:56px}
+.ana-quote b{font-size:12.5px;font-weight:700;letter-spacing:.6px;color:var(--teal);white-space:nowrap}
+.ana-quote p{font-size:17.5px;font-weight:700;color:var(--teal-d)}
+
 /* banks */
 .flowwrap{display:grid;grid-template-columns:940px 1fr;gap:30px}
 .flowvid{width:100%;height:300px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#0B1220}
@@ -366,8 +399,18 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 .quiz{border:1px solid var(--line);border-radius:14px;padding:14px 28px 16px;position:relative;margin-bottom:14px;height:156px}
 .quiz::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue);border-radius:4px 0 0 4px}
 .qk{font-size:13px;font-weight:700;letter-spacing:1.1px;color:var(--blue)}
-.ans{position:absolute;right:26px;top:12px;font-size:14px;font-weight:700;color:var(--teal);
-  background:var(--teal-t);border:1px solid var(--teal-t2);border-radius:16px;padding:5px 14px}
+.reveal{position:absolute;right:22px;top:10px;font:inherit;font-size:13.5px;font-weight:700;color:var(--teal);
+  background:var(--teal-t);border:1px solid var(--teal-t2);border-radius:16px;padding:6px 15px;cursor:pointer;z-index:3}
+.reveal:hover{background:var(--teal-t2)}
+.quiz.revealed .reveal{opacity:0;pointer-events:none}
+.quiz.revealed{box-shadow:0 0 0 1px var(--teal),0 16px 38px -20px rgba(13,148,136,.6)}
+.answer{position:absolute;inset:0;border-radius:14px;background:linear-gradient(135deg,#0F172A,#1E293B);color:#F8FAFC;
+  padding:16px 30px;display:flex;flex-direction:column;justify-content:center;gap:7px;opacity:0;visibility:hidden;
+  transform:translateY(12px) scale(.985);transition:opacity .22s,transform .22s,visibility .22s;pointer-events:none;z-index:2}
+.quiz.revealed .answer{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.answer .ak{font-size:25px;font-weight:700;color:#5EEAD4;letter-spacing:.3px}
+.answer p{font-size:16.5px;line-height:1.5;color:#E2E8F0;max-width:900px}
+.answer .hintk{font-style:normal;font-size:12px;color:#94A3B8}
 .q{font-size:20px;font-weight:700;line-height:1.35;margin-top:8px;max-width:800px}
 .opts{display:flex;gap:34px;font-size:17px;margin-top:12px}
 .prize{background:var(--amber-t);border:1px solid #FDE68A;border-radius:22px;padding:10px 22px;height:44px;
@@ -375,6 +418,8 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 .qa{padding-top:30px;margin-top:auto}
 .qa b{font-size:60px;color:var(--line2);letter-spacing:.8px;display:block}
 .qa p{font-size:18px;color:var(--muted);margin-top:4px}
+.qatip{font-style:normal;display:block;font-size:13px;color:var(--soft);margin-top:8px}
+.qatip kbd{font:inherit;font-weight:700;background:#fff;border:1px solid var(--line2);border-radius:4px;padding:1px 6px;color:var(--body)}
 .summary{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:20px 26px 0;display:flex;flex-direction:column;height:430px}
 .summary .label{font-size:14px;font-weight:700;letter-spacing:1px;color:var(--blue)}
 .summary ol{list-style:none;margin-top:8px}
@@ -430,13 +475,13 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
         <aside class="agenda">
           <span class="ag-k">CONTENTS</span>
           <b class="ag-t">오늘의 다섯 모듈</b>
-          <ul><li><span class="no">01</span><div><b>AI 지형 읽기</b><em>성능 리더보드 · 4대 Agent Tool</em></div></li><li><span class="no">02</span><div><b>환경 · 로컬 LLM</b><em>실행 환경 · 로컬/클라우드 GPU · 비서 7종</em></div></li><li><span class="no">03</span><div><b>특화 · 영상</b><em>특화 6종 · 영상 7종 · 테크트리</em></div></li><li><span class="no">04</span><div><b>기록에서 금융으로</b><em>1870년 소문기 스포트라이트 · 해제</em></div></li><li><span class="no">05</span><div><b>실전</b><em>연결 5층 · 추천 스택 · 직접 만들기 · 하네스 · 은행 추적</em></div></li></ul>
-          <span class="ag-f">17 slides · 120 min · Q&amp;A</span>
+          <ul><li><span class="no">01</span><div><b>AI 지형 읽기</b><em>성능 리더보드 · 4대 Agent Tool</em></div></li><li><span class="no">02</span><div><b>환경 · 로컬 LLM</b><em>실행 환경 · 로컬/클라우드 GPU · 비서 7종</em></div></li><li><span class="no">03</span><div><b>특화 · 영상</b><em>특화 6종 · 영상 7종 · 테크트리</em></div></li><li><span class="no">04</span><div><b>기록에서 금융으로</b><em>1870년 소문기 스포트라이트 · 해제</em></div></li><li><span class="no">05</span><div><b>실전</b><em>연결 5층 · 추천 스택 · 직접 만들기 · 하네스 · ANA · 은행 추적</em></div></li></ul>
+          <span class="ag-f">18 slides · 120 min · Q&amp;A</span>
         </aside>
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">01 / 17</span></div>
+        <span class="pg">01 / 18</span></div>
     </section>
 
     <section class="slide" data-notes="세 지표를 화면으로 보여주며 설명합니다. Arena Elo는 사람이 블라인드로 고른 선호도, Artificial Analysis는 지능·속도·비용을 한 축에 놓은 지표, SWE-bench는 실제 코드 수정 능력입니다. 표는 2026년 12월 Arena Agent Arena Index 상위 6개로, Claude Fable 5.2가 1,449로 1위, 막대 길이는 1,180~1,449 구간을 편 차이입니다. 2위부터 6위가 1,284~1,342에 몰려 있다는 점, 즉 상위권이 이미 평준화됐다는 점을 짚고, 그래서 모델 선택보다 &#x27;어디에 무엇을 붙이느냐&#x27;가 중요하다고 강조합니다. 마지막 두 열은 작업당 비용과 시간이라 같은 성능이면 이 두 열로 고르면 된다고 안내합니다.">
@@ -508,7 +553,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">02 / 17</span></div>
+        <span class="pg">02 / 18</span></div>
     </section>
 
     <section class="slide" data-notes="네 도구는 우열이 아니라 역할이 다릅니다. Claude는 100만 토큰 문맥과 Artifacts로 긴 공문·법령·계약서를 통째로 읽고 보고서 완성도가 높습니다. ChatGPT는 파이썬 샌드박스로 10만 행 엑셀·CSV를 직접 정제·집계하고 차트까지 재현 가능하게 만듭니다. Gemini는 200만 토큰으로 1시간 영상·음성·PDF를 한 번에 넣는 조사형이고, Manus는 독립 클라우드 가상 컴퓨터(Manus Sandbox)에서 목표만 주면 계획-실행-최종 산출물까지 원스톱으로 끝냅니다. FIU 업무로 옮기면 정제-ChatGPT, 판단-Claude, 조사-Gemini, 실행-Manus로 나눠 쓰는 것이 가장 안정적입니다. Manus는 복잡한 작업일수록 크레딧이 빨리 소모되고, 공유 시 샌드박스 안의 민감 데이터가 노출될 수 있다는 점을 함께 짚습니다.">
@@ -556,7 +601,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">03 / 17</span></div>
+        <span class="pg">03 / 18</span></div>
     </section>
 
     <section class="slide" data-notes="여기서 말하는 차이는 성능이 아니라 권한입니다. 브라우저는 편하지만 파일이 밖으로 나가고, 데스크톱은 내 폴더에 붙고, 터미널은 반복을 자동화합니다. 아래 게이지는 각 환경이 내 PC와 업무에 어디까지 손을 뻗는지를 세 칸으로 보여줍니다 — 브라우저 1칸, 데스크톱 2칸, 터미널 3칸입니다. 교육 후 직원들이 자기 업무에 맞는 환경을 고르게 하는 것이 목표입니다. 등급이 있는 기록물은 어떤 자료가 어디로 나가는지를 먼저 확인해야 합니다.">
@@ -608,7 +653,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">04 / 17</span></div>
+        <span class="pg">04 / 18</span></div>
     </section>
 
     <section class="slide" data-notes="망분리 환경에서 가장 자주 받는 질문이 &#x27;그럼 외부 AI는 못 쓰나&#x27;입니다. 두 갈래로 답합니다. 위쪽 세 개는 사내에서 직접 돌리는 도구입니다. Ollama는 터미널에서 ollama run llama3.3 한 줄로 모델을 받아 로컬 API 서버까지 띄우고, LM Studio는 GUI에서 클릭 몇 번으로 같은 일을 합니다. vLLM은 PagedAttention으로 수십 명이 동시에 물려도 처리량이 유지돼 사내 서비스 표준으로 쓰입니다. 장점은 분명합니다 — 외부로 나가는 바이트가 0이고, 토큰 비용이 없고, 사내 DB·문서와 바로 붙습니다. 대신 70B급을 돌리려면 VRAM 48~80GB GPU 서버가 필요하고, 최상위 상용 모델과는 복합 추론에서 차이가 나며, 양자화와 업데이트를 직접 관리해야 합니다. 아래쪽은 반대로 클라우드 GPU를 빌리는 길입니다. AWS EC2 G5·P5, GCP A3·G2는 보안 VPC 안에서 쓰고, RunPod·Lambda는 A100·H100을 시간당으로 빌려 PoC나 단발 작업에 적합합니다. ComfyUI Cloud나 힉스필드 GPU 임대는 노드 기반 생성 파이프라인과 시네마틱 렌더링을 클라우드에서 돌립니다. 결론은 하나입니다 — 민감 자료는 사내, 큰 연산은 임대.">
@@ -685,7 +730,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">05 / 17</span></div>
+        <span class="pg">05 / 18</span></div>
     </section>
 
     <section class="slide" data-notes="답변만 하던 챗봇이 이제 클라우드 컴퓨터 한 대를 받아 24시간 돌아갑니다. 위 세 종은 글로벌 상시 실행형 — 닷츠는 GPT-6 Astra 기반에 닷마다 전용 PC와 4,000여 개 앱을 붙였고, 메타 뮤즈는 Muse Secure VM과 Sentinel 보안 관문을 세워 예약·구매와 Link 일회용 카드 결제까지 합니다(현재 미국·캐나다·일본·싱가포르·호주 제공, 한국 미출시). 그록봇은 여러 봇이 컴퓨터를 공유하며 팀으로 핸드오프하고, 승인 규칙을 자연어로 씁니다. 아래 네 종은 생활 밀착형 — 피클은 한국 계정 무료로 새벽 4시에 한도가 초기화되고 예약·주문·전화 대행을 끝까지 처리하며, 큐는 비서 전용 이메일·전화번호·가상컴퓨터를 줘 독립 정체성으로 일하게 하고, 부이는 메신저에서 친구들과 함께 식당·주문·일정을 조율하며, 인스팅트는 앱 설치 없이 문자·왓츠앱·전화만으로 내 휴대폰·컴퓨터에서 처리합니다. 마지막으로 두 가지만 강조합니다. 첫째, 경쟁력은 답변 품질이 아니라 얼마나 끝까지 처리하는가입니다. 둘째, 그래서 메일 발송·결제처럼 되돌릴 수 없는 작업은 반드시 사용자 승인을 받게 하고, 비밀번호는 비서가 읽지 못하는 볼트에 두는 통제가 함께 가야 합니다.">
@@ -751,7 +796,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">06 / 17</span></div>
+        <span class="pg">06 / 18</span></div>
     </section>
 
     <section class="slide" data-notes="특화 도구는 범용 모델의 빈칸을 채웁니다. 회의와 면담은 클로바노트로 받아쓰고 화자를 분리해 요약하며, 조사는 젠스파크가 하위 과제로 쪼개 병렬로 모으고 교차 팩트체크해 Sparkpage 보고서로 만듭니다. 발표자료는 감마가 개요만으로 30초 만에 조판합니다. 아래 세 종은 여기서 끝나지 않고 실제 서비스로 띄우는 인프라입니다. GitHub는 코드·문서 버전관리와 Copilot, Actions 자동화, Pages 배포까지, Vercel은 AI가 짜준 웹 앱·대시보드·MCP 서버를 Git push 한 번으로 1분 만에 전 세계에 배포합니다. Supabase는 PostgreSQL 기반 DB·인증·스토리지를 제공해 부서용 조회·관리 앱을 바로 만들게 합니다. 마지막 10퍼센트의 판단과 검수는 반드시 사람 몫이라고 강조합니다.">
@@ -811,7 +856,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">07 / 17</span></div>
+        <span class="pg">07 / 18</span></div>
     </section>
 
     <section class="slide" data-notes="영상 모델은 성능 순위보다 &#x27;어떤 제약을 먼저 푸느냐&#x27;로 고릅니다. 엔진 네 종부터 — Runway Gen-4.5는 2~10초 클립을 유연하게 만들고 컷 편집과 카메라 제어로 이어 붙이는 워크플로가 강합니다. Kling 4.0은 단일 컷을 최장 30초까지 늘리고 스테레오 오디오를 함께 만들며 Omni로 캐릭터를 유지합니다. Veo 3.1과 Flow는 네이티브 대사·효과음을 만들고 구글 생태계와 붙고, Wan 2.6/3.0은 멀티샷 스토리텔링과 레퍼런스 비디오로 캐릭터를 유지합니다. 스튜디오 세 종은 여러 모델을 한 화면에서 씁니다. 빠나나 AI는 Seedance·Kling·Veo·Nano Banana 등 85종 모델을 한곳에서 쓰는 한국형 통합 플랫폼으로 실패 시 자동 환불과 종량제를 제공합니다. 드리미나는 바이트댄스의 Seedance 2.5와 Seedream 5.0 Pro를 묶은 이미지·영상 원스톱 스튜디오이고, 힉스필드는 시네마틱 카메라 워크와 아나모픽·파사드 연출, 캐릭터 일관성에 특화된 연출 스튜디오입니다. 마지막에 선택 기준 한 줄을 다시 읽어 줍니다.">
@@ -877,7 +922,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">08 / 17</span></div>
+        <span class="pg">08 / 18</span></div>
     </section>
 
     <section class="slide" data-notes="고수들의 공통점은 최신 모델을 쫓는 게 아니라 구조를 쌓는다는 점입니다. 도구를 고정하고, 문맥을 문서로 만들고, 반복을 자동화하고, 실패를 기록합니다. 네 단계가 계단처럼 올라가는 모양으로, L1에서 L4로 갈수록 내 손을 떠나 시스템이 일하게 됩니다. 카르파티의 &#x27;영어가 새로운 프로그래밍 언어&#x27;라는 말과 윌리슨의 프롬프트 인젝션 연구를 함께 소개합니다.">
@@ -923,7 +968,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">09 / 17</span></div>
+        <span class="pg">09 / 18</span></div>
     </section>
 
     <section class="slide dark" data-notes="다큐멘터리처럼 도판을 어둡게 깔고 분석할 네 구절만 스포트라이트로 비췄습니다. 1870년 차용증서 한 장에 당사자·원금·금리·만기·연체·보증이 모두 들어 있습니다. 원문은 &#x27;右疎文爲臨時資用而向幼學金應濟 銀兩五十兩以同治十年二月初一日 約定年利三分五厘計一年後依數成還&#x27;입니다. 한자를 모르는 분들을 위해 구절마다 독음을 붙였습니다 — 우 소문 위 임시자용(잠깐 쓸 돈), 향 유학 김응제 은량 오십량(김응제에게 은화 50냥), 이 삼분오리 계(연 35%), 연리 의외 성가(연체 가산), 차주 박치원·증인 신태좌·필집 이원제(3인 수결). 『경국대전』의 사채 이자 상한은 월 3푼, 연 30%였으니 이 문서는 법정 상한을 5%포인트 넘긴 약정입니다. 오늘 은행 거래 데이터에서 보는 항목과 놀랍도록 같습니다. 세 가지로 매칭해 설명합니다 — 이자제한법 위반 징후, 차명·연대보증 구조, 자금 생애주기 추적. 기록을 읽는 훈련이 곧 데이터를 읽는 훈련이라는 연결점만 남기고 넘어갑니다.">
@@ -934,29 +979,29 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
         <div class="plate">
           <img src="case-somungi/joseon_loan_contract_somungi.png" alt="소문기" loading="lazy">
           <div class="dimmer"></div>
-          <div class="spot" style="left:65.00%;top:10.80%;width:7.00%;height:39.20%;background-image:url('case-somungi/joseon_loan_contract_somungi.png');background-size:1200px 800px;background-position:-780.0px -86.4px"><i>1</i></div><div class="spot" style="left:55.60%;top:28.60%;width:7.00%;height:36.00%;background-image:url('case-somungi/joseon_loan_contract_somungi.png');background-size:1200px 800px;background-position:-667.2px -228.8px"><i>2</i></div><div class="spot" style="left:47.40%;top:74.20%;width:6.40%;height:22.20%;background-image:url('case-somungi/joseon_loan_contract_somungi.png');background-size:1200px 800px;background-position:-568.8px -593.6px"><i>3</i></div><div class="spot" style="left:12.00%;top:72.20%;width:22.20%;height:19.00%;background-image:url('case-somungi/joseon_loan_contract_somungi.png');background-size:1200px 800px;background-position:-144.0px -577.6px"><i>4</i></div>
+          <div class="spot" data-n="1" style="left:66.80%;top:11.10%;width:4.90%;height:33.40%;background-image:url('case-somungi/joseon_loan_contract_somungi.png');background-size:1200px 800px;background-position:-801.6px -88.8px"><i>1</i></div><div class="spot" data-n="2" style="left:59.10%;top:32.60%;width:6.20%;height:31.00%;background-image:url('case-somungi/joseon_loan_contract_somungi.png');background-size:1200px 800px;background-position:-709.2px -260.8px"><i>2</i></div><div class="spot" data-n="3" style="left:51.30%;top:77.00%;width:6.20%;height:20.80%;background-image:url('case-somungi/joseon_loan_contract_somungi.png');background-size:1200px 800px;background-position:-615.6px -616.0px"><i>3</i></div><div class="spot" data-n="4" style="left:9.00%;top:74.40%;width:22.80%;height:11.80%;background-image:url('case-somungi/joseon_loan_contract_somungi.png');background-size:1200px 800px;background-position:-108.0px -595.2px"><i>4</i></div>
         </div>
         <div class="dcol">
           
-        <article class="dcard">
+        <article class="dcard" data-n="1" tabindex="0" title="누르면 해당 구절이 맥동합니다">
           <span class="dno">1</span>
           <ruby>銀兩五十兩<rt>은량 오십량</rt></ruby>
           <p>은화 50냥을 빌렸다 — 긴급 가계 비상금</p>
           <span class="badge" style="--tone:#60A5FA">원금 50냥 · 1년 만기</span>
         </article>
-        <article class="dcard">
+        <article class="dcard" data-n="2" tabindex="0" title="누르면 해당 구절이 맥동합니다">
           <span class="dno">2</span>
           <ruby>利三分五厘<rt>이 삼분오리</rt></ruby>
           <p>1년 이자를 35푼, 연 35%로 계산한다</p>
           <span class="badge" style="--tone:#FB7185">법정 최고금리 30% 초과</span>
         </article>
-        <article class="dcard">
+        <article class="dcard" data-n="3" tabindex="0" title="누르면 해당 구절이 맥동합니다">
           <span class="dno">3</span>
           <ruby>依外成加<rt>의외성가</rt></ruby>
           <p>기한을 넘기면 연체이자를 더 붙인다</p>
           <span class="badge" style="--tone:#FBBF24">연체이자 가산 약정</span>
         </article>
-        <article class="dcard">
+        <article class="dcard" data-n="4" tabindex="0" title="누르면 해당 구절이 맥동합니다">
           <span class="dno">4</span>
           <ruby>借主·證人·筆執 手<rt>차주·증인·필집 수결</rt></ruby>
           <p>3인이 손도장을 찍어 서로를 보증했다</p>
@@ -968,7 +1013,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
           </video>
         </div>
       </div>
-      <div class="dfoot"><span>기록을 읽는 훈련은 데이터를 읽는 훈련이다.</span><span>疎文記 · 1870년(고종 7) 2월 1일 · 차주 박치원</span></div>
+      <div class="dfoot"><span>기록을 읽는 훈련은 데이터를 읽는 훈련이다.</span><span>해설 카드를 누르면 해당 구절이 맥동합니다 · 疎文記 · 1870년(고종 7) 2월 1일 · 차주 박치원</span></div>
     </section>
 
     <section class="slide" data-notes="한자를 읽어도 그 낱말의 뜻을 모르면 계약서는 이해되지 않습니다. 여섯 어휘를 1:1로 붙였습니다 — 소문기(차용증서), 임시자용(대출 목적), 삼분오리(연 35%), 의외성가(연체 가산), 필집(대필자·공증 역할), 수(수결·자필 서명). 이 여섯 개만 알면 원문 한 장이 오늘의 대출계약서와 같은 구조로 읽힙니다. 마지막에 한 줄 해제와 세 가지 매칭을 다시 짚고 넘어갑니다.">
@@ -1024,7 +1069,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">11 / 17</span></div>
+        <span class="pg">11 / 18</span></div>
     </section>
 
     <section class="slide" data-notes="다섯 단어가 자주 뒤섞여 쓰입니다. API는 가장 아래층의 배관입니다 — 서버와 클라이언트가 데이터를 주고받는 규격이고, 은행 계좌조회 REST API가 예입니다. 플러그인은 특정 앱 전용 부품입니다. ChatGPT 플러그인이나 크롬 확장처럼 그 플랫폼 안에서만 작동합니다. 커넥터는 저장소와 도구 사이를 OAuth로 인증해 잇는 보안 파이프입니다. 스킬은 도구가 아니라 판단 지침입니다 — 언제 무엇을 어떤 순서로 쓸지 적은 매뉴얼이고, .claude/skills/가 그 예입니다. MCP는 이 모두를 하나의 표준 포트로 묶는 개방형 프로토콜입니다. 아래 구조도처럼 원시 DB가 커넥터로 MCP 서버에 붙고, 에이전트가 스킬에 따라 판단해 보고서를 냅니다.">
@@ -1073,7 +1118,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">12 / 17</span></div>
+        <span class="pg">12 / 18</span></div>
     </section>
 
     <section class="slide" data-notes="개념을 배웠으니 오늘 바로 쓸 것을 골라 드립니다. 스킬 두 개 — 공문서 요약은 정부 기안 양식을 따르게 하고, 엑셀 이상거래 탐지는 분할 이체를 잡는 절차를 매뉴얼로 적어 둡니다. 커넥터는 구글 워크스페이스·MS365와 사내 RDBMS. 플러그인은 Advanced Data Analysis(파이썬 실행)와 브라우저 리더. MCP는 fetch, sqlite/postgres, 그리고 직접 만든 archive-tools입니다. 아래 순서대로 붙이면 됩니다 — 절차를 정하고, 인증을 맺고, 표준으로 노출하고, 에이전트가 실행합니다.">
@@ -1114,7 +1159,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">13 / 17</span></div>
+        <span class="pg">13 / 18</span></div>
     </section>
 
     <section class="slide" data-notes="수강생들이 가장 놀라는 부분입니다. 파이썬을 배울 필요가 없습니다. 화면의 다섯 문장을 Claude나 ChatGPT에 그대로 붙여 넣으면 app.py, config.json, manifest.json, SKILL.md, server.py 초안이 10초 만에 나옵니다. 초안을 받은 뒤 우리 부서 데이터에 맞게 고치면 그것이 곧 업무 자동화 도구가 됩니다. 코드를 두려워할 필요가 없다는 것, 어려운 것은 무엇을 붙일지 정하는 일이라는 것을 강조합니다.">
@@ -1161,7 +1206,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">14 / 17</span></div>
+        <span class="pg">14 / 18</span></div>
     </section>
 
     <section class="slide" data-notes="하네스는 &#x27;프롬프트 잘 쓰기&#x27;가 아니라 &#x27;팀을 구성하는 일&#x27;입니다. 마켓플레이스에서 설치하고, 대화로 역할을 나누고, evolve로 다듬습니다. harness-100에는 10개 도메인 100종의 실제 구성이 있고, 각 하네스는 전문가 에이전트 4~5명과 오케스트레이터 스킬로 이루어집니다. 그대로 가져와 FIU용으로 바꾸면 됩니다. 에이전트는 정제-추적-탐지-QA 네 명으로 나눕니다. 구조는 .claude/agents/(누가)와 .claude/skills/(언제 무엇을 부를지)로 나뉩니다.">
@@ -1181,7 +1226,64 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">15 / 17</span></div>
+        <span class="pg">15 / 18</span></div>
+    </section>
+
+    <section class="slide" data-notes="하네스가 &#x27;팀을 구성하는 일&#x27;이라면, ANA는 &#x27;앱을 쓰면서 고치는 일&#x27;입니다. anahub.io의 ANA(Agent-Native Agent)는 코딩 에이전트가 앱 안에 함께 사는 셀프 호스팅 앱입니다. 화면에서 데이터를 보고 같은 화면의 채팅으로 말하면, 에이전트가 데이터를 읽고 필요하면 앱의 코드까지 다시 씁니다. 요구사항 문서를 넘기고 몇 달 기다리던 일이, 쓰는 자리에서 바로 고쳐 가는 일로 바뀝니다. 세 가지 원리만 기억하면 됩니다 — 첫째 화면이 곧 맥락(Watch + Converse), 둘째 없는 기능은 그 자리에서 만들고 스킬·API로 승격, 셋째 에이전트는 변경안 카드를 먼저 올리고 사람이 승인해야 적용. 오른쪽 네 사례는 모두 하나의 ANA 베이스에서 자란 실제 앱입니다 — 가족용 ANA Home은 급식 API 수집기를 스스로 만들어 알레르기 코드까지 채웠고, AIF R&amp;D는 138쪽 제안서의 장비 표를 168건 자산 DB에서 조립합니다. AIWork는 착수회의 기록 한 번으로 연차보고서를 갱신하고, ANA Science는 CT 검사를 나란히 비교합니다. 아키텍처는 의존성 없는 channel-core.js 한 파일과 tmux 안의 코딩 에이전트 세션뿐이고, 소스는 AGPL-3.0으로 공개되어 있습니다. 마지막으로 공공 실무에 붙여 봅니다 — 개발 요청서를 내고 6개월을 기다리던 행정 시스템을, 실무자가 화면을 보며 말로 고쳐 쓰는 날이 이미 와 있다는 점입니다. 다만 에이전트가 코드를 고칠 수 있는 만큼, 승인 절차와 로그는 반드시 남겨야 한다고 짚어 줍니다.">
+      
+      <div class="kicker">MODULE 05 · AGENT-NATIVE APP<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
+      <h1>ANA (Agent-Native Agent)</h1>
+      <p class="sub">대시보드를 보며 말하면 앱이 진화한다 — 셀프 호스팅 오픈소스 에이전트 런타임</p>
+      <div class="rule"></div>
+      <div class="content">
+        <div class="ana-grid">
+          <div class="ana-left">
+            <figure class="shot"><img src="assets/lecture/previews/ana.jpg" alt="ANA 대시보드">
+              <figcaption>anahub.io — 대시보드 옆 채팅으로 앱을 고쳐 나간다</figcaption></figure>
+            <div class="ana-install"><span>2분 설치</span><p>Node 24 + tmux + 코딩 에이전트 CLI — 2분이면 첫 ANA가 뜬다</p></div>
+          </div>
+          <div class="ana-right">
+            <span class="alabel">사용이 곧 제작이다 — 세 가지 작동 원리</span>
+            <div class="prins">
+        <article class="prin">
+          <span class="pno">01</span><b>Watch + Converse</b><em>화면이 곧 맥락</em>
+          <p>고정된 SaaS를 클릭하는 대신, 화면 데이터를 보며 채팅으로 말하면 코딩 에이전트가 실행 중인 앱을 그 자리에서 고친다.</p>
+        </article>
+        <article class="prin">
+          <span class="pno">02</span><b>자가 생성 · 스킬 승격</b><em>한 번 쓴 코드는 자산</em>
+          <p>앱에 없는 기능을 요구하면 코드를 새로 쓰고, 일회성으로 끝내지 않고 재사용 스킬·백엔드 API로 등록해 다음부터 부른다.</p>
+        </article>
+        <article class="prin">
+          <span class="pno">03</span><b>사람 중심 통제권</b><em>검토와 승인</em>
+          <p>에이전트는 변경안(Proposal) 카드를 먼저 올린다. 사람이 승인해야 적용되고, 판 번호가 올라가 모든 기기에 동기화된다.</p>
+        </article></div>
+            <span class="alabel" style="margin-top:24px">같은 런타임, 서로 다른 ANA — 실제 네 가지</span>
+            <div class="ana-cases">
+        <article class="acase">
+          <span class="atag">가족</span><b>ANA Home</b>
+          <p>급식·알레르기 공개 API 수집기를 스스로 만들어 아이별 시간표·지갑과 연결</p>
+        </article>
+        <article class="acase">
+          <span class="atag">연구기획</span><b>AIF R&amp;D</b>
+          <p>138쪽 제안서의 장비 표를 자산·특허·실적 168건 DB에서 사진·사양으로 조립</p>
+        </article>
+        <article class="acase">
+          <span class="atag">과제책임</span><b>AIWork</b>
+          <p>착수회의 1회 기록이 연차보고서로 — 고치면 보고서도 따라 바뀌고 보안 위험 10가지 자가 진단</p>
+        </article>
+        <article class="acase">
+          <span class="atag">영상의학</span><b>ANA Science</b>
+          <p>TCIA CT 이전·현재 검사를 나란히 놓고 변화 후보와 불확실 항목을 함께 표시</p>
+        </article></div>
+          </div>
+        </div>
+        <div class="strip" style="margin-top:auto"><span>아키텍처</span><p>channel-core.js 단일 파일(의존성 0) + tmux 안의 Claude Code · Codex — AGPL-3.0 셀프 호스팅, 데이터는 내 폴더의 파일</p></div>
+        <div class="ana-quote"><b>공공 실무 적용점</b><p>개발팀에 기능 요청서 내고 6개월 기다리던 행정 시스템을, 실무자가 대시보드를 보며 대화로 내 업무에 맞게 즉시 고쳐 쓰는 미래</p></div>
+        <p class="source">출처 · anahub.io · github.com/tykimos/agent-native-agent (AGPL-3.0) · AI Factory 김태영</p>
+      </div>
+      
+      <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
+        <span class="pg">16 / 18</span></div>
     </section>
 
     <section class="slide" data-notes="오늘의 실습 장면입니다. 네 은행 파일은 열 이름과 날짜 형식이 모두 다릅니다. 먼저 통일하고, 그다음 입금-분할-인출-종결 네 단계로 자금의 생애를 따라갑니다. 화면의 숫자는 실습 파일 실제 값입니다 — 09:12에 국민은행으로 1,200만 원이 들어오고, 09:40부터 10:02까지 50분 안에 신한 300만·농협 295만·신협 290만·신한 288만, 네 건으로 1,173만 원이 쪼개져 나갑니다. 이어 10:12부터 10:33까지 성남 일대 ATM에서 7번에 걸쳐 644만 원을 인출하고, 11월 5일과 9일에 거래소로 625만 원이 넘어갑니다. 프롬프트는 화면에 그대로 띄워 두고 직원들이 따라 치게 합니다. 결과가 애매하면 &#x27;왜 그렇게 묶었는지 근거를 표로 보여줘&#x27;로 되묻고, 근거 없는 묶음은 버립니다.">
@@ -1211,7 +1313,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">16 / 17</span></div>
+        <span class="pg">17 / 18</span></div>
     </section>
 
     <section class="slide" data-notes="마무리입니다. 퀴즈 2문항으로 오늘의 핵심을 확인하고, 6줄 요약으로 정리합니다. 정답자는 2명, 스타벅스 카드 2만원권을 드립니다. 남은 시간은 Q&amp;A로 — 각 기관 업무에 바로 붙일 수 있는 질문을 받습니다.">
@@ -1224,18 +1326,31 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
         <div class="quiz-grid">
           <div class="quiz-left">
             
-        <article class="quiz">
-          <span class="qk">QUIZ 01</span><span class="ans">정답 ③</span>
+        <article class="quiz" data-n="1">
+          <span class="qk">QUIZ 01</span>
+          <button class="reveal" type="button">정답 보기</button>
           <p class="q">&#x27;실제 코드를 고치는 능력&#x27;을 가장 직접적으로 보여주는 지표는?</p>
           <div class="opts"><span>① Arena Elo</span><span>② AA 지능</span><span>③ SWE-bench</span></div>
+          <div class="answer">
+            <span class="ak">정답 ③</span>
+            <p>SWE-bench는 실제 GitHub 이슈를 고쳐 테스트를 통과하는지로 채점합니다. Arena Elo는 사람의 블라인드 선호, AA 지능은 속도·비용을 섞은 종합 지수라 코드 수정 능력을 직접 보지 않습니다.</p>
+            <i class="hintk">한 번 더 누르면 답을 가립니다</i>
+          </div>
         </article>
-        <article class="quiz">
-          <span class="qk">QUIZ 02</span><span class="ans">정답 ②</span>
+        <article class="quiz" data-n="2">
+          <span class="qk">QUIZ 02</span>
+          <button class="reveal" type="button">정답 보기</button>
           <p class="q">여러 은행 엑셀을 통합할 때 가장 먼저 할 일은?</p>
           <div class="opts"><span>① 그래프</span><span>② 열·날짜 형식 통일</span><span>③ 보고서</span></div>
+          <div class="answer">
+            <span class="ak">정답 ②</span>
+            <p>은행마다 열 이름과 날짜 형식이 달라, 통일 없이 합치면 시각·금액이 어긋납니다. 열·날짜를 먼저 통일해야 입금 → 분할 → 인출 → 종결이 한 줄기로 이어집니다.</p>
+            <i class="hintk">한 번 더 누르면 답을 가립니다</i>
+          </div>
         </article>
             <div class="prize">정답자 2명 · 스타벅스 충전식 카드 2만원권</div>
-            <div class="qa"><b>Q &amp; A</b><p>질문은 편하게 — 우리 부서 데이터로 바로 해보는 시간입니다.</p></div>
+            <div class="qa"><b>Q &amp; A</b><p>질문은 편하게 — 우리 부서 데이터로 바로 해보는 시간입니다.</p>
+              <i class="qatip">퀴즈 카드를 누르거나 <kbd>A</kbd> 키로 정답을 띄웁니다</i></div>
           </div>
           <aside class="summary">
             <span class="label">120분 요약</span>
@@ -1250,12 +1365,12 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">17 / 17</span></div>
+        <span class="pg">18 / 18</span></div>
     </section>
   </div>
 </div>
 <div class="hud">
-  <span class="count">01 / 17</span>
+  <span class="count">01 / 18</span>
   <span class="bar"><i></i></span>
   <span class="hint"><kbd>←</kbd> <kbd>→</kbd> 이동 · <kbd>N</kbd> 발표자 노트 · <kbd>F</kbd> 전체화면 · <a class="home" href="./">포털로</a></span>
 </div>
@@ -1291,6 +1406,8 @@ addEventListener('keydown',e=>{
   else if(e.key==='Home'){show(0);}
   else if(e.key==='End'){show(slides.length-1);}
   else if(e.key==='n'||e.key==='N'){notes.classList.toggle('open');}
+  else if(e.key==='a'||e.key==='A'){const qs=slides[i].querySelectorAll('.quiz.revealed');
+    const on=qs.length>0; slides[i].querySelectorAll('.quiz').forEach(q=>q.classList.toggle('revealed',!on));}
   else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}
   else if(e.key==='Escape'){notes.classList.remove('open');}
 });
@@ -1300,7 +1417,29 @@ function fromHash(){
 }
 addEventListener('hashchange',()=>show(fromHash()));
 fit();show(fromHash());
-addEventListener('click',e=>{if(e.target.closest('.hud .home')||e.target.closest('video'))return;
+
+/* live-talk interaction: card -> spotlight pulse, quiz -> answer reveal */
+function lit(n){
+  const s=slides[i]; if(!s) return;
+  s.querySelectorAll('.dcard').forEach(c=>c.classList.toggle('on',c.dataset.n===String(n)));
+  s.querySelectorAll('.spot').forEach(sp=>{
+    const on=sp.dataset.n===String(n);
+    sp.classList.remove('lit');
+    if(on){void sp.offsetWidth;sp.classList.add('lit');}
+  });
+}
+document.addEventListener('click',e=>{
+  const card=e.target.closest('.dcard[data-n]');
+  if(card){lit(card.dataset.n);return;}
+  const q=e.target.closest('.quiz');
+  if(q){q.classList.toggle('revealed');}
+});
+document.addEventListener('keydown',e=>{
+  const card=e.target.closest?e.target.closest('.dcard[data-n]'):null;
+  if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();lit(card.dataset.n);}
+});
+addEventListener('click',e=>{if(e.target.closest('.hud .home')||e.target.closest('video')||
+  e.target.closest('.dcard')||e.target.closest('.quiz'))return;
   if(e.clientX>innerWidth*0.62)show(i+1);else if(e.clientX<innerWidth*0.38)show(i-1);});
 </script>
 </body>
