@@ -1,0 +1,854 @@
+/*!
+ * kofiu-analyzer.js — 브라우저 안에서만 도는 다중 기관 거래내역 분석기
+ * ---------------------------------------------------------------
+ * 서버 전송 0바이트. 파일은 FileReader 로 이 탭의 메모리에서만 읽고,
+ * SheetJS(로컬 번들)로 파싱한 뒤 R1~R13 규칙을 JavaScript 로 직접 계산한다.
+ * 엔진(scripts/kofiu_core.py)과 같은 임계값·가중치를 쓴다.
+ */
+(function () {
+  "use strict";
+
+  // ---------------------------------------------------------------- 상수
+  const CTR_THRESHOLD = 10000000;
+  const VASP_PATTERN = /(거래소|가상자산|코인원|빗썸|업비트|코빗|두나무|바이낸스|coinone|bithumb|upbit|korbit|vasp)/i;
+  const CASH_PATTERN = /(ATM|현금|창구|자동화기기|CD기)/i;
+  const INCOME_PATTERN = /(급여|사업소득|매출|대출|이자|보험금|퇴직금|상여)/;
+  const VA_PATTERN = /(가상계좌|오픈뱅킹|간편송금|토스|카카오페이|페이코|네이버페이|머니그램)/i;
+  const NEWACCT_PATTERN = /(신규|개설|휴면|장기미거래|재개|신규계좌)/;
+  const FX_PATTERN = /(해외|외화|달러|USD|환치|해외송금|외환|FX|송금대행|역송금)/i;
+  const FX_ARBITRAGE_PATTERN = /(환치|역송금|송금대행|차명송금)/;
+  const FX_REPORT_USD = 10000, FX_KRW = 1300;
+
+  const RULE_WEIGHTS = {
+    R1b_INTERBANK_ATM_RELAY: 28, R1_STRUCTURING_CASH: 18, R2_FAN_OUT: 18,
+    R3_RAPID_PASS_THROUGH: 14, R6_VASP_TERMINATION: 12, R7_NAME_MULTI_ACCOUNT: 14,
+    R4_CTR_THRESHOLD_HUGGING: 10, R5_NEAR_THRESHOLD_SINGLE: 6, R8_PASS_THROUGH_ACCOUNT: 8,
+    R9_VA_CHANNEL_HOP: 16, R10_NEW_ACCOUNT_BURST: 15, R11_FX_SPLIT: 17,
+    R12_CTR_LATE_REPORT: 12, R13_CDD_FIELD_MISSING: 10,
+    R13_CDD_RECONFIRM_OVERDUE: 7, R13_EDD_NOT_PERFORMED: 9,
+  };
+  const SEV_ORDER = { CRITICAL: 0, HIGH: 1, MEDIUM: 2 };
+
+  const SAMPLES = [
+    "샘플1_국민은행_2026-11.xlsx",
+    "샘플2_신한은행_2026-11.xlsx",
+    "샘플3_농협_2026-11.xlsx",
+    "샘플4_신협_2026-11.xlsx",
+    "샘플5_가상자산거래소(VASP)_2026-11.xlsx",
+    "샘플6_핀테크간편송금_2026-11.xlsx",
+  ];
+
+  const PROFILES = [
+    { name: "KB국민은행", req: ["거래일시", "적요", "입금액", "출금액"], date: "거래일시",
+      inCol: "입금액", outCol: "출금액", cp: "상대성명", cpAcct: "상대계좌번호",
+      channel: "거래채널", memo: "적요", balance: "잔액" },
+    { name: "신한은행", req: ["거래일자", "거래시간", "구분", "금액"], date: "거래일자",
+      time: "거래시간", amount: "금액", dir: "구분", cp: "상대방", cpAcct: "상대계좌",
+      balance: "잔액" },
+    { name: "농협은행", req: ["거래일", "시간", "적요"], date: "거래일", time: "시간",
+      inCol: "입금", outCol: "출금", cpAcct: "상대계좌", memo: "적요", balance: "잔액" },
+    { name: "신협", req: ["날짜", "적요", "거래금액"], date: "날짜", amount: "거래금액",
+      memo: "적요", own: "계좌번호", balance: "잔액" },
+    { name: "우리은행", req: ["거래일시", "입금액", "출금액"], date: "거래일시",
+      inCol: "입금액", outCol: "출금액", cp: "상대명", cpAcct: "상대계좌번호", memo: "적요" },
+    { name: "하나은행", req: ["거래일자", "거래시각", "입금액", "출금액"], date: "거래일자",
+      time: "거래시각", inCol: "입금액", outCol: "출금액", cp: "상대방", cpAcct: "상대계좌번호" },
+    { name: "가상자산거래소", req: ["거래일시", "구분", "원화금액"], date: "거래일시",
+      amount: "원화금액", dir: "구분", cp: "상대방", cpAcct: "상대계좌",
+      channel: "거래채널", memo: "적요", balance: "잔액", dirIn: /(입금|매수|입고|수취)/ },
+    { name: "핀테크간편송금", req: ["거래일시", "거래유형", "금액"], date: "거래일시",
+      amount: "금액", dir: "거래유형", cp: "상대방", cpAcct: "상대계좌",
+      channel: "거래채널", memo: "적요", balance: "잔액", dirIn: /(충전|수취|받기|입금)/ },
+  ];
+
+  const HEADER_KEYS = ["거래일시", "거래일자", "거래일", "날짜", "입금액", "출금액", "금액",
+    "거래금액", "적요", "구분", "거래유형", "상대방", "상대계좌", "상대계좌번호", "원화금액"];
+
+  // ---------------------------------------------------------------- 값 정규화
+  const won = (n) => Math.round(Number(n) || 0).toLocaleString("ko-KR");
+
+  function toAmount(v) {
+    if (v === null || v === undefined) return 0;
+    if (typeof v === "number") return isFinite(v) ? v : 0;
+    let s = String(v).trim();
+    if (!s || /^(nan|none|-|—)$/i.test(s)) return 0;
+    const neg = /^\(.*\)$/.test(s);
+    s = s.replace(/^\(|\)$/g, "").replace("△", "-").replace(/[,\s원₩$￦]/g, "");
+    let x = parseFloat(s);
+    if (!isFinite(x)) {
+      const m = s.match(/-?\d+(\.\d+)?/);
+      x = m ? parseFloat(m[0]) : 0;
+    }
+    return neg ? -Math.abs(x) : x;
+  }
+
+  function toDate(d, t) {
+    if (d === null || d === undefined || d === "") return null;
+    let base;
+    if (d instanceof Date) {
+      base = new Date(d.getTime());
+    } else if (typeof d === "number") {
+      base = new Date(Date.UTC(1899, 11, 30) + d * 86400000);
+      if (isNaN(base)) return null;
+    } else {
+      let s = String(d).trim().replace(/년|월/g, "-").replace(/일/g, "").replace(/\./g, "-");
+      s = s.replace(/(\d{1,2})\/(\d{1,2})\/(\d{4})/, (_, a, b, c) => `${c}-${a.padStart(2, "0")}-${b.padStart(2, "0")}`);
+      s = s.replace(/\//g, "-");
+      if (/^\d{8}$/.test(s)) s = `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}`;
+      base = new Date(s.replace(" ", "T"));
+      if (isNaN(base)) return null;
+      if (!/T|\s/.test(s) && /^\d{4}-\d{1,2}-\d{1,2}$/.test(s)) base.setHours(9, 0, 0, 0);
+    }
+    let hh = 0, mi = 0;
+    if (t !== null && t !== undefined && String(t).trim() !== "") {
+      if (t instanceof Date) { hh = t.getHours(); mi = t.getMinutes(); }
+      else {
+        let ts = String(t).trim().replace(/\./g, ":");
+        if (/^\d{3,4}$/.test(ts)) ts = ts.padStart(4, "0");
+        const m = ts.match(/(\d{1,2}):(\d{2})/);
+        if (m) { hh = +m[1]; mi = +m[2]; }
+      }
+    } else if (d instanceof Date) {
+      hh = d.getHours(); mi = d.getMinutes();
+    } else if (typeof d === "string" && /[T ]\d{1,2}:\d{2}/.test(d)) {
+      const m = d.match(/[T ](\d{1,2}):(\d{2})/);
+      if (m) { hh = +m[1]; mi = +m[2]; }
+    }
+    base.setHours(hh, mi, 0, 0);
+    return base;
+  }
+
+  const normName = (s) => String(s == null ? "" : s).replace(/[\s()[\]주식회사㈜（）]/g, "").toLowerCase();
+  const normAcct = (s) => String(s == null ? "" : s).replace(/[^0-9A-Za-z]/g, "").toUpperCase();
+  const key = (tx) => tx.bank + "|" + tx.subject;
+  const addMin = (d, m) => new Date(d.getTime() + m * 60000);
+
+  // ---------------------------------------------------------------- 파싱
+  function findHeader(rows) {
+    let best = 0, bestN = -1;
+    for (let i = 0; i < Math.min(15, rows.length); i++) {
+      const vals = new Set(rows[i].map((x) => String(x == null ? "" : x).trim()));
+      let n = 0;
+      HEADER_KEYS.forEach((k) => { if (vals.has(k)) n++; });
+      if (n > bestN) { best = i; bestN = n; }
+    }
+    return best;
+  }
+
+  function profileFor(cols) {
+    let best = null, bestScore = 0;
+    PROFILES.forEach((p) => {
+      const score = p.req.filter((c) => cols.includes(c)).length;
+      if (score > bestScore) { best = p; bestScore = score; }
+    });
+    if (best && bestScore >= best.req.length - 1) return best;
+    if (cols.includes("거래일시") && cols.includes("상대성명")) return PROFILES[0];
+    return { name: "기타", req: [], date: "거래일자", inCol: "입금액", outCol: "출금액" };
+  }
+
+  function get(row, cols, name) {
+    if (!name) return null;
+    const i = cols.indexOf(name);
+    return i < 0 ? null : row[i];
+  }
+
+  function normalize(rows, fileName) {
+    if (!rows || rows.length < 2) throw new Error("행이 없습니다");
+    const h = findHeader(rows);
+    const cols = rows[h].map((x) => String(x == null ? "" : x).trim());
+    const prof = profileFor(cols);
+    const tx = [];
+    for (let r = h + 1; r < rows.length; r++) {
+      const row = rows[r];
+      if (!row || row.every((v) => v === null || v === "")) continue;
+      const dt = toDate(get(row, cols, prof.date), prof.time ? get(row, cols, prof.time) : null);
+      if (!dt || isNaN(dt)) continue;
+      let amount, direction;
+      if (prof.inCol || prof.outCol) {
+        const inc = toAmount(get(row, cols, prof.inCol));
+        const out = toAmount(get(row, cols, prof.outCol));
+        amount = inc > 0 ? inc : out;
+        direction = inc > 0 ? "입금" : "출금";
+      } else {
+        amount = Math.abs(toAmount(get(row, cols, prof.amount)));
+        if (prof.dir) {
+          const dv = String(get(row, cols, prof.dir) || "").trim();
+          direction = (prof.dirIn || /(입금|수입|입)/).test(dv) ? "입금" : "출금";
+        } else {
+          const memo = String(get(row, cols, prof.memo) || "");
+          direction = /(입금|수입|이자)/.test(memo) && !/(출금|인출|매입|결제|납부)/.test(memo) ? "입금" : "출금";
+        }
+      }
+      const memoMain = String(get(row, cols, prof.memo) || "");
+      let extra = "";
+      cols.forEach((c) => { if (["메모", "비고", "거래내용", "내용"].includes(c)) {
+        const idx = cols.indexOf(c); if (row[idx]) extra += " " + row[idx];
+      } });
+      const cpAcct = String(get(row, cols, prof.cpAcct) || "");
+      let cp = String(get(row, cols, prof.cp) || "").trim();
+      if (!cp && memoMain) {
+        cp = memoMain.replace(/^(입금|출금|타행이체|타행|이체|ATM출금|ATM|현금입금|현금|카드결제|카드|창구)\s*/, "").trim();
+        if (/^(입금|출금|매입|이자입금|현금|카드)$/.test(cp)) cp = "";
+      }
+      if (!cp && /[가-힣]/.test(cpAcct) && !/ATM/.test(cpAcct)) cp = cpAcct.trim();
+      const own = prof.own ? String(get(row, cols, prof.own) || "") : "";
+      const channel = String(get(row, cols, prof.channel) || "");
+      const memo = (memoMain + extra).trim();
+      const bank = prof.name;
+      const subject = bank + ":" + (own ? normAcct(own) : "본인");
+      const src = (memo + " " + cp + " " + channel);
+      tx.push({
+        bank, subject, dt, direction, amount,
+        counterparty: cp, cpAcct, channel, memo,
+        isCash: CASH_PATTERN.test(src),
+        isVasp: VASP_PATTERN.test(cp + " " + memo),
+        isIncome: INCOME_PATTERN.test(memo) && direction === "입금",
+        file: fileName, profile: prof.name,
+      });
+    }
+    if (!tx.length) throw new Error("유효한 거래 행이 없습니다");
+    tx.sort((a, b) => a.dt - b.dt);
+    tx.forEach((t, i) => { t.id = `${t.bank}-${i}`; });
+    const inflow = tx.filter((t) => t.direction === "입금").reduce((s, t) => s + t.amount, 0);
+    const outflow = tx.filter((t) => t.direction === "출금").reduce((s, t) => s + t.amount, 0);
+    return { tx, profile: prof.name, rowsRaw: rows.length - h - 1, inflow, outflow, cols };
+  }
+
+  // ---------------------------------------------------------------- 규칙
+  const MIN = 60000;
+
+  function groupBy(tx, fn) {
+    const m = new Map();
+    tx.forEach((t) => { const k = fn(t); if (!m.has(k)) m.set(k, []); m.get(k).push(t); });
+    return m;
+  }
+
+  // 과거 window 분 내 건수·합계(양끝 포함)
+  function windowStats(rows, windowMin, amountOf) {
+    return rows.map((t, i) => {
+      let n = 0, sum = 0;
+      for (let j = i; j >= 0; j--) {
+        if (t.dt - rows[j].dt > windowMin * MIN) break;
+        n++; sum += amountOf(rows[j]);
+      }
+      return { n, sum };
+    });
+  }
+
+  function clusters(rows, windowMin) {
+    const out = [];
+    let cur = [];
+    rows.forEach((t, i) => {
+      if (cur.length && t.dt - cur[cur.length - 1].dt > windowMin * MIN) { out.push(cur); cur = []; }
+      cur.push(i);
+    });
+    if (cur.length) out.push(cur);
+    return out;
+  }
+
+  function detect(tx) {
+    const alerts = [];
+    const push = (o) => alerts.push(Object.assign({ confidence: 0.8 }, o));
+
+    // R1 동일 계좌 분할 현금 인출
+    const cashOut = tx.filter((t) => t.isCash && t.direction === "출금");
+    groupBy(cashOut, key).forEach((rows, k) => {
+      const st = windowStats(rows, 30, (t) => t.amount);
+      clusters(rows, 30).forEach((cl) => {
+        let bi = -1, best = 0;
+        cl.forEach((i) => { if (st[i].n >= 3 && st[i].n > best) { best = st[i].n; bi = i; } });
+        if (bi >= 0) {
+          const r = rows[bi], s = st[bi];
+          push({ rule: "R1_STRUCTURING_CASH", severity: "HIGH", bank: r.bank, subject: r.subject,
+            dt: r.dt, amount: r.amount, counterparty: r.counterparty, windowCount: s.n, windowSum: s.sum,
+            detail: `30분 내 현금 인출 ${s.n}회, 합계 ${won(s.sum)}원`,
+            legal_hook: "특정금융정보법 제4조의2제2항(분할보고), 제4조(STR)", confidence: 0.9 });
+        }
+      });
+    });
+
+    // R1b 다기관 ATM 연쇄
+    if (cashOut.length) {
+      let best = null;
+      cashOut.forEach((t, i) => {
+        let n = 0, sum = 0; const banks = new Set();
+        for (let j = i; j >= 0; j--) {
+          if (t.dt - cashOut[j].dt > 30 * MIN) break;
+          n++; sum += cashOut[j].amount; banks.add(cashOut[j].bank);
+        }
+        if (n >= 3 && banks.size >= 2) {
+          if (!best || n >= best.n) best = { t, n, sum, banks: banks.size };
+        }
+      });
+      if (best) push({ rule: "R1b_INTERBANK_ATM_RELAY", severity: "CRITICAL", bank: "복수기관",
+        subject: "연결계좌군", dt: best.t.dt, amount: best.sum, counterparty: "ATM 복수",
+        windowCount: best.n, windowSum: best.sum,
+        detail: `30분 내 ${best.banks}개 은행 ATM에서 ${best.n}회 인출, 합계 ${won(best.sum)}원`,
+        legal_hook: "특정금융정보법 제4조(STR), 시행령 제8조(참고유형)", confidence: 0.95 });
+    }
+
+    // R2 단기 분할 이체
+    const outs = tx.filter((t) => t.direction === "출금" && !t.isCash);
+    groupBy(outs, key).forEach((rows) => {
+      const st = windowStats(rows, 30, (t) => t.amount);
+      clusters(rows, 30).forEach((cl) => {
+        let bi = -1, best = 0;
+        cl.forEach((i) => { if (st[i].n >= 3 && st[i].sum >= 5000000 && st[i].n > best) { best = st[i].n; bi = i; } });
+        if (bi < 0) return;
+        const r = rows[bi], s = st[bi];
+        const cps = new Set();
+        for (let j = bi; j >= 0 && r.dt - rows[j].dt <= 30 * MIN; j--) {
+          cps.add(rows[j].cpAcct.replace(/[^0-9A-Za-z]/g, "") || normName(rows[j].counterparty));
+        }
+        push({ rule: "R2_FAN_OUT", severity: "HIGH", bank: r.bank, subject: r.subject, dt: r.dt,
+          amount: r.amount, counterparty: r.counterparty, windowCount: s.n, windowSum: s.sum,
+          detail: `30분 내 ${cps.size}개 상대에게 분할 이체 ${s.n}회, 합계 ${won(s.sum)}원`,
+          legal_hook: "특정금융정보법 제4조(STR), 시행령 제8조", confidence: 0.9 });
+      });
+    });
+
+    // R3 신속 통과
+    groupBy(tx, key).forEach((rows) => {
+      const ins = rows.filter((t) => t.direction === "입금");
+      const os = rows.filter((t) => t.direction === "출금");
+      if (!ins.length || !os.length) return;
+      const cand = [];
+      ins.forEach((t) => {
+        let n = 0, sum = 0, firstGap = null;
+        os.forEach((o) => {
+          const g = (o.dt - t.dt) / MIN;
+          if (g > 60 || g < 0) return;
+          n++; sum += o.amount; if (firstGap === null || g < firstGap) firstGap = g;
+        });
+        if (n > 0 && t.amount > 0 && sum >= t.amount * 0.8) cand.push({ t, n, sum, gap: firstGap });
+      });
+      if (!cand.length) return;
+      // 같은 창의 중복은 가장 큰 유입 1건만
+      const cl = [];
+      let cur = [];
+      cand.forEach((c) => {
+        if (cur.length && c.t.dt - cur[cur.length - 1].t.dt > 60 * MIN) { cl.push(cur); cur = []; }
+        cur.push(c);
+      });
+      if (cur.length) cl.push(cur);
+      cl.forEach((g) => {
+        const c = g.reduce((a, b) => (b.t.amount > a.t.amount ? b : a));
+        push({ rule: "R3_RAPID_PASS_THROUGH", severity: "HIGH", bank: c.t.bank, subject: c.t.subject,
+          dt: c.t.dt, amount: c.t.amount, counterparty: c.t.counterparty,
+          windowCount: c.n, windowSum: c.sum,
+          detail: `입금 ${won(c.t.amount)}원 후 ${Math.round(c.gap)}분 내 ${c.n}회 유출 ${won(c.sum)}원(${Math.round(Math.min(1, c.sum / c.t.amount) * 100)}%)`,
+          legal_hook: "특정금융정보법 제4조(STR), 시행령 제8조(경제적 합리성)", confidence: 0.85 });
+      });
+    });
+
+    // R4 CTR 임계 직하 분할 · R5 단건 직하
+    const daily = new Map();
+    cashOut.forEach((t) => {
+      const d = t.dt.toISOString().slice(0, 10);
+      const k = `${t.bank}|${t.subject}|${d}`;
+      const o = daily.get(k) || { bank: t.bank, subject: t.subject, day: d, total: 0, n: 0, dt: t.dt };
+      o.total += t.amount; o.n++; daily.set(k, o);
+    });
+    daily.forEach((o) => {
+      if (o.total >= CTR_THRESHOLD * 0.9 && o.total < CTR_THRESHOLD && o.n >= 2) {
+        push({ rule: "R4_CTR_THRESHOLD_HUGGING", severity: "MEDIUM", bank: o.bank, subject: o.subject,
+          dt: o.dt, amount: o.total, counterparty: "현금", windowCount: o.n, windowSum: o.total,
+          detail: `1일 현금 ${won(o.total)}원(${o.n}회) — CTR 기준 1천만원 직하`,
+          legal_hook: "특정금융정보법 제4조의2제1항·제2항", confidence: 0.8 });
+      }
+    });
+    cashOut.forEach((t) => {
+      if (t.amount >= CTR_THRESHOLD * 0.9 && t.amount < CTR_THRESHOLD) {
+        push({ rule: "R5_NEAR_THRESHOLD_SINGLE", severity: "MEDIUM", bank: t.bank, subject: t.subject,
+          dt: t.dt, amount: t.amount, counterparty: t.counterparty, windowCount: 1, windowSum: t.amount,
+          detail: `현금 ${won(t.amount)}원 — CTR 기준 직하 단건`,
+          legal_hook: "특정금융정보법 제4조의2", confidence: 0.6 });
+      }
+    });
+
+    // R6 가상자산 종결
+    tx.filter((t) => t.isVasp && t.direction === "출금").forEach((t) => {
+      push({ rule: "R6_VASP_TERMINATION", severity: "HIGH", bank: t.bank, subject: t.subject, dt: t.dt,
+        amount: t.amount, counterparty: t.counterparty, windowCount: 1, windowSum: t.amount,
+        detail: `가상자산사업자(추정)에게 ${won(t.amount)}원 이체 — 자금 흐름 종결점`,
+        legal_hook: "특정금융정보법 제5조의3(전신송금 정보), 제4조(STR)", confidence: 0.8 });
+    });
+
+    // R7 동일 명의 다계좌
+    const named = tx.filter((t) => t.counterparty.trim() && !t.isCash && normAcct(t.cpAcct));
+    groupBy(named, (t) => normName(t.counterparty)).forEach((rows, nm) => {
+      const accts = new Set(rows.map((t) => normAcct(t.cpAcct)));
+      if (accts.size >= 3) {
+        const total = rows.reduce((s, t) => s + t.amount, 0);
+        push({ rule: "R7_NAME_MULTI_ACCOUNT", severity: "HIGH", bank: "복수기관", subject: "연결계좌군",
+          dt: "", amount: total, counterparty: nm, windowCount: accts.size, windowSum: total,
+          detail: `동일 명의 '${nm}'로 ${accts.size}개 계좌, ${rows.length}건, 합계 ${won(total)}원`,
+          legal_hook: "특정금융정보법 제5조의2(실소유자), 시행령 제8조(타인명의 계좌)", confidence: 0.85 });
+      }
+    });
+
+    // R8 출금 우위 계좌
+    groupBy(tx, key).forEach((rows, k) => {
+      const inflow = rows.filter((t) => t.direction === "입금").reduce((s, t) => s + t.amount, 0);
+      const o = rows.filter((t) => t.direction === "출금");
+      const outflow = o.reduce((s, t) => s + t.amount, 0);
+      if (inflow > 0 && outflow >= inflow * 0.95 && o.length >= 3) {
+        const f = rows[0];
+        push({ rule: "R8_PASS_THROUGH_ACCOUNT", severity: "MEDIUM", bank: f.bank, subject: f.subject,
+          dt: "", amount: outflow, counterparty: "계좌 단위", windowCount: o.length, windowSum: outflow,
+          detail: `입금 ${won(inflow)}원 대비 출금 ${won(outflow)}원(${Math.round(outflow / inflow * 100)}%) — 통과형 계좌`,
+          legal_hook: "특정금융정보법 제4조(STR)", confidence: 0.7 });
+      }
+    });
+
+    // R9 가상계좌·오픈뱅킹·간편송금 경유
+    const va = outs.filter((t) => VA_PATTERN.test(t.channel + " " + t.memo));
+    groupBy(va, key).forEach((rows) => {
+      if (rows.length < 3) return;
+      rows.forEach((t, i) => {
+        let n = 0, sum = 0; const cps = new Set(), chs = new Set();
+        for (let j = i; j >= 0; j--) {
+          if (t.dt - rows[j].dt > 60 * MIN) break;
+          n++; sum += rows[j].amount;
+          cps.add(rows[j].cpAcct.replace(/[^0-9A-Za-z]/g, "") || normName(rows[j].counterparty));
+          chs.add(String(rows[j].channel || "기타").trim() || "기타");
+        }
+        t._win = { n, sum, cp: cps.size, ch: chs.size };
+      });
+      const ok = rows.filter((t) => t._win.n >= 3 && (t._win.cp >= 3 || t._win.ch >= 2));
+      if (!ok.length) return;
+      const t = ok[ok.length - 1], w = t._win;
+      push({ rule: "R9_VA_CHANNEL_HOP", severity: "HIGH", bank: t.bank, subject: t.subject, dt: t.dt,
+        amount: w.sum, counterparty: t.counterparty, windowCount: w.n, windowSum: w.sum,
+        detail: `가상계좌·오픈뱅킹·간편송금 채널로 60분 내 ${w.n}건·상대 ${w.cp}곳·채널 ${w.ch}종 분산 이체, 합계 ${won(w.sum)}원`,
+        legal_hook: "특정금융정보법 제4조(STR), 전자금융거래법 제6조(접근매체), 시행령 제8조", confidence: 0.8 });
+    });
+
+    // R10 신규·휴면계좌 급격 유입
+    groupBy(tx, key).forEach((rows) => {
+      const first = rows[0].dt;
+      const winMs = 24 * 3600000;
+      const incs = rows.filter((t) => t.direction === "입금" && t.dt - first <= winMs && t.amount >= 5000000);
+      if (!incs.length) return;
+      const top = incs.reduce((a, b) => (b.amount > a.amount ? b : a));
+      const os = rows.filter((t) => t.direction === "출금" && t.dt >= top.dt && t.dt - top.dt <= winMs);
+      if (os.length < 3) return;
+      const sum = os.reduce((s, t) => s + t.amount, 0);
+      const ratio = sum / Math.max(top.amount, 1);
+      if (ratio < 0.8) return;
+      const marked = rows.some((t) => NEWACCT_PATTERN.test(t.channel + " " + t.memo));
+      if (!marked) return;
+      push({ rule: "R10_NEW_ACCOUNT_BURST", severity: "HIGH", bank: top.bank, subject: top.subject,
+        dt: os[os.length - 1].dt, amount: top.amount, counterparty: top.counterparty,
+        windowCount: os.length, windowSum: sum,
+        detail: `신규·휴면 해제 계좌에 ${won(top.amount)}원 유입 후 24시간 내 ${os.length}회 출금 ${won(sum)}원(${Math.round(ratio * 100)}%)`,
+        legal_hook: "특정금융정보법 제4조(STR), 제5조의2(CDD), 시행령 제8조(경제적 합리성)", confidence: 0.85 });
+    });
+
+    // R11 해외송금·환치기
+    const fx = outs.filter((t) => FX_PATTERN.test(t.channel + " " + t.memo));
+    groupBy(fx, key).forEach((rows) => {
+      const arb = rows.filter((t) => FX_ARBITRAGE_PATTERN.test(t.channel + " " + t.memo));
+      if (arb.length) {
+        const a = arb[arb.length - 1];
+        const sum = arb.reduce((s, t) => s + t.amount, 0);
+        push({ rule: "R11_FX_SPLIT", severity: "CRITICAL", bank: a.bank, subject: a.subject, dt: a.dt,
+          amount: sum, counterparty: a.counterparty, windowCount: arb.length, windowSum: sum,
+          detail: `환치·역송금·송금대행 표기 ${arb.length}건, 합계 ${won(sum)}원 — 무등록 외국환업무·차명송금 의심`,
+          legal_hook: "외국환거래법 제8조(등록)·제27조의2(벌칙), 특정금융정보법 제4조(STR)", confidence: 0.9 });
+      }
+      const thr = FX_REPORT_USD * FX_KRW;
+      const small = rows.filter((t) => t.amount < thr);
+      if (small.length < 2) return;
+      const sum = small.reduce((s, t) => s + t.amount, 0);
+      if (sum < thr) return;
+      if ((small[small.length - 1].dt - small[0].dt) / 86400000 > 7) return;
+      const last = small[small.length - 1];
+      push({ rule: "R11_FX_SPLIT", severity: "HIGH", bank: last.bank, subject: last.subject, dt: last.dt,
+        amount: sum, counterparty: last.counterparty, windowCount: small.length, windowSum: sum,
+        detail: `해외·외화 송금 ${small.length}건이 건당 ${won(thr)}원 미만으로 분할 (${won(sum)}원, 7일 내) — 신고기준 회피 의심`,
+        legal_hook: "외국환거래법 제16조·제18조(신고), 특정금융정보법 제4조(STR), 제4조의2제2항", confidence: 0.75 });
+    });
+
+    // 정렬 — 심각도 → 시각
+    alerts.sort((a, b) => (SEV_ORDER[a.severity] - SEV_ORDER[b.severity]) ||
+      String(a.dt).localeCompare(String(b.dt)));
+    alerts.forEach((a, i) => { a.alert_id = "A" + String(i + 1).padStart(3, "0"); });
+    return alerts;
+  }
+
+  // ---------------------------------------------------------------- 감사대장(R12·R13)
+  function auditSignature(cols) {
+    if (cols.some((c) => /^(보고일|보고일자|CTR보고일)$/.test(c))) return "ctr";
+    if (cols.some((c) => /^(고객확인일|확인일)$/.test(c)) || cols.includes("위험등급")) return "cdd";
+    return null;
+  }
+
+  function auditAlerts(type, rows) {
+    const h = findHeader(rows);
+    const cols = rows[h].map((x) => String(x == null ? "" : x).trim());
+    const at = (row, ...names) => {
+      for (const n of names) { const i = cols.indexOf(n); if (i >= 0) return row[i]; }
+      return null;
+    };
+    const body = rows.slice(h + 1).filter((r) => r && r.some((v) => v !== null && v !== ""));
+    const alerts = [];
+    if (type === "ctr") {
+      const recs = body.map((r) => ({
+        bank: String(at(r, "은행", "기관", "금융회사") || "미상"),
+        cust: String(at(r, "고객", "거래자", "성명") || ""),
+        dt: toDate(at(r, "거래일시", "거래일자", "거래일")),
+        amt: toAmount(at(r, "금액", "현금금액", "거래금액")),
+        rep: toDate(at(r, "보고일", "보고일자", "CTR보고일")),
+      })).filter((x) => x.dt);
+      if (!recs.length) return alerts;
+      const ref = new Date(Math.max(...recs.map((x) => x.dt.getTime())));
+      const bad = recs.filter((x) => x.amt >= CTR_THRESHOLD && ((!x.rep && (ref - x.dt) / 86400000 > 30) ||
+        (x.rep && (x.rep - x.dt) / 86400000 > 30)));
+      if (!bad.length) return alerts;
+      const byBank = new Map();
+      bad.forEach((x) => { const o = byBank.get(x.bank) || { n: 0, sum: 0, late: 0, miss: 0, max: 0 };
+        o.n++; o.sum += x.amt; if (x.rep) { o.late++; o.max = Math.max(o.max, (x.rep - x.dt) / 86400000); } else o.miss++;
+        byBank.set(x.bank, o); });
+      byBank.forEach((o, bank) => alerts.push({
+        rule: "R12_CTR_LATE_REPORT", severity: o.max > 30 || o.n / Math.max(recs.length, 1) >= 0.05 ? "HIGH" : "MEDIUM",
+        bank, subject: "보고대장", dt: ref, amount: o.sum, counterparty: "해당없음",
+        windowCount: o.n, windowSum: o.sum, confidence: 0.95,
+        detail: `CTR 보고대상 중 ${o.n}건 위반 (지연 ${o.late}·미보고 ${o.miss}), 최장 지연 ${Math.round(o.max)}일 — 법정 기한 30일`,
+        legal_hook: "특정금융정보법 제4조의2제1항(30일 내 보고), 시행령 제8조의2" }));
+      return alerts;
+    }
+    const need = ["name", "id_type", "id_no", "dob", "nationality", "address", "address_doc", "contact"];
+    const recs = body.map((r) => ({
+      bank: String(at(r, "은행", "기관") || "미상"),
+      cust: String(at(r, "고객", "성명") || ""),
+      risk: String(at(r, "위험등급", "위험도") || ""),
+      open: toDate(at(r, "개설일", "계좌개설일")), cdd: toDate(at(r, "고객확인일", "확인일")),
+      fields: String(at(r, "확인항목", "CDD항목") || "").toLowerCase().replace(/\s/g, ""),
+      edd: toDate(at(r, "EDD실시일", "EDD")),
+    }));
+    const high = (x) => /(고위험|PEP|VASP|카지노|대부업|고위험국|비거주)/.test(x.risk);
+    const ref = new Date();
+    const groups = new Map();
+    const add = (rule, bank, cust, detail, sev = "HIGH") => {
+      const o = groups.get(rule + "|" + bank) || { rule, bank, n: 0, names: [] };
+      o.n++; if (o.names.length < 4) o.names.push(cust); groups.set(rule + "|" + bank, o);
+    };
+    recs.forEach((x) => {
+      if (x.fields && need.some((n) => !x.fields.split(",").includes(n))) add("R13_CDD_FIELD_MISSING", x.bank, x.cust, "CDD 필수항목 누락");
+      if (x.open && !x.cdd) add("R13_CDD_FIELD_MISSING", x.bank, x.cust, "고객확인 미실시");
+      if (x.cdd) {
+        const yrs = (ref - x.cdd) / (365.25 * 86400000);
+        if (yrs >= (high(x) ? 1 : 3)) add("R13_CDD_RECONFIRM_OVERDUE", x.bank, x.cust, "주기적 재확인 기한 초과");
+      }
+      if (x.risk && high(x) && !x.edd) add("R13_EDD_NOT_PERFORMED", x.bank, x.cust, "고위험·PEP EDD 미실시");
+    });
+    groups.forEach((o) => alerts.push({
+      rule: o.rule, severity: "HIGH", bank: o.bank, subject: "고객확인대장", dt: ref, amount: 0,
+      counterparty: o.names.join(", "), windowCount: o.n, windowSum: 0, confidence: 0.9,
+      detail: `${o.rule.startsWith("R13_CDD_FIELD") ? "CDD 필수항목 누락·확인 미실시" : o.rule.startsWith("R13_CDD_RECONFIRM") ? "재확인 기한 초과" : "고위험 EDD 미실시"} — ${o.n}명 (${o.names.join(", ")})`,
+      legal_hook: "특정금융정보법 제5조의2(고객확인), 시행령 제10조의2·제10조의4" }));
+    return alerts;
+  }
+
+  // ---------------------------------------------------------------- 위험도
+  function riskScore(alerts) {
+    if (!alerts.length) return { score: 0, band: "낮음", drivers: [] };
+    const per = new Map();
+    alerts.forEach((a) => per.set(a.rule, (per.get(a.rule) || 0) + 1));
+    let total = 0; const drivers = [];
+    per.forEach((n, rule) => {
+      const w = RULE_WEIGHTS[rule] || 5;
+      const contrib = w * Math.min(1, 0.6 + 0.2 * (n - 1));
+      total += contrib;
+      drivers.push({ rule, count: n, weight: w, contribution: Math.round(contrib * 10) / 10 });
+    });
+    const score = Math.min(100, Math.round(total));
+    const band = score >= 80 ? "매우 높음" : score >= 60 ? "높음" : score >= 35 ? "보통" : "낮음";
+    drivers.sort((a, b) => b.contribution - a.contribution);
+    return { score, band, drivers, raw: total };
+  }
+
+  function byInstitution(alerts, tx) {
+    const map = new Map();
+    tx.forEach((t) => { if (!map.has(t.bank)) map.set(t.bank, { bank: t.bank, alerts: 0, rules: new Set(), inflow: 0, outflow: 0, n: 0 }); });
+    tx.forEach((t) => {
+      const o = map.get(t.bank); o.n++;
+      if (t.direction === "입금") o.inflow += t.amount; else o.outflow += t.amount;
+    });
+    alerts.forEach((a) => {
+      if (map.has(a.bank)) { const o = map.get(a.bank); o.alerts++; o.rules.add(a.rule); }
+    });
+    const arr = [...map.values()].map((o) => {
+      let s = 0; o.rules.forEach((r) => { s += RULE_WEIGHTS[r] || 5; });
+      return { ...o, score: Math.min(100, Math.round(s)) };
+    });
+    arr.sort((a, b) => b.score - a.score);
+    return arr;
+  }
+
+  // ---------------------------------------------------------------- 생애주기 요약
+  function lifecycle(tx, alerts) {
+    const inflows = tx.filter((t) => t.direction === "입금");
+    if (!inflows.length) return null;
+    const origin = inflows.reduce((a, b) => (b.amount > a.amount ? b : a));
+    const splits = tx.filter((t) => t.direction === "출금" && t.subject === origin.subject &&
+      t.dt >= origin.dt && t.dt - origin.dt <= 60 * MIN && !t.isCash)
+      .sort((a, b) => b.amount - a.amount).slice(0, 4);
+    const atm = tx.filter((t) => t.isCash && t.direction === "출금" && t.dt >= origin.dt &&
+      t.dt - origin.dt <= 24 * 3600000);
+    const terms = tx.filter((t) => t.direction === "출금" && t.dt >= origin.dt &&
+      (t.isVasp || FX_PATTERN.test(t.channel + " " + t.memo) || t.isCash));
+    const sumBy = (arr) => arr.reduce((s, t) => s + t.amount, 0);
+    return { origin, splits, atm, terms, atmSum: sumBy(atm), termSum: sumBy(terms) };
+  }
+
+  // ---------------------------------------------------------------- STR 초안
+  function strDraft(tx, alerts, risk) {
+    const banks = [...new Set(tx.map((t) => t.bank))];
+    const dmin = tx[0].dt, dmax = tx[tx.length - 1].dt;
+    const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const now = new Date();
+    const hooks = [...new Set(alerts.map((a) => a.legal_hook))].slice(0, 8);
+    const top = alerts.filter((a) => a.severity !== "MEDIUM").slice(0, 8);
+    const cash = tx.filter((t) => t.isCash && t.direction === "출금");
+    const vasp = tx.filter((t) => t.isVasp && t.direction === "출금");
+    const fx = tx.filter((t) => t.direction === "출금" && FX_PATTERN.test(t.channel + " " + t.memo));
+    const L = [];
+    L.push(`# 의심거래보고(STR) 심사분석서 초안`);
+    L.push("");
+    L.push(`- 작성일시: ${fmt(now)} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`);
+    L.push(`- 작성: kofiu-harness 브라우저 분석기(무전송 모드) · 검토자 서명 필요`);
+    L.push(`- 분석대상: ${banks.length}개 기관 / ${tx.length}건 (${fmt(dmin)} ~ ${fmt(dmax)})`);
+    L.push(`- 종합 위험도: **${risk.score}/100 (${risk.band})** · 경보 ${alerts.length}건`);
+    L.push(`- 성격: **내부 검토용 초안**. 금융정보분석원 제출 전 보고책임자 검토·승인이 필요합니다.`);
+    L.push("");
+    L.push(`## 1. 보고하는 금융회사`);
+    L.push("");
+    L.push(`- 대상 기관: ${banks.join(", ")}`);
+    L.push(`- 거래 건수: ${tx.length}건 · 입금 ${won(tx.filter(t=>t.direction==="입금").reduce((s,t)=>s+t.amount,0))}원 · 출금 ${won(tx.filter(t=>t.direction==="출금").reduce((s,t)=>s+t.amount,0))}원`);
+    L.push("");
+    L.push(`## 2. 거래 일시·장소`);
+    L.push("");
+    L.push(`- 기간: ${fmt(dmin)} ~ ${fmt(dmax)}`);
+    L.push(`- 채널: ${[...new Set(tx.map((t) => t.channel).filter(Boolean))].join(", ") || "계좌이체·ATM 등"}`);
+    L.push("");
+    L.push(`## 3. 거래 상대방`);
+    L.push("");
+    const cps = [...new Set(tx.filter((t) => t.counterparty && !t.isCash).map((t) => t.counterparty))].slice(0, 12);
+    L.push(cps.length ? cps.map((c) => `- ${c}`).join("\n") : "- (상대방 미기재 — 계좌번호로 식별)");
+    L.push("");
+    L.push(`## 4. 거래 내용`);
+    L.push("");
+    L.push(`- 현금 인출 ${cash.length}건 ${won(cash.reduce((s,t)=>s+t.amount,0))}원`);
+    L.push(`- 가상자산사업자 이체 ${vasp.length}건 ${won(vasp.reduce((s,t)=>s+t.amount,0))}원`);
+    L.push(`- 해외·외화 송금 ${fx.length}건 ${won(fx.reduce((s,t)=>s+t.amount,0))}원`);
+    L.push("");
+    L.push(`| 경보 | 규칙 | 심각도 | 기관 | 금액 | 판단 근거 |`);
+    L.push(`|---|---|---|---|---:|---|`);
+    alerts.forEach((a) => {
+      L.push(`| ${a.alert_id} | ${a.rule} | ${a.severity} | ${a.bank} | ${won(a.windowSum)} | ${a.detail} |`);
+    });
+    L.push("");
+    L.push(`## 5. 의심되는 합당한 근거`);
+    L.push("");
+    top.forEach((a) => {
+      L.push(`- **${a.rule}** — ${a.detail}`);
+      L.push(`  - 법적 근거: ${a.legal_hook} (신뢰도 ${Math.round(a.confidence * 100)}%)`);
+    });
+    L.push("");
+    L.push(`근거 조문: ${hooks.join(" / ")}`);
+    L.push("");
+    L.push(`## 6. 분석에 필요한 사항 및 후속 조치`);
+    L.push("");
+    L.push(`1. 거래 목적·자금 원천 확인서 징구(특정금융정보법 제5조의2)`);
+    L.push(`2. 수취 계좌 명의·실소유자 확인 및 접근매체 대여 정황 점검(전자금융거래법 제6조)`);
+    L.push(`3. 가상자산 이체의 Travel Rule 정보 대조(제5조의3)`);
+    L.push(`4. 해외송금의 외국환거래법상 신고·등록 여부 확인(제8조·제16조)`);
+    L.push(`5. 즉시 지급정지·임시조치 검토(통신사기피해환급법 제2조의5)`);
+    L.push(`6. 관련 계좌 5년 보존 및 추가 거래 모니터링(제5조의4)`);
+    L.push("");
+    L.push(`> 본 자료는 특정금융정보법 제12조에 따라 비밀유지 대상입니다. 목적 외 제공·누설할 수 없습니다.`);
+    L.push("");
+    return L.join("\n");
+  }
+
+  function download(name, text) {
+    const blob = new Blob(["\ufeff" + text], { type: "text/markdown;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
+  // ---------------------------------------------------------------- 렌더
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const dfmt = (d) => d ? `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` : "";
+
+  let STATE = { tx: [], alerts: [], risk: null, files: [], elapsed: 0 };
+
+  function renderFiles() {
+    const el = $("#anFiles");
+    if (!STATE.files.length) { el.innerHTML = ""; return; }
+    el.innerHTML = STATE.files.map((f) => `
+      <div class="an-file ${f.error ? "err" : ""}">
+        <b>${esc(f.name)}</b>
+        <span>${f.error ? "⚠ " + esc(f.error) : `${esc(f.profile)} · ${f.rows}행 · 입금 ${won(f.inflow)} / 출금 ${won(f.outflow)}`}</span>
+        <i>${f.size}</i>
+      </div>`).join("");
+  }
+
+  function renderResult() {
+    const { tx, alerts, risk } = STATE;
+    const kpis = $("#anKpis");
+    if (!tx.length) { kpis.innerHTML = ""; $("#anAlerts").innerHTML = ""; $("#anFlow").innerHTML = ""; $("#anBars").innerHTML = ""; $("#anDrivers").innerHTML = ""; return; }
+    const inst = byInstitution(alerts, tx);
+    const crit = alerts.filter((a) => a.severity === "CRITICAL").length;
+    const high = alerts.filter((a) => a.severity === "HIGH").length;
+    kpis.innerHTML = `
+      <div class="an-kpi"><span>분석 거래</span><b>${tx.length}</b><small>${new Set(tx.map(t=>t.bank)).size}개 기관</small></div>
+      <div class="an-kpi"><span>탐지 경보</span><b>${alerts.length}</b><small>CRITICAL ${crit} · HIGH ${high}</small></div>
+      <div class="an-kpi risk"><span>위험도</span><b>${risk.score}<em>/100</em></b><small>${risk.band}${risk.score>=100?" · 척도 포화":""}</small></div>
+      <div class="an-kpi"><span>처리 시간</span><b>${STATE.elapsed}<em>ms</em></b><small>서버 전송 0회</small></div>`;
+
+    // 기관별 위험도 + 막대
+    const maxScore = Math.max(100, ...inst.map((i) => i.score));
+    $("#anBars").innerHTML = inst.map((i) => `
+      <div class="an-bar"><b>${esc(i.bank)}</b>
+        <div class="track"><i style="width:${Math.max(4, i.score / maxScore * 100)}%"></i></div>
+        <span>${i.score}</span></div>`).join("");
+
+    // 경보 표
+    const filter = STATE.filter || "ALL";
+    const list = alerts.filter((a) => filter === "ALL" || a.severity === filter);
+    $("#anAlerts").innerHTML = `
+      <div class="an-filter">
+        ${["ALL", "CRITICAL", "HIGH", "MEDIUM"].map((f) => `<button data-f="${f}" class="${f === filter ? "on" : ""}">${f === "ALL" ? "전체" : f} ${f === "ALL" ? alerts.length : alerts.filter(a=>a.severity===f).length}</button>`).join("")}
+      </div>
+      <div class="an-table">
+      <table><thead><tr><th>ID</th><th>심각도</th><th>규칙</th><th>기관</th><th>내용</th><th>금액</th></tr></thead>
+      <tbody>${list.map((a) => `<tr class="s-${a.severity}">
+        <td>${a.alert_id}</td><td><span class="sev ${a.severity}">${a.severity}</span></td>
+        <td><code>${a.rule}</code></td><td>${esc(a.bank)}</td><td>${esc(a.detail)}</td><td class="num">${won(a.windowSum)}</td></tr>`).join("")}
+      </tbody></table></div>`;
+    $("#anAlerts").querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => {
+      STATE.filter = b.dataset.f; renderResult();
+    }));
+
+    // 생애주기 카드
+    const L = lifecycle(tx, alerts);
+    const flow = $("#anFlow");
+    if (!L) { flow.innerHTML = ""; return; }
+    const chip = (t) => `<span class="an-chip">${esc(t.bank)} · ${won(t.amount)}원<br><i>${dfmt(t.dt)} ${esc(t.counterparty || "")}</i></span>`;
+    flow.innerHTML = `
+      <div class="an-stages">
+        <div class="an-stage st1"><label>01 · 원천 유입</label><b>${won(L.origin.amount)}원</b><small>${dfmt(L.origin.dt)} · ${esc(L.origin.bank)} · ${esc(L.origin.counterparty || "본인")}</small></div>
+        <div class="an-stage st2"><label>02 · 60분 내 분할</label><b>${L.splits.length}건 · ${won(L.splits.reduce((s,t)=>s+t.amount,0))}원</b><div class="chips">${L.splits.map(chip).join("") || '<i class="none">분할 이체 없음</i>'}</div></div>
+        <div class="an-stage st3"><label>03 · 현금 인출</label><b>${L.atm.length}회 · ${won(L.atmSum)}원</b><small>${L.atm.length ? "ATM·창구" : "해당 없음"}</small></div>
+        <div class="an-stage st4"><label>04 · 종결</label><b>${won(L.termSum)}원</b><small>현금·가상자산·해외송금 합계 — 추적 종료점</small></div>
+      </div>
+      <p class="an-flow-note">가장 큰 유입 1건을 기준으로 자동 추적했습니다. 기관이 달라도 금액·시각으로 연결합니다.</p>`;
+
+    // 드라이버
+    $("#anDrivers").innerHTML = risk.drivers.slice(0, 6).map((d) =>
+      `<li><b>${d.rule}</b><span>${d.count}건 · 가중 ${d.weight}</span><i>+${d.contribution}</i></li>`).join("");
+  }
+
+  async function analyzeFiles(fileList) {
+    const t0 = performance.now();
+    STATE.files = []; STATE.tx = []; STATE.auditAlerts = [];
+    const files = [...fileList];
+    for (const f of files) {
+      try {
+        const buf = await f.arrayBuffer();
+        const wb = XLSX.read(buf, { type: "array", cellDates: true });
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: null });
+        const cols = (rows[findHeader(rows)] || []).map((x) => String(x == null ? "" : x).trim());
+        const sig = auditSignature(cols);
+        if (sig) {
+          const found = auditAlerts(sig, rows);
+          STATE.auditAlerts = STATE.auditAlerts.concat(found);
+          STATE.files.push({ name: f.name, profile: sig === "ctr" ? "CTR 보고대장" : "CDD 고객확인대장",
+            rows: rows.length - findHeader(rows) - 1, inflow: 0, outflow: 0,
+            size: (f.size / 1024).toFixed(0) + "KB", audit: found.length });
+          continue;
+        }
+        const res = normalize(rows, f.name);
+        STATE.tx = STATE.tx.concat(res.tx);
+        STATE.files.push({ name: f.name, profile: res.profile, rows: res.tx.length, inflow: res.inflow,
+          outflow: res.outflow, size: (f.size / 1024).toFixed(0) + "KB" });
+      } catch (e) {
+        STATE.files.push({ name: f.name, error: e.message || "파싱 실패", size: (f.size / 1024).toFixed(0) + "KB" });
+      }
+    }
+    STATE.tx.sort((a, b) => a.dt - b.dt);
+    STATE.tx.forEach((t, i) => { t.id = `${t.bank}-${i}`; });
+    STATE.alerts = STATE.tx.length ? detect(STATE.tx).concat(STATE.auditAlerts || []) : (STATE.auditAlerts || []);
+    STATE.alerts.sort((a, b) => (SEV_ORDER[a.severity] - SEV_ORDER[b.severity]) || String(a.dt).localeCompare(String(b.dt)));
+    STATE.alerts.forEach((a, i) => { a.alert_id = "A" + String(i + 1).padStart(3, "0"); });
+    STATE.risk = riskScore(STATE.alerts);
+    STATE.elapsed = Math.round(performance.now() - t0);
+    renderFiles(); renderResult();
+    const btn = $("#anStr"); if (btn) btn.disabled = !STATE.tx.length;
+  }
+
+  async function loadSamples() {
+    const files = [];
+    for (const name of SAMPLES) {
+      try {
+        const r = await fetch("../practice/" + encodeURIComponent(name), { cache: "no-store" });
+        if (!r.ok) throw new Error(r.status);
+        const blob = await r.blob();
+        files.push(new File([blob], name, { type: blob.type || "application/octet-stream" }));
+      } catch (e) {
+        /* 개별 실패는 아래에서 안내 */
+      }
+    }
+    if (!files.length) {
+      $("#anFiles").innerHTML = '<div class="an-file err"><b>샘플을 불러오지 못했습니다</b><span>로컬 파일로 열었다면 GitHub Pages 주소에서 다시 시도하거나, 엑셀을 직접 끌어다 놓으세요.</span><i>—</i></div>';
+      return;
+    }
+    await analyzeFiles(files);
+  }
+
+  // ---------------------------------------------------------------- 초기화
+  function init() {
+    const drop = $("#anDrop"), input = $("#anFile");
+    if (!drop) return;
+    const prevent = (e) => { e.preventDefault(); e.stopPropagation(); };
+    ["dragenter", "dragover", "dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, prevent));
+    drop.addEventListener("dragover", () => drop.classList.add("over"));
+    drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+    drop.addEventListener("drop", (e) => {
+      drop.classList.remove("over");
+      const files = e.dataTransfer.files;
+      if (files && files.length) analyzeFiles(files);
+    });
+    drop.addEventListener("click", (e) => { if (!e.target.closest("button")) input.click(); });
+    input.addEventListener("change", () => { if (input.files.length) analyzeFiles(input.files); });
+    const pick = $("#anPick"); if (pick) pick.addEventListener("click", (e) => { e.stopPropagation(); input.click(); });
+    const sample = $("#anSample");
+    if (sample) sample.addEventListener("click", (e) => { e.stopPropagation(); loadSamples(); });
+    const str = $("#anStr");
+    if (str) str.addEventListener("click", () => {
+      if (!STATE.tx.length) return;
+      const d = new Date();
+      const nm = `STR_심사분석서_초안_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}.md`;
+      download(nm, strDraft(STATE.tx, STATE.alerts, STATE.risk));
+    });
+    const reset = $("#anReset");
+    if (reset) reset.addEventListener("click", () => {
+      STATE = { tx: [], alerts: [], risk: null, files: [], elapsed: 0 };
+      input.value = ""; renderFiles(); renderResult();
+      $("#anKpis").innerHTML = ""; $("#anBars").innerHTML = ""; $("#anDrivers").innerHTML = "";
+      $("#anStr").disabled = true;
+    });
+  }
+
+  window.KOFIU_ANALYZER = { init, analyzeFiles, loadSamples, detect, riskScore, normalize,
+    auditAlerts, auditSignature, sidebar: byInstitution, state: () => STATE, strDraft };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
