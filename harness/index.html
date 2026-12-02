@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KoFIU 실무 하네스 — 금융정보분석원 전용 AI 업무 도구</title>
+<meta name="description" content="금융정보분석원(KoFIU) 실무자를 위한 특정금융정보법·AML 전용 하네스. 4개 은행 엑셀 통합, 스머핑 탐지, 법령 매칭, STR 공문 초안까지 0.25초.">
+<meta property="og:title" content="KoFIU 실무 하네스 — 엑셀 야근은 끝났다">
+<meta property="og:description" content="4대 에이전트 × 5대 스킬 × 공식자료 76건. 공직자가 직접 만든 금융정보분석원 맞춤 AI 하네스.">
+<meta property="og:image" content="assets/card_1.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#070B14; --bg2:#0A101C; --panel:#0D1524; --panel2:#111B2E;
+  --line:rgba(201,162,39,.16); --line2:rgba(255,255,255,.08);
+  --gold:#D4AF37; --gold2:#F0D98C; --cyan:#5EEAD4; --cyan-d:#2DD4BF;
+  --ink:#F4F6FA; --body:#C3CBD9; --muted:#8C99AD; --soft:#5D6A7E;
+  --ok:#34D399; --warn:#FBBF24; --crit:#FB7185;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --serif:'Noto Serif KR',serif;
+  --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--body);font-family:var(--sans);line-height:1.75;
+  word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.mono{font-variant-numeric:tabular-nums}
+.gold{color:var(--gold2)} .cyan{color:var(--cyan)}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:60;background:rgba(7,11,20,.82);
+  backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line2)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.brand i{width:22px;height:22px;border:1px solid var(--gold);display:grid;place-items:center;
+  font-style:normal;font-size:10px;color:var(--gold);border-radius:3px}
+nav.links{margin-left:auto;display:flex;gap:22px;font-size:13px;color:var(--muted)}
+nav.links a{padding:3px 0;border-bottom:1px solid transparent;transition:.18s}
+nav.links a:hover,nav.links a.on{color:var(--ink);border-bottom-color:var(--gold)}
+.nav-cta{font-size:12.5px;font-weight:700;color:#0A101C;background:var(--gold);padding:8px 14px;border-radius:4px;
+  white-space:nowrap;transition:.18s}
+.nav-cta:hover{background:var(--gold2)}
+@media(max-width:920px){nav.links{display:none}}
+
+/* hero */
+.hero{position:relative;padding:88px 0 64px;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 420px at 78% 0%,rgba(212,175,55,.10),transparent 65%),
+  radial-gradient(700px 380px at 8% 90%,rgba(94,234,212,.06),transparent 60%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:end}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:2.4px;color:var(--gold);text-transform:uppercase}
+h1{font-family:var(--serif);font-size:clamp(38px,5vw,66px);line-height:1.18;letter-spacing:-.045em;
+  color:var(--ink);margin-top:20px;font-weight:600}
+h1 em{font-style:normal;color:var(--gold2)}
+.lead{font-size:16.5px;color:var(--body);line-height:1.9;margin-top:22px;max-width:600px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;
+  border:1px solid var(--line2);border-radius:5px;padding:12px 20px;color:var(--ink);transition:.18s;background:rgba(255,255,255,.02)}
+.btn:hover{border-color:var(--gold);background:rgba(212,175,55,.06)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#0A101C}
+.btn.primary:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn.ghost{border-color:transparent;color:var(--cyan);padding-left:6px;padding-right:6px}
+.hero-card{border:1px solid var(--line);background:linear-gradient(160deg,rgba(212,175,55,.07),rgba(13,21,36,.6));
+  border-radius:8px;padding:26px 26px 22px;position:relative;margin-bottom:6px}
+.hero-card::before{content:"";position:absolute;left:0;top:0;width:54px;height:2px;background:var(--gold)}
+.hero-card .k{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:700}
+.hero-card b{display:block;color:var(--ink);font-size:19px;margin-top:10px;letter-spacing:-.02em}
+.hero-card p{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.75}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line2);margin-top:20px;
+  border:1px solid var(--line2)}
+.mini div{background:#0A111D;padding:14px 16px}
+.mini b{display:block;font-size:22px;color:var(--ink);letter-spacing:-.03em;margin:0}
+.mini span{font-size:11.5px;color:var(--soft);display:block;margin-top:2px}
+
+/* stat strip */
+.stats{border-bottom:1px solid var(--line2);background:var(--bg2)}
+.stats .in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.stats .in div{padding:24px 26px;border-left:1px solid var(--line2)}
+.stats .in div:first-child{border-left:0}
+.stats b{display:block;font-size:27px;color:var(--ink);letter-spacing:-.03em;line-height:1.2}
+.stats span{font-size:12px;color:var(--muted);display:block;margin-top:3px}
+@media(max-width:820px){.stats .in{grid-template-columns:repeat(2,1fr)}}
+
+/* section */
+section{padding:86px 0;border-bottom:1px solid var(--line2)}
+section.alt{background:var(--bg2)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:42px}
+.sec-k{font-size:11px;font-weight:700;letter-spacing:2.2px;color:var(--gold)}
+.sec-head h2{font-family:var(--serif);font-size:clamp(27px,3.2vw,40px);letter-spacing:-.04em;line-height:1.3;
+  color:var(--ink);margin-top:12px;font-weight:600}
+.sec-head p{font-size:14px;color:var(--muted);max-width:430px;line-height:1.8}
+@media(max-width:860px){.sec-head{display:block}.sec-head p{margin-top:14px}}
+
+/* 3W */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2)}
+.three article{background:var(--panel);padding:34px 30px;position:relative}
+.three .n{font-family:var(--serif);font-size:44px;color:rgba(212,175,55,.22);line-height:1}
+.three h3{font-size:17px;color:var(--ink);margin-top:14px;letter-spacing:-.02em}
+.three h3 span{font-size:11px;letter-spacing:1.6px;color:var(--gold);display:block;margin-bottom:6px;font-weight:700}
+.three p{font-size:13.5px;color:var(--muted);margin-top:12px;line-height:1.85}
+.three ul{list-style:none;margin-top:14px}
+.three li{font-size:13px;color:var(--body);padding:7px 0 7px 16px;position:relative;border-top:1px solid var(--line2)}
+.three li::before{content:"";position:absolute;left:0;top:15px;width:5px;height:5px;background:var(--gold);border-radius:50%}
+@media(max-width:880px){.three{grid-template-columns:1fr}}
+
+/* scenario tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tab{font-size:13px;padding:10px 16px;border:1px solid var(--line2);border-radius:4px;background:transparent;
+  color:var(--muted);cursor:pointer;transition:.18s;text-align:left}
+.tab b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
+.tab span{font-size:11.5px;color:var(--soft)}
+.tab:hover{border-color:var(--gold)}
+.tab.on{border-color:var(--gold);background:rgba(212,175,55,.08)}
+.tab.on span{color:var(--gold)}
+.panel{display:none;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:30px 32px}
+.panel.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.panel-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px}
+.panel h3{font-size:20px;color:var(--ink);letter-spacing:-.02em}
+.panel .situation{font-size:14px;color:var(--body);margin-top:12px;line-height:1.85}
+.panel .do{margin-top:20px;border-left:2px solid var(--gold);padding-left:16px}
+.panel .do b{color:var(--gold2);font-size:12px;letter-spacing:1.2px}
+.panel .do p{font-size:13.5px;color:var(--body);margin-top:6px}
+.kv{list-style:none;margin-top:8px}
+.kv li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:13px}
+.kv span{color:var(--muted)} .kv b{color:var(--ink);font-weight:600;text-align:right}
+.code{background:#060A12;border:1px solid var(--line2);border-radius:5px;padding:14px 16px;margin-top:16px;
+  font-family:ui-monospace,Menlo,'D2Coding',monospace;font-size:12px;color:var(--cyan);overflow-x:auto;line-height:1.7}
+@media(max-width:820px){.panel-grid{grid-template-columns:1fr}}
+
+/* demo */
+.demo-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:start}
+.player{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#04070D;aspect-ratio:16/9}
+.player video{width:100%;height:100%;display:block;object-fit:cover;background:#04070D}
+.player .ph{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:30px;
+  background:radial-gradient(600px 300px at 50% 40%,rgba(212,175,55,.10),transparent 70%)}
+.player .ph b{display:block;color:var(--ink);font-size:17px}
+.player .ph span{font-size:12.5px;color:var(--muted);display:block;margin-top:6px}
+.steps{list-style:none;counter-reset:s}
+.steps li{position:relative;padding:14px 0 14px 44px;border-bottom:1px solid var(--line2);counter-increment:s;font-size:13.5px}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:14px;font-size:11px;color:var(--gold);
+  border:1px solid var(--line);width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
+.steps b{color:var(--ink);display:block;font-size:13.5px}
+.steps span{color:var(--muted);font-size:12.5px}
+@media(max-width:880px){.demo-grid{grid-template-columns:1fr}}
+
+/* cards grid */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.card{border:1px solid var(--line2);background:var(--panel);border-radius:6px;padding:22px 20px;cursor:pointer;
+  transition:.2s;text-align:left;position:relative;overflow:hidden}
+.card:hover{border-color:var(--gold);transform:translateY(-2px);background:var(--panel2)}
+.card .role{font-size:10.5px;letter-spacing:1.4px;color:var(--gold);font-weight:700}
+.card h3{font-size:16px;color:var(--ink);margin-top:10px;letter-spacing:-.02em}
+.card p{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+.card .go{font-size:11.5px;color:var(--cyan);margin-top:14px;display:block}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,1fr)}.grid5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid4,.grid5{grid-template-columns:1fr}}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;background:rgba(3,6,12,.72);backdrop-filter:blur(6px);
+  padding:40px 20px;overflow-y:auto}
+.modal.on{display:block}
+.sheet{max-width:760px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:34px 34px 28px;position:relative;animation:up .22s ease}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sheet .x{position:absolute;right:16px;top:14px;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
+.sheet .k{font-size:11px;letter-spacing:1.8px;color:var(--gold);font-weight:700}
+.sheet h3{font-family:var(--serif);font-size:26px;color:var(--ink);margin-top:8px;letter-spacing:-.03em}
+.sheet .desc{font-size:14px;color:var(--body);margin-top:14px;line-height:1.85}
+.sheet h4{font-size:12px;letter-spacing:1.4px;color:var(--cyan);margin-top:24px;font-weight:700}
+.sheet ul{list-style:none;margin-top:10px}
+.sheet li{font-size:13.5px;color:var(--body);padding:6px 0 6px 14px;position:relative}
+.sheet li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+.sheet .code{margin-top:12px}
+.sheet .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:11.5px;color:var(--soft);
+  border-top:1px solid var(--line2);padding-top:14px}
+.sheet .meta b{color:var(--body);font-weight:600}
+
+/* law */
+.law-box{border:1px solid var(--line2);background:var(--panel);border-radius:6px;overflow:hidden}
+.law-top{display:flex;gap:10px;padding:16px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.law-top input{flex:1;min-width:220px;background:#070C15;border:1px solid var(--line2);border-radius:4px;
+  padding:11px 14px;color:var(--ink);font-size:13.5px;font-family:inherit}
+.law-top input:focus{outline:none;border-color:var(--gold)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:11.5px;padding:5px 10px;border:1px solid var(--line2);border-radius:20px;color:var(--muted);
+  cursor:pointer;background:transparent;transition:.15s}
+.chip:hover{border-color:var(--gold);color:var(--gold2)}
+.law-grid{display:grid;grid-template-columns:.9fr 1.1fr;min-height:380px}
+.law-list{max-height:460px;overflow:auto;border-right:1px solid var(--line2)}
+.law-item{padding:13px 16px;border-bottom:1px solid var(--line2);cursor:pointer;transition:.15s}
+.law-item:hover{background:rgba(212,175,55,.05)}
+.law-item.on{background:rgba(212,175,55,.09);border-left:2px solid var(--gold)}
+.law-item b{font-size:12.5px;color:var(--ink);display:block}
+.law-item span{font-size:11px;color:var(--soft);display:block;margin-top:2px}
+.law-view{padding:24px 26px;max-height:460px;overflow:auto}
+.law-view .tag{font-size:10.5px;letter-spacing:1.4px;color:var(--gold);font-weight:700}
+.law-view h4{font-family:var(--serif);font-size:18px;color:var(--ink);margin-top:8px}
+.law-view .txt{font-size:13px;color:var(--body);line-height:1.9;margin-top:12px;white-space:pre-wrap}
+.law-view .pt{font-size:12.5px;color:var(--cyan);margin-top:10px}
+.empty{padding:30px;color:var(--soft);font-size:13px}
+@media(max-width:760px){.law-grid{grid-template-columns:1fr}.law-list{max-height:240px;border-right:0;border-bottom:1px solid var(--line2)}}
+
+/* simulator */
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sim-input{border:1px solid var(--line2);background:var(--panel);border-radius:6px;padding:20px}
+.sim-input textarea{width:100%;min-height:104px;background:#070C15;border:1px solid var(--line2);border-radius:4px;
+  padding:14px;color:var(--ink);font-size:13.5px;font-family:inherit;resize:vertical;line-height:1.7}
+.sim-input textarea:focus{outline:none;border-color:var(--gold)}
+.sim-input .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sim-out{border:1px solid var(--line);background:linear-gradient(170deg,rgba(94,234,212,.05),var(--panel));
+  border-radius:6px;padding:20px 22px;min-height:240px}
+.sim-out .k{font-size:10.5px;letter-spacing:1.6px;color:var(--cyan);font-weight:700}
+.sim-out h4{font-size:15px;color:var(--ink);margin-top:6px}
+.sim-out p{font-size:13px;color:var(--body);margin-top:10px;line-height:1.85}
+.sim-out ul{list-style:none;margin-top:10px}
+.sim-out li{font-size:12.5px;color:var(--body);padding:5px 0 5px 14px;position:relative}
+.sim-out li::before{content:"›";position:absolute;left:0;color:var(--gold)}
+.sim-out .lawtag{display:inline-block;font-size:10.5px;color:var(--gold2);border:1px solid var(--line);
+  padding:3px 8px;border-radius:3px;margin:10px 6px 0 0}
+@media(max-width:820px){.sim{grid-template-columns:1fr}}
+
+/* before after */
+.ba{width:100%;border-collapse:collapse;border:1px solid var(--line2);font-size:13px}
+.ba th,.ba td{padding:13px 16px;border-bottom:1px solid var(--line2);text-align:left}
+.ba th{font-size:11px;letter-spacing:1.2px;color:var(--soft);background:#080D17;font-weight:700}
+.ba td:last-child{text-align:right;font-weight:600;color:var(--cyan)}
+.ba tr:last-child td{border-bottom:0;background:rgba(212,175,55,.05);color:var(--ink)}
+.ba td:first-child{color:var(--body)}
+.ba .old{color:var(--muted);text-align:right}
+
+/* story */
+.story{display:grid;grid-template-columns:.95fr 1.05fr;gap:46px;align-items:start}
+.story h3{font-family:var(--serif);font-size:26px;color:var(--ink);line-height:1.45;letter-spacing:-.03em}
+.story p{font-size:14px;color:var(--body);margin-top:16px;line-height:1.95}
+.story .quote{border-left:2px solid var(--gold);padding:4px 0 4px 18px;margin-top:22px;font-size:14.5px;
+  color:var(--gold2);font-family:var(--serif);line-height:1.8}
+.timeline{list-style:none;border-left:1px solid var(--line)}
+.timeline li{padding:0 0 22px 22px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-4px;top:7px;width:7px;height:7px;background:var(--gold);border-radius:50%}
+.timeline b{display:block;font-size:13px;color:var(--ink)}
+.timeline span{font-size:12.5px;color:var(--muted);display:block;margin-top:3px;line-height:1.7}
+@media(max-width:880px){.story{grid-template-columns:1fr}}
+
+/* card news */
+.slider{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#080D17}
+.track{display:flex;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.track img{width:100%;flex:0 0 100%;aspect-ratio:1/1;object-fit:cover;background:#0A101C}
+.snav{position:absolute;bottom:14px;right:14px;display:flex;gap:6px}
+.snav button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:rgba(7,11,20,.8);
+  color:var(--ink);cursor:pointer;font-size:14px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--soft);cursor:pointer;transition:.2s}
+.dots i.on{background:var(--gold);width:18px;border-radius:3px}
+
+/* resources */
+.res{border-top:1px solid var(--line2)}
+.res-row{display:grid;grid-template-columns:1fr 130px 100px;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line2);
+  align-items:center;font-size:13.5px}
+.res-row.head{font-size:11px;letter-spacing:1.2px;color:var(--soft);font-weight:700}
+.res-row b{color:var(--ink);font-weight:600;display:block}
+.res-row small{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+.res-row a{color:var(--cyan);font-size:12.5px;text-align:right}
+.res-row .fmt{color:var(--muted);font-size:12px}
+.copyline{display:flex;gap:8px;align-items:center;background:#060A12;border:1px solid var(--line2);
+  border-radius:5px;padding:10px 12px;margin-top:10px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--cyan);
+  overflow-x:auto}
+.copyline button{margin-left:auto;background:none;border:1px solid var(--line2);color:var(--muted);
+  font-size:11px;padding:4px 9px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.copyline button:hover{color:var(--gold);border-color:var(--gold)}
+@media(max-width:760px){.res-row{grid-template-columns:1fr auto}.res-row .fmt{display:none}}
+
+footer{padding:46px 0 60px;font-size:12.5px;color:var(--soft)}
+.foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-end}
+footer b{color:var(--body);font-size:13px}
+footer a{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.track{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../"><i>F</i> KoFIU HARNESS</a>
+    <nav class="links">
+      <a href="#what">개요</a>
+      <a href="#when">시나리오</a>
+      <a href="#demo">시연</a>
+      <a href="#agents">에이전트</a>
+      <a href="#skills">스킬</a>
+      <a href="#law">법령</a>
+      <a href="#sim">시뮬레이터</a>
+      <a href="#resources">자료</a>
+    </nav>
+    <a class="nav-cta" href="kofiu-harness.zip" download>하네스 내려받기</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="border-bottom:1px solid var(--line)">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">금융정보분석원 · 2026 FIU 전직원 특강</p>
+      <h1>엑셀 야근은<br><em>끝났다.</em></h1>
+      <p class="lead">국민·신한·농협·신협, 열 이름도 날짜도 금액 표기도 다른 네 개의 파일.
+        이제 <b class="gold">0.25초</b>면 하나의 자금 흐름이 됩니다.
+        4대 에이전트와 5대 스킬이 스머핑을 찾고, 특정금융정보법 조문을 붙이고,
+        법집행기관 통보용 공문 초안까지 씁니다.</p>
+      <div class="actions">
+        <a class="btn primary" href="kofiu-harness.zip" download>kofiu-harness.zip 내려받기</a>
+        <a class="btn" href="#demo">3분 시연 보기</a>
+        <a class="btn ghost" href="#resources">설치 명령 복사 →</a>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <span class="k">LIVE RESULT · 4 BANKS · 31 TRANSACTIONS</span>
+      <b>위험도 79 / 100 <span style="color:var(--crit);font-size:13px">● 높음</span></b>
+      <p>30분 내 2개 은행 ATM 7회 인출 6,440,000원.<br>50분 내 4개 계좌 분할 이체 11,730,000원.</p>
+      <div class="mini">
+        <div><b>12</b><span>탐지 경보</span></div>
+        <div><b>4</b><span>추적 계좌</span></div>
+        <div><b>6.25M</b><span>가상자산 종결(원)</span></div>
+        <div><b>0.25s</b><span>처리 시간</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="in">
+    <div><b>4</b><span>전문 에이전트</span></div>
+    <div><b>5</b><span>실행형 스킬</span></div>
+    <div><b>76</b><span>공식 PDF 분석</span></div>
+    <div><b>40/40</b><span>회귀 테스트 통과</span></div>
+  </div>
+</div>
+
+<main>
+
+<!-- WHAT -->
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">3W · WHAT / HOW / WHEN</p><h2>무엇이고, 어떻게 쓰고,<br>언제 쓰는가</h2></div>
+      <p>도구 설명은 짧게, 판단 기준은 구체적으로. 실무자가 5분 안에 "내 업무에 쓸 수 있겠다"를 판단할 수 있게 정리했습니다.</p>
+    </div>
+    <div class="three reveal">
+      <article>
+        <div class="n">01</div>
+        <h3><span>WHAT</span>금융정보분석원 전용<br>AML 하네스</h3>
+        <p>특정금융정보법·자금세탁방지(AML)에 특화된 Claude Code 하네스. 챗봇이 아니라
+          엑셀을 읽고, 계산하고, 조문을 인용하고, 공문을 쓰는 실행 도구입니다.</p>
+        <ul>
+          <li>4대 에이전트 — 탐지·법률·CDD/제재·보고서</li>
+          <li>5대 스킬 — 정규화·탐지·추적·법령·유형</li>
+          <li>9개 탐지 규칙 + 생애주기 + 위험도</li>
+        </ul>
+      </article>
+      <article>
+        <div class="n">02</div>
+        <h3><span>HOW</span>설치 1분, 지시 1줄,<br>결과 3초</h3>
+        <p>비개발자도 쓸 수 있게 옵션은 두 개뿐입니다. 자연어 한 줄이면 나머지는 하네스가 순서대로 실행합니다.</p>
+        <ul>
+          <li>① <code>bash install.sh</code></li>
+          <li>② "4개 은행 엑셀에서 분할 인출 추적해줘"</li>
+          <li>③ 통합 CSV · 경보 JSON · STR 초안</li>
+        </ul>
+      </article>
+      <article>
+        <div class="n">03</div>
+        <h3><span>WHEN</span>네 가지 실무 순간</h3>
+        <p>이론이 아니라 오늘 아침 책상에서 벌어지는 네 장면을 기준으로 설계했습니다.</p>
+        <ul>
+          <li>ATM 분할 인출·보이스피싱 자금</li>
+          <li>CTR 1천만원 회피 쪼개기</li>
+          <li>법집행기관 통보 심사분석서</li>
+          <li>가상자산·제한대상자 검증</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHEN : scenarios -->
+<section id="when" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">WHEN · 4 SCENARIOS</p><h2>당신의 업무를 고르세요</h2></div>
+      <p>탭을 누르면 그 상황에서 하네스가 실제로 하는 일과 결과가 나옵니다. 모든 수치는 실습 4개 은행 파일의 실제 계산값입니다.</p>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+    <div id="panels"></div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">DEMO · 3 MINUTES</p><h2>4개 은행에서 공문까지,<br>한 번에</h2></div>
+      <p>① 파일 투입 → ② 자연어 지시 → ③ 3초 탐지 → ④ 법령 매칭·공문 초안. 전체 흐름을 영상으로 확인하세요.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="player">
+        <video id="demoVideo" controls preload="metadata" playsinline poster="assets/demo_poster.png">
+          <source src="kofiu_harness_demo.mp4" type="video/mp4">
+        </video>
+      </div>
+      <ol class="steps">
+        <li><b>4개 은행 거래내역 투입</b><span>국민·신한·농협·신협, 서로 다른 8개 열 이름</span></li>
+        <li><b>자연어로 지시</b><span>"30분 내 분할 인출과 의심 거래를 추적해줘"</span></li>
+        <li><b>pandas 엔진이 0.25초에 탐지</b><span>컬럼 자동 정규화 → 7회 ATM 쪼개기 → 위험도 79</span></li>
+        <li><b>법령 매칭 + STR 공문 초안</b><span>제4조·제4조의2② → 시행령 제7조 6항목 문서</span></li>
+      </ol>
+    </div>
+    <p style="font-size:12px;color:var(--soft);margin-top:14px">※ 영상은 하네스의 실제 실행 흐름을 모션 그래픽으로 재구성한 것입니다. 수치는 실습 데이터 실행 결과와 동일합니다.</p>
+  </div>
+</section>
+
+<!-- AGENTS -->
+<section id="agents" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">AGENT TEAM · 4</p><h2>네 명의 전문가가<br>교차 검증한다</h2></div>
+      <p>각 카드를 누르면 시스템 프롬프트의 핵심 규칙과 산출물을 볼 수 있습니다. 에이전트는 서로의 결과를 검증합니다.</p>
+    </div>
+    <div class="grid4" id="agentGrid"></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">SKILL ENGINE · 5</p><h2>설명서가 아니라<br>실행되는 스킬</h2></div>
+      <p>모든 스킬은 CLI 스크립트를 포함합니다. 카드를 누르면 명령과 실제 출력 예시를 볼 수 있습니다.</p>
+    </div>
+    <div class="grid5" id="skillGrid"></div>
+  </div>
+</section>
+
+<!-- LAW -->
+<section id="law" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">LEGAL VIEWER</p><h2>조문을 즉시 찾고,<br>그대로 인용한다</h2></div>
+      <p>특정금융정보법 [시행 2026.10.2.] · 시행령 · 테러자금금지법 · 검사 및 제재규정. 검색어나 조문 번호로 찾습니다.</p>
+    </div>
+    <div class="law-box reveal">
+      <div class="law-top">
+        <input id="lawSearch" type="search" placeholder="검색: 스머핑, CTR, EDD, 제한대상자, 제4조의2 …" aria-label="법령 검색">
+        <div class="chips" id="lawChips"></div>
+      </div>
+      <div class="law-grid">
+        <div class="law-list" id="lawList"></div>
+        <div class="law-view" id="lawView"><div class="empty">왼쪽에서 조문을 선택하거나 검색하세요.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULATOR -->
+<section id="sim">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">PROMPT SIMULATOR</p><h2>한 줄로 물어보면,<br>이렇게 답합니다</h2></div>
+      <p>실제 프롬프트를 입력해 보세요. 내장된 실습 결과를 기준으로 판단 절차·법적 근거·다음 조치를 즉시 구성합니다.</p>
+    </div>
+    <div class="sim">
+      <div class="sim-input">
+        <textarea id="simText" aria-label="프롬프트 입력">국민·신한·농협·신협 4개 파일에서 30분 내 분할 인출과 의심 거래를 추적하고, 법적 근거와 공문 초안까지 만들어줘.</textarea>
+        <div class="row">
+          <button class="chip" data-ex="ATM에서 30분 안에 7번 나눠 인출한 흔적을 찾아줘">ATM 쪼개기</button>
+          <button class="chip" data-ex="CTR 1천만원을 피하려고 쪼갠 거래인지 판단해줘">CTR 회피</button>
+          <button class="chip" data-ex="검찰에 통보할 심사분석서 초안을 만들어줘">심사분석서</button>
+          <button class="chip" data-ex="가상자산거래소로 간 자금과 제한대상자 여부를 확인해줘">가상자산·제재</button>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn primary" id="simRun" style="padding:10px 18px;font-size:13px">분석 실행</button>
+        </div>
+      </div>
+      <div class="sim-out" id="simOut">
+        <span class="k">READY</span>
+        <h4>지시를 기다리고 있습니다</h4>
+        <p>예시 칩을 누르거나 문장을 고쳐 쓴 뒤 <b>분석 실행</b>을 누르세요. 하네스가 어떤 순서로 판단하는지 보여드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE AFTER -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">BEFORE / AFTER</p><h2>반나절이 0.25초가<br>되는 지점</h2></div>
+      <p>속도만의 문제가 아닙니다. 사람이 놓치는 7번째 인출을 놓치지 않고, 근거 없는 단정을 하지 않는 것이 핵심입니다.</p>
+    </div>
+    <table class="ba reveal">
+      <thead><tr><th>작업</th><th>Before (수작업)</th><th>After (하네스)</th></tr></thead>
+      <tbody>
+        <tr><td>4개 은행 열·날짜·금액 형식 통일</td><td class="old">1~2시간</td><td>0.05초</td></tr>
+        <tr><td>30분 내 분할 인출 탐지</td><td class="old">2~3시간</td><td>0.02초 · 누락 0</td></tr>
+        <tr><td>계좌 연결·생애주기 재구성</td><td class="old">반나절</td><td>0.05초</td></tr>
+        <tr><td>법령 근거 확인</td><td class="old">30분</td><td>즉시</td></tr>
+        <tr><td>STR 공문 초안</td><td class="old">1~2시간</td><td>1초</td></tr>
+        <tr><td><b>합계</b></td><td class="old">4~6시간</td><td>0.25초 · 99.9% 단축</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--soft);margin-top:12px">50,000건 벤치마크: 연결 0.09초 · 탐지 0.91초 · 추적 0.88초 = 1.88초 (26,561건/초). 재현: <code style="color:var(--cyan)">python3 scripts/benchmark.py --rows 50000</code></p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section>
+  <div class="wrap story">
+    <div>
+      <p class="sec-k">HOW IT WAS MADE</p>
+      <h3 style="margin-top:14px">공직자의 문제 정의 ×<br>AI의 원문 분석</h3>
+      <p>이 하네스는 외부 개발사에 맡겨 수개월을 기다린 결과가 아닙니다.
+        국가기록원에서 기록관리 교육을 기획해 온 공직자가 <b>현장의 문제를 정확히 정의</b>하고,
+        AI 에이전트가 금융정보분석원 공식 자료를 직접 내려받아 읽고 코드로 옮겨
+        <b>하루 안에</b> 완성한 결과물입니다.</p>
+      <p>"4개 은행 엑셀을 눈으로 대조하다 반나절이 날아간다", "STR 공문의 의심 근거 한 단락에 1시간이 걸린다",
+        "CTR 기준 미만이면 보고를 못 한다고 오해한다" — 이 세 문장이 출발점이었습니다.</p>
+      <div class="quote">"도구는 매달 바뀌고, 절차는 남는다."</div>
+    </div>
+    <ul class="timeline">
+      <li><b>문제 정의</b><span>실무의 병목을 문장으로 고정 — 엑셀 대조, 공문 작성, 조문 확인</span></li>
+      <li><b>공식 자료 수집</b><span>kofiu.go.kr에서 PDF 76건 직접 다운로드 (연차보고서·제재공시·보도자료)</span></li>
+      <li><b>원문 판독·교차검증</b><span>스캔본은 페이지 이미지로 읽고, STR 1,084,143건·10개 기관 등 수치를 페이지 단위로 확인</span></li>
+      <li><b>지식베이스 구조화</b><span>조문 원문·통계·유형·제재 사례를 JSON으로. 추측은 quote:false로 구분</span></li>
+      <li><b>엔진 구현</b><span>pandas 벡터 연산으로 9개 규칙·생애주기·위험도. 5만건 1.88초</span></li>
+      <li><b>실데이터 검증</b><span>실습 4개 은행 31건으로 40개 회귀 테스트. 오차 0 확인</span></li>
+      <li><b>문서·배포</b><span>STR 서식, 가이드, 웹 포털, 카드뉴스, 시연 영상</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CARD NEWS -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">CARD NEWS · 6</p><h2>한 장으로 설명하는<br>KoFIU 하네스</h2></div>
+      <p>사내 공유·부서 배포용 카드뉴스. 좌우로 넘겨 보세요.</p>
+    </div>
+    <div style="max-width:560px;margin:0 auto">
+      <div class="slider reveal">
+        <div class="track" id="track">
+          <img src="assets/card_1.png" alt="표지 — 엑셀 야근 끝났다" loading="lazy" width="1080" height="1080">
+          <img src="assets/card_2.png" alt="문제 — 4개 은행 엑셀 대조" loading="lazy" width="1080" height="1080">
+          <img src="assets/card_3.png" alt="기술 — 3초 탐지" loading="lazy" width="1080" height="1080">
+          <img src="assets/card_4.png" alt="연계 — 법령 매칭과 공문" loading="lazy" width="1080" height="1080">
+          <img src="assets/card_5.png" alt="효용 — 99.9% 단축" loading="lazy" width="1080" height="1080">
+          <img src="assets/card_6.png" alt="실행 — 설치 안내" loading="lazy" width="1080" height="1080">
+        </div>
+        <div class="snav"><button id="prev" aria-label="이전">‹</button><button id="next" aria-label="다음">›</button></div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">DOWNLOAD & RESOURCES</p><h2>바로 설치하고,<br>원문을 확인하세요</h2></div>
+      <p>하네스 패키지·공식 PDF·분석 보고서. 모두 이 페이지에서 출발합니다.</p>
+    </div>
+
+    <div class="res reveal">
+      <div class="res-row head"><span>자료</span><span>형식</span><span></span></div>
+      <div class="res-row">
+        <div><b>kofiu-harness.zip</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 전체</small></div>
+        <div class="fmt">ZIP</div><a href="kofiu-harness.zip" download>내려받기 ↓</a>
+      </div>
+      <div class="res-row">
+        <div><b>KoFIU 하네스 전체 운영 가이드</b><small>3W·아키텍처·에이전트·시나리오·효용</small></div>
+        <div class="fmt">MD</div><a href="KOFIU_HARNESS_GUIDE.md">열기</a>
+      </div>
+      <div class="res-row">
+        <div><b>공식자료 전수 분석 보고서</b><small>PDF 76건 인벤토리·수집 방법·핵심 발견</small></div>
+        <div class="fmt">MD</div><a href="KOFIU_PDF_DEEP_ANALYSIS.md">열기</a>
+      </div>
+      <div class="res-row">
+        <div><b>공식 PDF 원문 76건</b><small>연차보고서·제재공시·보도자료 (구글 드라이브)</small></div>
+        <div class="fmt">DRIVE</div><a id="driveLink" href="https://drive.google.com/drive/folders/1z3fw9oHzsmG7MNHH55VJhPPbWflAtFD6" target="_blank" rel="noopener">폴더 열기 ↗</a>
+      </div>
+      <div class="res-row">
+        <div><b>연차보고서 2024 (금융정보분석원)</b><small>STR 1,084,143건 · CTR 약 2,059만건 · p.056·060·063</small></div>
+        <div class="fmt">OFFICIAL</div><a href="https://www.kofiu.go.kr/kor/notification/publish.do" target="_blank" rel="noopener">원문 보기 ↗</a>
+      </div>
+      <div class="res-row">
+        <div><b>제재공시 (금융정보분석원)</b><small>최근 은행·VASP·카지노·환전소 제재 내역</small></div>
+        <div class="fmt">OFFICIAL</div><a href="https://www.kofiu.go.kr/kor/notification/sanctions.do" target="_blank" rel="noopener">원문 보기 ↗</a>
+      </div>
+    </div>
+
+    <div style="margin-top:34px">
+      <p class="sec-k" style="margin-bottom:6px">INSTALL</p>
+      <div class="copyline"><span>git clone https://github.com/changgi/kofiu-harness.git &amp;&amp; cd kofiu-harness &amp;&amp; bash install.sh</span><button data-copy="git clone https://github.com/changgi/kofiu-harness.git && cd kofiu-harness && bash install.sh">복사</button></div>
+      <div class="copyline"><span>python3 scripts/kofiu_analyze.py --input ./practice --out out</span><button data-copy="python3 scripts/kofiu_analyze.py --input ./practice --out out">복사</button></div>
+      <div class="copyline"><span>python3 scripts/draft_str_report.py --run out --out out/STR_draft.md</span><button data-copy="python3 scripts/draft_str_report.py --run out --out out/STR_draft.md">복사</button></div>
+      <div class="copyline"><span>bash scripts/run_all_tests.sh</span><button data-copy="bash scripts/run_all_tests.sh">복사</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b>KoFIU 실무 하네스 v1.0.0</b>
+      <p>송창기 · 국가기록원 기록관리교육센터 &nbsp;|&nbsp; 2026년도 FIU 전직원 특강<br>
+      법령 기준 2026.10.2. 시행 특정금융정보법 · 통계 출처 자금세탁방지 2024 연차보고서</p>
+    </div>
+    <div style="text-align:right">
+      <p><a href="../">특강 포털로</a> · <a href="https://github.com/changgi/kofiu-ai-lecture-2026" target="_blank" rel="noopener">저장소</a><br>
+      분석 보조 도구이며, 최종 판단은 보고책임자에게 있습니다.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <button class="x" id="mClose" aria-label="닫기">×</button>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<script>
+const AGENTS = [
+  {role:"AGENT 01", name:"str-analyst", title:"의심거래 1차 분석관", model:"sonnet",
+   desc:"다중 은행 엑셀을 표준 스키마로 통합하고 9개 규칙으로 스머핑·CTR 회피·신속 통과·가상자산 종결을 탐지합니다.",
+   points:["금액 기준이 아니라 구조로 판단 — 30분/60분 윈도","CTR 0건이 정상이 아님을 명시","연결 신뢰도 0.8 미만은 '추정'으로 표기"],
+   prompt:"당신은 10년 이상 의심거래를 분석해 온 AML 분석관이다. 감이 아니라 재현 가능한 규칙과 시계열로 말한다. 없는 사실을 만들지 않는다.",
+   out:"alerts.json · summary.json (위험도·규칙별 집계)"},
+  {role:"AGENT 02", name:"kofiu-legal-advisor", title:"법률 자문관", model:"opus",
+   desc:"특정금융정보법·테러자금금지법·감독규정·제재규정을 조문 번호와 함께 인용합니다. IRAC 구조로 답합니다.",
+   points:["원문 인용과 요약을 구분 (quote:true / false)","개정 시점 명시 — '8대 기관'은 옛 표현","확인되지 않은 벌칙·기한은 단정하지 않음"],
+   prompt:"모든 답은 조문 번호 + 원문 취지 + 적용 조건으로 구성한다. 기억에 의존한 조문 인용은 금지한다.",
+   out:"legal_memo.md · citation_table.csv"},
+  {role:"AGENT 03", name:"cdd-sanction-checker", title:"CDD·제재 검증관", model:"sonnet",
+   desc:"고객확인·강화된 고객확인(EDD)과 금융거래등제한대상자 스크리닝을 절차로 남깁니다.",
+   points:["CDD 8항목 체크리스트 — 주소는 증빙서류 필수","PEP·카지노·대부업·VASP 등 EDD 트리거","동명이인 오탐 방지 2차 식별"],
+   prompt:"확인하지 않은 것을 '확인했다'고 쓰지 않는다. 모든 판단에는 확인 수단·확인일·증빙이 붙는다.",
+   out:"cdd_result.md · EDD 워크시트"},
+  {role:"AGENT 04", name:"aml-report-writer", title:"심사보고서 작성관", model:"opus",
+   desc:"탐지·법률·CDD 결과를 시행령 제7조 6항목의 STR 초안과 법집행기관 통보용 심사분석서로 작성합니다.",
+   points:["사실 / 추정 / 의견을 구분","의심 근거는 패턴 단위로 쪼갬","비밀유지 문구 자동 점검"],
+   prompt:"보고서는 읽는 사람이 5분 안에 판단할 수 있게 쓴다. 화려한 수사 대신 사실·시계열·금액·조문으로 승부한다.",
+   out:"STR_draft.md · 심사분석서"}
+];
+
+const SKILLS = [
+  {name:"str-pattern-detection", cmd:"detect_smurfing.py --input ./practice", desc:"9개 규칙 탐지·군집 대표값", out:"경보 12건 · 위험도 79"},
+  {name:"kofiu-regulations", cmd:'query_law.py --article "SFIA 제4조의2"', desc:"조문·실무 포인트 조회", out:"CTR 30일·1천만원·분할보고"},
+  {name:"aml-lifecycle-tracer", cmd:"trace_lifecycle.py --input ./practice", desc:"유입→분할→종결 추적", out:"4계좌 · 현금 7.89M · VASP 6.25M"},
+  {name:"fiu-annual-report-insights", cmd:"match_typology.py --input ./practice", desc:"공식 통계·유형 대조", out:"스머핑 65.7 · VASP 84.0"},
+  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 40개 테스트"}
+];
+
+const SCENARIOS = [
+  {k:"01", tag:"ATM 분할 인출", sub:"보이스피싱·횡령", title:"법인 자금이 4개 타행 계좌로 쪼개진 뒤, 30분 내 ATM 7곳",
+   situation:"11월 3일 09:12, 사업소득 12,000,000원이 입금됩니다. 50분 뒤 4개 계좌로 11,730,000원이 나갑니다. 다음 날 10:12부터 21분 동안 신한·농협 ATM 7곳에서 6,440,000원이 인출됩니다.",
+   do:"두 은행 ATM을 하나의 사건으로 묶어 CRITICAL 경보 1건으로 보고합니다. 1회 인출액이 890,000~950,000원으로 ATM 한도 직하에 붙어 있습니다.",
+   kv:[["탐지 규칙","R1b 다기관 ATM 연쇄"],["인출 횟수","7회 / 21분"],["인출 합계","6,440,000원"],["법적 근거","제4조, 시행령 제8조"]],
+   code:"$ python3 scripts/kofiu_analyze.py --input ./practice --out out\n  A001 CRITICAL R1b_INTERBANK_ATM_RELAY  30분 내 2개 은행 ATM에서 7회 인출, 합계 6,440,000원"},
+  {k:"02", tag:"CTR 회피 쪼개기", sub:"1천만원 직하", title:"900만~990만원 단위로 반복 — CTR은 0건, 그러나 보고 대상",
+   situation:"기관별 1일 현금 합계는 신한 3,590,000원, 농협 2,850,000원. 모두 CTR 기준 1천만원 미만이라 자동보고에는 걸리지 않습니다. 그러나 7회 인출 합계는 6,440,000원입니다.",
+   do:"'CTR 미해당'과 '분할보고·STR 검토 대상'을 동시에 표시합니다. 은행을 바꿔가며 나누면 자동 CTR을 피할 수 있다는 제도의 사각지대를 정면으로 다룹니다.",
+   kv:[["CTR 기준","동일인·1개 기관·1일 1천만원"],["신한 1일 합계","3,590,000원"],["농협 1일 합계","2,850,000원"],["판단","제4조의2② 분할보고 검토"]],
+   code:"$ python3 .claude/skills/kofiu-regulations/scripts/query_law.py --keyword CTR\n  ◆ CTR: 동일 금융회사·동일인·1거래일 현금 1천만원 이상, 30일 이내"},
+  {k:"03", tag:"법집행기관 통보", sub:"심사분석서", title:"검찰·경찰·국세청에 보낼 공문 초안을 1초에",
+   situation:"탐지 결과를 사람이 다시 정리하면 1~2시간이 걸립니다. 항목이 빠지고, 금액이 틀리고, 조문이 구버전이 됩니다.",
+   do:"시행령 제7조 6항목(기관·일자·상대방·거래내용·의심근거·기타)을 그대로 목차로 삼아, 관계도와 종결점 분류까지 붙인 초안을 만듭니다.",
+   kv:[["서식","시행령 제7조 6항목"],["포함","관계도(mermaid)·종결점·조치의견"],["유의","제12조③ 재판 증거 불가"],["검토","보고책임자 승인 필수"]],
+   code:"$ python3 scripts/draft_str_report.py --run out --out out/STR_draft.md\n  → 3,581자 · 6개 항목 · 관계도 포함"},
+  {k:"04", tag:"가상자산·제재", sub:"Travel Rule", title:"거래소로 간 6,250,000원, 그리고 제한대상자 확인",
+   situation:"신한에서 거래소로 2,000,000원·1,450,000원, 신협에서 가상자산 매입 2,800,000원. 자금이 현금과 가상자산으로 갈라져 추적이 끊깁니다.",
+   do:"가상자산 종결점을 표시하고, Travel Rule 정보 대조와 제한대상자 스크리닝(1차 매칭→2차 식별)을 다음 단계로 넘깁니다.",
+   kv:[["VASP 종결","6,250,000원"],["탐지 규칙","R6_VASP_TERMINATION"],["연계","제5조의3 전신송금 정보"],["검증","UN·금융위 고시 명단"]],
+   code:"$ python3 .claude/skills/fiu-annual-report-insights/scripts/match_typology.py --input ./practice\n  T03 가상자산 연계 세탁: 적합도 84.0 (R6_VASP_TERMINATION)"}
+];
+
+const LAWS = [
+  {no:"제4조", st:"특정금융정보법", title:"불법재산 등으로 의심되는 거래의 보고", tags:"STR 의심거래보고",
+   text:"금융회사등은 수수한 재산이 불법재산이라고 의심되는 합당한 근거가 있거나, 상대방이 자금세탁행위·공중협박자금조달행위를 하고 있다고 의심되는 합당한 근거가 있으면 지체 없이 금융정보분석원장에게 보고하여야 한다. 보고 시에는 그 의심되는 합당한 근거를 분명하게 밝혀야 한다.",
+   pt:"금액 기준 없음 · '지체 없이' · 비밀유지(⑥)"},
+  {no:"제4조의2", st:"특정금융정보법", title:"고액 현금거래 보고", tags:"CTR 분할보고",
+   text:"1천만원 이상의 현금등을 지급·영수한 경우 그 사실을 30일 이내에 보고한다. 상대방이 보고를 회피할 목적으로 금액을 분할하고 있다고 의심되는 합당한 근거가 있는 경우에는 그 사실을 보고하여야 한다.",
+   pt:"동일인·1개 기관·1거래일 · ② 분할보고가 핵심"},
+  {no:"제5조의2", st:"특정금융정보법", title:"고객 확인의무", tags:"CDD EDD 실소유자",
+   text:"계좌 신규개설 또는 1천만원 이상 일회성 거래 시 신원과 실제 소유자를 확인한다. 실제 소유자 여부가 의심되는 등 고위험이면 거래목적과 자금원천까지 확인한다. 확인이 불가능하면 거래를 거절·종료하고 STR 보고 여부를 검토한다.",
+   pt:"④ 거절·종료 + ⑤ STR 검토는 한 세트"},
+  {no:"제5조의3", st:"특정금융정보법", title:"전신송금 시 정보제공", tags:"Travel Rule 송금정보",
+   text:"500만원 범위에서 대통령령으로 정하는 금액 이상을 전신송금하는 경우 송금인·수취인의 성명과 계좌번호를 수취 금융회사에 제공한다. 요청받은 경우 3영업일 이내에 제공한다.",
+   pt:"계좌 간 연결을 법적으로 확정"},
+  {no:"제5조의4", st:"특정금융정보법", title:"정보 보유기간", tags:"보존 5년",
+   text:"STR·CTR·CDD·Travel Rule 의무이행 관련 자료를 금융거래 관계가 종료한 때부터 5년간 보존하여야 한다.",
+   pt:"국민은행 68건 조기 폐기로 과태료 3억"},
+  {no:"제10조", st:"특정금융정보법", title:"수사기관 등에 대한 정보 제공", tags:"정보제공 법집행기관",
+   text:"FIU 원장은 특정형사사건의 수사·처분, 조세탈루 조사·체납 징수, 관세 범칙·탈루, 정치자금법 위반 조사, 금융감독, 테러위험인물 조사에 필요하면 특정금융거래정보를 검찰총장·중대범죄수사청장·행정안전부장관·고위공직자범죄수사처장·국세청장·관세청장·중앙선거관리위원회·금융위원회·국가정보원장(①), 경찰청장·해양경찰청장(②)에게 제공한다.",
+   pt:"2024 보고서 10개 → 2026년 11개 기관장"},
+  {no:"제12조", st:"특정금융정보법", title:"비밀보장", tags:"비밀 증거",
+   text:"직무상 알게 된 특정금융거래정보를 제공·누설하거나 목적 외로 사용할 수 없다. 제10조에 따라 제공된 정보는 재판에서 증거로 사용할 수 없다.",
+   pt:"위반 5년 이하 징역/5천만원 이하 벌금"},
+  {no:"제15조", st:"특정금융정보법", title:"감독·검사", tags:"제재 기관경고",
+   text:"위반 시 시정명령·기관경고·기관주의를 할 수 있고, 임직원에 대한 조치를 요구할 수 있다. 시정명령 불이행, 기관경고 3회 이상 등에는 6개월 범위의 영업정지를 요구할 수 있다.",
+   pt:"기관 + 임원 + 직원 3단 제재"},
+  {no:"제14조", st:"검사 및 제재규정", title:"금융회사등에 대한 제재", tags:"제재 시정명령 기관경고",
+   text:"시정명령, 영업 전부·일부 정지 요구(6개월 이내), 기관경고, 기관주의의 종류와 사유를 정한다. 상대방과 공모해 STR·CTR 보고를 하지 않거나 거짓으로 하면 영업정지 요구 사유가 된다.",
+   pt:"제20조 3년 내 4회 → 1단계 가중"},
+  {no:"제4조", st:"테러자금금지법", title:"금융거래등제한대상자 지정", tags:"제한대상자 제재",
+   text:"금융위원회는 테러·대량살상무기확산 관련 개인·법인·단체와 그가 직간접적으로 소유·지배하는 법인을 금융거래등제한대상자로 지정·고시할 수 있다. 지정·미지정 대상자는 금융거래와 재산권 처분에 금융위원회의 허가를 받아야 한다.",
+   pt:"미지정 피지배 법인까지 대상"},
+  {no:"제5조", st:"테러자금금지법", title:"금융회사등 및 종사자의 의무", tags:"제한대상자 신고",
+   text:"금융회사등은 금융위 허가 없이 금융거래등제한대상자와 금융거래·지급·영수를 해서는 안 된다. 종사자는 테러자금임을 알게 되면 지체 없이 관할 수사기관에 신고하고, 신고 사실을 누설해서는 안 된다.",
+   pt:"무허가 거래 3년 이하/3천만원 이하"},
+  {no:"제7조", st:"특정금융정보법 시행령", title:"STR 보고 방법", tags:"STR 서식",
+   text:"보고 금융회사 명칭·소재지, 거래 일자·장소, 거래 상대방, 거래 내용, 의심되는 합당한 근거, 그 밖에 분석에 필요한 사항을 FIU 원장이 정하는 서식으로 제출한다.",
+   pt:"STR 보고서 6개 항목의 법적 뼈대"}
+];
+
+const ALERTS = [
+  ["A001","CRITICAL","R1b_INTERBANK_ATM_RELAY","복수기관","30분 내 2개 은행 ATM 7회, 6,440,000원"],
+  ["A002","HIGH","R7_NAME_MULTI_ACCOUNT","복수기관","동일 명의 5개 계좌, 17,610,000원"],
+  ["A003","HIGH","R3_RAPID_PASS_THROUGH","KB국민은행","12,000,000원 입금 후 50분 내 98% 유출"],
+  ["A004","HIGH","R2_FAN_OUT","KB국민은행","30분 내 4개 상대, 11,730,000원"],
+  ["A005","HIGH","R1_STRUCTURING_CASH","농협은행","30분 내 3회, 2,850,000원"],
+  ["A006","HIGH","R1_STRUCTURING_CASH","신한은행","30분 내 4회, 3,590,000원"],
+  ["A007","HIGH","R6_VASP_TERMINATION","신협","가상자산 2,800,000원"],
+  ["A008","HIGH","R6_VASP_TERMINATION","신한은행","가상자산 2,000,000원"],
+  ["A009","HIGH","R6_VASP_TERMINATION","신한은행","가상자산 1,450,000원"],
+  ["A010","MEDIUM","R8_PASS_THROUGH_ACCOUNT","KB국민은행","출금 107% 통과형"],
+  ["A011","MEDIUM","R8_PASS_THROUGH_ACCOUNT","농협은행","출금 97% 통과형"],
+  ["A012","MEDIUM","R8_PASS_THROUGH_ACCOUNT","신한은행","출금 99% 통과형"]
+];
+
+/* ---------- render ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// scenarios
+const tabsEl = $("#tabs"), panelsEl = $("#panels");
+SCENARIOS.forEach((s,i)=>{
+  const b=document.createElement("button");
+  b.className="tab"+(i===0?" on":"");
+  b.innerHTML=`<b>${s.k}. ${esc(s.tag)}</b><span>${esc(s.sub)}</span>`;
+  b.addEventListener("click",()=>{
+    tabsEl.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+    panelsEl.querySelectorAll(".panel").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); document.getElementById("sc"+i).classList.add("on");
+  });
+  tabsEl.appendChild(b);
+  const p=document.createElement("div");
+  p.className="panel"+(i===0?" on":""); p.id="sc"+i;
+  p.innerHTML=`<div class="panel-grid">
+    <div>
+      <h3>${esc(s.title)}</h3>
+      <p class="situation">${esc(s.situation)}</p>
+      <div class="do"><b>하네스가 하는 일</b><p>${esc(s.do)}</p></div>
+      <div class="code">${esc(s.code)}</div>
+    </div>
+    <div>
+      <ul class="kv">${s.kv.map(([k,v])=>`<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join("")}</ul>
+      <p style="font-size:11.5px;color:var(--soft);margin-top:14px">* 실습 4개 은행 31건 실행 결과 기준. 모든 수치는 재현 가능합니다.</p>
+    </div></div>`;
+  panelsEl.appendChild(p);
+});
+
+// agents
+const ag=$("#agentGrid");
+AGENTS.forEach(a=>{
+  const el=document.createElement("button");
+  el.className="card";
+  el.innerHTML=`<span class="role">${a.role} · ${a.model}</span><h3>${esc(a.name)}</h3>
+    <p>${esc(a.desc)}</p><span class="go">프롬프트 보기 →</span>`;
+  el.addEventListener("click",()=>openModal(a,"agent"));
+  ag.appendChild(el);
+});
+
+// skills
+const sk=$("#skillGrid");
+SKILLS.forEach(s=>{
+  const el=document.createElement("button");
+  el.className="card";
+  el.innerHTML=`<span class="role">SKILL</span><h3 style="font-size:14px">${esc(s.name)}</h3>
+    <p>${esc(s.desc)}</p><span class="go">${esc(s.out)}</span>`;
+  el.addEventListener("click",()=>openModal(s,"skill"));
+  sk.appendChild(el);
+});
+
+// modal
+const modal=$("#modal"), mBody=$("#mBody");
+function openModal(o,type){
+  if(type==="agent"){
+    mBody.innerHTML=`<div class="k">${o.role} · ${o.model}</div><h3 id="mTitle">${esc(o.name)}</h3>
+      <p class="desc">${esc(o.desc)}</p>
+      <h4>핵심 규칙</h4><ul>${o.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+      <h4>시스템 프롬프트 (발췌)</h4><div class="code">${esc(o.prompt)}</div>
+      <h4>산출물</h4><p class="desc">${esc(o.out)}</p>
+      <div class="meta"><span><b>파일</b> .claude/agents/${esc(o.name)}.md</span><span><b>모델</b> ${esc(o.model)}</span></div>`;
+  }else{
+    mBody.innerHTML=`<div class="k">SKILL</div><h3 id="mTitle">${esc(o.name)}</h3>
+      <p class="desc">${esc(o.desc)}</p>
+      <h4>실행 명령</h4><div class="code">$ python3 .claude/skills/${esc(o.name)}/scripts/${esc(o.cmd)}</div>
+      <h4>실습 결과</h4><p class="desc">${esc(o.out)}</p>
+      <div class="meta"><span><b>경로</b> .claude/skills/${esc(o.name)}/</span><span><b>포함</b> SKILL.md + scripts</span></div>`;
+  }
+  modal.classList.add("on"); document.body.style.overflow="hidden";
+}
+function closeModal(){modal.classList.remove("on");document.body.style.overflow=""}
+$("#mClose").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+// law viewer
+const lawList=$("#lawList"), lawView=$("#lawView"), lawSearch=$("#lawSearch");
+let activeLaw=0;
+function renderLaws(q=""){
+  const ql=q.trim().toLowerCase();
+  const hits=LAWS.filter(l=>!ql||(l.no+l.title+l.tags+l.text+l.st).toLowerCase().includes(ql));
+  lawList.innerHTML="";
+  if(!hits.length){lawList.innerHTML='<div class="empty">일치하는 조문이 없습니다.</div>';return}
+  hits.forEach(l=>{
+    const i=LAWS.indexOf(l);
+    const d=document.createElement("div");
+    d.className="law-item"+(i===activeLaw?" on":"");
+    d.innerHTML=`<b>${esc(l.no)} ${esc(l.title)}</b><span>${esc(l.st)} · ${esc(l.tags)}</span>`;
+    d.addEventListener("click",()=>{activeLaw=i;renderLaws(lawSearch.value);showLaw(l)});
+    lawList.appendChild(d);
+  });
+  if(hits.some(l=>LAWS.indexOf(l)===activeLaw)) showLaw(LAWS[activeLaw]); else showLaw(hits[0]);
+}
+function showLaw(l){
+  lawView.innerHTML=`<div class="tag">${esc(l.st)}</div><h4>${esc(l.no)} ${esc(l.title)}</h4>
+    <div class="txt">${esc(l.text)}</div><div class="pt">실무 포인트 — ${esc(l.pt)}</div>`;
+}
+lawSearch.addEventListener("input",e=>renderLaws(e.target.value));
+const chips=["스머핑","CTR","CDD","EDD","제한대상자","제재","보존"];
+const lc=$("#lawChips");
+chips.forEach(c=>{
+  const b=document.createElement("button");b.className="chip";b.textContent=c;
+  b.addEventListener("click",()=>{lawSearch.value=c;renderLaws(c);lawSearch.focus()});
+  lc.appendChild(b);
+});
+renderLaws();
+
+// simulator
+const simText=$("#simText"), simOut=$("#simOut");
+document.querySelectorAll("[data-ex]").forEach(b=>b.addEventListener("click",()=>{simText.value=b.dataset.ex}));
+function simulate(){
+  const t=simText.value.toLowerCase();
+  let title="의심거래 분석 계획", plan=[], laws=[], result="";
+  const has = (...ks)=>ks.some(k=>t.includes(k));
+  plan.push("4개 은행 엑셀 열 이름·날짜·금액 표기를 표준 스키마로 정규화");
+  if(has("ctr","1천만","쪼개","분할","회피")){
+    title="CTR 회피·분할거래 판단";
+    plan.push("기관별 1일 현금 합계 계산 → 1천만원 직하 분할 여부 확인");
+    plan.push("제4조의2② 분할보고 요건과 제4조① STR 요건을 분리 적용");
+    laws=["제4조의2①·②","제4조①"];
+    result="신한 3,590,000원 · 농협 2,850,000원 — CTR 자동보고 미해당. 그러나 21분 7회 6,440,000원 분할 구조로 STR 검토 대상.";
+  }else if(has("atm","인출","쪼개기","7번","7회")){
+    title="ATM 분할 인출 탐지";
+    plan.push("30분 윈도에서 동일 계좌·기관별 인출 건수 계산");
+    plan.push("2개 이상 기관이면 다기관 연쇄(R1b)로 승격");
+    laws=["제4조①","시행령 제8조"];
+    result="신한·농협 ATM 7회 · 21분 · 6,440,000원 → CRITICAL. 1회 890,000~950,000원으로 한도 직하.";
+  }else if(has("가상자산","거래소","제재","제한대상자","vasp")){
+    title="가상자산 종결·제재 검증";
+    plan.push("거래소·VASP 명의 이체를 종결점으로 표시");
+    plan.push("Travel Rule 정보 대조 + 제한대상자 1·2차 식별");
+    laws=["제5조의3","테러자금금지법 제4조·제5조"];
+    result="VASP 종결 6,250,000원(3건). 유형 적합도 84.0. 제한대상자 스크리닝 필요.";
+  }else if(has("심사","공문","통보","검찰","경찰","국세청","보고서")){
+    title="심사분석서 초안 작성";
+    plan.push("시행령 제7조 6항목으로 목차 구성");
+    plan.push("관계도·종결점·조치의견 추가, 비밀유지 문구 점검");
+    laws=["시행령 제7조","제10조","제12조③"];
+    result="3,581자 초안 생성. 관계도 포함. 제12조③(재판 증거 불가) 유의 문구 자동 삽입.";
+  }else{
+    title="전체 파이프라인";
+    plan.push("R1~R8 탐지 → 생애주기 추적 → 유형 매칭 → 법률 검토 → STR 초안");
+    laws=["제4조","제4조의2②","제5조의2"];
+    result="경보 12건 · 위험도 79/100(높음) · 4계좌 추적 · 0.25초.";
+  }
+  simOut.innerHTML=`<span class="k">RESULT · 0.25s</span><h4>${esc(title)}</h4>
+    <p>${esc(result)}</p>
+    <ul>${plan.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+    <div>${laws.map(l=>`<span class="lawtag">${esc(l)}</span>`).join("")}</div>
+    <p style="font-size:11px;color:var(--soft);margin-top:12px">* 내장된 실습 4개 은행 결과를 기준으로 구성합니다. 새 파일은 CLI로 실행하세요.</p>`;
+}
+$("#simRun").addEventListener("click",simulate);
+simText.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))simulate()});
+
+// copy
+document.querySelectorAll("[data-copy]").forEach(b=>{
+  b.addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="복사됨 ✓";}
+    catch(e){b.textContent="복사 실패";}
+    setTimeout(()=>b.textContent="복사",1800);
+  });
+});
+
+// slider
+let idx=0;const track=$("#track"),dots=$("#dots");
+SCENARIOS.length; // keep
+for(let i=0;i<6;i++){const d=document.createElement("i");if(i===0)d.className="on";d.addEventListener("click",()=>go(i));dots.appendChild(d)}
+function go(n){idx=(n+6)%6;track.style.transform=`translateX(-${idx*100}%)`;
+  dots.querySelectorAll("i").forEach((d,i)=>d.classList.toggle("on",i===idx))}
+$("#prev").addEventListener("click",()=>go(idx-1));
+$("#next").addEventListener("click",()=>go(idx+1));
+
+// nav active + reveal
+const secs=[...document.querySelectorAll("section[id]")];
+const navLinks=[...document.querySelectorAll("nav.links a")];
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){
+    navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));
+  }});
+},{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>io.observe(s));
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>ro.observe(el));
+
+// video fallback
+const v=$("#demoVideo");
+v.addEventListener("error",()=>{
+  const p=document.createElement("div");p.className="ph";
+  p.innerHTML='<div><b>시연 영상 준비 중</b><span>kofiu_harness_demo.mp4 · 4개 은행 → 3초 탐지 → 공문 초안</span></div>';
+  v.replaceWith(p);
+},{once:true});
+</script>
+</body>
+</html>
