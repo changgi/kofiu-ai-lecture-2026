@@ -43,6 +43,7 @@ h1{font-size:45px;line-height:1.24;font-weight:700;margin-top:14px;letter-spacin
 .sub{font-size:20.5px;color:var(--muted);margin-top:8px;line-height:1.5}
 .rule{height:1px;background:var(--line);margin-top:22px}
 .content{flex:1;display:flex;flex-direction:column;padding-top:26px;min-height:0}
+.content.mid{justify-content:center}
 
 .foot{margin-top:auto;border-top:1px solid var(--line);padding:18px 0 20px;font-size:14px;
   color:var(--soft);font-weight:500;display:flex;align-items:center;gap:12px;position:relative;z-index:2}
@@ -103,8 +104,8 @@ table.bench td.l em.badge{display:inline-block;font-style:normal;font-size:11px;
 .chip p{font-size:16px;color:var(--body);margin-top:6px;line-height:1.45}
 
 /* ---------- cards ---------- */
-.cards{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;min-height:0}
-.card{border:1px solid var(--line);border-radius:16px;padding:30px 30px 0;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{border:1px solid var(--line);border-radius:16px;padding:30px 30px 0;display:flex;flex-direction:column;position:relative;overflow:hidden;background:#fff}
 .card .bar{display:block;height:3px;width:calc(100% - 56px);border-radius:2px;background:var(--blue);margin:-14px 0 14px}
 .card.a1 .bar{background:var(--teal)}
 .card.a2 .bar{background:var(--ink2)}
@@ -135,13 +136,13 @@ table.bench td.l em.badge{display:inline-block;font-style:normal;font-size:11px;
 .strip p{font-size:17px;font-weight:500;color:var(--body)}
 
 /* ---------- columns ---------- */
-.cards.short{flex:1;min-height:0}
+.cards.short{}
 .card.col{padding-bottom:0;justify-content:flex-start}
 .card .tag{font-size:13px;font-weight:700;letter-spacing:1.6px;color:var(--blue);margin-top:2px}
 .card.a1 .tag{color:var(--teal)}
 .card.a2 .tag{color:var(--soft)}
 .card .sub2{font-size:15px;color:var(--muted);margin-top:4px}
-.rows{flex:1;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:6px}
+.rows{margin-bottom:6px}
 .rows .row{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:10px 0}
 .rows .row span{font-size:12px;font-weight:700;letter-spacing:1.2px;color:var(--soft);padding-top:4px}
 .rows .row p{font-size:15.5px;line-height:1.5;color:var(--body)}
@@ -383,7 +384,7 @@ table.bench td.l em.badge{display:inline-block;font-style:normal;font-size:11px;
       <h1>3대 Agent Tool: 무엇이 다르고, 어디에 쓰는가</h1>
       <p class="sub">Claude · ChatGPT · Gemini — 컨텍스트 체급과 고유 아키텍처에 따른 실무 배치</p>
       <div class="rule"></div>
-      <div class="content">
+      <div class="content mid">
         <div class="cards">
         <article class="card a0">
           <span class="bar"></span>
@@ -440,7 +441,7 @@ table.bench td.l em.badge{display:inline-block;font-style:normal;font-size:11px;
       <h1>사용 환경의 차이: 브라우저 · 데스크톱 · 터미널</h1>
       <p class="sub">같은 모델도 &#x27;어디서 돌리느냐&#x27;에 따라 자동화 수준과 보안 경계가 달라진다</p>
       <div class="rule"></div>
-      <div class="content">
+      <div class="content mid">
         <div class="cards short">
         <article class="card col a0">
           <span class="bar"></span>
@@ -485,7 +486,7 @@ table.bench td.l em.badge{display:inline-block;font-style:normal;font-size:11px;
       <h1>에이전트형 AI 비서: 기억하고, 만들고, 실시간을 읽는다</h1>
       <p class="sub">챗봇을 넘어 &#x27;맡겨 두는&#x27; 도구 — 닷츠 · 클링 · 그록</p>
       <div class="rule"></div>
-      <div class="content">
+      <div class="content mid">
         <div class="cards">
         <article class="card a0">
           <span class="bar"></span>
@@ -542,7 +543,7 @@ table.bench td.l em.badge{display:inline-block;font-style:normal;font-size:11px;
       <h1>특화 AI 서비스: 한 가지를 제대로 하는 도구들</h1>
       <p class="sub">힉스필드 · 젠스파크 · 감마 — 범용 모델이 못 하는 좁고 깊은 일</p>
       <div class="rule"></div>
-      <div class="content">
+      <div class="content mid">
         <div class="cards">
         <article class="card a0">
           <span class="bar"></span>
