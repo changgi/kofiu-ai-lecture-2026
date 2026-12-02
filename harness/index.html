@@ -271,9 +271,9 @@ section.alt{background:var(--bg2)}
 .slider{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#080D17;aspect-ratio:1/1}
 .track{display:flex;height:100%;transition:transform .35s cubic-bezier(.4,0,.2,1)}
 .track img{width:100%;height:100%;flex:0 0 100%;object-fit:cover;background:#0A101C}
-.snav{position:absolute;bottom:14px;right:14px;display:flex;gap:6px}
-.snav button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:rgba(7,11,20,.8);
-  color:var(--ink);cursor:pointer;font-size:14px}
+.snav{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 12px;pointer-events:none}
+.snav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(7,11,20,.72);
+  color:var(--ink);cursor:pointer;font-size:14px;pointer-events:auto}
 .dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--soft);cursor:pointer;transition:.2s}
 .dots i.on{background:var(--gold);width:18px;border-radius:3px}
