@@ -13,14 +13,22 @@
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 특강 포털 — 개요, 5개 모듈 커리큘럼, 바로가기, 자료실 |
-| `lecture_deck.html` | **12장 웹 덱** (단일 HTML) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면 |
-| `assets/lecture/` | 전체 강의안 **100% 네이티브 PPTX**(12장) + 고화질 PNG 12장(1920×1080) |
+| `lecture_deck.html` | **17장 웹 덱** (단일 HTML) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면 |
+| `assets/lecture/` | 전체 강의안 **100% 네이티브 PPTX**(17장) + 고화질 PNG 17장(1920×1080) |
 | `assets/lecture/previews/` | 장표에 삽입된 실제 사이트·앱 캡처 26종 (1280×800) |
 | `assets/plan/` | 공식 교육계획서 — PDF · HWPX · MD, 페이지 미리보기 |
 | `case-somungi/` | 1870년 소문기(疎文記) 사례 — 보고서 PDF·HWPX·MD, 발표 PPTX, 카드뉴스 5컷, 30초 영상 |
 | `practice/` | 다중 은행 엑셀 실습 — 샘플 거래내역 4종(XLSX), 열 매핑표, 4단계 가이드, 프롬프트 |
 
-## 12장 구성
+
+## 영상 자료
+
+| 파일 | 내용 |
+| --- | --- |
+| `assets/lecture/lifecycle_flow.mp4` | 12초 · 1920×1080 자금 생애주기 모션 (Slide 16 삽입, `build_lifecycle_video.py`로 생성) |
+| `case-somungi/video/joseon_finance_teaser.mp4` | 25초 · 1280×720 소문기 티저 (Slide 10 하단 플레이어) |
+
+## 17장 구성
 
 | # | 모듈 | 장 | 내용 |
 |---|---|---|---|
@@ -44,13 +52,13 @@
 
 ## PPTX
 
-`assets/lecture/생성형AI_활용_역량_강화_전체강의안.pptx` 는 12장 전 슬라이드가 **이미지 없이 도형·표·텍스트 상자**로만 구성되어,
+`assets/lecture/생성형AI_활용_역량_강화_전체강의안.pptx` 는 17장 전 슬라이드가 **이미지 없이 도형·표·텍스트 상자**로만 구성되어,
 파워포인트에서 문구·숫자·표를 그대로 편집할 수 있습니다. (16:9, 13.333×7.5in)
 
 ## 재생성
 
 ```
-python3 build_clean_deck.py    # PNG 12장 + 네이티브 PPTX
+python3 build_clean_deck.py    # PNG 17장 + 네이티브 PPTX
 python3 build_web_deck.py      # lecture_deck.html
 python3 generate_samples.py    # 다중 은행 샘플 XLSX 4종
 ```
