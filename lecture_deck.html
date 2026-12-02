@@ -155,8 +155,8 @@ table.bench td.l em.badge{display:inline-block;font-style:normal;font-size:11px;
 /* ---------- techtree ---------- */
 .tree-grid{display:grid;grid-template-columns:1fr 800px;gap:60px;flex:1;min-height:0}
 .tree .label,.har-right .label,.doc .label,.card .label{font-size:12.5px;font-weight:700;letter-spacing:1.8px;color:var(--blue)}
-.tree{display:flex;flex-direction:column;height:100%}
-.tree ol{list-style:none;margin-top:16px;display:flex;flex-direction:column;justify-content:space-between;flex:1;position:relative}
+.tree{display:flex;flex-direction:column}
+.tree ol{list-style:none;margin-top:16px;display:flex;flex-direction:column;position:relative}
 .tree ol::before{content:"";position:absolute;left:21px;top:24px;bottom:24px;width:1px;background:var(--line2)}
 .tree li{display:flex;gap:22px;padding:26px 0;position:relative}
 .tree li .no{flex:0 0 44px;height:44px;border-radius:50%;border:1px solid var(--blue-t2);background:var(--blue-t);
@@ -164,14 +164,14 @@ table.bench td.l em.badge{display:inline-block;font-style:normal;font-size:11px;
 
 .tree li b{font-size:23px;display:block;margin-top:2px}
 .tree li p{font-size:15.5px;color:var(--muted);line-height:1.5;margin-top:6px;max-width:660px}
-.people{display:flex;flex-direction:column;gap:24px;height:100%}
-.person{border:1px solid var(--line);border-radius:14px;padding:26px 28px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.people{display:flex;flex-direction:column;gap:24px}
+.person{border:1px solid var(--line);border-radius:14px;padding:26px 28px}
 .person>b{font-size:22px;display:block}
 .person .role{font-size:13.5px;color:var(--soft);display:block;margin-top:4px}
 .person ul{list-style:none;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 .person li{position:relative;padding-left:18px;font-size:15.5px;line-height:1.5;color:var(--body);margin-top:12px}
 .person li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
-.quote{margin-top:auto;background:var(--teal-t);border:1px solid var(--teal-t2);border-left:4px solid var(--teal);
+.quote{margin-top:26px;background:var(--teal-t);border:1px solid var(--teal-t2);border-left:4px solid var(--teal);
   border-radius:12px;padding:20px 30px;font-size:21px;font-weight:700;color:var(--teal-d);display:flex;gap:24px;align-items:center}
 .quote span{font-size:24px}
 
@@ -602,7 +602,7 @@ table.bench td.l em.badge{display:inline-block;font-style:normal;font-size:11px;
       <h1>글로벌 고수들의 AI 인프라: 도구가 아니라 &#x27;구조&#x27;를 만든다</h1>
       <p class="sub">안드레이 카르파티 · 사이먼 윌리슨이 공통으로 하는 네 가지</p>
       <div class="rule"></div>
-      <div class="content">
+      <div class="content mid">
         <div class="tree-grid">
           <div class="tree"><span class="label">4단계 테크트리</span><ol><li><span class="no">01</span><div><b>도구 고정</b><p>손에 익은 2~3개만 쓴다. 매주 갈아타지 않는다.</p></div></li><li><span class="no">02</span><div><b>컨텍스트 설계</b><p>규칙·예시·금지사항을 문서로 쌓는다 (CLAUDE.md, 용어집, 템플릿).</p></div></li><li><span class="no">03</span><div><b>자동화 · 하네스</b><p>반복 작업을 에이전트 팀과 스킬로 쪼개 터미널에서 돌린다.</p></div></li><li><span class="no">04</span><div><b>평가 · 개선</b><p>결과를 로그로 남기고, 실패 유형을 다음 규칙으로 되돌린다.</p></div></li></ol></div>
           <div class="people"><article class="person"><b>안드레이 카르파티</b><span class="role">전 Tesla AI 총괄 · Eureka Labs</span><ul><li>&quot;영어가 가장 인기 있는 새 프로그래밍 언어&quot; — 자연어 지시를 코드처럼 다룸</li><li>소프트웨어 3.0: 코드가 아니라 데이터와 지시로 동작을 정의</li><li>직접 만든 코스로 &#x27;바닥부터 구현&#x27;을 반복하며 원리를 체화</li></ul></article><article class="person"><b>사이먼 윌리슨</b><span class="role">Django 공동창작자 · Datasette</span><ul><li>프롬프트 인젝션 문제를 처음 정리해 공론화</li><li>개인 데이터에 LLM을 붙이는 CLI 도구(llm)를 직접 운영</li><li>모든 실험을 블로그에 기록 — 재현 가능한 노하우로 축적</li></ul></article></div>
