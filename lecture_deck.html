@@ -55,12 +55,12 @@ h1{font-size:45px;line-height:1.24;font-weight:700;margin-top:14px;letter-spacin
 .cover .kick{position:absolute;top:104px;left:110px;right:110px;display:flex;justify-content:space-between;
   font-size:18px;font-weight:700;letter-spacing:2.2px;color:var(--blue)}
 .cover .kick .date{font-weight:500;letter-spacing:0;color:var(--soft);font-size:17px}
-.cover-grid{display:grid;grid-template-columns:1fr 600px;gap:100px;margin-top:236px}
+.cover-grid{display:grid;grid-template-columns:1fr 600px;gap:100px;margin-top:258px}
 .cover h1{font-size:88px;line-height:1.18;letter-spacing:-.045em;margin:0}
 .cover .sub{font-size:23px;line-height:1.65;margin-top:44px;max-width:900px}
-.meta{margin-top:52px;max-width:900px}
+.meta{margin-top:76px;max-width:900px}
 .mrow{display:grid;grid-template-columns:110px 470px 1fr;align-items:baseline;
-  border-top:1px solid var(--line);padding:20px 0}
+  border-top:1px solid var(--line);padding:24px 0}
 .meta .mrow:last-child{border-bottom:1px solid var(--line)}
 .mrow .ml{font-size:14px;font-weight:700;color:var(--soft);letter-spacing:1.2px}
 .mrow b{font-size:21px}
@@ -90,10 +90,10 @@ table.bench td.hl{font-weight:700;color:var(--ink)}
 table.bench tr.top td{background:var(--blue-t)}
 table.bench tr.top td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
 table.bench tr.top td.l b{display:inline}
-.badge{display:inline-block;font-style:normal;font-size:11px;font-weight:700;color:var(--blue-d);
-  background:var(--blue-t2);border-radius:11px;padding:1px 9px;margin-left:10px;vertical-align:3px}
+table.bench td.l em.badge{display:inline-block;font-style:normal;font-size:11px;font-weight:700;
+  color:var(--blue-d);background:var(--blue-t2);border-radius:11px;padding:1px 9px;margin-left:10px;vertical-align:3px}
 .source{font-size:13.5px;color:var(--soft);line-height:1.55;margin-top:14px}
-.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:auto;padding-bottom:8px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
 .chip{border:1px solid var(--line);border-radius:12px;padding:14px 22px;position:relative}
 .chip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue);border-radius:3px 0 0 3px}
 .chip.c1::before{background:var(--teal)}
@@ -114,6 +114,7 @@ table.bench tr.top td.l b{display:inline}
   background:var(--blue-t);border:1px solid var(--blue-t2);border-radius:16px;padding:5px 16px;align-self:flex-start}
 .card .arch{font-size:15.5px;color:var(--muted);line-height:1.5;margin-top:12px}
 .hr{height:1px;background:var(--line);margin:18px 0 16px}
+.hr.low{margin-top:auto}
 .sec{font-size:12.5px;font-weight:700;letter-spacing:1.6px;color:var(--blue)}
 .card.a1 .sec{color:var(--teal)}
 .card.a2 .sec{color:var(--muted)}
@@ -134,13 +135,13 @@ table.bench tr.top td.l b{display:inline}
 .strip p{font-size:17px;font-weight:500;color:var(--body)}
 
 /* ---------- columns ---------- */
-.cards.short{flex:0 0 auto}
+.cards.short{flex:1;min-height:0}
 .card.col{padding-bottom:0}
 .card .tag{font-size:13px;font-weight:700;letter-spacing:1.6px;color:var(--blue);margin-top:2px}
 .card.a1 .tag{color:var(--teal)}
 .card.a2 .tag{color:var(--soft)}
 .card .sub2{font-size:15px;color:var(--muted);margin-top:4px}
-.rows{margin-bottom:6px}
+.rows{flex:1;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:6px}
 .rows .row{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:10px 0}
 .rows .row span{font-size:12px;font-weight:700;letter-spacing:1.2px;color:var(--soft);padding-top:4px}
 .rows .row p{font-size:15.5px;line-height:1.5;color:var(--body)}
@@ -151,16 +152,16 @@ table.bench tr.top td.l b{display:inline}
 .notice .alert{border-left:1px solid #BFDBFE;padding-left:24px;font-size:14px;line-height:1.45;color:var(--blue-d)}
 
 /* ---------- techtree ---------- */
-.tree-grid{display:grid;grid-template-columns:1fr 800px;gap:60px}
+.tree-grid{display:grid;grid-template-columns:1fr 800px;gap:60px;flex:1;min-height:0}
 .tree .label,.har-right .label,.doc .label,.card .label{font-size:12.5px;font-weight:700;letter-spacing:1.8px;color:var(--blue)}
-.tree ol{list-style:none;margin-top:16px}
+.tree ol{list-style:none;margin-top:16px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .tree li{display:flex;gap:22px;padding:14px 0 14px;position:relative}
 .tree li .no{flex:0 0 44px;height:44px;border-radius:50%;border:1px solid var(--blue-t2);background:var(--blue-t);
   color:var(--blue);font-size:13px;font-weight:700;display:grid;place-items:center;position:relative;z-index:1}
 .tree li:not(:last-child)::after{content:"";position:absolute;left:21px;top:58px;bottom:-6px;width:1px;background:var(--line2)}
 .tree li b{font-size:23px;display:block;margin-top:2px}
 .tree li p{font-size:15.5px;color:var(--muted);line-height:1.5;margin-top:6px;max-width:660px}
-.people{display:flex;flex-direction:column;gap:20px}
+.people{display:flex;flex-direction:column;gap:20px;justify-content:space-between}
 .person{border:1px solid var(--line);border-radius:14px;padding:22px 28px}
 .person>b{font-size:22px;display:block}
 .person .role{font-size:13.5px;color:var(--soft);display:block;margin-top:4px}
@@ -172,7 +173,7 @@ table.bench tr.top td.l b{display:inline}
 .quote span{font-size:24px}
 
 /* ---------- somungi ---------- */
-.som-grid{display:grid;grid-template-columns:880px 1fr;gap:40px}
+.som-grid{display:grid;grid-template-columns:880px 1fr;gap:40px;flex:1;min-height:0}
 .doc{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:26px 40px 30px;position:relative}
 .doc .label{color:var(--teal)}
 .doc::before{content:"";position:absolute;left:28px;right:28px;top:20px;height:3px;background:var(--teal);border-radius:2px}
@@ -185,7 +186,7 @@ table.bench tr.top td.l b{display:inline}
 .stats span{font-size:12px;font-weight:700;letter-spacing:1.2px;color:var(--soft)}
 .stats b{display:block;font-size:32px;color:var(--blue);margin-top:4px;letter-spacing:-.03em}
 .stats em{font-style:normal;font-size:13px;color:var(--muted);display:block;margin-top:2px}
-.flow{list-style:none;display:flex;flex-direction:column;height:100%}
+.flow{list-style:none;display:flex;flex-direction:column}
 .flow li{display:flex;gap:18px;border:1px solid var(--line);border-radius:12px;padding:16px 24px;flex:1;align-items:flex-start}
 .flow li .no{font-size:20px;font-weight:700;color:var(--teal);flex:0 0 34px}
 .flow li b{font-size:20px}
@@ -203,7 +204,7 @@ table.bench tr.top td.l b{display:inline}
 .source.tight{margin-top:auto;padding-top:12px}
 
 /* ---------- harness ---------- */
-.har-grid{display:grid;grid-template-columns:840px 1fr;gap:44px}
+.har-grid{display:grid;grid-template-columns:840px 1fr;gap:44px;flex:1;min-height:0}
 .code{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px 26px 22px}
 .code .label{display:block;color:var(--soft);letter-spacing:2px;font-size:11.5px;margin-bottom:10px}
 .code .cm{display:block;font-family:var(--mono);font-size:14.5px;color:var(--soft);margin-top:6px}
@@ -245,7 +246,7 @@ table.bench tr.top td.l b{display:inline}
   font-size:13px;font-weight:700;color:var(--blue-d);line-height:1.4;width:300px}
 .ledger{flex:1;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px 18px;
   font-size:14px;font-weight:500;line-height:1.4}
-.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px;flex:1;min-height:0}
 .stage{border:1px solid var(--line);border-radius:14px;padding:24px 26px 26px;position:relative}
 .stage .bar{display:block;height:3px;width:calc(100% - 52px);border-radius:2px;background:var(--blue);margin-bottom:14px}
 .stage.s1 .bar{background:var(--teal)}
@@ -273,8 +274,8 @@ table.bench tr.top td.l b{display:inline}
 .point{font-size:19px;font-weight:700;color:var(--teal);margin-top:22px}
 
 /* ---------- quiz ---------- */
-.quiz-grid{display:grid;grid-template-columns:990px 1fr;gap:40px}
-.quiz-left{display:flex;flex-direction:column}
+.quiz-grid{display:grid;grid-template-columns:990px 1fr;gap:40px;flex:1;min-height:0}
+.quiz-left{display:flex;flex-direction:column;height:100%}
 .quiz{border:1px solid var(--line);border-radius:14px;padding:18px 28px 20px;position:relative;margin-bottom:16px}
 .quiz::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue);border-radius:3px 0 0 3px}
 .qk{font-size:11.5px;font-weight:700;letter-spacing:1.8px;color:var(--blue)}
