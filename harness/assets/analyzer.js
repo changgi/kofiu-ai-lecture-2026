@@ -314,13 +314,13 @@
       if (!ins.length || !os.length) return;
       const cand = [];
       ins.forEach((t) => {
-        let n = 0, sum = 0, firstGap = null;
+        let n = 0, sum = 0, lastGap = 0;
         os.forEach((o) => {
           const g = (o.dt - t.dt) / MIN;
           if (g > 60 || g < 0) return;
-          n++; sum += o.amount; if (firstGap === null || g < firstGap) firstGap = g;
+          n++; sum += o.amount; if (g > lastGap) lastGap = g;
         });
-        if (n > 0 && t.amount > 0 && sum >= t.amount * 0.8) cand.push({ t, n, sum, gap: firstGap });
+        if (n > 0 && t.amount > 0 && sum >= t.amount * 0.8) cand.push({ t, n, sum, gap: lastGap });
       });
       if (!cand.length) return;
       // 같은 창의 중복은 가장 큰 유입 1건만
@@ -746,8 +746,8 @@
       <div class="an-stages">
         <div class="an-stage st1"><label>01 · 원천 유입</label><b>${won(L.origin.amount)}원</b><small>${dfmt(L.origin.dt)} · ${esc(L.origin.bank)} · ${esc(L.origin.counterparty || "본인")}</small></div>
         <div class="an-stage st2"><label>02 · 60분 내 분할</label><b>${L.splits.length}건 · ${won(L.splits.reduce((s,t)=>s+t.amount,0))}원</b><div class="chips">${L.splits.map(chip).join("") || '<i class="none">분할 이체 없음</i>'}</div></div>
-        <div class="an-stage st3"><label>03 · 현금 인출</label><b>${L.atm.length}회 · ${won(L.atmSum)}원</b><small>${L.atm.length ? "ATM·창구" : "해당 없음"}</small></div>
-        <div class="an-stage st4"><label>04 · 종결</label><b>${won(L.termSum)}원</b><small>현금·가상자산·해외송금 합계 — 추적 종료점</small></div>
+        <div class="an-stage st3"><label>03 · 현금 인출 (전체 기관)</label><b>${L.atm.length}회 · ${won(L.atmSum)}원</b><small>${L.atm.length ? "원천 유입 후 24시간 내 ATM·창구" : "해당 없음"}</small></div>
+        <div class="an-stage st4"><label>04 · 종결 후보</label><b>${won(L.termSum)}원</b><small>현금·가상자산·해외송금 합계 (전체 기관) — 추적 종료점</small></div>
       </div>
       <p class="an-flow-note">가장 큰 유입 1건을 기준으로 자동 추적했습니다. 기관이 달라도 금액·시각으로 연결합니다.</p>`;
 
@@ -786,7 +786,8 @@
     STATE.tx.sort((a, b) => a.dt - b.dt);
     STATE.tx.forEach((t, i) => { t.id = `${t.bank}-${i}`; });
     STATE.alerts = STATE.tx.length ? detect(STATE.tx).concat(STATE.auditAlerts || []) : (STATE.auditAlerts || []);
-    STATE.alerts.sort((a, b) => (SEV_ORDER[a.severity] - SEV_ORDER[b.severity]) || String(a.dt).localeCompare(String(b.dt)));
+    STATE.alerts.sort((a, b) => (SEV_ORDER[a.severity] - SEV_ORDER[b.severity]) ||
+      ((a.dt ? new Date(a.dt).getTime() : 0) - (b.dt ? new Date(b.dt).getTime() : 0)));
     STATE.alerts.forEach((a, i) => { a.alert_id = "A" + String(i + 1).padStart(3, "0"); });
     STATE.risk = riskScore(STATE.alerts);
     STATE.elapsed = Math.round(performance.now() - t0);

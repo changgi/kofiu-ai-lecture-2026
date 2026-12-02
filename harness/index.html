@@ -313,10 +313,10 @@ footer a{color:var(--muted)}
       <a href="#what">개요</a>
       <a href="#when">시나리오</a>
       <a href="#demo">시연</a>
-      <a href="#agents">에이전트</a>
-      <a href="#skills">스킬</a>
       <a href="#analyzer">엑셀 분석기</a>
       <a href="#explorer">탐색기</a>
+      <a href="#agents">에이전트</a>
+      <a href="#skills">스킬</a>
       <a href="#matrix">취약점</a>
       <a href="#sim">시뮬레이터</a>
       <a href="#resources">자료</a>
@@ -743,7 +743,7 @@ footer a{color:var(--muted)}
     </div>
     <div class="sim">
       <div class="sim-input">
-        <textarea id="simText" aria-label="프롬프트 입력">국민·신한·농협·신협 4개 파일에서 30분 내 분할 인출과 의심 거래를 추적하고, 법적 근거와 공문 초안까지 만들어줘.</textarea>
+        <textarea id="simText" aria-label="프롬프트 입력">국민·신한·농협·신협·가상자산거래소·핀테크 6개 파일에서 분할 인출과 VASP·핀테크 우회, 해외송금을 추적하고, 법적 근거와 공문 초안까지 만들어줘.</textarea>
         <div class="row">
           <button class="chip" data-ex="ATM에서 30분 안에 7번 나눠 인출한 흔적을 찾아줘">ATM 쪼개기</button>
           <button class="chip" data-ex="CTR 1천만원을 피하려고 쪼갠 거래인지 판단해줘">CTR 회피</button>
@@ -768,7 +768,7 @@ footer a{color:var(--muted)}
 <section class="alt">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="sec-k">BEFORE / AFTER</p><h2>반나절이 0.25초가<br>되는 지점</h2></div>
+      <div><p class="sec-k">BEFORE / AFTER</p><h2>반나절이 0.31초가<br>되는 지점</h2></div>
       <p>속도만의 문제가 아닙니다. 사람이 놓치는 7번째 인출을 놓치지 않고, 근거 없는 단정을 하지 않는 것이 핵심입니다.</p>
     </div>
     <table class="ba reveal">
@@ -779,7 +779,7 @@ footer a{color:var(--muted)}
         <tr><td>계좌 연결·생애주기 재구성</td><td class="old">반나절</td><td>0.05초</td></tr>
         <tr><td>법령 근거 확인</td><td class="old">30분</td><td>즉시</td></tr>
         <tr><td>STR 공문 초안</td><td class="old">1~2시간</td><td>1초</td></tr>
-        <tr><td><b>합계</b></td><td class="old">4~6시간</td><td>0.25초 · 99.9% 단축</td></tr>
+        <tr><td><b>합계</b></td><td class="old">4~6시간</td><td>0.31초 · 99.9% 단축</td></tr>
       </tbody>
     </table>
     <p style="font-size:12px;color:var(--soft);margin-top:12px">50,000건 벤치마크: 연결 0.14초 · 탐지 1.63초 · 추적 0.85초 = 2.6초 (19,700건/초). 재현: <code style="color:var(--cyan)">python3 scripts/benchmark.py --rows 50000</code></p>
@@ -823,7 +823,7 @@ footer a{color:var(--muted)}
       <div class="slider reveal">
         <div class="track" id="track">
           <img src="assets/card_1.png" alt="표지 — 엑셀 야근 끝났다" loading="eager" width="1080" height="1080">
-          <img src="assets/card_2.png" alt="문제 — 4개 은행 엑셀 대조" loading="lazy" width="1080" height="1080">
+          <img src="assets/card_2.png" alt="문제 — 6개 기관 엑셀 대조" loading="lazy" width="1080" height="1080">
           <img src="assets/card_3.png" alt="기술 — 3초 탐지" loading="lazy" width="1080" height="1080">
           <img src="assets/card_4.png" alt="연계 — 법령 매칭과 공문" loading="lazy" width="1080" height="1080">
           <img src="assets/card_5.png" alt="효용 — 99.9% 단축" loading="lazy" width="1080" height="1080">
@@ -1034,7 +1034,7 @@ function simulate(){
     laws=["제4조","제4조의2②","제5조의2"];
     result="경보 23건 · 위험도 100/100(매우 높음) · 6개 기관 · 4계좌 추적 · 0.31초.";
   }
-  simOut.innerHTML=`<span class="k">RESULT · 0.25s</span><h4>${esc(title)}</h4>
+  simOut.innerHTML=`<span class="k">RESULT · 0.31s</span><h4>${esc(title)}</h4>
     <p>${esc(result)}</p>
     <ul>${plan.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
     <div>${laws.map(l=>`<span class="lawtag">${esc(l)}</span>`).join("")}</div>

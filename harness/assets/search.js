@@ -14,7 +14,7 @@
   const TABS = [
     { id: "laws", label: "법령", count: D.laws.length, unit: "조문" },
     { id: "sanctions", label: "제재공시", count: D.sanctions.length, unit: "건" },
-    { id: "stats", label: "연차통계", count: D.stats.str.length, unit: "개년" },
+    { id: "stats", label: "연차통계", count: D.stats.str.filter((y) => y.year >= 2019).length, unit: "개년" },
     { id: "rules", label: "탐지규칙", count: D.rules.length, unit: "규칙" },
   ];
   let tab = "laws", q = "", chip = "전체", active = 0;
