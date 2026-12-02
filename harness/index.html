@@ -268,9 +268,9 @@ section.alt{background:var(--bg2)}
 @media(max-width:880px){.story{grid-template-columns:1fr}}
 
 /* card news */
-.slider{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#080D17}
-.track{display:flex;transition:transform .35s cubic-bezier(.4,0,.2,1)}
-.track img{width:100%;flex:0 0 100%;aspect-ratio:1/1;object-fit:cover;background:#0A101C}
+.slider{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#080D17;aspect-ratio:1/1}
+.track{display:flex;height:100%;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.track img{width:100%;height:100%;flex:0 0 100%;object-fit:cover;background:#0A101C}
 .snav{position:absolute;bottom:14px;right:14px;display:flex;gap:6px}
 .snav button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:rgba(7,11,20,.8);
   color:var(--ink);cursor:pointer;font-size:14px}
@@ -574,7 +574,7 @@ footer a{color:var(--muted)}
     <div style="max-width:560px;margin:0 auto">
       <div class="slider reveal">
         <div class="track" id="track">
-          <img src="assets/card_1.png" alt="표지 — 엑셀 야근 끝났다" loading="lazy" width="1080" height="1080">
+          <img src="assets/card_1.png" alt="표지 — 엑셀 야근 끝났다" loading="eager" width="1080" height="1080">
           <img src="assets/card_2.png" alt="문제 — 4개 은행 엑셀 대조" loading="lazy" width="1080" height="1080">
           <img src="assets/card_3.png" alt="기술 — 3초 탐지" loading="lazy" width="1080" height="1080">
           <img src="assets/card_4.png" alt="연계 — 법령 매칭과 공문" loading="lazy" width="1080" height="1080">
