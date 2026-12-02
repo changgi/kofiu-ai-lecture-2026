@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>실습 — 네 은행 엑셀, 하나의 자금 | KoFIU 2026</title>
+<title>실습 — 여섯 기관 엑셀, 하나의 자금 | KoFIU 2026</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{--ink:#0F172A;--body:#334155;--muted:#64748B;--soft:#94A3B8;--line:#E2E8F0;
@@ -32,6 +32,7 @@
   .file:hover{border-color:var(--line2,#CBD5E1);background:var(--surf)}
   .file .bank{width:4px;align-self:stretch;border-radius:2px;background:var(--blue)}
   .file.b1 .bank{background:var(--teal)}.file.b2 .bank{background:#1E293B}.file.b3 .bank{background:var(--soft)}
+  .file.b4 .bank{background:#7C3AED}.file.b5 .bank{background:#D97706}
   .file b{font-size:15px}.file small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
   .file span.dl{margin-left:auto;font-size:12px;font-weight:700;color:var(--blue)}
   ol.steps{list-style:none;counter-reset:s;margin-top:24px}
@@ -70,20 +71,23 @@
 <main class="wrap">
   <div class="hero">
     <p class="k">실습 가이드 · 2026. 12. 21.</p>
-    <h1>네 은행 엑셀, 하나의 자금</h1>
-    <p class="lead">국민·신한·농협·신협의 거래내역은 열 이름도, 날짜 형식도, 금액 표기도 모두 다릅니다.
-      이 파일들을 하나로 묶어 <b>자금의 생애주기</b>(입금 → 분할·이동 → 종결)를 따라가는 것이 오늘의 실습입니다.
+    <h1>여섯 기관 엑셀, 하나의 자금</h1>
+    <p class="lead">국민·신한·농협·신협에 가상자산거래소(VASP)와 핀테크 간편송금을 더한 여섯 기관의 거래내역은
+      열 이름도, 날짜 형식도, 금액 표기도 모두 다릅니다. 이 파일들을 하나로 묶어 <b>자금의 생애주기</b>(입금 → 분할·이동 → 종결)를
+      따라가는 것이 오늘의 실습입니다. R9~R11(가상계좌 경유·신규계좌 급증·해외송금 분할)은 5·6번 파일에서 실전 검증합니다.
       모든 데이터는 실습용 가상 데이터입니다.</p>
   </div>
 
   <section>
     <h2>1. 실습 파일 내려받기</h2>
-    <p class="sub">같은 사람의 거래가 네 은행에 흩어져 있습니다. 계좌번호와 시각으로 이어 붙이면 한 줄의 흐름이 됩니다.</p>
+    <p class="sub">같은 사람의 거래가 은행 네 곳과 거래소·핀테크에 흩어져 있습니다. 금액과 시각으로 이어 붙이면 한 줄의 흐름이 됩니다.</p>
     <div class="files">
       <a class="file" href="샘플1_국민은행_2026-11.xlsx" download><span class="bank"></span><div><b>국민은행</b><small>거래일시 · 적요 · 입금액 / 출금액</small></div><span class="dl">XLSX ↓</span></a>
       <a class="file b1" href="샘플2_신한은행_2026-11.xlsx" download><span class="bank"></span><div><b>신한은행</b><small>거래일자 · 거래시간 분리 · 구분</small></div><span class="dl">XLSX ↓</span></a>
       <a class="file b2" href="샘플3_농협_2026-11.xlsx" download><span class="bank"></span><div><b>농협은행</b><small>MM/DD/YYYY · 입금 / 출금 분리</small></div><span class="dl">XLSX ↓</span></a>
       <a class="file b3" href="샘플4_신협_2026-11.xlsx" download><span class="bank"></span><div><b>신협</b><small>YYYYMMDD · 거래금액 단일 열</small></div><span class="dl">XLSX ↓</span></a>
+      <a class="file b4" href="샘플5_가상자산거래소(VASP)_2026-11.xlsx" download><span class="bank"></span><div><b>가상자산거래소(VASP)</b><small>거래일시 · 구분 · 원화금액 · 거래채널</small></div><span class="dl">XLSX ↓</span></a>
+      <a class="file b5" href="샘플6_핀테크간편송금_2026-11.xlsx" download><span class="bank"></span><div><b>핀테크 간편송금</b><small>거래일시 · 거래유형(충전/송금/해외송금)</small></div><span class="dl">XLSX ↓</span></a>
     </div>
   </section>
 
@@ -91,13 +95,13 @@
     <h2>2. 열 이름부터 통일하기</h2>
     <p class="sub">AI에게 바로 “분석해줘”라고 하면 은행마다 다른 열 이름에 먼저 걸립니다. 표준 6개 열로 맞추는 것이 첫 단계입니다.</p>
     <table>
-      <thead><tr><th>표준 열</th><th>국민은행</th><th>신한은행</th><th>농협은행</th><th>신협</th></tr></thead>
+      <thead><tr><th>표준 열</th><th>국민은행</th><th>신한은행</th><th>농협은행</th><th>신협</th><th>VASP</th><th>핀테크</th></tr></thead>
       <tbody>
-        <tr><td><code>거래일시</code></td><td><code>거래일시</code></td><td><code>거래일자 + 거래시간</code></td><td><code>거래일 + 시간</code></td><td><code>날짜</code></td></tr>
-        <tr><td><code>계좌번호</code></td><td><code>상대계좌번호</code></td><td><code>상대계좌</code></td><td><code>상대계좌</code></td><td><code>계좌번호</code></td></tr>
-        <tr><td><code>입금액</code></td><td><code>입금액</code></td><td><code>금액(구분=입금)</code></td><td><code>입금</code></td><td><code>거래금액(적요=입금)</code></td></tr>
-        <tr><td><code>출금액</code></td><td><code>출금액</code></td><td><code>금액(구분=출금)</code></td><td><code>출금</code></td><td><code>거래금액(적요=출금)</code></td></tr>
-        <tr><td><code>상대방</code></td><td><code>상대성명</code></td><td><code>상대방</code></td><td><code>적요</code></td><td><code>메모</code></td></tr>
+        <tr><td><code>거래일시</code></td><td><code>거래일시</code></td><td><code>거래일자 + 거래시간</code></td><td><code>거래일 + 시간</code></td><td><code>날짜</code></td><td><code>거래일시</code></td><td><code>거래일시</code></td></tr>
+        <tr><td><code>계좌번호</code></td><td><code>상대계좌번호</code></td><td><code>상대계좌</code></td><td><code>상대계좌</code></td><td><code>계좌번호</code></td><td><code>상대계좌</code></td><td><code>상대계좌</code></td></tr>
+        <tr><td><code>입금액</code></td><td><code>입금액</code></td><td><code>금액(구분=입금)</code></td><td><code>입금</code></td><td><code>거래금액(적요=입금)</code></td><td><code>원화금액(구분=입금)</code></td><td><code>금액(거래유형=충전)</code></td></tr>
+        <tr><td><code>출금액</code></td><td><code>출금액</code></td><td><code>금액(구분=출금)</code></td><td><code>출금</code></td><td><code>거래금액(적요=출금)</code></td><td><code>원화금액(구분=출금)</code></td><td><code>금액(거래유형=송금)</code></td></tr>
+        <tr><td><code>상대방</code></td><td><code>상대성명</code></td><td><code>상대방</code></td><td><code>적요</code></td><td><code>메모</code></td><td><code>상대방</code></td><td><code>상대방</code></td></tr>
         <tr><td><code>채널</code></td><td><code>거래채널</code></td><td><code>상대계좌(ATM 여부)</code></td><td><code>적요(ATM 여부)</code></td><td><code>메모</code></td></tr>
       </tbody>
     </table>
