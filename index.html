@@ -47,6 +47,17 @@
     transition:.18s;white-space:nowrap}
   .top-cta:hover{background:var(--blue-d)}
   @media(max-width:900px){nav.main{display:none}}
+  /* 모바일 메뉴 — 390px에서도 같은 링크가 닿는다 */
+  .mnav{display:none}
+  @media(max-width:900px){
+    .top-in{padding:11px 16px 0;gap:10px}
+    .mnav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px 9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .mnav::-webkit-scrollbar{display:none}
+    .mnav a{flex:none;font-size:11.5px;line-height:1.4;color:var(--body);background:#fff;
+      border:1px solid var(--line2);border-radius:14px;padding:4px 10px;white-space:nowrap}
+    .mnav a.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+    html{scroll-padding-top:110px}
+  }
 
   /* hero */
   .hero{padding:76px 0 64px;border-bottom:1px solid var(--line);
@@ -323,6 +334,7 @@
     display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--surf)}
   .scrim{position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:40;display:none}
   @media(max-width:1180px){nav.main{gap:12px;font-size:12.5px}.search{width:168px}}
+  @media(max-width:1080px){nav.main{gap:9px;font-size:12px}.search{width:152px}}
 
   /* ---------- 1분 도구 추천기 ---------- */
   .finder{background:linear-gradient(180deg,#F8FAFC 0%,#FFFFFF 100%);border-bottom:1px solid var(--line)}
@@ -409,6 +421,7 @@
       <a href="faq/">현장 Q&amp;A</a>
       <a href="case-somungi/">소문기 사례</a>
       <a href="practice/">실습</a>
+      <a href="prompts/">실무 프롬프트</a>
       <a href="#tool-finder">도구 추천</a>
       <a href="browser-agents/">브라우저 도구</a>
     </nav>
@@ -440,6 +453,16 @@
     </button>
     <a class="top-cta" href="lecture_deck.html">웹 덱 열기 →</a>
   </div>
+  <nav class="mnav" aria-label="모바일 메뉴">
+    <a href="#course">3단계 코스</a>
+    <a href="prompts/">실무 프롬프트</a>
+    <a href="faq/">현장 Q&amp;A</a>
+    <a href="harness/#analyzer">무전송 분석기</a>
+    <a href="harness/#masker">PII 마스킹</a>
+    <a href="practice/">실습</a>
+    <a href="#resources">자료실</a>
+    <a href="browser-agents/">브라우저 도구</a>
+  </nav>
 </header>
 <div class="scrim" id="searchScrim" hidden></div>
 
@@ -817,6 +840,12 @@
 
       <div class="res">
         <div class="res-row head"><span>자료</span><span>형식</span><span style="text-align:right">크기</span><span></span></div>
+
+        <div class="res-row">
+          <div class="name">실무 프롬프트 빌더 — 12종 (4분류 · 변수 치환 · 원클릭 복사)<small>STR 심사요지서(시행령 제7조 ①~⑥) · 자금흐름 요약 · 타 기관 거래 비교 · 법령 조문 비교 · 제재공시 요약 · 공문 요약 · 열 매핑 · R1~R13 검증 · 수치 검산 · 고문서 탈초·국역 · 기록물 기술 · 비식별화 감수 — 마스킹한 가명 데이터 전용</small></div>
+          <div class="fmt">HTML</div><div class="size mono">0 B</div>
+          <a class="dl" href="prompts/">빌더 열기</a>
+        </div>
 
         <div class="res-row">
           <div class="name">0바이트 개인정보 마스킹·비식별화 전처리기<small>클라우드 AI에 넣기 전 성명·계좌·주민번호·전화·이메일·카드를 가명으로 — 원문→마스킹 비교, 마스킹 CSV, AI용 안전 프롬프트, <b>AI 답변 원클릭 복호화(역복원)</b> · 서버 전송 0바이트</small></div>
@@ -1365,6 +1394,7 @@ document.getElementById('copyBtn').addEventListener('click', async (e) => {
     else if (job === 'xls') L.push(['harness/#analyzer', '무전송 분석기'], ['practice/', '실습 6종'], ['faq/#q8', '타 부서 엑셀']);
     else L.push(['browser-agents/#choose', '상황별 선택'], ['browser-agents/#security', '보안 체크리스트'], ['lecture_deck.html#p18', 'S18 장표']);
     if (sec !== 'public') L.unshift(['harness/#masker', '0바이트 마스킹']);
+    L.push(['prompts/', '실무 프롬프트 12종']);
     if (env === 'cli') L.push(['harness/kofiu-harness.zip', '하네스 ZIP']);
     else L.push(['assets/docs/KoFIU_AI_실무_치트시트_1쪽.pdf', '1쪽 치트시트']);
     return L;

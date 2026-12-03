@@ -478,6 +478,63 @@
     return lines.join("\n");
   }
 
+  /* ── 실무 프롬프트 12종 직결 — 마스킹 자료를 그 틀의 <자료> 칸에 그대로 붙인다 ── */
+  function tableMarkdown(header, rows, maxRows) {
+    maxRows = maxRows || 200;
+    var out = ["| # | " + header.join(" | ") + " |",
+               "|---|" + header.map(function () { return "---"; }).join("|") + "|"];
+    rows.slice(0, maxRows).forEach(function (r, i) {
+      var cells = header.map(function (_, j) {
+        return String(r[j] == null ? "" : r[j]).replace(/\|/g, "\\|").replace(/\n/g, " ");
+      });
+      out.push("| " + (i + 1) + " | " + cells.join(" | ") + " |");
+    });
+    return out.join("\n");
+  }
+
+  function maskedDataBlock() {
+    var r = state.result;
+    if (!r) return "";
+    if (r.kind === "table") {
+      var md = tableMarkdown(r.header, r.rows, 200);
+      if (r.rows.length > 200) {
+        md = "*전체 " + r.rows.length + "행 중 앞 200행만 실었습니다. 전체는 내려받은 비식별화 파일에 있습니다.*\n\n" + md;
+      }
+      if (r.sheetCount > 1) {
+        md += "\n\n*시트 " + r.sheetCount + "개 중 첫 시트만 실었습니다 — 전체 시트는 비식별화 XLSX에 있습니다.*";
+      }
+      return md;
+    }
+    return "```text\n" + r.lines.join("\n") + "\n```";
+  }
+
+  function tplPrompt(id) {
+    var PD = window.KOFIU_PROMPTS;
+    if (!PD || !PD.byId || !PD.build) return null;
+    var t = PD.byId(id);
+    if (!t) return null;
+    return PD.build(id, PD.defaults(t), maskedDataBlock(), t.format);
+  }
+
+  function applyTemplate(id) {
+    state.tplId = id || "";
+    if (!state.result) return;
+    var txt = state.tplId ? tplPrompt(state.tplId) : null;
+    q("mkPrompt").textContent = txt || state.result.prompt;
+    var chips = document.querySelectorAll("#mkTplChips button");
+    Array.prototype.forEach.call(chips, function (b) {
+      b.classList.toggle("on", (b.getAttribute("data-tpl") || "") === state.tplId);
+    });
+    var note = q("mkTplNote");
+    if (note) {
+      var PD = window.KOFIU_PROMPTS;
+      var t = (state.tplId && PD && PD.byId) ? PD.byId(state.tplId) : null;
+      note.textContent = t
+        ? "‘" + t.title + "’ 틀에 마스킹 자료를 붙였습니다 — 아래 《프롬프트 복사》가 이 완성본을 복사합니다. 변수는 실무 프롬프트 빌더에서 바꿉니다."
+        : "기본 프롬프트입니다 — 위에서 업무 틀을 고르면 그 프롬프트로 다시 조립됩니다.";
+    }
+  }
+
   function buildMappingCSV(mapping) {
     var head = ["유형", "가명코드", "마스킹표시", "원문", "건수", "첫위치"];
     var lines = ['"⚠️ 복호화 매핑표 — 로컬 전용. 클라우드 AI·메일·메신저로 반출 금지."', head.map(csvEscape).join(",")];
@@ -690,7 +747,7 @@
   }
 
   /* ── 화면 ───────────────────────────────────────────────────────────── */
-  var state = { input: null, result: null, kind: null, umMapping: [], umText: "" };
+  var state = { input: null, result: null, kind: null, umMapping: [], umText: "", tplId: "" };
 
   function q(id) { return document.getElementById(id); }
 
@@ -776,6 +833,11 @@
     q("mkKpis").innerHTML = '<div class="mk-kpi ghost"><b>—</b><span>마스킹 건수</span></div>';
     q("mkPreview").innerHTML = '<div class="mk-empty">파일을 넣고 <b>마스킹 실행</b>을 누르면 원문 → 마스킹 비교가 여기에 나옵니다.</div>';
     q("mkPrompt").textContent = "마스킹을 실행하면 클라우드 AI에 붙여넣을 안전한 프롬프트가 만들어집니다.";
+    state.tplId = "";
+    Array.prototype.forEach.call(document.querySelectorAll("#mkTplChips button"), function (b) {
+      b.classList.toggle("on", (b.getAttribute("data-tpl") || "") === "");
+    });
+    if (q("mkTplNote")) q("mkTplNote").textContent = "마스킹을 실행한 뒤 업무 틀을 고르면, 마스킹된 자료가 그 프롬프트의 자료 칸에 그대로 붙습니다.";
     ["mkDlCsv", "mkDlMap", "mkCopy", "mkDlXlsx", "mkToAnalyzer"].forEach(function (id) { var el = q(id); if (el) el.disabled = true; });
   }
 
@@ -893,7 +955,7 @@
       if (q("mkDlXlsx")) { q("mkDlXlsx").disabled = true; q("mkDlXlsx").textContent = "비식별화 XLSX 내려받기"; }
       if (q("mkToAnalyzer")) q("mkToAnalyzer").disabled = true;
     }
-    q("mkPrompt").textContent = res.prompt;
+    applyTemplate(state.tplId);
     q("mkCopy").disabled = false;
     q("mkDlMap").disabled = false;
     setUnmaskMapping(res.mapping, res.kind === "table" ? res.name : "자유 텍스트");
@@ -919,7 +981,7 @@
       download("매핑표_LOCAL_ONLY.csv", buildMappingCSV(res.mapping), "text/csv;charset=utf-8");
     };
     q("mkCopy").onclick = function () {
-      var txt = res.prompt;
+      var txt = (q("mkPrompt") && q("mkPrompt").textContent) || res.prompt;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(function () { setStatus("AI용 안전 프롬프트를 복사했습니다. 클라우드 AI에 붙여넣으세요.", "ok"); },
           function () { fallbackCopy(txt); });
@@ -1191,6 +1253,30 @@
         if (state.umText) download("AI답변_복원.md", state.umText, "text/markdown;charset=utf-8");
       });
     }
+    /* 실무 프롬프트 틀 — 이 페이지 안에서 바로 조립·복사 */
+    (function buildTplChips() {
+      var box = q("mkTplChips");
+      if (!box) return;
+      var PD = window.KOFIU_PROMPTS;
+      if (!PD || !PD.maskerPick || !PD.maskerPick.length) {
+        if (q("mkTplBox")) q("mkTplBox").style.display = "none";
+        return;
+      }
+      var html = '<button type="button" data-tpl="">기본 (자금흐름)</button>';
+      PD.maskerPick.forEach(function (p) {
+        html += '<button type="button" data-tpl="' + p.id + '">' + p.label + "</button>";
+      });
+      box.innerHTML = html;
+      box.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest ? e.target.closest("button[data-tpl]") : null;
+        if (!b) return;
+        if (!state.result) {
+          setStatus("먼저 마스킹을 실행하세요 — 그 다음 틀을 고르면 완성 프롬프트가 만들어집니다.", "warn");
+          return;
+        }
+        applyTemplate(b.getAttribute("data-tpl"));
+      });
+    })();
     document.querySelectorAll("#mkRules input").forEach(function (el) {
       el.addEventListener("change", function () {
         el.closest("label").classList.toggle("on", el.checked);

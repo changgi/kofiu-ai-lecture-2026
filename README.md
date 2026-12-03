@@ -13,9 +13,10 @@
 
 | 항목 | 수 | 어디에 |
 |---|---|---|
-| 웹 페이지 | 8 | 포털 · 웹 덱 · 하네스 · 시각 가이드 · 브라우저 에이전트 · 실습 · 현장 Q&A · 소문기 사례 |
+| 웹 페이지 | 9 | 포털 · 웹 덱 · 하네스 · 시각 가이드 · 브라우저 에이전트 · 실습 · 현장 Q&A · 소문기 사례 · **실무 프롬프트** |
 | 강의 장표 | 24장 (5개 모듈) | `lecture_deck.html` · PPTX · PDF · PNG 24장 |
-| 통합 검색 인덱스 | 134항목 | 장표 24 · 페이지 절 37 · 자료 10 · 도구·용어 63 (`assets/search-index.js`) |
+| 실무 프롬프트 | 12종 (4분류) | `prompts/` — 변수 치환 · 마스킹 슬롯 · 출력 형식 고정 · 원클릭 복사 |
+| 통합 검색 인덱스 | 152항목 | 장표 24 · 페이지 절 53 · 자료 10 · 도구·용어 65 (`assets/search-index.js`) |
 | 도구 추천 조합 | 18가지 (3×3×2) | 포털 `#tool-finder` |
 | 하네스 검사 | 311/311 | `kofiu-harness` — 브라우저↔CLI 교차검증 포함 |
 | 배포 PDF | 8종 | 계획서 · 소문기 · 실행 가이드 · 실무 매뉴얼 · Q&A · 큐시트 · 치트시트 · 전체 강의안 |
@@ -36,15 +37,18 @@
 | `browser-agents/` | **AI 에이전트용 브라우저 도구 6종 비교** — 컴퓨터 유즈 vs 브라우저 유즈 3계층, 인라인 SVG 두 축, 6종 카드·비교표, **빅테크 크롬 에디션 3사**(Claude in Chrome · Gemini in Chrome · ChatGPT 확장), 상황별 선택, 보안 8체크, 용어 8개 (S18 상세판) |
 | `practice/` | 다중 기관 엑셀 실습 — 샘플 거래내역 6종(XLSX), 열 매핑표, 4단계 가이드, 프롬프트, 라이브 3클릭 |
 | `faq/` | **현장 Q&A 예상답변집 12문항** — 보안·망분리 3, 법령·책임 3, 기술·성능 4, 도입·운영 2 (근거 법령·실측 수치) |
+| `prompts/` | **실무 프롬프트 빌더 12종** — 4분류 · 입력 변수 즉시 치환 · 마스킹 자료 슬롯 · 출력 형식 고정(보고서/표/개조식) · 원클릭 복사 · `#p01`~`#p12` 딥링크 · 전부 브라우저 안에서(0바이트) |
+| `assets/prompts-data.js` | 프롬프트 12종 정의(목적·변수·슬롯·출력 형식·본문) — `/prompts/`와 `#masker` 2단계가 함께 읽는 한 곳 |
 | `case-somungi/` | 1870년 소문기(疎文記) 사례 — 보고서 PDF·HWPX·MD, 발표 PPTX, 카드뉴스 5컷, 30초 영상 |
 | `qa_portal_v20.py` | 포털 검색·추천기 브라우저 점검(데스크톱 1920×1080 / 모바일 390×844, 42검사) |
+| `qa_portal_v21.py` | **실무 프롬프트 빌더 점검** — 12종 조립·변수·슬롯·복사·해시 딥링크·`#masker` 직결·두 뷰포트 넘침/글자/오류 (100검사) |
 | `tools/build_search_index.py` | 검색 인덱스 생성기 — `--check`로 저장본과 일치 여부 확인 |
 
 ## 포털 첫 화면의 두 가지 도구
 
 ### 1. 통합 검색 — `Ctrl K` 또는 `/`
 
-- 상단 내비 오른쪽 입력창에서 **네트워크 요청 0건**으로 즉시 필터링합니다(정적 인덱스 134항목).
+- 상단 내비 오른쪽 입력창에서 **네트워크 요청 0건**으로 즉시 필터링합니다(정적 인덱스 152항목).
 - 결과를 누르면 해당 위치로 바로 이동합니다 — `lecture_deck.html#p18`, `harness/#masker`, `harness/#analyzer`, `browser-agents/#chrome`, `faq/#q3` 처럼 앵커까지 정확히 붙습니다.
 - `↑↓` 이동 · `Enter` 열기 · `Esc` 닫기. 모바일에서는 돋보기 버튼이 전체 화면 검색 시트를 엽니다.
 - 자주 찾는 검색어 칩: 마스킹 · 0바이트 · 하네스 · 브라우저 유즈 · 소문기 · 시행령 제7조 · STR · 로컬 LLM
@@ -78,6 +82,33 @@
 | 리포트 | A4 인쇄/PDF — 자금 흐름·KPI·R1~R13 히트·경보 표 |
 
 에이전트 4(`str-analyst` · `kofiu-legal-advisor` · `cdd-sanction-checker` · `aml-report-writer`) · 스킬 5(`str-pattern-detection` · `kofiu-regulations` · `aml-lifecycle-tracer` · `fiu-annual-report-insights` · `harness-setup`).
+
+## 실무 프롬프트 빌더 (`/prompts/`)
+
+강연 직후 그 업무에 바로 쓰도록, KoFIU 실무에서 되풀이되는 열두 가지 일을 프롬프트로 고정했습니다.
+왼쪽에서 업무를 고르고 → **입력 변수**(기관 유형·기간·중점 규칙·톤)를 바꾸고 → **마스킹 자료 슬롯**에 `#masker` 결과를 붙이고 → **출력 형식**(보고서/표/개조식)을 고르면 완성 프롬프트가 바로 조립됩니다. 복사 버튼 하나로 가져갑니다.
+
+| 분류 | No | 프롬프트 | 넣는 것 | 기본 형식 |
+|---|---|---|---|---|
+| ① 심사분석·STR 요지서 | P01 | STR 심사요지서 초안 (시행령 제7조 ①~⑥) | 비식별 거래표 | 보고서 |
+| ① | P02 | 자금흐름 요약 — 분할·경유·종착 | 기관별 거래표 | 표 |
+| ① | P03 | 타 기관 거래내역 비교·이상징후 정리 | 기관별 거래표 | 표 |
+| ② 법령·제재·공문서 요약 | P04 | 법령 조문 발췌·비교 | 조문 원문 | 표 |
+| ② | P05 | 제재공시·보도자료 요약 | 공시·보도 원문 | 표 |
+| ② | P06 | 공문·회의록 요약 — 결정·기한·담당 | 공문 본문 | 개조식 |
+| ③ 엑셀·정형데이터·규칙 검증 | P07 | 열 매핑 점검 — 표준 7필드 | 헤더+샘플 3행 | 표 |
+| ③ | P08 | 규칙 검증 결과 리뷰 (R1~R13) | 분석기 경보 목록 | 표 |
+| ③ | P09 | 수치 검산 — 합계·건수·비율 | 검산할 표 | 표 |
+| ④ 고문서·기록물 | P10 | 고문서 탈초·국역 — 원문·독음·국역 | 판독 텍스트 | 표 |
+| ④ | P11 | 기록물 기술(제목·생산자·연도) 초안 | 문서 요지 | 표 |
+| ④ | P12 | 비식별화 감수 — 잔여 식별요소 점검 | 마스킹된 본문 | 표 |
+
+- 모든 템플릿에 **개인정보 안전 배지** — `가명 데이터 전용` · 원문 0건 · 데이터 등급 안내(FAQ Q3).
+- 치환·조립·복사는 **100% 브라우저 안에서** — fetch/XHR 0건. 입력값은 저장하지 않습니다.
+- **`#masker` ↔ `/prompts/` 왕복**: `#masker` 2단계에 《실무 프롬프트에 바로 끼워 넣기》 칩 4종(STR 심사요지서 · 자금흐름 요약 · 타 기관 거래 비교 · 공문·보도 요약)이 붙어,
+  마스킹된 표가 그 프롬프트의 자료 칸에 그대로 결합된 완성본을 1클릭으로 복사합니다. 변수를 더 만지려면 `12종 전체 보기 →`로 빌더에 넘깁니다.
+- 포털 통합 검색이 `prompts/#p01`~`#p12`와 builder·grade·check 절을 함께 찾습니다(인덱스 16항목 추가).
+- 1분 추천기(`#tool-finder`)의 18조합 모두에 《실무 프롬프트 12종》 바로가기가 붙습니다.
 
 ## 붙임 PDF
 
@@ -143,6 +174,9 @@ cd repos/kofiu-harness && bash scripts/run_all_tests.sh
 # ② 포털 검색·추천기 브라우저 점검 — 42검사 (데스크톱 1920×1080 · 모바일 390×844)
 cd repos/kofiu-ai-lecture-2026 && python3 qa_portal_v20.py
 
+# ②-2 실무 프롬프트 빌더 · #masker 직결 점검 — 100검사 (두 뷰포트 · 스크린샷 downloads/kofiu-v21-prompts/)
+python3 repos/kofiu-ai-lecture-2026/qa_portal_v21.py
+
 # ③ 12·21 D-Day 1커맨드 자가진단 — 테스트 + 라이브 + 패키지 + 산출물 (JSON·Markdown 요약)
 python3 repos/kofiu-harness/scripts/check_rehearsal.py
 ```
@@ -150,7 +184,7 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 `check_rehearsal.py`가 보는 것:
 
 1. `run_all_tests.sh` — **311/311**
-2. 라이브 GitHub Pages **8개 페이지 + 5개 PDF + 2개 ZIP** — HTTP 200 · 최신 문구 · **로컬 파일과 SHA 일치**
+2. 라이브 GitHub Pages **9개 페이지 + 5개 PDF + 2개 ZIP** — HTTP 200 · 최신 문구 · **로컬 파일과 SHA 일치**
 3. `kofiu-ana-standalone.zip` — `testzip` 무결성 · 필수 구성원 12종 · 금지 항목(`__pycache__`·`.git`) 0
 4. 로컬 산출물 — 포털·검색 인덱스·웹 덱·PDF·ZIP·슬라이드 PNG 24장
 5. 검색 인덱스가 생성기와 같은지(`--check`) + 브라우저 점검(Playwright)
@@ -180,7 +214,7 @@ python3 repos/kofiu-harness/scripts/make_standalone_zip.py      # kofiu-ana-stan
 
 ```bash
 cd repos/kofiu-ai-lecture-2026
-python3 tools/build_search_index.py     # assets/search-index.js (134항목)
+python3 tools/build_search_index.py     # assets/search-index.js (152항목)
 python3 tools/build_search_index.py --check
 ```
 

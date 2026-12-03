@@ -72,10 +72,16 @@ def check_index_links():
         checked += 1
         if frag:
             html = target.read_text(encoding="utf-8", errors="ignore")
-            if re.fullmatch(r"p\d+", frag):          # 웹 덱은 JS 해시 라우팅
+            if re.fullmatch(r"p\d+", frag) and target.name == "lecture_deck.html":   # 웹 덱은 JS 해시 라우팅
                 n = int(frag[1:])
                 if not (1 <= n <= html.count('class="slide')):
                     bad.append(f"{u} (장표 번호 범위 밖)")
+                continue
+            if re.fullmatch(r"p\d+", frag) and target.name == "index.html" and target.parent.name == "prompts":
+                # 실무 프롬프트 빌더도 JS 해시 라우팅 — 데이터 파일의 템플릿 id로 확인
+                pdata = (ROOT / "assets" / "prompts-data.js").read_text(encoding="utf-8", errors="ignore")
+                if f'id: "{frag}"' not in pdata:
+                    bad.append(f"{u} (템플릿 id 없음)")
                 continue
             if f'id="{frag}"' not in html and f"id='{frag}'" not in html:
                 bad.append(f"{u} (앵커 없음)")

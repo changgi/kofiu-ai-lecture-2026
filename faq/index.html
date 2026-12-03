@@ -44,6 +44,17 @@
   .top-cta{font-size:12.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:8px;padding:8px 14px;white-space:nowrap}
   .top-cta:hover{background:var(--blue-d)}
   @media(max-width:980px){nav.main{display:none}}
+  /* 모바일 메뉴 — 390px에서도 같은 링크가 닿는다 */
+  .mnav{display:none}
+  @media(max-width:980px){
+    .top-in{padding:11px 16px 0;gap:10px}
+    .mnav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px 9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .mnav::-webkit-scrollbar{display:none}
+    .mnav a{flex:none;font-size:11.5px;line-height:1.4;color:var(--body);background:#fff;
+      border:1px solid var(--line2);border-radius:14px;padding:4px 10px;white-space:nowrap}
+    .mnav a.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+    html{scroll-padding-top:112px}
+  }
 
   /* hero */
   .hero{border-bottom:1px solid var(--line);background:
@@ -211,12 +222,21 @@
       <a href="../index.html">강의 홈</a>
       <a href="../harness/#analyzer">무전송 분석기</a>
       <a href="../harness/#masker">PII 마스킹</a>
+      <a href="../prompts/">실무 프롬프트</a>
       <a href="../harness/docs-EXTENDING_FOR_YOUR_AGENCY.html">타 기관 확장</a>
       <a href="../harness/visual-guide.html">시각 가이드</a>
       <a href="../index.html#resources">자료실</a>
     </nav>
     <a class="top-cta" href="../assets/docs/KoFIU_현장_QnA_예상답변집.pdf" download>답변집 PDF ↓</a>
   </div>
+  <nav class="mnav" aria-label="모바일 메뉴">
+    <a href="../">강의 홈</a>
+    <a href="../prompts/">실무 프롬프트</a>
+    <a href="../harness/#masker">PII 마스킹</a>
+    <a href="../harness/#analyzer">무전송 분석기</a>
+    <a href="../harness/visual-guide.html">시각 가이드</a>
+    <a href="../index.html#resources">자료실</a>
+  </nav>
 </header>
 
 <section class="hero">
