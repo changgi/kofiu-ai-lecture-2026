@@ -13,13 +13,13 @@
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 특강 포털 — 개요, 5개 모듈 커리큘럼, 바로가기, 자료실(붙임 PDF 4종 미리보기) |
-| `lecture_deck.html` | **23장 웹 덱** (단일 HTML) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면, 모바일 하단 고정 내비 |
-| `assets/lecture/` | 전체 강의안 **100% 네이티브 PPTX**(23장, MP4 2편 내장) + 고화질 PNG 23장(1920×1080) |
+| `lecture_deck.html` | **23장 웹 덱** (단일 HTML) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면, `G` 23장 전체 보기, 프롬프트·명령 원클릭 복사, 모바일 하단 고정 내비 |
+| `assets/lecture/` | 전체 강의안 **100% 네이티브 PPTX**(23장, MP4 2편 내장) + **23쪽 PDF**(16:9, 인쇄용) + 고화질 PNG 23장(1920×1080) |
 | `assets/lecture/previews/` | 장표에 삽입된 실제 사이트·앱 캡처 34종 |
 | `assets/plan/` | 공식 교육계획서 — PDF · HWPX · MD, 페이지 미리보기 |
 | `assets/docs/` | **ANA 스탠드얼론 실행 가이드 PDF(9쪽) · 실무 매뉴얼 PDF(8쪽)** + 1쪽 미리보기 |
 | `case-somungi/` | 1870년 소문기(疎文記) 사례 — 보고서 PDF·HWPX·MD, 발표 PPTX, 카드뉴스 5컷, 30초 영상 |
-| `harness/` | KoFIU 전용 하네스 — 무전송 분석기·법령 탐색기, 에이전트 4·스킬 5, ZIP 배포 |
+| `harness/` | KoFIU 전용 하네스 — 무전송 분석기(R1~R13 히트 바·SVG 자금 흐름·CSV·STR 초안)·법령 탐색기, 에이전트 4·스킬 5, ZIP 배포 |
 | `practice/` | 다중 기관 엑셀 실습 — 샘플 거래내역 6종(XLSX), 열 매핑표, 4단계 가이드, 프롬프트 |
 
 ## 붙임 PDF 4종
@@ -93,6 +93,7 @@
 cd documents/fiu-lecture-plan/ai-tools-guide
 python3 build_clean_deck.py    # PNG 23장 + 네이티브 PPTX(MP4 2편 내장) + check_deck.py
 python3 build_web_deck.py      # lecture_deck.html
+python3 build_pdf.py lecture_deck.html 생성형AI_활용_역량_강화_전체강의안_23장.pdf  # 23쪽 PDF
 python3 generate_samples.py    # 다중 기관 샘플 XLSX 6종
 ```
 

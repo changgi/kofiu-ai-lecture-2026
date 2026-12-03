@@ -28,6 +28,12 @@
     R13_CDD_RECONFIRM_OVERDUE: 7, R13_EDD_NOT_PERFORMED: 9,
   };
   const SEV_ORDER = { CRITICAL: 0, HIGH: 1, MEDIUM: 2 };
+  const RULE_LABELS = {
+    "1": "분할·현금 구조화", "2": "팬아웃(다계좌 분산)", "3": "신속 통과", "4": "CTR 임계 근접 반복",
+    "5": "임계 단건 근접", "6": "VASP 종결", "7": "동명 다계좌", "8": "경유 계좌",
+    "9": "가상계좌 경유", "10": "신규계좌 급증", "11": "해외송금 분할", "12": "CTR 미보고·지연",
+    "13": "CDD 누락·재확인",
+  };
 
   const SAMPLES = [
     "샘플1_국민은행_2026-11.xlsx",
@@ -66,6 +72,12 @@
 
   // ---------------------------------------------------------------- 값 정규화
   const won = (n) => Math.round(Number(n) || 0).toLocaleString("ko-KR");
+  const shortMoney = (n) => {
+    n = Math.round(Number(n) || 0);
+    if (n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, "") + "억";
+    if (n >= 10000) return Math.round(n / 10000).toLocaleString("ko-KR") + "만";
+    return n.toLocaleString("ko-KR");
+  };
 
   function toAmount(v) {
     if (v === null || v === undefined) return 0;
@@ -682,12 +694,177 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
 
+  // ---------------------------------------------------------------- CSV 내보내기
+  function csvCell(v) {
+    const s = String(v == null ? "" : v);
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
+  function alertsCsv(alerts) {
+    const head = ["경보ID", "규칙", "심각도", "기관", "대상", "거래일시", "금액", "구간건수",
+      "구간합계", "판단근거", "법적근거", "신뢰도"];
+    const iso = (d) => d ? new Date(d).toISOString().slice(0, 16).replace("T", " ") : "";
+    const rows = alerts.map((a) => [a.alert_id, a.rule, a.severity, a.bank, a.subject, iso(a.dt),
+      a.amount || 0, a.windowCount || 0, a.windowSum || 0, a.detail, a.legal_hook,
+      Math.round((a.confidence || 0) * 100) + "%"].map(csvCell).join(","));
+    return "\ufeff" + [head.join(","), ...rows].join("\r\n");
+  }
+
+  function downloadCsv(name, text) {
+    const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
   // ---------------------------------------------------------------- 렌더
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const dfmt = (d) => d ? `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` : "";
 
   let STATE = { tx: [], alerts: [], risk: null, files: [], elapsed: 0 };
+
+  // ---------------------------------------------------------------- 규칙 요약 (R1~R13)
+  function ruleSummary(alerts) {
+    const map = new Map();
+    alerts.forEach((a) => {
+      const m = String(a.rule).match(/^R(\d+)/);
+      if (!m) return;
+      const no = m[1];
+      const o = map.get(no) || { no, count: 0, sev: "MEDIUM" };
+      o.count++;
+      if (SEV_ORDER[a.severity] < SEV_ORDER[o.sev]) o.sev = a.severity;
+      map.set(no, o);
+    });
+    return map;
+  }
+
+  function renderRuleBar(alerts) {
+    const el = $("#anRuleBar");
+    if (!el) return;
+    const hits = ruleSummary(alerts);
+    const maxN = Math.max(1, ...[...hits.values()].map((h) => h.count));
+    const rf = STATE.ruleFilter;
+    el.innerHTML = `<div class="an-rb">` + Object.keys(RULE_LABELS).map((no) => {
+      const h = hits.get(no) || { count: 0, sev: "MEDIUM" };
+      const on = rf === "R" + no;
+      const title = `R${no} ${RULE_LABELS[no]} · ${h.count}건`;
+      return `<button class="an-rcol ${h.count ? "has" : ""} sev-${h.sev} ${on ? "on" : ""}" type="button"
+        data-rule="R${no}" title="${esc(title)}" aria-label="${esc(title)}" aria-pressed="${on}">
+        <b>${h.count || "·"}</b>
+        <span class="an-rbar"><i style="height:${h.count ? Math.max(12, Math.round(h.count / maxN * 100)) : 4}%"></i></span>
+        <em>R${no}</em></button>`;
+    }).join("") + `</div>
+      <div class="an-rleg"><span>R1~R13 히트 수 · 막대를 누르면 그 규칙만 필터</span>
+      ${rf ? `<button class="an-rreset" type="button" data-rule="">${rf} 필터 해제 ✕</button>` : ""}</div>`;
+    el.querySelectorAll("[data-rule]").forEach((b) => b.addEventListener("click", () => {
+      const v = b.dataset.rule || null;
+      STATE.ruleFilter = (STATE.ruleFilter === v) ? null : v;
+      renderResult();
+    }));
+  }
+
+  // ---------------------------------------------------------------- 자금 흐름 SVG
+  function renderGraph(tx, alerts, L) {
+    const el = $("#anGraph");
+    if (!el) return;
+    if (!L) { el.innerHTML = '<div class="an-empty">추적할 유입 거래가 없습니다.</div>'; return; }
+    const vasp = tx.filter((t) => t.isVasp && t.direction === "출금");
+    const fx = tx.filter((t) => t.direction === "출금" && FX_PATTERN.test((t.channel || "") + " " + (t.memo || "")));
+    const sum = (arr) => arr.reduce((s, t) => s + t.amount, 0);
+    const codeOf = (a) => (String(a.rule).match(/^R\d+[a-z]?/i) || [String(a.rule)])[0];
+    const rulesFor = (re) => [...new Set(alerts.filter((a) => re.test(a.rule)).map(codeOf))].slice(0, 3);
+
+    const W = 1020, H = 392;
+    const nodes = [];
+    const add = (o) => { o.idx = nodes.length; nodes.push(o); return o; };
+    const origin = add({ k: "origin", label: "원천 유입", amount: L.origin.amount, g: { x: 16, y: 146, w: 216, h: 92 },
+      sub: `${L.origin.bank} · ${dfmt(L.origin.dt)}`, rules: rulesFor(/^R(2|7)_/) });
+    const splits = L.splits.slice(0, 4).map((t, n) => add({ k: "split", label: `분할 이체 ${n + 1}`,
+      amount: t.amount, g: { x: 318, y: 0, w: 196, h: 64 },
+      sub: `${t.bank} · ${dfmt(t.dt)}`, rules: rulesFor(/^R(1|3|8)_/) }));
+    const cash = L.atm.length ? add({ k: "cash", label: "현금 인출", amount: L.atmSum, g: { x: 730, y: 0, w: 274, h: 76 },
+      sub: `${L.atm.length}회 · 전체 기관`, rules: rulesFor(/^R(1|4|5)(_|b)/) }) : null;
+    const vn = vasp.length ? add({ k: "vasp", label: "가상자산 이체", amount: sum(vasp), g: { x: 730, y: 0, w: 274, h: 76 },
+      sub: `${vasp.length}건 · VASP`, rules: rulesFor(/^R(6|9)/) }) : null;
+    const fn = fx.length ? add({ k: "fx", label: "해외·외화 송금", amount: sum(fx), g: { x: 730, y: 0, w: 274, h: 76 },
+      sub: `${fx.length}건 · 외환`, rules: rulesFor(/^R(11)/) }) : null;
+    const terms = [cash, vn, fn].filter(Boolean);
+
+    if (!splits.length && !terms.length) {
+      el.innerHTML = '<div class="an-empty">의심 경로가 감지되지 않았습니다. 경보가 있는 파일을 넣어 주세요.</div>';
+      return;
+    }
+    const sp = splits.length;
+    const sTop = sp ? (H - (sp * 74 - 10)) / 2 : 0;
+    splits.forEach((n, i) => { n.g.y = sTop + i * 74; });
+    if (terms.length === 1) terms[0].g.y = (H - terms[0].g.h) / 2;
+    else if (terms.length === 2) { terms[0].g.y = 76; terms[1].g.y = 240; }
+    else { terms[0].g.y = 24; terms[1].g.y = 158; terms[2].g.y = 292; }
+
+    const cy = (n) => n.g.y + n.g.h / 2;
+    const oy = cy(origin), ox = origin.g.x + origin.g.w;
+    const edges = [];
+    splits.forEach((n) => {
+      const tx1 = n.g.x, ty1 = cy(n);
+      const mx = (ox + tx1) / 2;
+      edges.push(`<path class="ge" d="M${ox},${oy} C${mx},${oy} ${mx},${ty1} ${tx1},${ty1}" marker-end="url(#ah)"/>`);
+    });
+    if (terms.length) {
+      // 종착 후보는 분할 노드를 가로지르지 않게 아래 트렁크로 빠져 오른쪽 스파인으로 올라간다.
+      const trunkY = H - 22, spineX = 706;
+      const bx = origin.g.x + origin.g.w / 2, by = origin.g.y + origin.g.h;
+      edges.push(`<path class="ge hot" d="M${bx},${by} C${bx},${trunkY - 30} ${bx + 24},${trunkY} ${bx + 76},${trunkY} L${spineX},${trunkY}"/>`);
+      terms.forEach((n) => {
+        const ty1 = cy(n);
+        edges.push(`<path class="ge hot" d="M${spineX},${trunkY} L${spineX},${ty1} L${n.g.x - 2},${ty1}" marker-end="url(#ah)"/>`);
+      });
+      edges.push(`<text class="gl" x="${bx + 150}" y="${trunkY - 8}">현금·가상자산·해외 종착 후보</text>`);
+    }
+
+    const nodeSvg = (n) => {
+      const g = n.g, right = g.x + g.w - 12;
+      const ty = g.h > 84 ? [20, 48, 80] : g.h > 70 ? [20, 46, 64] : [19, 42, 58];
+      return `<g class="gn ${n.k}" data-node="${n.idx}" tabindex="0" role="button"
+        aria-label="${esc(n.label)} ${shortMoney(n.amount)}원 ${esc(n.sub)}">
+        <rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="10"/>
+        <text class="gt" x="${g.x + 14}" y="${g.y + ty[0]}">${esc(n.label)}</text>
+        ${n.rules.length ? `<text class="gr" x="${right}" y="${g.y + ty[0]}" text-anchor="end">${esc(n.rules.join(" · "))}</text>` : ""}
+        <text class="gv" x="${g.x + 14}" y="${g.y + ty[1]}">${shortMoney(n.amount)}원</text>
+        <text class="gs" x="${g.x + 14}" y="${g.y + ty[2]}">${esc(n.sub)}</text>
+      </g>`;
+    };
+
+    el.innerHTML = `<div class="an-gwrap"><svg viewBox="0 0 ${W} ${H}" role="img"
+      aria-label="자금 흐름 네트워크: 원천 유입에서 분할·경유를 거쳐 현금·가상자산·해외송금 종착지로">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker></defs>
+      ${edges.join("")}
+      ${nodes.map(nodeSvg).join("")}
+    </svg></div><div class="an-tip" id="anTip" role="tooltip"></div>`;
+
+    const tip = el.querySelector("#anTip");
+    const place = (ev, n) => {
+      tip.innerHTML = `<b>${esc(n.label)}</b><span>${esc(n.sub)}</span>
+        <em>${won(n.amount)}원 (${shortMoney(n.amount)}원)</em>
+        ${n.rules.length ? `<u>관련 규칙 ${esc(n.rules.join(" · "))}</u>` : ""}`;
+      const r = ev && ev.clientX !== undefined && ev.clientX ? { x: ev.clientX, y: ev.clientY }
+        : (() => { const b = ev.currentTarget.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.bottom }; })();
+      tip.style.left = Math.max(8, Math.min(innerWidth - 272, r.x + 14)) + "px";
+      tip.style.top = Math.max(8, Math.min(innerHeight - 130, r.y + 12)) + "px";
+      tip.classList.add("on");
+    };
+    el.querySelectorAll("[data-node]").forEach((gEl) => {
+      const n = nodes[+gEl.dataset.node];
+      gEl.addEventListener("mouseenter", (ev) => place(ev, n));
+      gEl.addEventListener("focus", (ev) => place(ev, n));
+      gEl.addEventListener("click", (ev) => { ev.stopPropagation(); place(ev, n); gEl.classList.add("sel"); });
+      gEl.addEventListener("mouseleave", () => tip.classList.remove("on"));
+      gEl.addEventListener("blur", () => tip.classList.remove("on"));
+    });
+  }
 
   function renderFiles() {
     const el = $("#anFiles");
@@ -703,7 +880,10 @@
   function renderResult() {
     const { tx, alerts, risk } = STATE;
     const kpis = $("#anKpis");
-    if (!tx.length) { kpis.innerHTML = ""; $("#anAlerts").innerHTML = ""; $("#anFlow").innerHTML = ""; $("#anBars").innerHTML = ""; $("#anDrivers").innerHTML = ""; return; }
+    if (!tx.length) { kpis.innerHTML = ""; $("#anAlerts").innerHTML = ""; $("#anFlow").innerHTML = ""; $("#anBars").innerHTML = ""; $("#anDrivers").innerHTML = "";
+      renderRuleBar(alerts);
+      const g0 = $("#anGraph"); if (g0) g0.innerHTML = alerts.length ? '<div class="an-empty">거래내역 파일을 넣으면 자금 흐름 경로를 그립니다(보고대장은 경보만 생성).</div>' : '<div class="an-empty">분석하면 의심 거래 경로를 그립니다.</div>';
+      return; }
     const inst = byInstitution(alerts, tx);
     const crit = alerts.filter((a) => a.severity === "CRITICAL").length;
     const high = alerts.filter((a) => a.severity === "HIGH").length;
@@ -720,9 +900,14 @@
         <div class="track"><i style="width:${Math.max(4, i.score / maxScore * 100)}%"></i></div>
         <span>${i.score}</span></div>`).join("");
 
+    // 규칙별 히트 요약 (R1~R13)
+    renderRuleBar(alerts);
+
     // 경보 표
     const filter = STATE.filter || "ALL";
-    const list = alerts.filter((a) => filter === "ALL" || a.severity === filter);
+    const rf = STATE.ruleFilter;
+    const list = alerts.filter((a) => filter === "ALL" || a.severity === filter)
+      .filter((a) => !rf || String(a.rule).startsWith(rf));
     $("#anAlerts").innerHTML = `
       <div class="an-filter">
         ${["ALL", "CRITICAL", "HIGH", "MEDIUM"].map((f) => `<button data-f="${f}" class="${f === filter ? "on" : ""}">${f === "ALL" ? "전체" : f} ${f === "ALL" ? alerts.length : alerts.filter(a=>a.severity===f).length}</button>`).join("")}
@@ -737,8 +922,9 @@
       STATE.filter = b.dataset.f; renderResult();
     }));
 
-    // 생애주기 카드
+    // 생애주기 카드 + 자금 흐름 네트워크
     const L = lifecycle(tx, alerts);
+    renderGraph(tx, alerts, L);
     const flow = $("#anFlow");
     if (!L) { flow.innerHTML = ""; return; }
     const chip = (t) => `<span class="an-chip">${esc(t.bank)} · ${won(t.amount)}원<br><i>${dfmt(t.dt)} ${esc(t.counterparty || "")}</i></span>`;
@@ -793,6 +979,7 @@
     STATE.elapsed = Math.round(performance.now() - t0);
     renderFiles(); renderResult();
     const btn = $("#anStr"); if (btn) btn.disabled = !STATE.tx.length;
+    const csv = $("#anCsv"); if (csv) csv.disabled = !STATE.alerts.length;
   }
 
   async function loadSamples() {
@@ -839,17 +1026,29 @@
       const nm = `STR_심사분석서_초안_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}.md`;
       download(nm, strDraft(STATE.tx, STATE.alerts, STATE.risk));
     });
+    const csv = $("#anCsv");
+    if (csv) csv.addEventListener("click", () => {
+      if (!STATE.alerts.length) return;
+      const d = new Date();
+      const nm = `KoFIU_탐지결과_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}.csv`;
+      downloadCsv(nm, alertsCsv(STATE.alerts));
+    });
     const reset = $("#anReset");
     if (reset) reset.addEventListener("click", () => {
       STATE = { tx: [], alerts: [], risk: null, files: [], elapsed: 0 };
       input.value = ""; renderFiles(); renderResult();
       $("#anKpis").innerHTML = ""; $("#anBars").innerHTML = ""; $("#anDrivers").innerHTML = "";
       $("#anStr").disabled = true;
+      const c = $("#anCsv"); if (c) c.disabled = true;
+      const rb = $("#anRuleBar"); if (rb) rb.innerHTML = '<div class="an-empty">R1~R13 히트 요약은 분석 후 표시됩니다.</div>';
+      const g = $("#anGraph"); if (g) g.innerHTML = '<div class="an-empty">분석하면 의심 거래 경로를 그립니다.</div>';
+      const fl = $("#anFlow"); if (fl) fl.innerHTML = '<div class="an-empty">—</div>';
     });
   }
 
   window.KOFIU_ANALYZER = { init, analyzeFiles, loadSamples, detect, riskScore, normalize,
-    auditAlerts, auditSignature, sidebar: byInstitution, state: () => STATE, strDraft };
+    auditAlerts, auditSignature, sidebar: byInstitution, state: () => STATE, strDraft,
+    alertsCsv, ruleSummary };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

@@ -45,6 +45,62 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 .foot .mark{width:18px;height:3px;background:var(--blue);display:inline-block;border-radius:2px}
 .foot .pg{margin-left:auto;font-weight:700}
 .source{font-size:13.5px;color:var(--soft);margin-top:10px;line-height:1.4}
+
+/* one-click copy + overview */
+.cbtn{appearance:none;-webkit-appearance:none;font:inherit;font-family:var(--sans);font-size:12px;
+  font-weight:700;line-height:1;color:var(--blue-d);background:var(--blue-t);border:1px solid var(--blue-t2);
+  border-radius:14px;padding:6px 12px;cursor:pointer;white-space:nowrap;transition:.15s;z-index:4;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cbtn:hover{background:var(--blue-t2);border-color:#BFDBFE}
+.cbtn.done{color:#fff;background:var(--teal);border-color:var(--teal)}
+.cbtn.fail{color:#fff;background:#BE123C;border-color:#BE123C}
+.pcard .cbtn{position:absolute;right:16px;top:16px}
+.codecell .cbtn{position:absolute;right:14px;top:10px}
+.pk-cmd .cbtn{position:absolute;right:12px;top:12px;color:#DBEAFE;background:rgba(37,99,235,.35);border-color:rgba(147,197,253,.45)}
+.pk-cmd .cbtn:hover{background:rgba(37,99,235,.6)}
+.pk-cmd .cbtn.done{background:var(--teal);border-color:var(--teal);color:#fff}
+.toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,16px);z-index:130;opacity:0;pointer-events:none;
+  background:#0B1220;color:#F8FAFC;font-size:14px;font-weight:700;padding:11px 20px;border-radius:24px;
+  box-shadow:0 18px 40px -18px rgba(11,18,32,.65);transition:opacity .2s,transform .2s;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hudbtn{appearance:none;font:inherit;font-size:12px;font-weight:700;color:#334155;background:#fff;
+  border:1px solid #D9E0EA;border-radius:14px;padding:4px 10px;cursor:pointer;display:inline-flex;
+  align-items:center;gap:5px;margin-left:auto}
+.hudbtn:hover{border-color:#94A3B8;color:#0F172A}
+.hudbtn kbd{margin:0}
+.ovtop{position:fixed;right:16px;top:14px;z-index:40;margin-left:0;opacity:.45;
+  box-shadow:0 6px 18px -10px rgba(11,18,32,.55)}
+.ovtop:hover,.ovtop:focus-visible{opacity:1}
+.ov{display:none}
+.ov.open{display:block;position:fixed;inset:0;z-index:110;background:rgba(8,12,22,.74)}
+.ov-panel{position:absolute;inset:3vh 3vw;background:#F4F7FB;border-radius:16px;display:flex;flex-direction:column;
+  overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+.ov-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 22px;
+  border-bottom:1px solid var(--line);background:#fff}
+.ov-head b{display:block;font-size:19px;letter-spacing:-.02em}
+.ov-head span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.ov-close{appearance:none;font:inherit;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);
+  background:#fff;color:var(--body);font-size:16px;font-weight:700;cursor:pointer;flex:0 0 auto}
+.ov-close:hover{background:var(--surf2)}
+.ov-body{overflow:auto;padding:6px 22px 26px;flex:1;min-height:0}
+.ov-mod{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:1.1px;color:var(--blue);margin:16px 0 -2px}
+.ov-mod:first-child{margin-top:2px}
+.ov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ov-card{appearance:none;font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;
+  overflow:hidden;padding:0;cursor:pointer;text-align:left;transition:.15s;display:block}
+.ov-card:hover,.ov-card:focus-visible{border-color:var(--blue);box-shadow:0 16px 32px -20px rgba(37,99,235,.55);
+  transform:translateY(-1px);outline:none}
+.ov-thumb{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+.ov-scale{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:top left;pointer-events:none}
+.ov-scale .slide{display:flex!important;position:absolute;inset:0 auto auto 0}
+.ov-meta{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;padding:9px 11px}
+.ov-meta b{font-size:12px;color:var(--blue);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.ov-mtxt{min-width:0}
+.ov-mtxt span{font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.35;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ov-mtxt i{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.7px;
+  color:var(--soft);margin-bottom:2px;line-height:1.2}
+
 .strip{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:10px;
   padding:12px 22px;background:var(--surf);border-left:4px solid var(--teal);margin-top:14px;height:56px}
 .strip span{font-size:15px;font-weight:700;letter-spacing:.6px;color:var(--teal);white-space:nowrap}
@@ -338,7 +394,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 .har-grid .shot img{height:380px;border:1px solid var(--line)}
 .har-grid .shot figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
 .code-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
-.codecell{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:8px 18px 10px;height:66px}
+.codecell{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:8px 104px 10px 18px;height:66px;position:relative}
 .codecell span{display:block;font-size:12.5px;font-weight:700;letter-spacing:.8px;color:var(--blue)}
 .codecell b{display:block;font-family:var(--mono);font-size:18px;margin-top:4px;font-weight:500}
 .agents{display:flex;align-items:center;gap:16px;margin-top:16px}
@@ -586,7 +642,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 /* ---------------------------------------------------------------- 21 package */
 .pk-grid{display:grid;grid-template-columns:1fr 560px;gap:36px;flex:1;min-height:0}
 .pk-cmds{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pk-cmd{background:var(--dark);border-radius:10px;padding:15px 18px}
+.pk-cmd{background:var(--dark);border-radius:10px;padding:15px 92px 15px 18px;position:relative}
 .pk-cmd span{display:block;font-size:11.5px;font-weight:700;letter-spacing:1.1px;color:#94A3B8;margin-bottom:6px}
 .pk-cmd code{font-family:var(--mono);font-size:14.5px;color:#F1F5F9;white-space:nowrap;display:block;overflow-x:auto}
 .pk-parts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -613,7 +669,9 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 .pk-drive em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--blue-d);margin-top:8px}
 .pk-qs{display:flex;flex-direction:column;gap:9px}
 .pk-q{font-size:13px;color:var(--body);line-height:1.5;border:1px solid var(--line);border-left:3px solid var(--teal);
-  border-radius:8px;padding:8px 12px;background:var(--surf)}
+  border-radius:8px;padding:8px 10px 8px 12px;background:var(--surf);display:flex;gap:10px;align-items:flex-start}
+.pk-q>span{flex:1;min-width:0}
+.pk-q .cbtn{flex:0 0 auto;margin-top:1px}
 
 /* ---------------------------------------------------------------- 22 attached PDF */
 .dx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;flex:1;min-height:0}
@@ -650,6 +708,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
   .slide.active{display:flex}
   .content{padding-top:10px;gap:14px}
   .hud{display:none}
+  .ovtop{display:none}
   .rule{margin-top:12px}
   .kicker{font-size:11px;letter-spacing:.6px;gap:4px 10px;flex-wrap:wrap}
   .kicker .venue{font-size:11px}
@@ -1005,6 +1064,26 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
   .takeaway span{font-size:11px}
   .takeaway p{font-size:12.5px;line-height:1.45}
 
+  /* ---------- one-click copy ---------- */
+  .cbtn{font-size:12px;padding:7px 11px;min-height:32px}
+  .pcard .cbtn{top:12px;right:12px}
+  .codecell .cbtn{top:8px;right:10px}
+  .pk-cmd{padding-right:84px}
+  .pk-q .cbtn{font-size:11.5px;padding:6px 9px}
+  .toast{bottom:calc(var(--mnav-h) + 16px + env(safe-area-inset-bottom));font-size:13px;padding:10px 16px}
+
+  /* ---------- overview sheet ---------- */
+  .ov-panel{inset:0;border-radius:0}
+  .ov-head{padding:11px 14px}
+  .ov-head b{font-size:16px}
+  .ov-head span{font-size:11.5px}
+  .ov-body{padding:4px 12px 20px}
+  .ov-grid{grid-template-columns:1fr 1fr;gap:9px}
+  .ov-mod{margin:12px 0 7px;font-size:11px}
+  .ov-meta{padding:7px 8px;gap:5px}
+  .ov-meta b{font-size:11px}
+  .ov-meta span{font-size:11.5px}
+
   /* ---------- fixed bottom navigation ---------- */
   .mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:6px;
     padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#0B1220;
@@ -1155,10 +1234,17 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 }
 
 @media print{
-  body{background:#fff;overflow:visible}
-  .hud,.notes{display:none}
-  .viewport,.deck{position:static;transform:none!important}
-  .slide{position:relative;display:flex!important;page-break-after:always;break-after:page;transform:none}
+  @page{size:1920px 1080px;margin:0}
+  html,body{width:1920px;height:auto;background:#fff;overflow:visible}
+  .viewport{position:static;inset:auto;overflow:visible}
+  .deck{position:static;left:auto;top:auto;width:1920px;height:auto;transform:none!important}
+  .slide{position:relative;display:flex!important;width:1920px;height:1080px;overflow:hidden;
+    page-break-after:always;break-after:page;break-inside:avoid}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+  .hud,.mnav,.notes,.toc-sheet,.ov,.toast,.cbtn,.hudbtn,.playbtn,.plate-zoom{display:none!important}
+  .answer,.reveal{display:none!important}
+  .flowbox video{display:block}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
 </style>
 </head>
@@ -1876,30 +1962,35 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
         <div class="pgrid">
         <article class="pcard">
           <span class="pno">01</span>
+          <button class="cbtn pcb" type="button" data-copy="이 금융 거래내역 엑셀을 업로드하면 이상 거래만 반환하는 파이썬 FastAPI API 코드 짜줘." aria-label="클립보드에 복사">복사</button>
           <div class="phead"><b>API</b><em>FastAPI 코드</em></div>
           <blockquote>“이 금융 거래내역 엑셀을 업로드하면 이상 거래만 반환하는 파이썬 FastAPI API 코드 짜줘.”</blockquote>
           <span class="pres">→ app.py 생성</span>
         </article>
         <article class="pcard">
           <span class="pno">02</span>
+          <button class="cbtn pcb" type="button" data-copy="부서 구글 드라이브와 사내 시스템을 안전하게 인증 연결하는 OAuth 커넥터 config.json 작성해줘." aria-label="클립보드에 복사">복사</button>
           <div class="phead"><b>커넥터</b><em>OAuth 설정</em></div>
           <blockquote>“부서 구글 드라이브와 사내 시스템을 안전하게 인증 연결하는 OAuth 커넥터 config.json 작성해줘.”</blockquote>
           <span class="pres">→ config.json 생성</span>
         </article>
         <article class="pcard">
           <span class="pno">03</span>
+          <button class="cbtn pcb" type="button" data-copy="금융위원회 고시 문서를 검색해서 AI 답변에 실시간 인용해 주는 플러그인 manifest.json 스펙 정의해줘." aria-label="클립보드에 복사">복사</button>
           <div class="phead"><b>플러그인</b><em>매니페스트 스펙</em></div>
           <blockquote>“금융위원회 고시 문서를 검색해서 AI 답변에 실시간 인용해 주는 플러그인 manifest.json 스펙 정의해줘.”</blockquote>
           <span class="pres">→ manifest.json 생성</span>
         </article>
         <article class="pcard">
           <span class="pno">04</span>
+          <button class="cbtn pcb" type="button" data-copy="KoFIU STR 보고서 작성 시, 900만 원 분할 인출과 연체이자 가산을 자동 탐지하는 Claude 스킬(SKILL.md) 지침서를 작성해줘." aria-label="클립보드에 복사">복사</button>
           <div class="phead"><b>스킬</b><em>SKILL.md 지침서</em></div>
           <blockquote>“KoFIU STR 보고서 작성 시, 900만 원 분할 인출과 연체이자 가산을 자동 탐지하는 Claude 스킬(SKILL.md) 지침서를 작성해줘.”</blockquote>
           <span class="pres">→ SKILL.md 생성</span>
         </article>
         <article class="pcard">
           <span class="pno">05</span>
+          <button class="cbtn pcb" type="button" data-copy="국가기록원과 고문서 DB를 자연어로 연결해 주는 FastMCP 파이썬 서버 코드를 10줄로 만들어줘." aria-label="클립보드에 복사">복사</button>
           <div class="phead"><b>MCP 서버</b><em>FastMCP 서버</em></div>
           <blockquote>“국가기록원과 고문서 DB를 자연어로 연결해 주는 FastMCP 파이썬 서버 코드를 10줄로 만들어줘.”</blockquote>
           <span class="pres">→ server.py 생성</span>
@@ -1924,7 +2015,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
           <figure class="shot"><img src="assets/lecture/previews/harness.jpg" alt="harness"><figcaption>revfactory.github.io/harness</figcaption></figure>
           <figure class="shot"><img src="assets/lecture/previews/harness100.jpg" alt="harness-100"><figcaption>github.com/revfactory/harness-100</figcaption></figure>
         </div>
-        <div class="code-row"><div class="codecell"><span>마켓 등록</span><b>/plugin marketplace add revfactory/harness</b></div><div class="codecell"><span>설치</span><b>/plugin install harness@harness-marketplace</b></div><div class="codecell"><span>팀 생성</span><b>&quot;하네스 구성해줘&quot;</b></div><div class="codecell"><span>반복 개선</span><b>/harness:evolve</b></div></div>
+        <div class="code-row"><div class="codecell"><span>마켓 등록</span><b>/plugin marketplace add revfactory/harness</b><button class="cbtn ccb" type="button" data-copy="/plugin marketplace add revfactory/harness" aria-label="클립보드에 복사">복사</button></div><div class="codecell"><span>설치</span><b>/plugin install harness@harness-marketplace</b><button class="cbtn ccb" type="button" data-copy="/plugin install harness@harness-marketplace" aria-label="클립보드에 복사">복사</button></div><div class="codecell"><span>팀 생성</span><b>&quot;하네스 구성해줘&quot;</b><button class="cbtn ccb" type="button" data-copy="&quot;하네스 구성해줘&quot;" aria-label="클립보드에 복사">복사</button></div><div class="codecell"><span>반복 개선</span><b>/harness:evolve</b><button class="cbtn ccb" type="button" data-copy="/harness:evolve" aria-label="클립보드에 복사">복사</button></div></div>
         <div class="agents"><span class="k">FIU 팀 4명</span><span class="agent">데이터 정제</span><span class="agent">자금 흐름 추적</span><span class="agent">이상징후 탐지</span><span class="agent">교차검증 QA</span></div>
         <p class="source">출처 · revfactory.github.io/harness · github.com/revfactory/harness-100</p>
       </div>
@@ -2206,8 +2297,8 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
         <div class="pk-grid">
           <div class="pk-left">
             <div class="pk-cmds">
-        <div class="pk-cmd"><span>macOS · Linux</span><code>$ bash start.sh</code></div>
-        <div class="pk-cmd"><span>Windows (WSL2)</span><code>$ powershell -ExecutionPolicy Bypass -File start-wsl.ps1</code></div></div>
+        <div class="pk-cmd"><span>macOS · Linux</span><code>$ bash start.sh</code><button class="cbtn pkb" type="button" data-copy="bash start.sh" aria-label="클립보드에 복사">복사</button></div>
+        <div class="pk-cmd"><span>Windows (WSL2)</span><code>$ powershell -ExecutionPolicy Bypass -File start-wsl.ps1</code><button class="cbtn pkb" type="button" data-copy="powershell -ExecutionPolicy Bypass -File start-wsl.ps1" aria-label="클립보드에 복사">복사</button></div></div>
             <div class="ev-head" style="margin-top:18px"><span>패키지 구성</span><em>한 폴더 · 압축 해제 후 바로 실행</em></div>
             <div class="pk-parts">
         <div class="pk-part"><span class="no">01</span><b>ANA 런타임</b><p>channel-core.js 무수정 · tmux + Claude Code · AGPL-3.0</p></div>
@@ -2229,7 +2320,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
               <code>https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK</code>
               <em>폴더 열기 ↗</em></a>
             <div class="ev-head" style="margin-top:18px"><span>매뉴얼의 프롬프트 10선 중</span><em>그대로 복사해 붙여넣기</em></div>
-            <div class="pk-qs"><blockquote class="pk-q">practice 폴더의 6개 기관 엑셀을 통합해서 스머핑·VASP 우회·해외송금 분할을 추적하고 위험도와 경보를 규칙 코드와 함께 정리해줘.</blockquote><blockquote class="pk-q">30분 안에 2개 은행 ATM에서 7번 나눠 인출한 흐름을 찾아서, 왜 CRITICAL인지 근거와 함께 3줄로 요약해줘.</blockquote><blockquote class="pk-q">CTR 미해당과 STR 검토 대상을 제4조의2② 요건으로 구분해서 설명해줘.</blockquote><blockquote class="pk-q">6개 기관 엑셀을 넣고 R12(CTR 미보고·지연)와 R13(CDD 필수항목 누락)만 골라 자체감사 표로 만들어줘.</blockquote></div>
+            <div class="pk-qs"><blockquote class="pk-q"><span>practice 폴더의 6개 기관 엑셀을 통합해서 스머핑·VASP 우회·해외송금 분할을 추적하고 위험도와 경보를 규칙 코드와 함께 정리해줘.</span><button class="cbtn pqb" type="button" data-copy="practice 폴더의 6개 기관 엑셀을 통합해서 스머핑·VASP 우회·해외송금 분할을 추적하고 위험도와 경보를 규칙 코드와 함께 정리해줘." aria-label="클립보드에 복사">복사</button></blockquote><blockquote class="pk-q"><span>30분 안에 2개 은행 ATM에서 7번 나눠 인출한 흐름을 찾아서, 왜 CRITICAL인지 근거와 함께 3줄로 요약해줘.</span><button class="cbtn pqb" type="button" data-copy="30분 안에 2개 은행 ATM에서 7번 나눠 인출한 흐름을 찾아서, 왜 CRITICAL인지 근거와 함께 3줄로 요약해줘." aria-label="클립보드에 복사">복사</button></blockquote><blockquote class="pk-q"><span>CTR 미해당과 STR 검토 대상을 제4조의2② 요건으로 구분해서 설명해줘.</span><button class="cbtn pqb" type="button" data-copy="CTR 미해당과 STR 검토 대상을 제4조의2② 요건으로 구분해서 설명해줘." aria-label="클립보드에 복사">복사</button></blockquote><blockquote class="pk-q"><span>6개 기관 엑셀을 넣고 R12(CTR 미보고·지연)와 R13(CDD 필수항목 누락)만 골라 자체감사 표로 만들어줘.</span><button class="cbtn pqb" type="button" data-copy="6개 기관 엑셀을 넣고 R12(CTR 미보고·지연)와 R13(CDD 필수항목 누락)만 골라 자체감사 표로 만들어줘." aria-label="클립보드에 복사">복사</button></blockquote></div>
             <div class="pk-more"><span>나머지 6선</span><ul><li><b>⑤</b>STR·심사분석서 초안</li><li><b>⑥</b>내부통제 자체감사 R12·R13</li><li><b>⑦</b>가상자산 종결·제재 검증</li><li><b>⑧</b>대시보드에 새 기능 추가</li><li><b>⑨</b>/harness:evolve 로 진화</li><li><b>⑩</b>harness-100으로 팀 하나 더</li></ul></div>
           </aside>
         </div>
@@ -2342,13 +2433,16 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
   <span class="count">01 / 23</span>
   <span class="bar"><i></i></span>
   <span class="hint"><kbd>←</kbd> <kbd>→</kbd> 이동 · <kbd>N</kbd> 발표자 노트 · <kbd>F</kbd> 전체화면 · <a class="home" href="./">포털로</a></span>
+  <button class="hudbtn" id="ovBtn" type="button">⛶ 23장 전체 보기 <kbd>G</kbd></button>
 </div>
+<button class="hudbtn ovtop" id="ovTopBtn" type="button" aria-label="전체 장표 보기">⛶ 전체 보기</button>
 <nav class="mnav" aria-label="슬라이드 이동">
   <button class="mbtn prev" type="button" aria-label="이전 슬라이드">◀ 이전</button>
   <button class="mbtn mid" type="button" id="mnavToc" aria-haspopup="dialog" aria-expanded="false" aria-label="목차 열기">
     <b id="mnavCountText">1 / 23</b><span>목차 ▾</span>
   </button>
   <button class="mbtn next" type="button" aria-label="다음 슬라이드">다음 ▶</button>
+  <button class="mbtn nbtn" type="button" id="mnavOverview" aria-label="전체 장표 보기">⛶</button>
   <button class="mbtn nbtn" type="button" id="mnavNotes" aria-pressed="false">노트</button>
 </nav>
 <div class="toc-sheet" id="tocSheet" role="dialog" aria-modal="true" aria-label="슬라이드 목차">
@@ -2359,6 +2453,14 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
   </div>
 </div>
 <aside class="notes" id="notes"><h3>발표자 노트</h3><p></p></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="ov" id="ovSheet" role="dialog" aria-modal="true" aria-label="전체 장표 보기">
+  <div class="ov-panel">
+    <div class="ov-head"><div><b>23장 전체 보기</b><span>모듈별 카드 · 누르면 그 장으로 바로 이동 · <kbd>G</kbd> 닫기</span></div>
+      <button class="ov-close" type="button" id="ovClose" aria-label="닫기">✕</button></div>
+    <div class="ov-body" id="ovBody"></div>
+  </div>
+</div>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 let i=0;
@@ -2373,6 +2475,117 @@ const prevBtn=document.querySelector('.mnav .prev');
 const nextBtn=document.querySelector('.mnav .next');
 const MQ=window.matchMedia('(max-width:900px)');
 const isMobile=()=>MQ.matches;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------------- one-click copy ---------------- */
+const toast=document.getElementById('toast');
+let toastT=0;
+function showToast(msg,bad){
+  if(!toast) return;
+  toast.textContent=msg;
+  toast.style.background=bad?'#BE123C':'#0B1220';
+  toast.classList.add('on');
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>toast.classList.remove('on'),1900);
+}
+async function copyText(t){
+  try{
+    if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true;}
+  }catch(e){}
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=t; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,ta.value.length);
+    const ok=document.execCommand('copy'); ta.remove(); return ok;
+  }catch(e){return false;}
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.cbtn'); if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const old=b.textContent;
+  const ok=await copyText(b.dataset.copy||'');
+  b.classList.toggle('done',ok); b.classList.toggle('fail',!ok);
+  b.textContent=ok?'복사됨 ✓':'복사 실패';
+  showToast(ok?'클립보드에 복사됨 ✓':'복사하지 못했습니다 — 문장을 길게 눌러 선택해 주세요',!ok);
+  setTimeout(()=>{b.classList.remove('done','fail');b.textContent=old;},1700);
+},true);
+
+/* ---------------- overview: all slides at a glance ---------------- */
+const ov=document.getElementById('ovSheet');
+const ovBody=document.getElementById('ovBody');
+let ovBuilt=false;
+function modLabel(s){
+  const k=s.querySelector('.kicker')||s.querySelector('.kick');
+  let t='';
+  if(k){
+    const tn=[...k.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());
+    t=(tn?tn.nodeValue:k.textContent||'').trim();
+  }
+  return t||'표지 · OPENING';
+}
+function buildOverview(){
+  if(ovBuilt||!ovBody) return;
+  const groups=[]; const map=new Map();
+  slides.forEach((s,idx)=>{
+    const mod=modLabel(s);
+    const key=(mod.match(/MODULE\s*\d+/)||[mod])[0];
+    if(!map.has(key)){const g={key,mod,items:[]};map.set(key,g);groups.push(g);}
+    map.get(key).items.push({idx});
+  });
+  ovBody.innerHTML=`<div class="ov-grid">${slides.map((s,idx)=>{
+    const h=s.querySelector('h1');
+    const mod=modLabel(s);
+    const tag=(mod.match(/MODULE\s*\d+/)||['OPENING'])[0];
+    return `<button class="ov-card" type="button" data-goto="${idx}">
+      <span class="ov-thumb"><span class="ov-scale"></span></span>
+      <span class="ov-meta"><b>${String(idx+1).padStart(2,'0')}</b><span class="ov-mtxt"><i>${esc(tag)}</i><span>${esc(h?h.textContent:'')}</span></span></span>
+    </button>`;}).join('')}</div>`;
+  ovBody.querySelectorAll('.ov-card').forEach(card=>{
+    const src=slides[+card.dataset.goto];
+    const c=src.cloneNode(true);
+    c.classList.add('active'); c.removeAttribute('id');
+    c.querySelectorAll('video,.cbtn').forEach(n=>n.remove());
+    c.querySelectorAll('img').forEach(im=>{im.loading='eager';});
+    card.querySelector('.ov-scale').appendChild(c);
+  });
+  ovBuilt=true;
+}
+function scaleOverview(){
+  if(!ovBody) return;
+  ovBody.querySelectorAll('.ov-thumb').forEach(th=>{
+    const sc=th.querySelector('.ov-scale'); if(!sc) return;
+    const w=th.clientWidth||0; if(!w) return;
+    sc.style.transform=`scale(${w/1920})`;
+  });
+}
+function openOverview(){
+  if(!ov) return;
+  buildOverview(); ov.classList.add('open');
+  document.body.style.overflow='hidden';
+  scaleOverview();
+  const b=document.getElementById('ovClose'); if(b) b.focus();
+}
+function closeOverview(){
+  if(!ov) return;
+  ov.classList.remove('open'); document.body.style.overflow='';
+}
+function toggleOverview(){
+  if(!ov) return;
+  if(ov.classList.contains('open')) closeOverview(); else openOverview();
+}
+if(ov){
+  ['ovBtn','ovTopBtn','mnavOverview'].forEach(id=>{
+    const b=document.getElementById(id); if(b) b.addEventListener('click',toggleOverview);
+  });
+  const cl=document.getElementById('ovClose'); if(cl) cl.addEventListener('click',closeOverview);
+  ov.addEventListener('click',e=>{
+    const card=e.target.closest('[data-goto]');
+    if(card){show(parseInt(card.dataset.goto,10));closeOverview();return;}
+    if(e.target===ov) closeOverview();
+  });
+}
+
 
 /* documentary plate: keep spotlight crops aligned at any rendered size */
 function fitSpots(){
@@ -2429,8 +2642,9 @@ addEventListener('keydown',e=>{
   else if(e.key==='n'||e.key==='N'){toggleNotes();}
   else if(e.key==='a'||e.key==='A'){const qs=slides[i].querySelectorAll('.quiz.revealed');
     const on=qs.length>0; slides[i].querySelectorAll('.quiz').forEach(q=>q.classList.toggle('revealed',!on));}
+  else if(e.key==='g'||e.key==='G'){e.preventDefault();toggleOverview();}
   else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}
-  else if(e.key==='Escape'){notes.classList.remove('open');syncNotesBtn();if(tocSheet)tocSheet.classList.remove('open');}
+  else if(e.key==='Escape'){notes.classList.remove('open');syncNotesBtn();if(tocSheet)tocSheet.classList.remove('open');if(ov&&ov.classList.contains('open'))closeOverview();}
 });
 function fromHash(){
   const m=(location.hash||'').match(/p(\d+)/);
@@ -2508,6 +2722,7 @@ addEventListener('touchend',e=>{
   const t=e.changedTouches[0], dx=t.clientX-tsx, dy=t.clientY-tsy;
   if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.4){ dx<0?show(i+1):show(i-1); }
 },{passive:true});
+addEventListener('resize',()=>{ if(ov&&ov.classList.contains('open')) scaleOverview(); });
 addEventListener('resize',fitSpots);
 </script>
 </body>
