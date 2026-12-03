@@ -12,62 +12,88 @@
 
 | 경로 | 내용 |
 |---|---|
-| `index.html` | 특강 포털 — 개요, 5개 모듈 커리큘럼, 바로가기, 자료실 |
-| `lecture_deck.html` | **18장 웹 덱** (단일 HTML) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면 |
-| `assets/lecture/` | 전체 강의안 **100% 네이티브 PPTX**(18장, MP4 2편 내장) + 고화질 PNG 18장(1920×1080) |
-| `assets/lecture/previews/` | 장표에 삽입된 실제 사이트·앱 캡처 26종 (1280×800) |
+| `index.html` | 특강 포털 — 개요, 5개 모듈 커리큘럼, 바로가기, 자료실(붙임 PDF 4종 미리보기) |
+| `lecture_deck.html` | **23장 웹 덱** (단일 HTML) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면, 모바일 하단 고정 내비 |
+| `assets/lecture/` | 전체 강의안 **100% 네이티브 PPTX**(23장, MP4 2편 내장) + 고화질 PNG 23장(1920×1080) |
+| `assets/lecture/previews/` | 장표에 삽입된 실제 사이트·앱 캡처 34종 |
 | `assets/plan/` | 공식 교육계획서 — PDF · HWPX · MD, 페이지 미리보기 |
+| `assets/docs/` | **ANA 스탠드얼론 실행 가이드 PDF(9쪽) · 실무 매뉴얼 PDF(8쪽)** + 1쪽 미리보기 |
 | `case-somungi/` | 1870년 소문기(疎文記) 사례 — 보고서 PDF·HWPX·MD, 발표 PPTX, 카드뉴스 5컷, 30초 영상 |
-| `practice/` | 다중 은행 엑셀 실습 — 샘플 거래내역 4종(XLSX), 열 매핑표, 4단계 가이드, 프롬프트 |
+| `harness/` | KoFIU 전용 하네스 — 무전송 분석기·법령 탐색기, 에이전트 4·스킬 5, ZIP 배포 |
+| `practice/` | 다중 기관 엑셀 실습 — 샘플 거래내역 6종(XLSX), 열 매핑표, 4단계 가이드, 프롬프트 |
 
+## 붙임 PDF 4종
+
+| PDF | 쪽 | 내용 | 위치 |
+|---|---|---|---|
+| 2026_FIU 기록물관리 AI교육계획서 | 2 | 공문 주제·일시·세부 내용 1:1 매칭 | `assets/plan/` |
+| 고문서 한 장으로 보는 조선시대 금융대차 분석 | 2 | 1870년 소문기 원문 탈초·국역, STR 시사점 | `case-somungi/` |
+| ANA 스탠드얼론 실행방법 가이드 | 9 | `start.sh` · `start-wsl.ps1` · 첫 로그인 | `assets/docs/` |
+| ANA 스탠드얼론 실무 사용법 매뉴얼 | 8 | 무전송 분석기·탐색기·실무 프롬프트 10선 | `assets/docs/` |
+
+각 PDF의 1쪽 미리보기 PNG는 `assets/plan/preview/`, `case-somungi/preview/`, `assets/docs/preview/`에 있고,
+포털 `index.html#resources`와 웹 덱 22장에서 바로 열립니다.
+
+## ANA 스탠드얼론 올인원 패키지
+
+구글 드라이브 배포 폴더: <https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK>
+`start.sh`·`start-wsl.ps1`, KoFIU 하네스(에이전트 4·스킬 5), revfactory harness + harness-100,
+6개 기관 실습 데이터, 실행 가이드·실무 매뉴얼이 한 묶음입니다.
 
 ## 영상 자료
 
 | 파일 | 내용 |
 | --- | --- |
-| `assets/lecture/lifecycle_flow.mp4` | 12초 · 1920×1080 자금 생애주기 모션 — LIVE FLOW 배지 (Slide 17에 삽입, `build_lifecycle_video.py`로 생성) |
+| `assets/lecture/lifecycle_flow.mp4` | 12초 · 1920×1080 자금 생애주기 모션 — LIVE FLOW 배지 (Slide 18에 삽입, `build_lifecycle_video.py`로 생성) |
 | `case-somungi/video/joseon_finance_teaser.mp4` | 25초 · 1280×720 소문기 티저 (Slide 10 우측 하단 플레이어, PPTX에도 내장) |
 
-## 18장 구성
+## 23장 구성
 
-| # | 모듈 | 장 | 내용 |
-|---|---|---|---|
-| 01 | 표지 | 생성형 인공지능(AI) 활용 역량 강화 | 일시·방식·강사, 오늘의 다섯 모듈 |
-| 02 | 01 | 실시간 AI 성능 리더보드 | Arena Elo · AA 지능 · SWE-bench, 업무별 배치 전략 |
-| 03 | 01 | 4대 Agent Tool | Claude · ChatGPT · Gemini · Manus 의 체급과 역할 |
-| 04 | 02 | 사용 환경의 차이 | 웹 브라우저 · 데스크톱 · 터미널의 권한과 자동화 |
-| 05 | 02 | 로컬 LLM · GPU 임대 | Ollama · LM Studio · vLLM, 클라우드 GPU 비용 |
-| 06 | 02 | 에이전틱 AI 비서 7종 | 닷츠 · 메타 뮤즈 · 그록봇 / 피클 · Cue · Vooy · Instinct |
-| 07 | 03 | 특화 AI 서비스 6종 | 클로바노트 · 젠스파크 · 감마 / GitHub · Vercel · Supabase |
-| 08 | 03 | AI 영상 7종 | Runway · Kling · Veo · Wan / 빠나나 AI · 드리미나 · 힉스필드 |
-| 09 | 03 | 글로벌 고수들의 인프라 | 카르파티 · 윌리슨, 4단계 테크트리 |
-| 10 | 04 | 1870년 소문기 스포트라이트 | 4구절 황금 스포트라이트 + 12초 티저 영상 |
-| 11 | 04 | 소문기 어휘 해제 | 한자 · 독음 · 뜻 · 오늘의 계약서 언어 1:1 |
-| 12 | 05 | 연결 5층 | API·플러그인·커넥터·스킬·MCP 구분 |
-| 13 | 05 | 추천 라인업 | 업무별 도구 조합 |
-| 14 | 05 | 프롬프트로 도구 만들기 | 5개 프롬프트로 앱·스킬·MCP 서버 생성 |
-| 15 | 05 | 클로드 코드 하네스 | 마켓플레이스 설치 → FIU 금융분석 4개 에이전트 |
-| 16 | 05 | ANA (Agent-Native Agent) | anahub.io — 대시보드를 보며 말하면 앱이 진화하는 셀프 호스팅 런타임 |
-| 17 | 05 | 다중 은행 엑셀 추적 | 입금 → 분할 → ATM → 가상자산 종결, 열 매핑 + 12초 모션 |
-| 18 | 05 | 정리·퀴즈 | 2문항(정답 토글) + 120분 요약 + Q&A |
+| # | 모듈 | 장 |
+|---|---|---|
+| 01 | 표지 | 생성형 인공지능(AI) 활용 역량 강화 — 일시·방식·강사, 오늘의 다섯 모듈 |
+| 02 | 01 | 실시간 AI 성능 리더보드 |
+| 03 | 01 | 4대 Agent Tool |
+| 04 | 02 | 사용 환경의 차이 |
+| 05 | 02 | 로컬 LLM · GPU 임대 |
+| 06 | 02 | 에이전트형 AI 비서 7종 |
+| 07 | 03 | 특화 AI 6종 |
+| 08 | 03 | AI 영상 7종 |
+| 09 | 03 | 도구가 아니라 구조를 만든다 |
+| 10 | 04 | 1870년 소문기 스포트라이트 |
+| 11 | 04 | 소문기 어휘 해제 |
+| 12 | 05 | 연결 5층 |
+| 13 | 05 | 추천 라인업 |
+| 14 | 05 | 프롬프트로 도구 만들기 |
+| 15 | 05 | 클로드 코드 하네스 |
+| 16 | 05 | ANA (Agent-Native Agent) |
+| 17 | 05 | 금융정보분석원 전용 업무 하네스 (kofiu-harness) |
+| 18 | 05 | 여섯 기관 엑셀, 하나의 자금 생애주기 |
+| 19 | 05 | 공식 PDF 75건 · 7대 금융법령 · 6개년 통계 심층 분석 |
+| 20 | 05 | 6개 기관 실습 · 무전송 분석기 · 법령 탐색기 |
+| 21 | 05 | ANA 스탠드얼론 올인원 패키지 · harness-100 |
+| 22 | 05 | 붙임 PDF 자료실 4종 |
+| 23 | 05 | 정리·퀴즈 (항상 마지막) |
 
 ## 웹 덱 조작
 
 `←` `→` 이동 · `N` 발표자 노트 · `F` 전체화면 · `Home`/`End` 처음·끝
 `lecture_deck.html#p7` 처럼 주소 끝에 장 번호를 붙이면 해당 장으로 바로 열립니다.
+모바일(≤900px)에서는 하단 고정 바(`◀ 이전 / N·Total 목차 ▾ / 다음 ▶ / 노트`)와 좌우 스와이프로 넘깁니다.
 
 ## PPTX
 
-`assets/lecture/생성형AI_활용_역량_강화_전체강의안.pptx` 는 18장 전 슬라이드가 **이미지 없이 도형·표·텍스트 상자**로만 구성되어,
+`assets/lecture/생성형AI_활용_역량_강화_전체강의안.pptx` 는 23장 전 슬라이드가 **이미지 없이 도형·표·텍스트 상자**로만 구성되어,
 파워포인트에서 문구·숫자·표를 그대로 편집할 수 있습니다. (16:9, 13.333×7.5in)
-10장(소문기 티저)·17장(자금 흐름)은 `add_movie()`로 **MP4가 직접 삽입**되어 슬라이드에서 바로 재생됩니다.
+10장(소문기 티저)·18장(자금 흐름)은 `add_movie()`로 **MP4가 직접 삽입**되어 슬라이드에서 바로 재생됩니다.
 
 ## 재생성
 
 ```
-python3 build_clean_deck.py    # PNG 18장 + 네이티브 PPTX(MP4 2편 내장)
+cd documents/fiu-lecture-plan/ai-tools-guide
+python3 build_clean_deck.py    # PNG 23장 + 네이티브 PPTX(MP4 2편 내장) + check_deck.py
 python3 build_web_deck.py      # lecture_deck.html
-python3 generate_samples.py    # 다중 은행 샘플 XLSX 4종
+python3 generate_samples.py    # 다중 기관 샘플 XLSX 6종
 ```
 
 ---

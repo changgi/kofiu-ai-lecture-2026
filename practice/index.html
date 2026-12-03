@@ -59,7 +59,17 @@
   .note{background:var(--teal-t);border:1px solid var(--teal-t2);border-radius:12px;padding:18px 22px;
     margin-top:24px;font-size:14px;color:#134E4A}
   footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:12.5px;color:var(--soft)}
-  @media(max-width:800px){.files,.obs{grid-template-columns:1fr}}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:22px}
+  .tscroll table{margin-top:0;min-width:640px}
+  .tscroll::-webkit-scrollbar{height:8px}
+  .tscroll::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:4px}
+  .tscroll-hint{display:none;font-size:12px;color:var(--soft);margin-top:6px}
+  @media(max-width:800px){.files,.obs{grid-template-columns:1fr}
+    .tscroll-hint{display:block}
+    table{font-size:13px}
+    th,td{padding:10px 12px}
+    th{font-size:11.5px}
+  }
 </style>
 </head>
 <body>
@@ -94,6 +104,7 @@
   <section>
     <h2>2. 열 이름부터 통일하기</h2>
     <p class="sub">AI에게 바로 “분석해줘”라고 하면 은행마다 다른 열 이름에 먼저 걸립니다. 표준 6개 열로 맞추는 것이 첫 단계입니다.</p>
+    <div class="tscroll">
     <table>
       <thead><tr><th>표준 열</th><th>국민은행</th><th>신한은행</th><th>농협은행</th><th>신협</th><th>VASP</th><th>핀테크</th></tr></thead>
       <tbody>
@@ -102,9 +113,11 @@
         <tr><td><code>입금액</code></td><td><code>입금액</code></td><td><code>금액(구분=입금)</code></td><td><code>입금</code></td><td><code>거래금액(적요=입금)</code></td><td><code>원화금액(구분=입금)</code></td><td><code>금액(거래유형=충전)</code></td></tr>
         <tr><td><code>출금액</code></td><td><code>출금액</code></td><td><code>금액(구분=출금)</code></td><td><code>출금</code></td><td><code>거래금액(적요=출금)</code></td><td><code>원화금액(구분=출금)</code></td><td><code>금액(거래유형=송금)</code></td></tr>
         <tr><td><code>상대방</code></td><td><code>상대성명</code></td><td><code>상대방</code></td><td><code>적요</code></td><td><code>메모</code></td><td><code>상대방</code></td><td><code>상대방</code></td></tr>
-        <tr><td><code>채널</code></td><td><code>거래채널</code></td><td><code>상대계좌(ATM 여부)</code></td><td><code>적요(ATM 여부)</code></td><td><code>메모</code></td></tr>
+        <tr><td><code>채널</code></td><td><code>거래채널</code></td><td><code>상대계좌(ATM 여부)</code></td><td><code>적요(ATM 여부)</code></td><td><code>메모</code></td><td><code>거래채널</code></td><td><code>거래채널</code></td></tr>
       </tbody>
     </table>
+    </div>
+    <p class="tscroll-hint">← 좌우로 밀면 7개 열 전체가 보입니다.</p>
   </section>
 
 
@@ -118,7 +131,7 @@
   <section>
     <h2>3. 차례로 실행하기</h2>
     <ol class="steps">
-      <li><b>통합</b><p>열 이름·날짜 형식·부호(+/-)를 통일하고 계좌번호·시각·금액 기준으로 네 파일을 병합합니다.</p></li>
+      <li><b>통합</b><p>열 이름·날짜 형식·부호(+/-)를 통일하고 계좌번호·시각·금액 기준으로 여섯 파일을 병합합니다.</p></li>
       <li><b>입금 (원천 유입)</b><p>최초 유입 계좌와 시점을 확정합니다. 급여·사업소득·대출 실행을 구분합니다.</p></li>
       <li><b>분할 · 이동</b><p>짧은 시간에 여러 계좌로 쪼개지는 패턴, 차명·대여 계좌, ATM 소액 반복 인출을 표시합니다.</p></li>
       <li><b>종결</b><p>자금이 멈춘 목적지를 찾습니다 — 부동산·가상자산·경마·고가품.</p></li>
@@ -126,7 +139,7 @@
 
     <div class="prompt">
       <span class="pk">실습 프롬프트</span>
-      <p id="promptText">이 4개 파일의 열 이름을 통일하고 계좌번호·시각·금액 기준으로 병합해줘. 30분 이내 3회 이상 분할 이체된 계좌를 표시하고, 각 묶음의 최초 입금과 최종 인출을 한 표로 정리해.</p>
+      <p id="promptText">이 6개 파일의 열 이름을 통일하고 계좌번호·시각·금액 기준으로 병합해줘. 30분 이내 3회 이상 분할 이체된 계좌를 표시하고, 각 묶음의 최초 입금과 최종 인출을 한 표로 정리해.</p>
       <button class="copy" id="copyPrompt">프롬프트 복사</button>
     </div>
     <p class="note">결과가 애매하면 <b>“왜 그렇게 묶었는지 근거를 표로 보여줘”</b>로 되묻습니다. 근거 없는 묶음은 버립니다. 이것이 하네스의 교차검증 QA 단계입니다.</p>

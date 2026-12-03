@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>생성형 인공지능(AI) 활용 역량 강화 | 2026 KoFIU 전직원 특강 · 송창기</title>
-<meta name="description" content="2026년 12월 21일 금융정보분석원(KoFIU) 전 직원 대상 「생성형 인공지능(AI) 활용 역량 강화」 특강 — 19장 마스터 키노트 웹 덱, 네이티브 PPTX, 하네스 실습, 1870년 소문기 사례 자료실.">
+<meta name="description" content="2026년 12월 21일 금융정보분석원(KoFIU) 전 직원 대상 「생성형 인공지능(AI) 활용 역량 강화」 특강 — 23장 마스터 키노트 웹 덱, 네이티브 PPTX, 하네스 실습, 1870년 소문기 사례 자료실.">
 <meta property="og:title" content="생성형 인공지능(AI) 활용 역량 강화 | 2026 KoFIU 전직원 특강">
 <meta property="og:description" content="2026.12.21 14:00–16:00 · 금융정보분석원 전 직원 · 강사 송창기(국가기록원 기록관리교육센터)">
 <meta property="og:image" content="assets/lecture/slide_01.png">
@@ -148,6 +148,21 @@
   .res-row a.dl:hover{color:var(--blue-d);text-decoration:underline}
   @media(max-width:700px){.res-row{grid-template-columns:1fr auto;gap:6px}.res-row .fmt,.res-row .size{display:none}}
 
+  /* attached PDF previews */
+  .pdf-block{margin-top:34px}
+  .pdf-block .sec-k{margin-bottom:14px}
+  .pdfs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .pdf{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:.2s}
+  .pdf:hover{border-color:var(--line2);box-shadow:0 18px 40px -28px rgba(15,23,42,.35);transform:translateY(-2px)}
+  .pdf img{width:100%;height:auto;aspect-ratio:794/1123;object-fit:cover;object-position:top center;border-bottom:1px solid var(--line);background:var(--surf2)}
+  .pdf .pb{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+  .pdf .pk2{font-size:11px;font-weight:700;letter-spacing:.9px;color:var(--soft)}
+  .pdf b{font-size:14.5px;margin-top:4px;line-height:1.45;letter-spacing:-.02em}
+  .pdf p{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.65}
+  .pdf a{margin-top:auto;padding-top:12px;font-size:12.5px;font-weight:700;color:var(--blue)}
+  @media(max-width:1000px){.pdfs{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.pdfs{grid-template-columns:1fr}.pdf img{aspect-ratio:794/700}}
+
   /* cases */
   .cases{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   .case{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;transition:.2s;display:flex;flex-direction:column}
@@ -172,6 +187,55 @@
   .foot-grid .right a{color:var(--blue)}
   blockquote{border-left:3px solid var(--teal);padding-left:18px;font-family:var(--serif);
     font-size:16px;color:#134E4A;line-height:1.9;margin-top:18px}
+
+  /* ---------- mobile refinement (≤820px) ---------- */
+  section.harness-banner{padding:0}
+  @media(max-width:820px){
+    .wrap{padding:0 20px}
+    .top-in{padding:12px 20px;gap:14px}
+    .brand b{font-size:13px}
+    .brand span{font-size:11px}
+    .top-cta{font-size:12px;padding:8px 12px}
+    .hero{padding:44px 0 40px}
+    .hero-grid{grid-template-columns:1fr;gap:32px}
+    h1{font-size:clamp(34px,9.4vw,44px);line-height:1.2;letter-spacing:-.035em;margin-top:12px}
+    .lead{font-size:16px;line-height:1.8;margin-top:16px}
+    .facts{margin-top:26px}
+    .facts li{grid-template-columns:52px 1fr;gap:8px}
+    .facts b{font-size:15px}
+    .actions{margin-top:26px;gap:8px}
+    .btn{font-size:13.5px;padding:11px 16px}
+    .preview figcaption{text-align:left;margin-top:10px}
+    .stats .in div{padding:18px 16px}
+    .stats .in div:first-child{padding-left:20px}
+    .stats b{font-size:24px}
+    section.block{padding:56px 0}
+    .sec-head{display:block;margin-bottom:30px}
+    .sec-head p{font-size:14.5px;max-width:none;margin-top:14px}
+    .sec-head h2{font-size:clamp(24px,6.6vw,30px)}
+    .hb-in{padding-top:36px;padding-bottom:36px;gap:26px}
+    .hb-copy p{font-size:14px}
+    .hb-actions .btn{padding:10px 14px}
+    .mod{padding:22px 0}
+    .mod h3{font-size:19px}
+    .mod p{font-size:14px}
+    .qcard{padding:24px 22px}
+    .qcard h3{font-size:20px}
+    .res-row{padding:16px 0}
+    .res-row .name{font-size:14.5px}
+    .res-row .name small{font-size:12px}
+    .res-row.head span:nth-child(n+3){display:none}
+    .case .body{padding:22px 22px 26px}
+    .case .truth{gap:16px}
+    .foot-grid{flex-direction:column;gap:22px}
+    .foot-grid .right{text-align:left}
+  }
+  @media(max-width:420px){
+    .stats .in div{padding:16px 12px}
+    .stats b{font-size:22px}
+    .stats span{font-size:11.5px}
+    .hb-stats b{font-size:22px}
+  }
 </style>
 </head>
 <body>
@@ -200,28 +264,28 @@
         <p class="eyebrow">2026년도 FIU 전직원 기록물관리 기본 교육</p>
         <h1>생성형 인공지능(AI)<br>활용 역량 강화</h1>
         <p class="lead">공직 실무자를 위한 생성형 AI 기초 활용법과 금융·기록 분석 쉽게 따라하기.
-          도구 소개에서 멈추지 않고, 19장 안에 오늘 바로 쓰는 절차까지 담았습니다.</p>
+          도구 소개에서 멈추지 않고, 23장 안에 오늘 바로 쓰는 절차까지 담았습니다.</p>
         <ul class="facts">
           <li><span>일시</span><b>2026. 12. 21.(월) 14:00–16:00</b><em>120분 · 상시학습 2시간 인정</em></li>
           <li><span>방식</span><b>온나라 PC 영상회의</b><em>실시간 비대면 교육</em></li>
           <li><span>강사</span><b>송창기</b><em>국가기록원 기록관리교육센터 · 인공지능 담당</em></li>
         </ul>
         <div class="actions">
-          <a class="btn primary" href="lecture_deck.html">19장 마스터 키노트 웹 덱 열기</a>
+          <a class="btn primary" href="lecture_deck.html">23장 마스터 키노트 웹 덱 열기</a>
           <a class="btn" href="assets/lecture/생성형AI_활용_역량_강화_전체강의안.pptx" download>PPTX 내려받기</a>
           <a class="btn ghost" href="assets/plan/2026_FIU_기록물관리_AI교육계획서_송창기.pdf">교육계획서 PDF ↗</a>
         </div>
       </div>
       <figure class="preview">
         <a href="lecture_deck.html"><img src="assets/lecture/slide_01.png" alt="표지 슬라이드 — 생성형 인공지능(AI) 활용 역량 강화"></a>
-        <figcaption>Slide 01 / 18 &nbsp;·&nbsp; 클린 모던 라이트 테마</figcaption>
+        <figcaption>Slide 01 / 23 &nbsp;·&nbsp; 클린 모던 라이트 테마</figcaption>
       </figure>
     </div>
   </section>
 
   <div class="stats">
     <div class="in">
-      <div><b class="mono">18</b><span>슬라이드 (전체 강의안)</span></div>
+      <div><b class="mono">23</b><span>슬라이드 (전체 강의안)</span></div>
       <div><b class="mono">5</b><span>모듈 구성</span></div>
       <div><b class="mono">120</b><span>분 · 상시학습 2시간</span></div>
       <div><b class="mono">4</b><span>실습 · 하네스 · 퀴즈</span></div>
@@ -256,7 +320,7 @@
       <div class="sec-head">
         <div>
           <p class="sec-k">CURRICULUM</p>
-          <h2>다섯 모듈, 열여덟 장</h2>
+          <h2>다섯 모듈, 스물세 장</h2>
         </div>
         <p>성능 지표를 읽는 법에서 시작해, 여러 은행 엑셀을 하나로 묶어 자금의 생애주기를 따라가는 실습까지.
            각 장 번호를 누르면 웹 덱의 해당 슬라이드로 바로 갑니다.</p>
@@ -327,8 +391,13 @@
             <a href="lecture_deck.html#p15">15 하네스</a>
             <a href="harness/">🏛️ 하네스 전용관</a>
             <a href="lecture_deck.html#p16">16 ANA</a>
-            <a href="lecture_deck.html#p17">17 다중 은행</a>
-            <a href="lecture_deck.html#p18">18 정리·퀴즈</a>
+            <a href="lecture_deck.html#p17">17 KoFIU 하네스</a>
+            <a href="lecture_deck.html#p18">18 여섯 기관 추적</a>
+            <a href="lecture_deck.html#p19">19 통계·법령 분석</a>
+            <a href="lecture_deck.html#p20">20 실습·분석기</a>
+            <a href="lecture_deck.html#p21">21 ANA 패키지</a>
+            <a href="lecture_deck.html#p22">22 붙임 PDF</a>
+            <a href="lecture_deck.html#p23">23 정리·퀴즈</a>
           </div>
         </article>
       </div>
@@ -348,7 +417,7 @@
       <div class="quick">
         <a class="qcard" href="lecture_deck.html">
           <span class="tag">WEB DECK</span>
-          <h3>19장 마스터 키노트 웹 덱</h3>
+          <h3>23장 마스터 키노트 웹 덱</h3>
           <p>←/→ 이동, N 발표자 노트, F 전체화면. 설치 없이 브라우저에서 바로 발표할 수 있습니다.</p>
           <span class="go">열기 →</span>
         </a>
@@ -356,7 +425,7 @@
         <a class="qcard" href="assets/lecture/생성형AI_활용_역량_강화_전체강의안.pptx" download>
           <span class="tag">POWERPOINT</span>
           <h3>네이티브 PPTX</h3>
-          <p>19장 전부가 도형과 텍스트 상자로 구성되어, 파워포인트에서 문구·표를 그대로 고칠 수 있습니다.</p>
+          <p>23장 전부가 도형과 텍스트 상자로 구성되어, 파워포인트에서 문구·표를 그대로 고칠 수 있습니다.</p>
           <span class="go">내려받기 →</span>
         </a>
 
@@ -391,9 +460,23 @@
 
         <a class="qcard" href="practice/">
           <span class="tag">HANDS-ON</span>
-          <h3>네 은행 엑셀 실습</h3>
-          <p>국민·신한·농협·신협 샘플 4종, 열 매핑표, 4단계 가이드, 복사해서 쓰는 프롬프트.</p>
+          <h3>여섯 기관 엑셀 실습</h3>
+          <p>국민·신한·농협·신협·가상자산거래소·핀테크 샘플 6종, 열 매핑표, 4단계 가이드, 복사해서 쓰는 프롬프트.</p>
           <span class="go">실습 가이드 →</span>
+        </a>
+
+        <a class="qcard" href="https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK" target="_blank" rel="noopener">
+          <span class="tag">ANA PACKAGE</span>
+          <h3>ANA 스탠드얼론 올인원 패키지</h3>
+          <p>start.sh · start-wsl.ps1, 하네스 4·5, revfactory harness + harness-100, 6개 기관 실습, 실행 가이드 9쪽 · 매뉴얼 8쪽.</p>
+          <span class="go">드라이브에서 받기 ↗</span>
+        </a>
+
+        <a class="qcard" href="#resources">
+          <span class="tag">ATTACHED PDF</span>
+          <h3>붙임 PDF 4종</h3>
+          <p>교육계획서 2쪽 · 소문기 분석 2쪽 · ANA 실행 가이드 9쪽 · 실무 매뉴얼 8쪽 — 1쪽 미리보기와 바로 열리는 PDF.</p>
+          <span class="go">자료실로 →</span>
         </a>
       </div>
     </div>
@@ -413,20 +496,20 @@
         <div class="res-row head"><span>자료</span><span>형식</span><span style="text-align:right">크기</span><span></span></div>
 
         <div class="res-row">
-          <div class="name">생성형AI 활용 역량 강화 — 전체 강의안 (19장)<small>100% 네이티브 PPTX · 문구·표 직접 편집 가능</small></div>
-          <div class="fmt">PPTX</div><div class="size mono">12.3M</div>
+          <div class="name">생성형AI 활용 역량 강화 — 전체 강의안 (23장)<small>100% 네이티브 PPTX · 문구·표 직접 편집 가능</small></div>
+          <div class="fmt">PPTX</div><div class="size mono">13.1M</div>
           <a class="dl" href="assets/lecture/생성형AI_활용_역량_강화_전체강의안.pptx" download>내려받기</a>
         </div>
 
         <div class="res-row">
-          <div class="name">전체 강의 웹 덱 (19장, 발표자 노트 포함)<small>키보드 ←/→ · N · F</small></div>
-          <div class="fmt">HTML</div><div class="size mono">111K</div>
+          <div class="name">전체 강의 웹 덱 (23장, 발표자 노트 포함)<small>키보드 ←/→ · N · F</small></div>
+          <div class="fmt">HTML</div><div class="size mono">190K</div>
           <a class="dl" href="lecture_deck.html">열기</a>
         </div>
 
         <div class="res-row">
-          <div class="name">슬라이드 이미지 19장 (1920×1080)<small>인쇄·배포용 고화질 PNG</small></div>
-          <div class="fmt">PNG × 19</div><div class="size mono">5.3M</div>
+          <div class="name">슬라이드 이미지 23장 (1920×1080)<small>인쇄·배포용 고화질 PNG</small></div>
+          <div class="fmt">PNG × 23</div><div class="size mono">6.0M</div>
           <a class="dl" href="assets/lecture/slide_01.png">01장부터</a>
         </div>
 
@@ -437,15 +520,65 @@
         </div>
 
         <div class="res-row">
-          <div class="name">다중 은행 샘플 거래내역 4종 (국민·신한·농협·신협)<small>19장 마스터 키노트 실습 · 열 이름과 날짜 형식이 모두 다름</small></div>
-          <div class="fmt">XLSX × 4</div><div class="size mono">32K</div>
-          <a class="dl" href="practice/">실습 가이드</a>
+          <div class="name">1870년 소문기 금융대차 분석 보고서<small>원문 탈초·국역, 계약 6대 조건, STR 시사점 — 2쪽</small></div>
+          <div class="fmt">PDF · HWPX</div><div class="size mono">144K</div>
+          <a class="dl" href="case-somungi/고문서_한_장으로_보는_조선시대_금융대차_분석.pdf">PDF 열기</a>
         </div>
 
         <div class="res-row">
-          <div class="name">1870년 소문기 금융대차 분석 보고서<small>원문 탈초·국역, 계약 6대 조건, STR 시사점</small></div>
-          <div class="fmt">PDF · HWPX</div><div class="size mono">144K</div>
-          <a class="dl" href="case-somungi/">사례 보기</a>
+          <div class="name">ANA 스탠드얼론 01 실행방법 가이드<small>start.sh · start-wsl.ps1 · WSL2 설치 · 첫 한 번 로그인 — 9쪽</small></div>
+          <div class="fmt">PDF</div><div class="size mono">259K</div>
+          <a class="dl" href="assets/docs/01_실행방법_가이드.pdf">PDF 열기</a>
+        </div>
+
+        <div class="res-row">
+          <div class="name">ANA 스탠드얼론 02 실무 사용법 매뉴얼<small>무전송 분석기 · 탐색기 · 실무 프롬프트 10선 — 8쪽</small></div>
+          <div class="fmt">PDF</div><div class="size mono">382K</div>
+          <a class="dl" href="assets/docs/02_실무_사용법_매뉴얼.pdf">PDF 열기</a>
+        </div>
+
+        <div class="res-row">
+          <div class="name">KoFIU 실무 하네스 패키지<small>에이전트 4 · 스킬 5 · R1~R13 · 법령 DB · 시험 87건</small></div>
+          <div class="fmt">ZIP</div><div class="size mono">1.0M</div>
+          <a class="dl" href="harness/kofiu-harness.zip" download>내려받기</a>
+        </div>
+
+        <div class="res-row">
+          <div class="name">ANA 스탠드얼론 올인원 실행 패키지<small>하네스 4·5 · revfactory harness + harness-100 · 6개 기관 실습 — 구글 드라이브</small></div>
+          <div class="fmt">DRIVE</div><div class="size mono">12.8M</div>
+          <a class="dl" href="https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK" target="_blank" rel="noopener">폴더 열기 ↗</a>
+        </div>
+
+        <div class="res-row">
+          <div class="name">다중 기관 샘플 거래내역 6종 (국민·신한·농협·신협·VASP·핀테크)<small>23장 마스터 키노트 실습 · 열 이름과 날짜 형식이 모두 다름</small></div>
+          <div class="fmt">XLSX × 6</div><div class="size mono">35K</div>
+          <a class="dl" href="practice/">실습 가이드</a>
+        </div>
+      </div>
+
+      <div class="pdf-block">
+        <p class="sec-k">ATTACHED PDF · 4</p>
+        <div class="pdfs">
+          <a class="pdf" href="assets/plan/2026_FIU_기록물관리_AI교육계획서_송창기.pdf">
+            <img src="assets/plan/preview/2026_FIU_기록물관리_AI교육계획서_송창기_001.png" alt="교육계획서 1쪽 미리보기" loading="lazy">
+            <span class="pb"><span class="pk2">PDF · 2쪽 · 공문</span><b>2026 FIU 기록물관리 AI 교육계획서</b>
+              <p>일시·대상·방식·세부 내용을 공문과 1:1로 맞춘 정규 교육계획서.</p><span>PDF 열기 →</span></span>
+          </a>
+          <a class="pdf" href="case-somungi/고문서_한_장으로_보는_조선시대_금융대차_분석.pdf">
+            <img src="case-somungi/preview/고문서_한_장으로_보는_조선시대_금융대차_분석_001.png" alt="소문기 분석 보고서 1쪽 미리보기" loading="lazy">
+            <span class="pb"><span class="pk2">PDF · 2쪽 · 사례</span><b>고문서 한 장으로 보는 조선시대 금융대차</b>
+              <p>1870년 소문기 원문 탈초·국역과 계약 6대 조건, 오늘의 STR 시사점.</p><span>PDF 열기 →</span></span>
+          </a>
+          <a class="pdf" href="assets/docs/01_실행방법_가이드.pdf">
+            <img src="assets/docs/preview/01_실행방법_가이드_001.png" alt="ANA 실행방법 가이드 1쪽 미리보기" loading="lazy">
+            <span class="pb"><span class="pk2">PDF · 9쪽 · 실행</span><b>ANA 스탠드얼론 실행방법 가이드</b>
+              <p>압축 해제부터 start.sh·start-wsl.ps1 기동, 첫 로그인까지 명령 그대로.</p><span>PDF 열기 →</span></span>
+          </a>
+          <a class="pdf" href="assets/docs/02_실무_사용법_매뉴얼.pdf">
+            <img src="assets/docs/preview/02_실무_사용법_매뉴얼_001.png" alt="ANA 실무 사용법 매뉴얼 1쪽 미리보기" loading="lazy">
+            <span class="pb"><span class="pk2">PDF · 8쪽 · 실무</span><b>ANA 스탠드얼론 실무 사용법 매뉴얼</b>
+              <p>무전송 분석기·법령 탐색기 사용법과 바로 붙여 넣는 실무 프롬프트 10선.</p><span>PDF 열기 →</span></span>
+          </a>
         </div>
       </div>
     </div>
@@ -479,7 +612,7 @@
         <a class="case" href="practice/">
           <div class="body">
             <span class="tag">CASE 02 · HANDS-ON</span>
-            <h3>네 은행 엑셀, 하나의 자금</h3>
+            <h3>여섯 기관 엑셀, 하나의 자금</h3>
             <p>국민·신한·농협·신협의 열 이름과 날짜 형식이 전부 다릅니다. 통일하고 나면 돈의 이동이 한 줄로 보입니다.</p>
             <div class="truth">
               <div>1단계<b>입금</b></div>
