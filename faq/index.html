@@ -231,7 +231,7 @@
     </div>
     <div class="brief">
       <div><b>먼저 이 세 문장</b><p>“파일은 PC를 떠나지 않습니다. 계산은 코드가, 판단은 사람이 합니다. 보고 의무와 책임은 기관과 보고책임자에게 그대로 있습니다.”</p></div>
-      <div><b>숫자는 이렇게</b><p>6개 기관 52건 → 경보 23건 · 위험도 100 · 검사 124개. 이 기준선이 나오면 설치가 정상입니다.</p></div>
+      <div><b>숫자는 이렇게</b><p>6개 기관 52건 → 경보 23건 · 위험도 100 · 검사 141개. 이 기준선이 나오면 설치가 정상입니다.</p></div>
       <div><b>모르면 이렇게</b><p>“그 부분은 오늘 자료에 없습니다. 확인해서 내일까지 회신드리겠습니다.” — 추측으로 답하지 않는 것이 보안·법령 질문의 원칙입니다.</p></div>
     </div>
   </div>
@@ -290,7 +290,7 @@
             </ul>
             <h3>② 실행 — 끊어도 된다</h3>
             <ul>
-              <li>페이지를 연 뒤 <b>네트워크를 끄고</b> 임의 열 이름 파일을 넣었습니다: <b>22건 → 경보 9건 · 7ms</b>, STR 초안 <code>.md</code> 다운로드까지 정상(0.43초).</li>
+              <li>페이지를 연 뒤 <b>네트워크를 끄고</b> 임의 열 이름 파일을 넣었습니다: <b>22건 → 경보 12건 · 33ms</b>, STR 초안 <code>.md</code> 생성·다운로드까지 정상(전체 0.56초).</li>
               <li>파일 분석 중 발생한 네트워크 요청은 <b>0건</b>이었습니다. 관측된 1건은 이미 떠 있던 화면 서체(폰트) 파일입니다.</li>
             </ul>
             <h3>③ 감사 — 화면에서 직접</h3>
@@ -299,7 +299,7 @@
               <li>폐쇄망에서는 zip을 풀어 <code>index.html</code>을 열면 됩니다. 폰트는 시스템 폰트로 대체되고 기능은 같습니다(샘플 버튼만 로컬 서버 필요).</li>
             </ul>
           </details>
-          <div class="ev"><span class="k">근거</span><span class="num">실측 2026-12-03 · 오프라인 22건/9경보 · 요청 0건</span>
+          <div class="ev"><span class="k">근거</span><span class="num">실측 2026-12-03 · 오프라인 22건/12경보 · 요청 0건</span>
             <span class="law">특정금융정보법 제12조①(비밀보장)</span><span class="law">개인정보 보호법 제29조(안전성 확보조치)</span>
             <span class="file">harness/assets/analyzer.js</span></div>
           <p class="say"><b>현장 멘트</b>“의심되시면 지금 이 자리에서 와이파이를 끄고 파일을 넣어보시죠. 결과가 똑같이 나오면 그게 증명입니다.”</p>
@@ -317,7 +317,7 @@
             <thead><tr><th>구성</th><th>내용</th><th>설치</th><th>외부 통신</th></tr></thead>
             <tbody>
               <tr><td><b>브라우저 분석기</b></td><td>HTML·CSS·JS + SheetJS 로컬 번들(<code>kofiu-harness.zip</code> 안)</td><td>압축 해제 후 열기</td><td>없음</td></tr>
-              <tr><td><b>CLI 엔진</b></td><td><code>kofiu_core.py</code>·<code>kofiu_analyze.py</code>·법령 DB·규칙·테스트 124</td><td><code>bash install.sh</code></td><td>없음</td></tr>
+              <tr><td><b>CLI 엔진</b></td><td><code>kofiu_core.py</code>·<code>kofiu_analyze.py</code>·법령 DB·규칙·테스트 141</td><td><code>bash install.sh</code></td><td>없음</td></tr>
               <tr><td><b>에이전트(선택)</b></td><td>에이전트 4 · 스킬 5 (Markdown + Python)</td><td>Claude Code 등에서 폴더 열기</td><td>모델 호출 시에만</td></tr>
             </tbody></table></div>
           <h3>반입 심사에 내는 것</h3>
@@ -327,8 +327,8 @@
             <li><b>라이선스</b>: 패키지 AGPL-3.0, SheetJS Apache-2.0. 사내 배포·수정 조건은 두 라이선스를 따릅니다.</li>
           </ul>
           <h3>설치 확인 한 줄</h3>
-          <p><code>python3 scripts/run_full_audit.py --verify</code> → 6개 기관 52건·경보 23건·위험도 100·검사 124개 통과가 6.3초 안에 출력되면 정상입니다.</p>
-          <div class="ev"><span class="k">근거</span><span class="num">검사 124 · 6.28초</span>
+          <p><code>python3 scripts/run_full_audit.py --verify</code> → 6개 기관 52건·경보 23건·위험도 100·검사 122개 통과가 6.3초 안에 출력되면 정상입니다(브라우저 교차검증까지 전체 141개는 <code>bash scripts/run_all_tests.sh</code>).</p>
+          <div class="ev"><span class="k">근거</span><span class="num">검사 122(--verify) · 전체 141 · 6.28초</span>
             <span class="file">install.sh · kofiu-harness.zip</span><span class="file">LICENSE (AGPL-3.0)</span></div>
           <p class="say"><b>현장 멘트</b>“전산 담당께는 이 목록과 해시만 드리면 됩니다. 인터넷을 쓰는 프로그램이 아니라는 점이 심사에서 가장 중요합니다.”</p>
         </div>
@@ -376,7 +376,7 @@
             <li><b>규칙 조정</b>: 임계값은 <code>data/detection_rules.json</code>에서 바꾸고, 테스트 기대값을 함께 갱신합니다.</li>
           </ul>
           <h3>미탐 — 도구가 보장하지 않는 것</h3>
-          <p>규칙에 없는 패턴은 잡지 못합니다. 그래서 <b>과거 STR 사례 20~30건으로 정답셋</b>을 만들어 precision/recall을 재는 것을 권합니다(→ Q12). 이 하네스의 124개 검사는 “규칙이 정의대로 도는가”를 보장할 뿐, “실제 의심거래를 다 잡는다”를 보장하지 않습니다.</p>
+          <p>규칙에 없는 패턴은 잡지 못합니다. 그래서 <b>과거 STR 사례 20~30건으로 정답셋</b>을 만들어 precision/recall을 재는 것을 권합니다(→ Q12). 이 하네스의 141개 검사는 “규칙이 정의대로 도는가”를 보장할 뿐, “실제 의심거래를 다 잡는다”를 보장하지 않습니다.</p>
           <h3>책임의 선</h3>
           <ul>
             <li>보고 의무자: <b>금융회사등</b>과 그 <b>보고책임자</b>. 도구는 “의심되는 합당한 근거”를 정리한 초안까지입니다.</li>
@@ -454,9 +454,9 @@
           <div class="tw"><table>
             <thead><tr><th>규모</th><th>브라우저 분석기</th><th>CLI 엔진</th></tr></thead>
             <tbody>
-              <tr><td>6개 기관 52건</td><td class="num">68ms</td><td class="num">0.36초</td></tr>
-              <tr><td>2만 건 (xlsx)</td><td class="num">1.06초 <small>(읽기 포함 2.3초)</small></td><td class="num">—</td></tr>
-              <tr><td>5만 건 (csv)</td><td class="num">2.13초 <small>(포함 3.4초)</small></td><td class="num">2.77초 (18,082건/초)</td></tr>
+              <tr><td>6개 기관 52건</td><td class="num">73ms</td><td class="num">0.36초</td></tr>
+              <tr><td>2만 건 (xlsx · 경보 2,090건)</td><td class="num">0.90초 <small>(읽기 포함 1.26초)</small></td><td class="num">—</td></tr>
+              <tr><td>5만 건 (csv · 경보 4,719건)</td><td class="num">1.66초 <small>(포함 2.03초)</small></td><td class="num">2.77초 (18,082건/초)</td></tr>
               <tr><td>10만 건</td><td class="num">권장하지 않음</td><td class="num">5.13초 (19,480건/초)</td></tr>
             </tbody></table></div>
           <h3>실무 권장</h3>
@@ -464,11 +464,12 @@
             <li><b>월 단위·기관별로 나눠</b> 넣습니다. 한 파일에 여러 기관을 섞으면 열이 달라 매핑이 어긋납니다.</li>
             <li><b>CSV가 xlsx보다 빠릅니다</b>. 내보내기 할 때 CSV를 고르면 읽기 시간이 줄어듭니다.</li>
             <li>엑셀은 시트당 <b>1,048,576행</b>이 한계이고, 브라우저는 메모리를 씁니다. 100만 건 이상은 DB·배치(Parquet) 영역입니다.</li>
-            <li>경보가 수천 건이면 표에서 <b>심각도·규칙·기관 필터</b>로 좁혀 보세요.</li>
+            <li>경보가 수천 건이면 표에서 <b>심각도·규칙·기관 필터</b>로 좁혀 보세요. 표는 상위 300건만 그리고 전체는 CSV로 받습니다.</li>
+            <li><b>실습 자료가 없으면</b> 분석기 위 <b>🧪 가상 엑셀 생성</b>으로 500·5,000·20,000건을 그 자리에서 만듭니다 — 2만 건 <b>생성 0.5초 + 분석 0.7초 = 1.2초</b>, 개인정보 0건·전송 0바이트.</li>
           </ul>
           <div class="warnbox"><b>주의</b> 대용량 파일은 분석 중 탭이 잠깐 멈출 수 있습니다. 화면이 멈춰도 계산은 계속되며, 끝나면 결과가 나타납니다.</div>
           <div class="ev"><span class="k">근거</span><span class="num">실측 2026-12-03 · 20,000행/50,000행/100,000행</span>
-            <span class="file">benchmark.py · analyzer.js v12</span></div>
+            <span class="file">benchmark.py · analyzer.js v13 · generate_synthetic_xlsx.py</span></div>
           <p class="say"><b>현장 멘트</b>“한 달 치 검토는 브라우저에서 2초, 연 단위 전수는 CLI에서 5초입니다. 엑셀로 며칠 걸리던 것이 몇 분이 됩니다.”</p>
         </div>
       </article>
@@ -486,14 +487,14 @@
           <div class="tw"><table>
             <thead><tr><th>파일</th><th>열 이름</th><th>자동 인식</th><th>결과</th></tr></thead>
             <tbody>
-              <tr><td>xlsx</td><td>일자·시각·입출구분·거래금액·거래상대방·상대계좌번호·거래매체·적요</td><td>7필드 전부</td><td class="num">22건 · 경보 10건</td></tr>
-              <tr><td>csv</td><td>traded_at·kind·won·partner·partner_acct·route·note</td><td>값 분포로 추정</td><td class="num">22건 · 경보 9건</td></tr>
+              <tr><td>xlsx</td><td>일자·시각·입출구분·거래금액·거래상대방·상대계좌번호·거래매체·적요</td><td>7필드 전부</td><td class="num">22건 · 경보 12건</td></tr>
+              <tr><td>csv</td><td>traded_at·kind·won·partner·partner_acct·route·note</td><td>값 분포로 추정</td><td class="num">22건 · 경보 12건</td></tr>
             </tbody></table></div>
           <h3>저장하면 CLI가 그대로 읽습니다</h3>
           <p><b>“agency_profile.json 저장”</b>을 누르고, 그 파일을 <code>data/agency_profile.json</code>에 넣거나 환경변수 <code>KOFIU_AGENCY_PROFILE</code>로 경로를 지정하면 CLI가 읽습니다.</p>
-          <p>실측: 저장한 프로파일로 같은 파일을 CLI에 돌려 <b>22건 · 경보 11건 · 0.22초</b>, 기관명도 지정한 이름으로 출력됐습니다.</p>
-          <div class="warnbox"><b>참고</b> 브라우저판과 CLI는 같은 규칙·임계값을 쓰지만, 같은 시간창의 중복 경보를 묶는 방식이 달라 파일에 따라 <b>±1~2건</b> 차이가 날 수 있습니다. 제출용 수치는 CLI로 다시 산출하세요.</div>
-          <div class="ev"><span class="k">근거</span><span class="num">실측 · 매핑 7/7 자동 · CLI 0.22초</span>
+          <p>실측: 저장한 프로파일로 같은 파일을 CLI에 돌려 <b>22건 · 경보 12건 · 0.2초</b>, 기관명도 지정한 이름으로 출력됐습니다 — 브라우저 화면과 <b>같은 12건</b>입니다.</p>
+          <div class="warnbox"><b>두 엔진은 같은 답을 냅니다</b> 브라우저판과 CLI가 <b>경보를 1:1로</b>(규칙·일시·구간건수·구간합계·판단근거까지) 내는지 <code>tests/test_browser_cli_parity.py</code>로 대조합니다 — 샘플 52건·가상 500건(기본열)·500건(타 부서열)·영문 CSV 네 가지에서 <b>17개 검사 전부 통과</b>(<code>run_all_tests.sh</code>에 포함). 제출용 수치는 감사 로그가 남는 CLI를 권합니다.</div>
+          <div class="ev"><span class="k">근거</span><span class="num">실측 · 매핑 7/7 자동 · 브라우저=CLI 12건</span>
             <span class="file">harness/#analyzer 열 매핑</span><span class="file">data/agency_profile.json</span></div>
           <p class="say"><b>현장 멘트</b>“옆 부서 파일을 지금 가져오시면, 이 자리에서 3분 안에 우리 기관 프로파일로 만들어 드리겠습니다.”</p>
         </div>
@@ -538,13 +539,13 @@
           <p>그래서 이 하네스는 “모델에게 일을 시키는 프롬프트”가 아니라 <b>모델이 틀려도 숫자가 틀리지 않는 계산기</b>를 먼저 만들었습니다.</p>
           <h3>모델 교체 체크리스트 — 4개만 통과하면 됩니다</h3>
           <ol>
-            <li><code>python3 scripts/run_full_audit.py --verify</code> → <b>124개 검사 통과</b></li>
+            <li><code>bash scripts/run_all_tests.sh</code> → <b>141개 검사 통과</b></li>
             <li>기준선 <b>52건 → 23건 · 위험도 100</b> 불변</li>
             <li>STR 초안이 <b>시행령 제7조 6항목</b> 형식을 유지</li>
             <li>금지선 유지 — <b>자동 제출 없음</b>, 비밀 문구 삽입</li>
           </ol>
           <p>스킬·에이전트는 Markdown과 Python이라 Claude Code·Codex·Gemini CLI 어디서든 읽힙니다. 모델만 갈아 끼우면 됩니다.</p>
-          <div class="ev"><span class="k">근거</span><span class="num">검사 124 · 기준선 23/100</span>
+          <div class="ev"><span class="k">근거</span><span class="num">검사 141 · 기준선 23/100</span>
             <span class="file">arXiv:2612.02442 (Freehand)</span><span class="file">EXTENDING_FOR_YOUR_AGENCY.md</span></div>
           <p class="say"><b>현장 멘트</b>“모델은 바뀝니다. 1년 뒤에 지금 모델이 없을 수도 있죠. 바뀌어도 숫자가 같으면 하네스는 살아 있는 겁니다.”</p>
         </div>
@@ -579,11 +580,11 @@
       <!-- Q12 -->
       <article class="qa" id="q12" data-cat="ops">
         <div class="qa-h"><span class="no">12</span><div><span class="cat">도입 · 운영</span>
-          <h2>결과를 어떻게 믿습니까? 테스트 124개는 무엇을 보장합니까?</h2></div>
+          <h2>결과를 어떻게 믿습니까? 테스트 141개는 무엇을 보장합니까?</h2></div>
           <button class="tg no-print" type="button" aria-expanded="true">접기</button></div>
         <div class="qa-b">
-          <p class="lead"><b>한 줄 답</b>124개는 <b>“규칙이 정의대로 도는가”</b>를 보장합니다. <b>“실제 의심거래를 다 잡는가”</b>는 보장하지 않으므로, 기관의 과거 사례로 정답셋을 만들어야 합니다.</p>
-          <h3>124개의 구성</h3>
+          <p class="lead"><b>한 줄 답</b>141개는 <b>“규칙이 정의대로 도는가”</b>를 보장합니다. <b>“실제 의심거래를 다 잡는가”</b>는 보장하지 않으므로, 기관의 과거 사례로 정답셋을 만들어야 합니다.</p>
+          <h3>141개의 구성</h3>
           <div class="tw"><table>
             <thead><tr><th>검사</th><th>개수</th><th>보는 것</th></tr></thead>
             <tbody>
@@ -591,6 +592,7 @@
               <tr><td><code>test_rules_r9_r13.py</code></td><td class="num">41</td><td>R9~R13 임계·경계값</td></tr>
               <tr><td><code>test_run_full_audit.py</code></td><td class="num">35</td><td>산출물 형식·요약 수치·리포트</td></tr>
               <tr><td>CLI 자기검증</td><td class="num">2</td><td>전체 감사 재현</td></tr>
+              <tr><td><code>test_browser_cli_parity.py</code></td><td class="num">17</td><td>브라우저 ↔ CLI 경보 1:1 · 가상 생성기</td></tr>
             </tbody></table></div>
           <p>실행: <code>bash scripts/run_all_tests.sh</code> 또는 <code>python3 scripts/run_full_audit.py --verify</code> (6.28초).</p>
           <h3>보장하는 것 / 보장하지 않는 것</h3>
@@ -599,8 +601,8 @@
             <li><b>미보장</b>: 실제 STR 정답률·법적 판단. 규칙은 법령·감독규정 기준이지 판례가 아닙니다.</li>
             <li><b>보완</b>: 과거 STR 20~30건 정답셋으로 precision/recall 측정 → 임계값 조정 → 다시 테스트.</li>
           </ul>
-          <div class="warnbox"><b>브라우저판 참고</b> 기준선(52건→23건·위험도 100)은 CLI와 동일합니다. 시간창 중복 경보를 묶는 방식 차이로 개별 파일에서 ±1~2건 차이가 날 수 있어, 제출용 수치는 CLI로 산출하세요.</div>
-          <div class="ev"><span class="k">근거</span><span class="num">46+41+35+2 = 124 · 6.28초</span>
+          <div class="warnbox"><b>브라우저판도 같은 값</b> 기준선(52건→23건·위험도 100)과 개별 파일의 경보 건수가 CLI와 <b>1:1로 일치</b>합니다(교차검증 17검사). 브라우저판은 메모리에서만 돌고, CLI는 산출물·감사 로그를 남깁니다.</div>
+          <div class="ev"><span class="k">근거</span><span class="num">46+41+35+2+17 = 141</span>
             <span class="num">기준선 52건 → 23건(치명 2·높음 17·보통 4) · 100</span>
             <span class="file">tests/ · run_full_audit.py</span></div>
           <p class="say"><b>현장 멘트</b>“설치가 됐는지 확인하는 방법은 하나입니다. 52건 넣어서 23건, 위험도 100이 나오면 정상입니다.”</p>

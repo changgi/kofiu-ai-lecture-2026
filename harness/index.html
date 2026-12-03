@@ -362,7 +362,7 @@ footer a{color:var(--muted)}
     <div><b>4</b><span>전문 에이전트</span></div>
     <div><b>5</b><span>실행형 스킬</span></div>
     <div><b>13</b><span>탐지 규칙(R1~R13)</span></div>
-    <div><b>124/124</b><span>회귀 테스트 통과</span></div>
+    <div><b>141/141</b><span>회귀·교차검증 통과</span></div>
   </div>
 </div>
 
@@ -647,6 +647,24 @@ footer a{color:var(--muted)}
   .an-preset.on{border-color:var(--gold);background:rgba(212,175,55,.12)}
   .an-preset.on b{color:var(--gold2)}
   .an-ph{font-size:11px;color:var(--soft);margin-left:auto;line-height:1.5}
+  /* 가상 거래내역 생성기 */
+  .an-synth{margin-top:12px;border:1px solid rgba(212,175,55,.28);border-radius:10px;
+    background:linear-gradient(180deg,rgba(212,175,55,.06),rgba(10,16,28,.4));padding:12px 14px}
+  .an-synth-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .an-synth-hd b{font-size:13.5px;color:var(--gold2)}
+  .an-synth-hd span{font-size:11.5px;color:var(--soft)}
+  .an-synth-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .an-synth-row>label{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--soft);min-width:52px}
+  .an-synth-row button{appearance:none;font:inherit;font-size:12px;background:#0A101C;border:1px solid var(--line2);
+    border-radius:6px;padding:5px 11px;cursor:pointer;color:var(--body);transition:.15s}
+  .an-synth-row button:hover{border-color:var(--gold)}
+  .an-synth-row button.on{border-color:var(--gold);background:rgba(212,175,55,.14);color:var(--gold2)}
+  .an-synth-row button i{font-style:normal;color:var(--soft);font-size:11px;margin-left:5px}
+  .an-synth-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .an-synth-acts .btn{font-size:12px;padding:6px 13px;margin-top:0!important}
+  .an-synth-msg{font-size:11.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+  .an-synth-msg.ok{color:var(--cyan)}
+  @media(max-width:760px){.an-synth{padding:10px 12px}.an-synth-hd{gap:4px}.an-synth-row>label{min-width:100%}}
   .an-selchip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--gold2);
     border:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.1);border-radius:20px;padding:3px 6px 3px 11px}
   .an-selchip b{color:var(--ink);font-size:11px}
@@ -845,7 +863,9 @@ footer a{color:var(--muted)}
         서버 전송 없이 이 브라우저 안에서 R1~R13을 계산해 위험도·경보·자금 흐름·STR 초안을 만듭니다. 망분리 PC에서도 그대로 동작합니다.
         같은 자료를 <b>표준·정밀·광역</b> 3단 민감도로 다시 돌려 보거나, 노드·기관을 눌러 해당 경보만 추려 볼 수 있습니다.
         열 이름이 다른 타 부서·타 기관 엑셀은 아래 <b>열 매핑</b>에서 표준 7필드를 드롭다운으로 고쳐 바로 분석하고,
-        마음에 들면 <code>agency_profile.json</code>으로 저장해 CLI에 그대로 넘길 수 있습니다.</p>
+        마음에 들면 <code>agency_profile.json</code>으로 저장해 CLI에 그대로 넘길 수 있습니다.
+        실습할 파일이 없으면 <b>🧪 가상 엑셀 생성</b>으로 500·5,000·20,000건을 브라우저 메모리에서 즉시 만들어 넣고,
+        생성된 파일의 경보를 CLI와 1:1로 대조하는 교차검증(<code>tests/test_browser_cli_parity.py</code>)까지 들어 있습니다.</p>
     </div>
     <div class="an-priv"><b>● 무전송</b> 업로드 없음 · 분석 중 네트워크 요청 0건 · SheetJS 로컬 번들 · 탭을 닫으면 메모리에서 사라집니다</div>
     <div class="an-presets" id="anPresets" role="group" aria-label="탐지 민감도 프리셋"></div>
@@ -869,6 +889,26 @@ footer a{color:var(--muted)}
       </div>
     </div>
     <div class="an-files" id="anFiles"></div>
+    <div class="an-synth" id="anSynth">
+      <div class="an-synth-hd"><b>🧪 가상 엑셀 생성</b>
+        <span>실제 개인정보 0건 · 브라우저 메모리에서 SheetJS로 생성 · 서버 전송 0바이트 · 같은 조건은 같은 자료</span></div>
+      <div class="an-synth-row" role="group" aria-label="행 수">
+        <label>행 수</label>
+        <button type="button" data-synrows="500" class="on">500건</button>
+        <button type="button" data-synrows="5000">5,000건</button>
+        <button type="button" data-synrows="20000">20,000건<i>대용량</i></button>
+      </div>
+      <div class="an-synth-row" role="group" aria-label="열 구성">
+        <label>열 구성</label>
+        <button type="button" data-syncols="basic" class="on">기본열<i>거래일시·입금액·출금액</i></button>
+        <button type="button" data-syncols="other">타 부서열<i>일자·시각·입출구분·거래금액</i></button>
+      </div>
+      <div class="an-synth-acts">
+        <button class="btn primary" id="anSynthRun" type="button">생성 후 바로 분석</button>
+        <button class="btn" id="anSynthDl" type="button">.xlsx 내려받기</button>
+        <span class="an-synth-msg" id="anSynthMsg" aria-live="polite">스머핑·팬아웃·신속통과·VASP·해외송금 분할·신규계좌 패턴이 섞여 나옵니다.</span>
+      </div>
+    </div>
     <div class="an-map" id="anMap"></div>
     <div class="an-kpis" id="anKpis"></div>
     <div class="an-cols">
@@ -894,7 +934,8 @@ footer a{color:var(--muted)}
       <div id="anFlow"><div class="an-empty">—</div></div>
     </div>
     <p class="an-note">보고대장(CTR)·고객확인대장(CDD)을 함께 넣으면 <b>R12·R13 자체감사</b>까지 즉시 실행됩니다.
-      모든 계산은 <code>scripts/kofiu_core.py</code>와 같은 임계값·가중치를 씁니다.</p>
+      모든 계산은 <code>scripts/kofiu_core.py</code>와 같은 임계값·가중치를 쓰며, <b>샘플 52건·가상 500건(기본열·타 부서열)·영문 CSV</b>에서 경보가 1:1로 일치함을
+      교차검증 17검사로 확인했습니다(<code>bash scripts/run_all_tests.sh</code>).</p>
   </div>
 </section>
 
@@ -1079,7 +1120,7 @@ footer a{color:var(--muted)}
       <li><b>원문 판독·교차검증</b><span>스캔본은 페이지 이미지로 읽고, STR 1,084,143건·10개 기관 등 수치를 페이지 단위로 확인</span></li>
       <li><b>지식베이스 구조화</b><span>조문 원문·통계·유형·제재 사례를 JSON으로. 추측은 quote:false로 구분</span></li>
       <li><b>엔진 구현</b><span>pandas 벡터 연산으로 13개 규칙·생애주기·위험도. 5만건 2.6초</span></li>
-      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 124개 회귀 테스트. 오차 0 확인</span></li>
+      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 141개 테스트(브라우저↔CLI 교차검증 17 포함). 오차 0 확인</span></li>
       <li><b>문서·배포</b><span>STR 서식, 가이드, 웹 포털, 카드뉴스, 시연 영상</span></li>
     </ul>
   </div>
@@ -1128,7 +1169,7 @@ footer a{color:var(--muted)}
         <div class="fmt">ZIP</div><a href="visual-harness-guide-skill.zip" download>스킬·스크립트 ZIP 받기 ↓</a>
       </div>
       <div class="res-row">
-        <div><b>kofiu-harness.zip</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 124개 — 설치 후 <code>python3 scripts/run_full_audit.py --verify</code></small></div>
+        <div><b>kofiu-harness.zip</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 141개 — 설치 후 <code>python3 scripts/run_full_audit.py --verify</code></small></div>
         <div class="fmt">ZIP</div><a href="kofiu-harness.zip" download>내려받기 ↓</a>
       </div>
       <div class="res-row">
@@ -1231,7 +1272,7 @@ const SKILLS = [
   {name:"kofiu-regulations", cmd:'query_law.py --article "SFIA 제4조의2"', desc:"조문·실무 포인트 조회", out:"CTR 30일·1천만원·분할보고"},
   {name:"aml-lifecycle-tracer", cmd:"trace_lifecycle.py --input ./practice", desc:"유입→분할→종결 추적", out:"4계좌 · 현금 7.89M · VASP 6.25M"},
   {name:"fiu-annual-report-insights", cmd:"match_typology.py --input ./practice", desc:"공식 통계·유형 대조", out:"스머핑 65.7 · VASP 84.0"},
-  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 124개 테스트"}
+  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 141개 테스트"}
 ];
 
 const SCENARIOS = [
@@ -1460,7 +1501,7 @@ v.addEventListener("error",()=>{
 <script src="assets/vendor/xlsx.full.min.js?v=6"></script>
 <script src="assets/legal-notes.js?v=1"></script>
 <script src="assets/kofiu_search.js?v=6"></script>
-<script src="assets/analyzer.js?v=12"></script>
+<script src="assets/analyzer.js?v=13"></script>
 <script src="assets/agency-lenses.js?v=1"></script>
 <script src="assets/search.js?v=6"></script>
 </body>

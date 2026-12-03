@@ -138,7 +138,6 @@
       if (/^\d{8}$/.test(s)) s = `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}`;
       base = new Date(s.replace(" ", "T"));
       if (isNaN(base)) return null;
-      if (!/T|\s/.test(s) && /^\d{4}-\d{1,2}-\d{1,2}$/.test(s)) base.setHours(9, 0, 0, 0);
     }
     let hh = 0, mi = 0;
     if (t !== null && t !== undefined && String(t).trim() !== "") {
@@ -155,7 +154,10 @@
       const m = d.match(/[T ](\d{1,2}):(\d{2})/);
       if (m) { hh = +m[1]; mi = +m[2]; }
     }
-    base.setHours(hh, mi, 0, 0);
+    // CLI(kofiu_core.to_datetime)와 같은 규칙 — 시각이 없거나 00:00 이면 09:00 으로 보정한다.
+    // (원본에 시각이 없다는 사실은 매퍼 요약에 남기고, 계산은 두 엔진이 같게 한다.)
+    if (hh === 0 && mi === 0) base.setHours(9, 0, 0, 0);
+    else base.setHours(hh, mi, 0, 0);
     return base;
   }
 
@@ -184,7 +186,7 @@
     });
     if (best && bestScore >= best.req.length - 1) return best;
     if (cols.includes("거래일시") && cols.includes("상대성명")) return PROFILES[0];
-    return { name: "기타", req: [], date: "거래일자", inCol: "입금액", outCol: "출금액" };
+    return { name: "기타은행", req: [], date: "거래일자", inCol: "입금액", outCol: "출금액" };
   }
 
   function get(row, cols, name) {
@@ -200,6 +202,7 @@
     const prof = map ? profileFromMap(map, fileName) : profileFor(cols);
     let skipped = 0;
     const tx = [];
+    const owns = [];
     for (let r = h + 1; r < rows.length; r++) {
       const row = rows[r];
       if (!row || row.every((v) => v === null || v === "")) continue;
@@ -238,6 +241,7 @@
       const memo = (memoMain + extra).trim();
       const bank = prof.name;
       const subject = bank + ":" + (own ? normAcct(own) : "본인");
+      if (own) owns.push(normAcct(own));
       const src = (memo + " " + cp + " " + channel);
       tx.push({
         bank, subject, dt, direction, amount,
@@ -249,6 +253,15 @@
       });
     }
     if (!tx.length) throw new Error("유효한 거래 행이 없습니다");
+    // 본인 계좌 열이 있으면 CLI 와 같이 파일 단위 대표값(최빈값) 하나로 묶는다(주체 계좌 동일성).
+    if (owns.length) {
+      const cnt = new Map();
+      owns.forEach((v) => cnt.set(v, (cnt.get(v) || 0) + 1));
+      let top = null, topN = -1;
+      [...cnt.keys()].sort().forEach((v) => { const c = cnt.get(v); if (c > topN) { top = v; topN = c; } });
+      const subj = `${prof.name}:${top || "본인"}`;
+      tx.forEach((t) => { t.subject = subj; });
+    }
     tx.sort((a, b) => a.dt - b.dt);
     tx.forEach((t, i) => { t.id = `${t.bank}-${i}`; });
     const inflow = tx.filter((t) => t.direction === "입금").reduce((s, t) => s + t.amount, 0);
@@ -256,10 +269,205 @@
     return { tx, profile: prof.name, rowsRaw: rows.length - h - 1, skipped, inflow, outflow, cols };
   }
 
+  // ---------------------------------------------------------------- 가상 거래내역 생성기
+  // 실제 개인정보 없이 R1~R11 이 실제로 걸리는 거래군(스머핑·팬아웃·신속통과·VASP 종결·해외송금 분할·
+  // 가상계좌 경유·신규계좌 급증·CTR 임계 근접)을 섞어 만든다. 시각·금액은 고정 시드 LCG 라
+  // 같은 조건(행 수·열 구성)이면 항상 같은 자료가 나온다 — 시연·교차검증 재현용.
+  const SYN = {
+    names: ["김가상", "이도윤", "박정연", "정하람", "최민서", "김하늘", "윤서준", "한지민",
+      "오세훈", "장미란", "임세라", "강도현", "조은결", "백서윤", "문가온", "서지호"],
+    companies: ["(주)한빛물산", "대성유통", "미래테크", "성남상회", "한결건설", "세종물류",
+      "(주)누리상사", "가람푸드", "동방기계", "정우산업"],
+    channels: ["인터넷뱅킹", "모바일", "ATM", "카드", "창구"],
+    inMemos: ["급여", "사업소득", "이체", "매출", "이자"],
+    outMemos: ["이체", "카드결제", "ATM출금", "공과금", "보험료"],
+  };
+
+  // 32비트 LCG — 같은 시드면 같은 수열(브라우저·CLI 생성기가 같은 규칙을 쓴다).
+  function synRng(seed) {
+    let s = seed % 2147483647 || 1;
+    return () => { s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff; return s / 2147483648; };
+  }
+
+  function synthTransactions(rows, scheme) {
+    const rnd = synRng(rows * 7919 + (scheme === "basic" ? 0 : 104729));
+    const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+    const pick = (arr) => arr[ri(0, arr.length - 1)];
+    const chance = (p) => rnd() < p;
+    const base = new Date(2026, 10, 1, 0, 0, 0, 0);
+    const DAY = 86400000;
+    const mkdt = (day, h, m) => new Date(base.getTime() + day * DAY + h * 3600000 + m * 60000);
+    const acct = () => `${ri(100, 999)}-${ri(10, 99)}-${ri(100000, 999999)}`;
+    // 상대방별 계좌를 고정한다(같은 사람이 매번 다른 계좌로 나오면 R7 이 무의미하게 폭증한다).
+    const cpMap = new Map();
+    const cpacct = (name) => {
+      let a = cpMap.get(name);
+      if (!a) { a = [acct()]; cpMap.set(name, a); }
+      if (a.length === 1 && chance(0.08)) a.push(acct());
+      return a.length === 1 ? a[0] : a[ri(0, a.length - 1)];
+    };
+    const out = [];
+    const put = (dt, dir, amount, cp, cpAcct, channel, memo) =>
+      out.push({ dt, dir, amount: Math.round(amount), cp, cpAcct, channel, memo });
+    const atm = () => `ATM ${pick(["성남역", "판교", "야탑", "서현"])}`;
+
+    // 파일 맨 앞: 신규계좌 급증(계좌의 첫 거래 기준 규칙이라 첫 24시간 안에 둔다)
+    const t0n = mkdt(0, 9, ri(1, 20));
+    put(t0n, "입금", ri(9000000, 12000000), "본인계좌", acct(), "오픈뱅킹", "신규 계좌 개설 충전");
+    for (let i = 0, n = ri(3, 4); i < n; i++) {
+      const cp = pick(SYN.names);
+      put(new Date(t0n.getTime() + (8 + i * 12) * 60000), "출금", ri(1600000, 3200000),
+        cp, cpacct(cp), pick(["모바일", "인터넷뱅킹"]), "이체");
+    }
+
+    const patterns = [
+      // R1 · 30분 내 현금 인출 3~4회
+      (t) => { for (let i = 0, n = ri(3, 4); i < n; i++)
+        put(new Date(t.getTime() + i * ri(4, 9) * 60000), "출금", ri(880000, 990000), atm(), "ATM", "ATM", "ATM출금"); },
+      // R2 · 30분 내 3~4개 상대 분할 이체
+      (t) => {
+        const cps = [...new Set(Array.from({ length: 6 }, () => pick(SYN.names)))].slice(0, ri(3, 4));
+        cps.forEach((cp, i) => put(new Date(t.getTime() + i * ri(4, 9) * 60000), "출금",
+          ri(1700000, 3100000), cp, cpacct(cp), "모바일", "이체"));
+      },
+      // R3 · 큰 입금 후 60분 내 80% 이상 유출
+      (t) => {
+        const amount = ri(8000000, 15000000), payer = pick(SYN.companies);
+        put(t, "입금", amount, payer, cpacct(payer), "인터넷뱅킹", "사업소득");
+        const left = Math.round(amount * (0.85 + rnd() * 0.15)), n = ri(3, 5);
+        for (let i = 0; i < n; i++) {
+          const part = i < n - 1 ? Math.floor(left / n) : left - Math.floor(left / n) * (n - 1);
+          const cp = pick(SYN.names);
+          put(new Date(t.getTime() + (6 + i * ri(6, 11)) * 60000), "출금", part, cp, cpacct(cp),
+            pick(["모바일", "인터넷뱅킹"]), "이체");
+        }
+      },
+      // R6 · 가상자산사업자에게 이체
+      (t) => put(t, "출금", ri(1400000, 4000000), "가상자산거래소", acct(), "인터넷뱅킹", "가상자산 매입"),
+      // R11 · 건당 1만 달러 미만 해외송금 2~4건
+      (t) => {
+        for (let i = 0, n = ri(2, 4); i < n; i++) {
+          const cp = pick(["Global Trade Co.", "Pacific Remit", "동남아송금대행"]);
+          put(new Date(t.getTime() + i * DAY + ri(0, 5) * 3600000), "출금", ri(4000000, 12000000),
+            cp, cpacct(cp), "외환", "해외송금");
+        }
+      },
+      // R9 · 간편송금·가상계좌 채널로 4건 분산
+      (t) => {
+        const cps = [...new Set(Array.from({ length: 7 }, () => pick(SYN.names)))].slice(0, 4);
+        cps.forEach((cp, i) => put(new Date(t.getTime() + i * ri(5, 9) * 60000), "출금",
+          ri(1500000, 1900000), cp,
+          chance(0.5) ? `토스 ${pick(["haneul", "doyoon", "minseo", "jeongyeon"])}` : cpacct(cp),
+          pick(["간편송금", "가상계좌"]), "송금"));
+      },
+      // R4·R5 · 같은 날 현금 합계 9백만~9백9십만원
+      (t) => {
+        if (chance(0.5)) { put(t, "출금", ri(9100000, 9900000), "창구", "창구", "창구", "현금출금"); return; }
+        const part = ri(3000000, 4900000);
+        for (let i = 0, n = ri(2, 3); i < n; i++)
+          put(new Date(t.getTime() + i * ri(15, 40) * 60000), "출금", part, "창구", "창구", "창구", "현금출금");
+      },
+    ];
+
+    const budget = Math.max(8, Math.floor(rows / 60));
+    for (let i = 0; i < budget; i++) {
+      const t = mkdt(ri(0, 29), ri(9, 20), ri(0, 55));
+      patterns[i < patterns.length ? i : ri(0, patterns.length - 1)](t);
+    }
+    // 나머지는 평범한 거래로 채운다
+    while (out.length < rows) {
+      const t = mkdt(ri(0, 29), ri(8, 22), ri(0, 59));
+      if (chance(0.42)) {
+        const cp = pick(SYN.companies.concat(SYN.names));
+        put(t, "입금", ri(50000, 8000000), cp, cpacct(cp), pick(SYN.channels), pick(SYN.inMemos));
+      } else {
+        const ch = pick(SYN.channels);
+        const memo = ch === "ATM" ? "ATM출금" : (ch === "카드" ? "카드결제" : pick(SYN.outMemos));
+        const cp = ch === "ATM" ? atm() : pick(SYN.names.concat(SYN.companies));
+        put(t, "출금", ri(10000, 3000000), cp, ch === "ATM" ? "ATM" : cpacct(cp), ch, memo);
+      }
+    }
+    out.sort((a, b) => a.dt - b.dt);
+    return out.slice(0, rows);
+  }
+
+  function synthAoa(rows, scheme) {
+    const txs = synthTransactions(rows, scheme);
+    const p2n = (n) => String(n).padStart(2, "0");
+    const dayStr = (d) => `${d.getFullYear()}-${p2n(d.getMonth() + 1)}-${p2n(d.getDate())}`;
+    const timeStr = (d, sec) => `${p2n(d.getHours())}:${p2n(d.getMinutes())}${sec ? ":" + p2n(d.getSeconds()) : ""}`;
+    if (scheme === "basic") {
+      return [["거래일시", "상대성명", "상대계좌번호", "거래채널", "입금액", "출금액", "적요"]].concat(
+        txs.map((t) => [`${dayStr(t.dt)} ${timeStr(t.dt)}`, t.cp, t.cpAcct, t.channel,
+          t.dir === "입금" ? t.amount : null, t.dir === "출금" ? t.amount : null, t.memo]));
+    }
+    return [["일자", "시각", "입출구분", "거래금액", "거래상대방", "상대계좌번호", "거래매체", "적요"]].concat(
+      txs.map((t) => [dayStr(t.dt), timeStr(t.dt, true), t.dir, t.amount, t.cp, t.cpAcct, t.channel, t.memo]));
+  }
+
+  function synthFile(rows, scheme) {
+    const aoa = synthAoa(rows, scheme);
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "거래내역");
+    const buf = XLSX.write(wb, { bookType: "xlsx", type: "array", compression: true });
+    const label = scheme === "basic" ? "기본열" : "타부서열";
+    return new File([buf], `가상거래내역_${rows}건_${label}.xlsx`,
+      { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  }
+
+  function saveBlob(name, blob) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+  }
+
+  function initSynth() {
+    const box = $("#anSynth");
+    if (!box) return;
+    let rows = 500, scheme = "basic";
+    const group = (attr, set) => box.querySelectorAll(`[data-${attr}]`).forEach((b) =>
+      b.addEventListener("click", () => {
+        set(b.dataset[attr === "synrows" ? "synrows" : "syncols"]);
+        box.querySelectorAll(`[data-${attr}]`).forEach((x) => x.classList.toggle("on", x === b));
+      }));
+    group("synrows", (v) => { rows = +v; });
+    group("syncols", (v) => { scheme = v; });
+    const msg = $("#anSynthMsg");
+    const btns = [$("#anSynthRun"), $("#anSynthDl")].filter(Boolean);
+    const say = (text, ok) => { if (msg) { msg.textContent = text; msg.className = "an-synth-msg" + (ok ? " ok" : ""); } };
+    const run = async (downloadOnly) => {
+      btns.forEach((b) => { b.disabled = true; });
+      say(`${rows.toLocaleString("ko-KR")}건 생성 중…`);
+      await new Promise((r) => setTimeout(r, 30));
+      try {
+        const t0 = performance.now();
+        const file = synthFile(rows, scheme);
+        const genMs = Math.round(performance.now() - t0);
+        if (downloadOnly) {
+          saveBlob(file.name, file);
+          say(`${file.name} · ${(file.size / 1024).toFixed(0)}KB · 생성 ${genMs}ms · 서버 전송 0바이트`, true);
+        } else {
+          say(`${rows.toLocaleString("ko-KR")}건 생성 ${genMs}ms · 분석 중…`);
+          await analyzeFiles([file]);
+          const total = genMs + (STATE.elapsed || 0);
+          say(`생성 ${genMs}ms + 분석 ${STATE.elapsed}ms = ${total}ms · ${STATE.tx.length.toLocaleString("ko-KR")}건 · `
+            + `경보 ${STATE.alerts.length}건 · 파일 크기 ${(file.size / 1024).toFixed(0)}KB · 서버 전송 0바이트`, true);
+        }
+      } catch (e) {
+        say(`생성 실패: ${e.message || e}`, false);
+      }
+      btns.forEach((b) => { b.disabled = false; });
+    };
+    const runBtn = $("#anSynthRun"); if (runBtn) runBtn.addEventListener("click", () => run(false));
+    const dlBtn = $("#anSynthDl"); if (dlBtn) dlBtn.addEventListener("click", () => run(true));
+  }
+
   // ---------------------------------------------------------------- 열 매핑 (대화형 컬럼 매퍼)
   // 표준 7필드: 거래일시 · 계좌 · 방향 · 금액 · 상대방 · 상대계좌 · 채널
   // 파일마다 열 이름이 달라도 자동 추측 → 드롭다운 조정 → 즉시 재분석 → agency_profile.json 저장.
-  const MAP_DEFAULT_IN = "입금|수입|충전|수취|매수|입고";
+  const MAP_DEFAULT_IN = "입금|수입|입금액|충전|수취|받기|매수|입고";
   const RX = {
     date: /^(거래일시|거래일자|거래일|거래발생일시|거래발생일|발생일시|처리일시|처리일|신고일시|신고일|지급일|승인일시|승인일|일시|일자|날짜|거래날짜|datetime|date)$/i,
     time: /^(거래시간|거래시각|시간|시각|체결시간|승인시간|time)$/i,
@@ -270,7 +478,7 @@
     cp: /^(상대성명|상대방|상대방명|상대명|상대|거래상대방|상호|거래처|수취인|수취인명|송금인|partner|counterparty|beneficiary|payee)$/i,
     cpAcct: /^(상대계좌|상대계좌번호|상대국|상대은행|계약번호|partner_?acct|counterparty_?acct|beneficiary_?acct)$/i,
     channel: /^(거래채널|채널|매체|경로|거래경로|channel)$/i,
-    memo: /^(적요|거래내용|내용|품명|비고|메모|요약|memo|description|summary|remark)$/i,
+    memo: /^(적요|거래내용|내용|품명|비고|메모|요약|memo|description|summary|remark|note|narration)$/i,
     own: /^(계좌번호|계좌|본인계좌|출금계좌|사업자등록번호|account|account_?no)$/i,
   };
   const DIR_WORD = /(입금|출금|입|출|충전|송금|수취|매수|매도|지급|수령|수입|지출|환전|결제|수출|수입)/;
@@ -467,11 +675,14 @@
     });
   }
 
+  // 연속된 시간 군집(군집 간 간격 > window). cur 에는 인덱스가 들어가므로 rows[idx].dt 로 비교한다.
+  // (v12 까지는 cur[cur.length-1].dt 를 읽어 NaN 이 되어 군집이 하나로 합쳐졌고,
+  //  R1·R2 가 계좌당 1건만 나와 CLI 보다 1~2건 적게 집계됐다 — v13 에서 수정.)
   function clusters(rows, windowMin) {
     const out = [];
     let cur = [];
     rows.forEach((t, i) => {
-      if (cur.length && t.dt - cur[cur.length - 1].dt > windowMin * MIN) { out.push(cur); cur = []; }
+      if (cur.length && t.dt - rows[cur[cur.length - 1]].dt > windowMin * MIN) { out.push(cur); cur = []; }
       cur.push(i);
     });
     if (cur.length) out.push(cur);
@@ -501,6 +712,7 @@
     });
 
     // R1b 다기관 ATM 연쇄 — 30분 슬라이딩 창(양끝 포함), O(n)
+    // CLI(kofiu_core) 와 동일하게 ‘마지막으로 조건을 만족한 시점’을 대표로 잡는다.
     if (cashOut.length) {
       let best = null;
       const bankCnt = new Map();
@@ -515,9 +727,7 @@
         bankCnt.set(t.bank, (bankCnt.get(t.bank) || 0) + 1);
         sum += t.amount;
         const n = i - lo + 1;
-        if (n >= th.r1b[1] && bankCnt.size >= th.r1b[2]) {
-          if (!best || n >= best.n) best = { t, n, sum, banks: bankCnt.size };
-        }
+        if (n >= th.r1b[1] && bankCnt.size >= th.r1b[2]) best = { t, n, sum, banks: bankCnt.size };
       });
       if (best) push({ rule: "R1b_INTERBANK_ATM_RELAY", severity: "CRITICAL", bank: "복수기관",
         subject: "연결계좌군", dt: best.t.dt, amount: best.sum, counterparty: "ATM 복수",
@@ -587,9 +797,11 @@
     });
 
     // R4 CTR 임계 직하 분할 · R5 단건 직하
+    // 일자 키는 브라우저 로컬 날짜로 만든다(toISOString 은 UTC 라 KST 00~08시 거래가 전날로 밀림).
+    const dayKey = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
     const daily = new Map();
     cashOut.forEach((t) => {
-      const d = t.dt.toISOString().slice(0, 10);
+      const d = dayKey(t.dt);
       const k = `${t.bank}|${t.subject}|${d}`;
       const o = daily.get(k) || { bank: t.bank, subject: t.subject, day: d, total: 0, n: 0, dt: t.dt };
       o.total += t.amount; o.n++; daily.set(k, o);
@@ -597,7 +809,7 @@
     daily.forEach((o) => {
       if (o.total >= CTR_THRESHOLD * th.r4[0] && o.total < CTR_THRESHOLD && o.n >= th.r4[1]) {
         push({ rule: "R4_CTR_THRESHOLD_HUGGING", severity: "MEDIUM", bank: o.bank, subject: o.subject,
-          dt: o.dt, amount: o.total, counterparty: "현금", windowCount: o.n, windowSum: o.total,
+          dt: o.day, amount: o.total, counterparty: "현금", windowCount: o.n, windowSum: o.total,
           detail: `1일 현금 ${won(o.total)}원(${o.n}회) — CTR 기준 1천만원 직하`,
           legal_hook: "특정금융정보법 제4조의2제1항·제2항", confidence: 0.8 });
       }
@@ -691,7 +903,8 @@
     });
 
     // R11 해외송금·환치기
-    const fx = outs.filter((t) => FX_PATTERN.test(t.channel + " " + t.memo));
+    // CLI 처럼 현금 인출 여부와 무관하게 모든 출금 거래를 대상으로 본다.
+    const fx = tx.filter((t) => t.direction === "출금").filter((t) => FX_PATTERN.test(t.channel + " " + t.memo));
     groupBy(fx, key).forEach((rows) => {
       const arb = rows.filter((t) => FX_ARBITRAGE_PATTERN.test(t.channel + " " + t.memo));
       if (arb.length) {
@@ -946,7 +1159,12 @@
   function alertsCsv(alerts) {
     const head = ["경보ID", "규칙", "심각도", "기관", "대상", "거래일시", "금액", "구간건수",
       "구간합계", "판단근거", "법적근거", "신뢰도"];
-    const iso = (d) => d ? new Date(d).toISOString().slice(0, 16).replace("T", " ") : "";
+    // 거래일시는 브라우저 로컬 시간으로 쓴다. CLI(kofiu_core)의 str(dt) 와 같은 값이 된다.
+    const iso = (d) => {
+      if (!d) return "";
+      if (typeof d === "string") { const s = d.replace("T", " "); return s.length > 16 ? s.slice(0, 16) : s; }
+      return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+    };
     const rows = alerts.map((a) => [a.alert_id, a.rule, a.severity, a.bank, a.subject, iso(a.dt),
       a.amount || 0, a.windowCount || 0, a.windowSum || 0, a.detail, a.legal_hook,
       Math.round((a.confidence || 0) * 100) + "%"].map(csvCell).join(","));
@@ -965,7 +1183,8 @@
   // ---------------------------------------------------------------- 렌더
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const dfmt = (d) => d ? `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` : "";
+  const dfmt = (d) => d ? (typeof d === "string" ? d.replace("T", " ").slice(0, 16) :
+    `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`) : "";
 
   let STATE = { tx: [], alerts: [], risk: null, files: [], raw: [], maps: {}, activeFile: null,
     elapsed: 0, preset: "standard", selFilter: null, legalOpen: null };
@@ -1420,6 +1639,9 @@
     const list = alerts.filter((a) => filter === "ALL" || a.severity === filter)
       .filter((a) => !rf || String(a.rule).startsWith(rf))
       .filter((a) => !sel || sel.test(a));
+    // 2만 건짜리 자료에서는 경보가 수천 건까지 나온다 — 표는 상위 300건만 그리고 전체는 CSV 로 받는다.
+    const VIEW_CAP = 300;
+    const shown = list.slice(0, VIEW_CAP);
     const selChip = sel ? `<span class="an-selchip">${sel.kind === "node" ? "노드" : "기관"} · ${esc(sel.label)}
       <b>${list.length}건</b><button type="button" data-clearsel aria-label="선택 해제">✕</button></span>` : "";
     $("#anAlerts").innerHTML = `
@@ -1429,12 +1651,13 @@
       </div>
       <div class="an-table">
       <table><thead><tr><th>ID</th><th>심각도</th><th>규칙</th><th>기관</th><th>내용</th><th>금액</th></tr></thead>
-      <tbody>${list.length ? list.map((a) => `<tr class="s-${a.severity}">
+      <tbody>${shown.length ? shown.map((a) => `<tr class="s-${a.severity}">
         <td>${a.alert_id}</td><td><span class="sev ${a.severity}">${a.severity}</span></td>
         <td><button type="button" class="rulebtn ${STATE.legalOpen === a.rule ? "on" : ""}" data-legal="${esc(a.rule)}"
           aria-expanded="${STATE.legalOpen === a.rule}" title="근거 법령 조문 펼치기"><code>${a.rule}</code>${legalBadge(a.rule)}</button></td>
         <td>${esc(a.bank)}</td><td>${esc(a.detail)}</td><td class="num">${won(a.windowSum)}</td></tr>
-        ${STATE.legalOpen === a.rule ? legalRow(a.rule) : ""}`).join("") :
+        ${STATE.legalOpen === a.rule ? legalRow(a.rule) : ""}`).join("") +
+        (list.length > VIEW_CAP ? `<tr><td colspan="6" class="an-tempty">표에는 상위 ${VIEW_CAP}건만 표시합니다 · 나머지 ${(list.length - VIEW_CAP).toLocaleString("ko-KR")}건은 <b>탐지 결과 CSV 내려받기</b>로 전체를 받으세요</td></tr>` : "") :
         `<tr><td colspan="6" class="an-tempty">선택한 ${sel ? (sel.kind === "node" ? "노드" : "기관") : "조건"}에 해당하는 경보가 없습니다. <button type="button" data-clearsel>선택 해제</button></td></tr>`}
       </tbody></table></div>`;
     $("#anAlerts").querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => {
@@ -1681,6 +1904,7 @@
     window.addEventListener("afterprint", closePrintReport);
     renderPresets();
     renderMapper();
+    initSynth();
     const reset = $("#anReset");
     if (reset) reset.addEventListener("click", () => {
       STATE = { tx: [], alerts: [], risk: null, files: [], raw: [], maps: {}, activeFile: null,
@@ -1701,7 +1925,8 @@
   window.KOFIU_ANALYZER = { init, analyzeFiles, loadSamples, detect, riskScore, normalize,
     auditAlerts, auditSignature, sidebar: byInstitution, state: () => STATE, strDraft,
     alertsCsv, ruleSummary, reportHtml, openPrintReport, closePrintReport,
-    guessMapping, profileFromMap, profileJson, runAnalysis, renderMapper, refreshPreview };
+    guessMapping, profileFromMap, profileJson, runAnalysis, renderMapper, refreshPreview,
+    synthFile, synthAoa, synthTransactions };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
