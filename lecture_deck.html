@@ -127,6 +127,8 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 .hudbtn kbd{margin:0}
 .ovtop{position:fixed;right:16px;top:14px;z-index:40;margin-left:0;opacity:.45;
   box-shadow:0 6px 18px -10px rgba(11,18,32,.55)}
+.ovtop.presc{right:134px;opacity:.62;gap:5px}
+.ovtop.presc:hover{opacity:1}
 .ovtop:hover,.ovtop:focus-visible{opacity:1}
 .ov{display:none}
 .ov.open{display:block;position:fixed;inset:0;z-index:110;background:rgba(8,12,22,.74)}
@@ -2773,9 +2775,10 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
 <div class="hud">
   <span class="count">01 / 24</span>
   <span class="bar"><i></i></span>
-  <span class="hint"><kbd>←</kbd> <kbd>→</kbd> 이동 · <kbd>N</kbd> 발표자 노트 · <kbd>T</kbd> 타임키퍼 · <kbd>F</kbd> 전체화면 · <a class="home" href="./">포털로</a></span>
+  <span class="hint"><kbd>←</kbd> <kbd>→</kbd> 이동 · <kbd>N</kbd> 발표자 노트 · <kbd>T</kbd> 타임키퍼 · <kbd>F</kbd> 전체화면 · <kbd>P</kbd> 발표자 콘솔 · <a class="home" href="./">포털로</a></span>
   <button class="hudbtn" id="ovBtn" type="button">⛶ 24장 전체 보기 <kbd>G</kbd></button>
 </div>
+<a class="hudbtn ovtop presc" id="presBtn" href="presenter/" target="_blank" rel="noopener" aria-label="발표자 콘솔 열기 — 보조 모니터용">🎙 발표자 콘솔 <kbd>P</kbd></a>
 <button class="hudbtn ovtop" id="ovTopBtn" type="button" aria-label="전체 장표 보기">⛶ 전체 보기</button>
 <nav class="mnav" aria-label="슬라이드 이동">
   <button class="mbtn prev" type="button" aria-label="이전 슬라이드">◀ 이전</button>
@@ -3029,6 +3032,7 @@ function show(n){
   bar.style.width=((i+1)/slides.length*100).toFixed(1)+'%';
   notesBody.textContent=slides[i].dataset.notes||'';
   tkSlideAt=tkNow(); tkSync();
+  deckBroadcast();
   const v=slides[i].querySelector('video[autoplay]');
   if(v){ v.currentTime=0; v.play().catch(()=>{}); }
   if(isMobile()){
@@ -3049,8 +3053,42 @@ addEventListener('keydown',e=>{
     const on=qs.length>0; slides[i].querySelectorAll('.quiz').forEach(q=>q.classList.toggle('revealed',!on));}
   else if(e.key==='g'||e.key==='G'){e.preventDefault();toggleOverview();}
   else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}
+  else if(e.key==='p'||e.key==='P'){e.preventDefault();openPresenter();}
   else if(e.key==='Escape'){notes.classList.remove('open');syncNotesBtn();if(tocSheet)tocSheet.classList.remove('open');if(ov&&ov.classList.contains('open'))closeOverview();}
 });
+/* ---------------- presenter console: dual window, 0 bytes (BroadcastChannel → localStorage) ---------------- */
+const DECK_CH='kofiu-deck-sync';
+let deckBC=null;
+try{ deckBC=new BroadcastChannel(DECK_CH); }catch(e){ deckBC=null; }
+function deckBroadcast(){
+  const msg={src:'deck',type:'state',n:i+1,ts:Date.now()};
+  if(deckBC){ try{deckBC.postMessage(msg);}catch(e){} }
+  else { try{localStorage.setItem(DECK_CH,JSON.stringify(msg));}catch(e){} }
+}
+function deckGoto(n){
+  const k=Math.max(1,Math.min(slides.length,n));
+  if(k-1===i){ deckBroadcast(); return; }
+  show(k-1);
+}
+function deckOnMsg(m){
+  if(!m||m.src!=='presenter') return;
+  if(m.type==='goto') deckGoto(m.n);
+  else if(m.type==='hello') deckBroadcast();
+}
+if(deckBC) deckBC.onmessage=e=>deckOnMsg(e.data);
+addEventListener('storage',e=>{
+  if(e.key!==DECK_CH||!e.newValue) return;
+  try{ deckOnMsg(JSON.parse(e.newValue)); }catch(_){}
+});
+function openPresenter(){
+  const w=1040, h=Math.min(1000,(screen.availHeight||980)-60);
+  const left=Math.max(0,(screen.availWidth||1440)-w-60), top=40;
+  const p=window.open('presenter/','kofiu-presenter','width='+w+',height='+h+',left='+left+',top='+top);
+  if(p){ try{p.focus();}catch(_){} deckBroadcast(); }
+  else showToast('팝업이 차단되었습니다 — 우상단 「발표자 콘솔」을 누르거나 주소 끝에 /presenter/ 를 붙이세요', true);
+}
+const presBtn=document.getElementById('presBtn');
+if(presBtn) presBtn.addEventListener('click',()=>deckBroadcast());
 function fromHash(){
   const m=(location.hash||'').match(/p(\d+)/);
   return m?parseInt(m[1],10)-1:0;

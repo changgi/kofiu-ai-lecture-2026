@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발표자 콘솔 — 생성형 인공지능(AI) 활용 역량 강화 (KoFIU)</title>
+<meta name="description" content="온나라 PC 영상회의 화면 공유 창(lecture_deck.html)과 0바이트로 동기화되는 발표자 전용 듀얼 창 콘솔 — 현재·다음 장표 미리보기, 발표자 노트 24장, 120분 타임키퍼, 1클릭 시연 런처.">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --ink:#0F172A; --ink2:#1E293B; --body:#334155; --muted:#64748B; --soft:#94A3B8;
+    --line:#E2E8F0; --line2:#CBD5E1; --bg:#FFFFFF; --surf:#F8FAFC; --surf2:#F1F5F9;
+    --blue:#2563EB; --blue-d:#1D4ED8; --blue-t:#EFF6FF; --blue-t2:#DBEAFE;
+    --teal:#0D9488; --teal-d:#0F766E; --teal-t:#F0FDFA; --teal-t2:#CCFBF1;
+    --red:#BE123C; --amber:#B45309;
+    --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--surf);color:var(--ink);font-family:var(--sans);line-height:1.6;
+    -webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+  a{color:inherit;text-decoration:none}
+
+  /* ── 상단 바 ───────────────────────────────────────────── */
+  .pc-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:11px 20px;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--line)}
+  .pc-brand{display:flex;align-items:baseline;gap:9px;min-width:0}
+  .pc-brand b{font-size:16px;letter-spacing:-.02em}
+  .pc-brand span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pc-stat{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px 4px 9px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#CBD5E1;flex:none}
+  .pc-stat.on{color:var(--teal-d);border-color:var(--teal-t2);background:var(--teal-t)}
+  .pc-stat.on .dot{background:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.16)}
+  .pc-link{font-size:12.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:8px;padding:7px 13px}
+  .pc-link:hover{background:var(--blue-d)}
+
+  .wrap{max-width:1320px;margin:0 auto;padding:16px 20px 40px}
+  .grid{display:grid;grid-template-columns:minmax(320px,420px) minmax(0,1fr);gap:16px;align-items:start}
+  .col{display:flex;flex-direction:column;gap:12px;min-width:0}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px;min-width:0}
+  .card-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .card-h b{font-size:12px;letter-spacing:.5px;color:var(--ink2)}
+  .card-h span{font-size:11px;color:var(--soft);margin-left:auto}
+
+  /* ── 장표 미리보기 ─────────────────────────────────────── */
+  .shot{position:relative;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--surf2);
+    aspect-ratio:16/9}
+  .shot img{display:block;width:100%;height:100%;object-fit:cover}
+  .shot .bd{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4px;
+    padding:12px 14px;background:linear-gradient(160deg,#fff,#F1F5F9)}
+  .shot .bd b{font-size:13px;color:var(--ink);line-height:1.45}
+  .shot .bd span{font-size:11px;color:var(--muted)}
+  .shot.failed img{display:none}
+  .shot.good .bd{display:none}
+  .now-meta{display:flex;align-items:baseline;gap:8px;margin:9px 0 0}
+  .now-meta b{font-size:13.5px;letter-spacing:-.01em}
+  .now-meta i{font-style:normal;font-size:11.5px;color:var(--muted);font-weight:700}
+  .now-meta em{margin-left:auto;padding-left:8px;flex:none;font-style:normal;font-size:11px;color:var(--soft);white-space:nowrap}
+  .next-row{display:flex;gap:11px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+  .next-row .shot{width:132px;flex:none}
+  .next-row .nxt{min-width:0}
+  .next-row .nxt i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.6px;color:var(--soft);font-weight:700}
+  .next-row .nxt b{display:block;font-size:12.5px;line-height:1.45;margin-top:2px}
+  .next-row .nxt span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+
+  /* ── 이동 ─────────────────────────────────────────────── */
+  .navc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .navc button{border:1px solid var(--line2);border-radius:9px;padding:11px 8px;font-size:13.5px;font-weight:700;
+    background:#fff;color:var(--ink2);transition:.12s}
+  .navc button:hover:not(:disabled){border-color:var(--blue);color:var(--blue-d);background:var(--blue-t)}
+  .navc button:disabled{opacity:.42;cursor:default}
+  .jumprow{display:flex;align-items:center;gap:8px;margin-top:9px}
+  .jumprow label{font-size:11.5px;color:var(--muted);font-weight:700;flex:none}
+  .jumprow select{flex:1;min-width:0;font:inherit;font-size:12.5px;color:var(--ink);background:#fff;
+    border:1px solid var(--line2);border-radius:8px;padding:7px 9px}
+  .jumprow .fix{font-size:11.5px;font-weight:700;color:var(--blue-d);border:1px solid var(--blue-t2);
+    background:var(--blue-t);border-radius:8px;padding:7px 10px;white-space:nowrap}
+  .hint{font-size:10.5px;color:var(--soft);margin-top:8px;line-height:1.55}
+
+  /* ── 타임키퍼 ─────────────────────────────────────────── */
+  .tk .top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .tk .top b{font-size:12px;letter-spacing:.5px;color:var(--ink2)}
+  .tk .state{margin-left:auto;font-size:11px;font-weight:700;color:var(--soft)}
+  .tk .state.run{color:var(--teal-d)}
+  .tk .clock{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .tk .clock b{font-size:40px;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .tk .clock span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tk .clock span.over{color:var(--red);font-weight:800}
+  .tk .bar{height:7px;border-radius:99px;background:var(--surf2);overflow:hidden;margin:10px 0 9px}
+  .tk .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--blue));transition:width .3s}
+  .tk .bar.over i{background:linear-gradient(90deg,#F59E0B,var(--red))}
+  .tk .meta{display:flex;gap:7px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tk .meta span{border:1px solid var(--line);border-radius:7px;padding:3px 8px;background:var(--surf)}
+  .tk .meta span.warn{border-color:#FCD34D;background:#FFFBEB;color:var(--amber);font-weight:800}
+  .tk .meta span.rec{color:var(--ink2);font-weight:700}
+  .tk .btns{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+  .tk .btns button{border:1px solid var(--line2);border-radius:8px;padding:8px 6px;font-size:12px;font-weight:700;
+    background:#fff;color:var(--ink2)}
+  .tk .btns button:hover{border-color:var(--ink2)}
+  .tk .btns button#tkStart{background:var(--teal-t);border-color:var(--teal-t2);color:var(--teal-d)}
+  .tk .btns button#tkStart.on{background:var(--teal);border-color:var(--teal);color:#fff}
+
+  /* ── 시연 런처 ────────────────────────────────────────── */
+  .launch{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .launch a{display:block;border:1px solid var(--line2);border-radius:9px;padding:9px 10px;background:#fff;
+    font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.35;transition:.12s}
+  .launch a em{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:var(--soft);margin-top:1px}
+  .launch a:hover{border-color:var(--blue);background:var(--blue-t);color:var(--blue-d)}
+  .launch a:hover em{color:var(--blue)}
+
+  /* ── 노트 ─────────────────────────────────────────────── */
+  .notes-card{padding:0;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 92px)}
+  .notes-top{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);
+    background:#fff;position:sticky;top:0;z-index:2}
+  .notes-top b{font-size:13px}
+  .notes-top span{font-size:11px;color:var(--soft)}
+  .fs{margin-left:auto;display:flex;align-items:center;gap:5px}
+  .fs button{width:29px;height:27px;border:1px solid var(--line2);border-radius:7px;font-size:11.5px;font-weight:800;
+    color:var(--ink2);background:#fff}
+  .fs button:hover{border-color:var(--blue);color:var(--blue-d)}
+  .fs i{font-style:normal;font-size:10.5px;color:var(--soft);min-width:26px;text-align:center}
+  .nts{overflow:auto;padding:8px 10px 16px;scroll-behavior:smooth}
+  .nt{border:1px solid transparent;border-left:3px solid var(--line);border-radius:0 9px 9px 0;padding:9px 12px 11px;
+    margin-bottom:4px;transition:background .15s}
+  .nt > header{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+  .nt > header b{font-size:11.5px;color:var(--blue-d);font-variant-numeric:tabular-nums}
+  .nt > header span{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.4}
+  .nt > header i{margin-left:auto;font-style:normal;font-size:10.5px;color:var(--soft);white-space:nowrap}
+  .nt p{font-size:15px;line-height:1.78;color:var(--body)}
+  .nt.on{background:var(--blue-t);border-left-color:var(--blue);border-color:var(--blue-t2)}
+  .nt.on > header span{color:var(--ink)}
+  .nt.on > header i{color:var(--blue-d);font-weight:800}
+  .nt.on p{color:var(--ink2)}
+
+  footer{max-width:1320px;margin:0 auto;padding:0 20px 30px;font-size:11px;color:var(--soft);line-height:1.7}
+
+  /* ── 좁은 화면 ────────────────────────────────────────── */
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    .notes-card{max-height:none}
+    .nts{overflow:visible}
+    .tk .clock b{font-size:34px}
+  }
+  @media (max-width:460px){
+    .pc-top{padding:9px 13px;gap:8px}
+    .pc-brand span{display:none}
+    .pc-link{padding:6px 10px;font-size:11.5px}
+    .pc-stat{font-size:10.5px;padding:3px 8px 3px 7px}
+    .wrap{padding:12px 12px 30px}
+    .card{padding:12px}
+    .launch{grid-template-columns:1fr}
+    .now-meta b{font-size:12.5px}
+    .nt p{font-size:14.5px}
+    .next-row .shot{width:104px}
+  }
+  @media print{.pc-top,.navc,.tk .btns,.launch,.fs{display:none!important}
+    body{background:#fff}.nts{overflow:visible}.notes-card{max-height:none}}
+</style>
+</head>
+<body>
+<header class="pc-top">
+  <div class="pc-brand"><b>발표자 콘솔</b><span>생성형 인공지능(AI) 활용 역량 강화 · 2026.12.21(월) 14:00–16:00</span></div>
+  <div class="pc-stat" id="pcStat" aria-live="polite"><span class="dot"></span><span id="pcStatText">공유 창 연결 대기</span></div>
+  <a class="pc-link" href="../lecture_deck.html" target="_blank" rel="noopener">공유 창 열기 ↗</a>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <div class="col">
+      <!-- 현재 · 다음 장표 -->
+      <section class="card" aria-label="현재 장표와 다음 장표">
+        <div class="card-h"><b>현재 장표</b><span id="nowPos">S01 / S24</span></div>
+        <div class="shot good" id="nowShot">
+          <img id="nowImg" src="../assets/lecture/slide_01.png" alt="현재 장표 미리보기" width="1920" height="1080">
+          <div class="bd"><b id="nowBdT">—</b><span>장표 이미지를 불러오면 여기에 실제 화면이 보입니다.</span></div>
+        </div>
+        <div class="now-meta"><i id="nowNo">S01</i><b id="nowTitle">—</b><em id="nowRec">권장 0분</em></div>
+        <div class="next-row">
+          <div class="shot good" id="nextShot">
+            <img id="nextImg" src="../assets/lecture/slide_02.png" alt="다음 장표 미리보기" width="1920" height="1080">
+            <div class="bd"><b id="nextBdT">—</b></div>
+          </div>
+          <div class="nxt"><i>다음 장표</i><b id="nextTitle">—</b><span id="nextRec">권장 0분</span></div>
+        </div>
+      </section>
+
+      <!-- 이동 -->
+      <section class="card" aria-label="장표 이동">
+        <div class="navc">
+          <button id="prevBtn" type="button">◀ 이전</button>
+          <button id="nextBtn" type="button">다음 ▶</button>
+        </div>
+        <div class="jumprow">
+          <label for="jumpSel">장표</label>
+          <select id="jumpSel" aria-label="장표 번호로 이동"></select>
+          <button class="fix" id="fixBtn" type="button">이 장으로 맞추기</button>
+        </div>
+        <p class="hint">← → 키로도 넘어갑니다. 공유 창(<code>lecture_deck.html</code>)과 <b>BroadcastChannel 0바이트</b>로 즉시 동기화 — 덱에서 넘겨도 이 콘솔이 따라옵니다.</p>
+      </section>
+
+      <!-- 타임키퍼 -->
+      <section class="card tk" aria-label="120분 타임키퍼">
+        <div class="top"><b>⏱ 120분 타임키퍼</b><span class="state" id="tkState">대기</span></div>
+        <div class="clock"><b id="tkElapsed">00:00</b><span id="tkRemain">/ 120:00 남음</span></div>
+        <div class="bar" id="tkBarWrap"><i id="tkBar"></i></div>
+        <div class="meta">
+          <span class="rec" id="tkSlide">S01 · 권장 9분</span>
+          <span id="tkOnSlide">이 장 00:00</span>
+        </div>
+        <div class="btns">
+          <button id="tkStart" type="button">▶ 시작</button>
+          <button id="tkPause" type="button">❚❚ 일시정지</button>
+          <button id="tkReset" type="button">↺ 리셋</button>
+        </div>
+      </section>
+
+      <!-- 시연 런처 -->
+      <section class="card" aria-label="시연 런처">
+        <div class="card-h"><b>1클릭 시연 런처</b><span>새 탭으로 열립니다</span></div>
+        <div class="launch">
+          <a href="../harness/#analyzer" target="_blank" rel="noopener">🔍 무전송 분석기<em>6개 기관 · 52건 → 23경보</em></a>
+          <a href="../harness/#masker" target="_blank" rel="noopener">🛡️ 개인정보 마스킹<em>0바이트 · 가명 처리</em></a>
+          <a href="../prompts/" target="_blank" rel="noopener">📝 실무 프롬프트<em>12종 · 슬롯 자동 입력</em></a>
+          <a href="../quiz/" target="_blank" rel="noopener">📱 실전 퀴즈<em>5문항 · 체크리스트</em></a>
+          <a href="../harness/visual-guide.html" target="_blank" rel="noopener">🗺️ 시각적 아키텍처 가이드<em>10장 · SVG/PNG</em></a>
+          <a href="../faq/" target="_blank" rel="noopener">💬 현장 Q&amp;A<em>12문항 예상답변</em></a>
+        </div>
+      </section>
+    </div>
+
+    <!-- 발표자 노트 24장 -->
+    <section class="card notes-card" aria-label="발표자 노트 전체">
+      <div class="notes-top">
+        <b>발표자 노트</b><span id="notesCount">24장 전체</span>
+        <div class="fs">
+          <button id="fsDown" type="button" aria-label="글자 작게">A−</button>
+          <i id="fsVal">15</i>
+          <button id="fsUp" type="button" aria-label="글자 크게">A+</button>
+        </div>
+      </div>
+      <div class="nts" id="notesList"></div>
+    </section>
+  </div>
+</main>
+<footer>
+  발표자 콘솔은 발표자 PC에서만 엽니다 — 화면 공유 창은 <code>lecture_deck.html</code> 하나만 공유하세요.
+  노트·권장 시간의 원본은 웹 덱이며, 덱을 고친 뒤 <code>python3 tools/build_presenter.py</code>로 이 화면의 데이터를 갱신합니다.
+</footer>
+
+<script src="deck-data.js"></script>
+<script>
+(function(){
+  "use strict";
+  const D = window.KOFIU_DECK_DATA || {total:120, slides:[]};
+  const S = D.slides || [];
+  const N = S.length;
+  const TOTAL = (D.total || 120) * 60;
+  const CH = 'kofiu-deck-sync';
+  const $ = (id) => document.getElementById(id);
+  let cur = 0;
+
+  /* ── 노트 목록 만들기 ─────────────────────────────────── */
+  const list = $('notesList');
+  const notesCount = $('notesCount');
+  notesCount.textContent = N + '장 전체';
+  const items = S.map((s) => {
+    const a = document.createElement('article');
+    a.className = 'nt';
+    a.dataset.n = s.n;
+    a.innerHTML = '<header><b>' + String(s.n).padStart(2, '0') + '</b><span></span><i>권장 ' + (s.rec || 0) + '분</i></header><p></p>';
+    a.querySelector('span').textContent = s.title || '';
+    a.querySelector('p').textContent = s.notes || '';
+    list.appendChild(a);
+    return a;
+  });
+
+  /* ── 글자 크기 (A- / A+) ──────────────────────────────── */
+  const KEY_SIZE = 'kofiu.presenter.notesize';
+  let fs = parseInt(localStorage.getItem(KEY_SIZE) || '15', 10);
+  if (!isFinite(fs)) fs = 15;
+  const applyFs = () => {
+    fs = Math.max(11, Math.min(23, fs));
+    list.style.fontSize = fs + 'px';           // .nt p 는 이 값을 상속
+    list.querySelectorAll('.nt p').forEach((p) => { p.style.fontSize = fs + 'px'; });
+    $('fsVal').textContent = fs;
+    try { localStorage.setItem(KEY_SIZE, String(fs)); } catch (e) {}
+  };
+  $('fsDown').addEventListener('click', () => { fs -= 1; applyFs(); });
+  $('fsUp').addEventListener('click', () => { fs += 1; applyFs(); });
+  applyFs();
+
+  /* ── 장표 선택 상자 ──────────────────────────────────── */
+  const sel = $('jumpSel');
+  S.forEach((s) => {
+    const o = document.createElement('option');
+    o.value = String(s.n);
+    o.textContent = 'S' + String(s.n).padStart(2, '0') + ' · ' + (s.title || '').slice(0, 34);
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change', () => goto(parseInt(sel.value, 10) - 1));
+
+  /* ── 화면 반영 ───────────────────────────────────────── */
+  const pad = (n) => String(n).padStart(2, '0');
+  const imgFor = (n) => '../assets/lecture/slide_' + pad(n) + '.png';
+  function setShot(boxId, imgId, bdId, s) {
+    const box = $(boxId), img = $(imgId), bd = $(bdId);
+    box.classList.remove('good', 'failed');
+    if (!s) { box.classList.add('failed'); bd.textContent = '마지막 장표입니다'; return; }
+    bd.textContent = s.title || ('S' + pad(s.n));
+    img.onload = null; img.onerror = null;
+    img.onload = () => { box.classList.add('good'); box.classList.remove('failed'); };
+    img.onerror = () => { box.classList.add('failed'); box.classList.remove('good'); };
+    img.src = imgFor(s.n);
+    if (img.complete && img.naturalWidth > 0) box.classList.add('good');
+  }
+  function apply(n) {
+    if (!N) return;
+    n = Math.max(0, Math.min(N - 1, n));
+    cur = n;
+    const s = S[cur], nx = S[cur + 1];
+    $('nowPos').textContent = 'S' + pad(s.n) + ' / S' + pad(N);
+    $('nowNo').textContent = 'S' + pad(s.n);
+    $('nowTitle').textContent = s.title || '';
+    $('nowRec').textContent = '권장 ' + (s.rec || 0) + '분';
+    setShot('nowShot', 'nowImg', 'nowBdT', s);
+    $('nextTitle').textContent = nx ? nx.title || '' : 'Q & A로 마무리';
+    $('nextRec').textContent = nx ? '권장 ' + (nx.rec || 0) + '분 · S' + pad(nx.n) : '마지막 장표';
+    setShot('nextShot', 'nextImg', 'nextBdT', nx);
+    $('prevBtn').disabled = cur === 0;
+    $('nextBtn').disabled = cur === N - 1;
+    if (sel.value !== String(s.n)) sel.value = String(s.n);
+    items.forEach((el, k) => el.classList.toggle('on', k === cur));
+    if (items[cur]) {
+      // 좁은 화면에서는 노트가 본문 흐름에 있으므로 자동 스크롤하지 않는다.
+      // 넓은 화면에서는 지금 장표 노트가 패널 맨 위에 오도록 맞춘다(헤더부터 읽힌다).
+      if (innerWidth > 900) {
+        const top = items[cur].getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop - 8;
+        list.scrollTop = Math.max(0, top);
+      }
+    }
+    slideAt = now();
+    tkSync();
+  }
+
+  /* ── 동기화: BroadcastChannel, 없으면 localStorage ───── */
+  let bc = null, lastDeck = 0, sentHello = false;
+  try { bc = new BroadcastChannel(CH); } catch (e) { bc = null; }
+  const stat = $('pcStat'), statText = $('pcStatText');
+  function send(msg) {
+    const p = Object.assign({ src: 'presenter', ts: Date.now() }, msg);
+    if (bc) { try { bc.postMessage(p); } catch (e) {} }
+    else { try { localStorage.setItem(CH, JSON.stringify(p)); } catch (e) {} }
+  }
+  function onDeck(m) {
+    lastDeck = Date.now();
+    stat.classList.add('on');
+    statText.textContent = '공유 창과 동기화됨';
+    if (typeof m.n === 'number' && m.n - 1 !== cur) apply(m.n - 1);
+  }
+  if (bc) {
+    bc.onmessage = (e) => { const m = e.data; if (m && m.src === 'deck') onDeck(m); };
+  }
+  addEventListener('storage', (e) => {
+    if (e.key !== CH || !e.newValue) return;
+    let m; try { m = JSON.parse(e.newValue); } catch (err) { return; }
+    if (m && m.src === 'deck') onDeck(m);
+  });
+  function status() {
+    if (bc && Date.now() - lastDeck < 15000) return;
+    stat.classList.remove('on');
+    statText.textContent = bc ? (lastDeck ? '공유 창 신호 끊김 — 덱을 다시 여세요' : '공유 창 연결 대기')
+                              : 'localStorage 동기화(폴백) — 덱과 같은 브라우저에서 여세요';
+  }
+  setInterval(status, 2500);
+  function hello() { if (!sentHello) { sentHello = true; send({ type: 'hello' }); } }
+  hello();
+  setTimeout(hello, 900);   // 덱이 늦게 떠도 한 번 더
+
+  function goto(n) {
+    if (!N) return;
+    apply(n);
+    send({ type: 'goto', n: cur + 1 });
+  }
+  $('prevBtn').addEventListener('click', () => goto(cur - 1));
+  $('nextBtn').addEventListener('click', () => goto(cur + 1));
+  $('fixBtn').addEventListener('click', () => { send({ type: 'goto', n: cur + 1 }); flash(stat); });
+  function flash(el) { el.style.transition = 'none'; el.style.transform = 'scale(1.03)';
+    setTimeout(() => { el.style.transition = ''; el.style.transform = ''; }, 140); }
+
+  addEventListener('keydown', (e) => {
+    if (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goto(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); goto(cur - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); goto(0); }
+    else if (e.key === 'End') { e.preventDefault(); goto(N - 1); }
+  });
+
+  /* ── 120분 타임키퍼 ──────────────────────────────────── */
+  let run = false, accum = 0, base = 0, slideAt = 0, tick = 0;
+  const tf = (sec) => { sec = Math.max(0, Math.floor(sec));
+    return pad(Math.floor(sec / 60)) + ':' + pad(sec % 60); };
+  const now = () => accum + (run ? (Date.now() - base) / 1000 : 0);
+  function tkSync() {
+    const el = now(), s = S[cur] || { rec: 0 };
+    const rec = (s.rec || 0) * 60, on = el - slideAt, rem = TOTAL - el;
+    $('tkElapsed').textContent = tf(el);
+    const rm = $('tkRemain');
+    rm.textContent = rem >= 0 ? '/ 120:00 중 ' + tf(rem) + ' 남음' : '초과 +' + tf(-rem);
+    rm.classList.toggle('over', rem < 0);
+    const w = Math.min(100, el / TOTAL * 100);
+    $('tkBar').style.width = w.toFixed(1) + '%';
+    $('tkBarWrap').classList.toggle('over', rem < 0);
+    const chip = $('tkSlide');
+    chip.textContent = 'S' + pad((S[cur] || {}).n || 1) + ' · 권장 ' + (s.rec || 0) + '분';
+    const osc = $('tkOnSlide');
+    osc.textContent = '이 장 ' + tf(on) + (rec && on > rec ? ' · 초과' : '');
+    chip.classList.toggle('warn', !!rec && on > rec);
+    osc.classList.toggle('warn', !!rec && on > rec);
+  }
+  function setRun(on) {
+    run = on;
+    $('tkState').textContent = on ? '진행 중' : (accum > 0 ? '일시정지' : '대기');
+    $('tkState').classList.toggle('run', on);
+    $('tkStart').classList.toggle('on', on);
+    clearInterval(tick);
+    if (on) tick = setInterval(tkSync, 500);
+    tkSync();
+  }
+  $('tkStart').addEventListener('click', () => { if (run) return; base = Date.now(); setRun(true); });
+  $('tkPause').addEventListener('click', () => { if (!run) return; accum = now(); setRun(false); });
+  $('tkReset').addEventListener('click', () => { run = false; accum = 0; slideAt = 0; setRun(false); });
+
+  apply(0);
+  tkSync();
+  status();
+})();
+</script>
+</body>
+</html>

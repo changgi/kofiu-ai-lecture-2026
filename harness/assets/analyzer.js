@@ -1809,7 +1809,7 @@
       </div>
       <div class="an-table">
       <table><thead><tr><th>ID</th><th>심각도</th><th>규칙</th><th>기관</th><th>내용</th><th>금액</th></tr></thead>
-      <tbody>${shown.length ? shown.map((a) => `<tr class="s-${a.severity}">
+      <tbody>${shown.length ? shown.map((a) => `<tr class="s-${a.severity}${/^R1b/i.test(String(a.rule)) ? " r1b" : ""}">
         <td>${a.alert_id}</td><td><span class="sev ${a.severity}">${a.severity}</span></td>
         <td><button type="button" class="rulebtn ${STATE.legalOpen === a.rule ? "on" : ""}" data-legal="${esc(a.rule)}"
           aria-expanded="${STATE.legalOpen === a.rule}" title="근거 법령 조문 펼치기"><code>${a.rule}</code>${legalBadge(a.rule)}</button></td>
@@ -1975,6 +1975,7 @@
 
   async function analyzeFiles(fileList) {
     const t0 = performance.now();
+    showSixOut(false);
     STATE.raw = []; STATE.maps = {}; STATE.auditAlerts = []; STATE.files = [];
     const files = [...fileList];
     for (const f of files) {
@@ -2040,9 +2041,12 @@
     const pr = $("#anPrint"); if (pr) pr.disabled = !(STATE.tx.length || STATE.alerts.length);
   }
 
-  async function loadSamples() {
+  async function loadSamples(which) {
+    const picks = (which && which.length) ? which : SAMPLES.map((_, k) => k);
     const files = [];
-    for (const name of SAMPLES) {
+    for (const k of picks) {
+      const name = SAMPLES[k];
+      if (!name) continue;
       try {
         const r = await fetch("../practice/" + encodeURIComponent(name), { cache: "no-store" });
         if (!r.ok) throw new Error(r.status);
@@ -2057,6 +2061,56 @@
       return;
     }
     await analyzeFiles(files);
+  }
+
+  // ---------------------------------------------------------------- 6개 기관 통합 시연(1클릭)
+  // 샘플 6종을 병합 분석해 52건 · 23경보 · 위험도 100 · R1b(신한·농협)를 띄운다.
+  // 화면 결과를 Python CLI(run_full_audit.py) 기대값과 스스로 대조해 표시한다.
+  const SIX_EXPECT = { tx: 52, alerts: 23, score: 100 };
+  async function loadSixDemo() {
+    const btn = $("#anSix");
+    const old = btn ? btn.innerHTML : "";
+    if (btn) { btn.disabled = true; btn.textContent = "6개 기관 병합 분석 중…"; }
+    try {
+      await loadSamples();
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerHTML = old; }
+    }
+    showSixOut(true);
+    const k = $("#anSixOut") || $("#anKpis");
+    if (k && k.scrollIntoView) k.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function showSixOut(on) {
+    const el = $("#anSixOut");
+    if (!el) return;
+    if (!on) { el.hidden = true; el.innerHTML = ""; el.classList.remove("bad"); return; }
+    const tx = STATE.tx.length, al = STATE.alerts.length;
+    const score = STATE.risk ? STATE.risk.score : 0;
+    const r1b = STATE.alerts.find((a) => /^R1b/i.test(String(a.rule)));
+    const same = tx === SIX_EXPECT.tx && al === SIX_EXPECT.alerts && score === SIX_EXPECT.score;
+    el.classList.toggle("bad", !same);
+    el.hidden = false;
+    el.innerHTML = `
+      <div class="hd"><b>${same ? "✅ 6개 기관 병합 분석 완료" : "⚠ 결과가 기대값과 다릅니다"}</b>
+        <span>${same ? "CLI run_full_audit.py와 1:1 일치 — 52건 · 23경보 · 위험도 100"
+                     : `기대 52건·23경보·100 — 지금 ${tx}건·${al}경보·${score}`}</span></div>
+      <div>${tx}건 · ${al}경보 · 위험도 <b>${score}/100</b> · ${STATE.elapsed}ms · 서버 전송 0회</div>
+      ${r1b ? `<div class="r1b"><code>R1b CRITICAL</code> · ${esc(r1b.detail || "복수기관 ATM 연쇄")} — ${esc(r1b.bank || "복수기관")}</div>`
+             : `<div class="r1b">R1b 경보가 없습니다 — 신한·농협 파일이 함께 들어갔는지 확인하세요.</div>`}
+      <div class="acts">
+        <button type="button" data-six="graph">R1b 자금 흐름 SVG 보기 ↓</button>
+        <button type="button" data-six="doc">공문서·한글 표 복사</button>
+      </div>`;
+    el.querySelectorAll("[data-six]").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.six === "graph") {
+        const g = $("#anGraph");
+        if (g) { g.scrollIntoView({ behavior: "smooth", block: "center" });
+          g.classList.remove("flash"); void g.offsetWidth; g.classList.add("flash"); }
+      } else {
+        copyDocTables();
+      }
+    }));
   }
 
   // ---------------------------------------------------------------- 초기화
@@ -2077,6 +2131,17 @@
     const pick = $("#anPick"); if (pick) pick.addEventListener("click", (e) => { e.stopPropagation(); input.click(); });
     const sample = $("#anSample");
     if (sample) sample.addEventListener("click", (e) => { e.stopPropagation(); loadSamples(); });
+    // 6개 기관 통합 시연(1클릭) + 기관별 1클릭
+    const six = $("#anSix");
+    if (six) six.addEventListener("click", (e) => { e.stopPropagation(); loadSixDemo(); });
+    const sixList = $("#anSixList");
+    if (sixList) sixList.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-sample]");
+      if (!b) return;
+      e.stopPropagation();
+      showSixOut(false);
+      loadSamples([parseInt(b.dataset.sample, 10)]);
+    });
     // 체험 코스용: ?sample=1 로 열면 샘플 6종을 바로 분석해 둔다(비개발자·발표장에서 클릭 한 번 줄이기)
     if (/[?&]sample=1(?:&|$)/.test(location.search)) setTimeout(() => { loadSamples(); }, 150);
     const str = $("#anStr");
@@ -2120,7 +2185,7 @@
         elapsed: 0, preset: "standard", legalOpen: null,
         selFilter: null, counts: null, ruleFilter: null, filter: "ALL" };
       TH = PRESETS.standard.th;
-      input.value = ""; renderFiles(); renderResult(); renderPresets(); renderMapper();
+      input.value = ""; showSixOut(false); renderFiles(); renderResult(); renderPresets(); renderMapper();
       $("#anKpis").innerHTML = ""; $("#anBars").innerHTML = ""; $("#anDrivers").innerHTML = "";
       $("#anStr").disabled = true;
       const am = $("#anToMasker"); if (am) am.disabled = true;
@@ -2134,7 +2199,8 @@
     });
   }
 
-  window.KOFIU_ANALYZER = { init, analyzeFiles, analyzeAoa, loadSamples, detect, riskScore, normalize,
+  window.KOFIU_ANALYZER = { init, analyzeFiles, analyzeAoa, loadSamples, loadSixDemo, showSixOut,
+    SIX_EXPECT, detect, riskScore, normalize,
     auditAlerts, auditSignature, sidebar: byInstitution, state: () => STATE, strDraft,
     alertsCsv, ruleSummary, reportHtml, openPrintReport, closePrintReport,
     docTables, copyDocTables,

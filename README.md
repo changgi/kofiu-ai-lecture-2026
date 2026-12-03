@@ -38,8 +38,10 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 특강 포털 — 개요, **통합 검색(Ctrl K)**, **우리 부서 AI 도구 1분 추천기**, 12·21 3단계 체험 코스, 5개 모듈 커리큘럼, 바로가기, 자료실(붙임 PDF 미리보기) |
-| `assets/search-index.js` | **정적 검색 인덱스 153항목** — 장표 제목·키워드, 페이지 절, PDF·ZIP, 도구·용어. 생성기 `tools/build_search_index.py` |
-| `lecture_deck.html` | **24장 웹 덱**(단일 HTML, 244K) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면, `G` 24장 전체 보기, 프롬프트·명령 원클릭 복사, 모바일 하단 고정 내비·스와이프 |
+| `assets/search-index.js` | **정적 검색 인덱스 154항목** — 장표 제목·키워드, 페이지 절, PDF·ZIP, 도구·용어. 생성기 `tools/build_search_index.py` |
+| `lecture_deck.html` | **24장 웹 덱**(단일 HTML) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면, `G` 24장 전체 보기, **`P` 발표자 콘솔**, 프롬프트·명령 원클릭 복사, 모바일 하단 고정 내비·스와이프 |
+| `presenter/` | **발표자 콘솔(듀얼 창)** — 공유 창은 덱 하나만 두고 보조 모니터에서 현재·다음 장표 미리보기 · 발표자 노트 24장(A-/A+) · 120분 타임키퍼 · 1클릭 시연 런처. 덱과 `BroadcastChannel`(미지원 시 `localStorage`) **0바이트 양방향 동기화** — 콘솔에서 넘기면 공유 화면이 따라오고, 덱에서 넘겨도 콘솔이 따라온다 |
+| `presenter/deck-data.js` | 콘솔 데이터(장표 24장 노트·권장 시간) — 원본은 덱의 `data-notes`, 생성기 `tools/build_presenter.py --check` |
 | `assets/lecture/` | 전체 강의안 **100% 네이티브 PPTX**(24장, MP4 2편 내장) + **24쪽 PDF**(16:9, 인쇄용) + 고화질 PNG 24장(1920×1080) |
 | `assets/lecture/previews/` | 장표에 삽입된 실제 사이트·앱 캡처 34종 + 시각 가이드 도해 3종 |
 | `assets/plan/` | 공식 교육계획서 — PDF · HWPX · MD, 페이지 미리보기 |
@@ -55,6 +57,10 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | `case-somungi/` | 1870년 소문기(疎文記) 사례 — 보고서 PDF·HWPX·MD, 발표 PPTX, 카드뉴스 5컷, 30초 영상 |
 | `qa_portal_v20.py` | 포털 검색·추천기 브라우저 점검(데스크톱 1920×1080 / 모바일 390×844, 42검사) |
 | `qa_portal_v21.py` | **실무 프롬프트 빌더 점검** — 12종 조립·변수·슬롯·복사·해시 딥링크·`#masker` 직결·두 뷰포트 넘침/글자/오류 (100검사) |
+| `qa_portal_v22.py` | QR 인라인 디코딩 · 공문서·한글 표 복사 · 3단 파이프라인 (48검사) |
+| `qa_portal_v23.py` | **발표자 콘솔 동기화**(덱↔콘솔·점프·폴백) · **#analyzer 6개 기관 통합 시연**(52·23·100·R1b) · CLI 1:1 · 1920/390 넘침 0 · 오류 0 (104검사) |
+| `tools/build_presenter.py` | 콘솔 데이터 생성기 — `--check`로 덱 노트와 일치 여부 확인 |
+| `tools/check_deck.py` | **덱 기하 검사** — 24장을 실제로 띄워 장표 밖 요소(OUT OF BOUNDS)·잘린 글자(TEXT OVERFLOW) 0 확인 |
 | `tools/build_search_index.py` | 검색 인덱스 생성기 — `--check`로 저장본과 일치 여부 확인 |
 
 ## 포털 첫 화면의 두 가지 도구
@@ -86,6 +92,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | 기능 | 하는 일 |
 |---|---|
 | 무전송 분석기 `#analyzer` | 6개 기관 엑셀을 브라우저 메모리에서 통합·탐지·추적 — 경보 23건 · 위험도 100 · 0.31초 |
+| **🔥 6개 기관 통합 시연(1클릭)** | 샘플 6종을 한 번에 병합 분석 → **52건 · 23경보 · 위험도 100 · R1b CRITICAL(신한·농협 복수기관 연계)** 과 자금 흐름 SVG가 바로 뜬다. 화면이 CLI `run_full_audit.py` 결과와 1:1인지 스스로 대조해 표시. 기관별 1클릭 버튼도 유지 |
 | 열 매핑 · 민감도 | 우리 부서 열 이름을 드롭다운 7필드로 맞추고, 표준·정밀·광역 3단으로 같은 자료 다시 보기 |
 | **0바이트 마스킹 `#masker`** | 성명·계좌·주민번호·전화·이메일·카드를 가명으로 — 원문 대비 비교, 마스킹 CSV, **다중 시트 `.xlsx` → `<원본명>_비식별화.xlsx`** |
 | **역복원(3단계)** | AI 답변의 가명을 **원클릭 복호화** — 매핑표는 로컬 전용, 브라우저와 CLI(`mask_pii.py --unmask`) 결과가 1:1 |
@@ -168,7 +175,9 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 
 ## 웹 덱 조작
 
-`←` `→` 이동 · `N` 발표자 노트 · `F` 전체화면 · `G` 24장 전체 보기 · `Home`/`End` 처음·끝 · `T` 타임키퍼
+`←` `→` 이동 · `N` 발표자 노트 · `F` 전체화면 · `G` 24장 전체 보기 · `Home`/`End` 처음·끝 · `T` 타임키퍼 · `P` 발표자 콘솔
+
+**발표자 콘솔(듀얼 창)**: 온나라 PC 영상회의에서는 `lecture_deck.html` 창 하나만 공유하고, 우상단 `🎙 발표자 콘솔(P)`(또는 `P`)로 콘솔을 열어 보조 모니터에 둡니다. 두 창은 같은 브라우저에서 `BroadcastChannel`로 즉시 동기화되며(미지원 시 `localStorage` 폴백), 콘솔에서 `◀ 이전 / 다음 ▶`·장표 점프를 누르면 공유 화면이 바로 넘어갑니다.
 `lecture_deck.html#p18` 처럼 주소 끝에 장 번호를 붙이면 해당 장으로 바로 열립니다 — 포털 통합 검색도 이 주소를 씁니다.
 모바일(≤900px)에서는 하단 고정 바(`◀ 이전 / N·Total 목차 ▾ / 다음 ▶ / 노트`)와 좌우 스와이프로 넘깁니다.
 
@@ -190,6 +199,12 @@ cd repos/kofiu-ai-lecture-2026 && python3 qa_portal_v20.py
 # ②-2 실무 프롬프트 빌더 · #masker 직결 점검 — 100검사 (두 뷰포트 · 스크린샷 downloads/kofiu-v21-prompts/)
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v21.py
 
+# ②-3 발표자 콘솔 동기화 · 6개 기관 통합 시연 — 104검사 (스크린샷 downloads/kofiu-v23-presenter/)
+python3 repos/kofiu-ai-lecture-2026/qa_portal_v23.py
+
+# ②-4 덱 기하 검사 — slides 24 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0
+python3 repos/kofiu-ai-lecture-2026/tools/check_deck.py
+
 # ③ 12·21 D-Day 1커맨드 자가진단 — 테스트 + 라이브 + 패키지 + 산출물 (JSON·Markdown 요약)
 python3 repos/kofiu-harness/scripts/check_rehearsal.py
 ```
@@ -197,7 +212,7 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 `check_rehearsal.py`가 보는 것:
 
 1. `run_all_tests.sh` — **362/362**
-2. 라이브 **10개 페이지 + 5개 PDF + 4개 ZIP** (`https://kofiu.archives.ai.kr`) — HTTP 200 · 최신 문구 · **로컬 파일과 SHA 일치**
+2. 라이브 **11개 페이지 + 5개 PDF + 4개 ZIP** (`https://kofiu.archives.ai.kr`) — HTTP 200 · 최신 문구 · **로컬 파일과 SHA 일치**
 3. `kofiu-ana-standalone.zip` — `testzip` 무결성 · 필수 구성원 12종 · 금지 항목(`__pycache__`·`.git`) 0
 4. 로컬 산출물 — 포털·검색 인덱스·웹 덱·PDF·ZIP·퀴즈·슬라이드 PNG 24장
 5. 검색 인덱스가 생성기와 같은지(`--check`) + 브라우저 점검(Playwright)

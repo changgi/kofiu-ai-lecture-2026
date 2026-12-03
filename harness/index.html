@@ -488,6 +488,37 @@ footer a{color:var(--muted)}
   .an-priv{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);
     border:1px solid rgba(94,234,212,.22);background:rgba(94,234,212,.05);border-radius:6px;padding:9px 14px;margin-bottom:14px}
   .an-priv b{color:var(--cyan);font-size:11px;letter-spacing:1px}
+  /* 6개 기관 통합 시연 — 강의장 1클릭 */
+  .an-demo{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:1px solid rgba(212,175,55,.42);
+    border-radius:12px;padding:15px 18px;margin-bottom:12px;
+    background:linear-gradient(100deg,rgba(212,175,55,.13),rgba(212,175,55,.04) 55%,rgba(13,21,36,0))}
+  .an-demo .tx{flex:1;min-width:240px}
+  .an-demo .tx b{display:block;font-size:15px;color:var(--ink);font-weight:700;line-height:1.4}
+  .an-demo .tx span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+  .an-demo .tx span b{display:inline;font-size:12.5px;color:var(--gold2)}
+  .an-demo .btn{flex:none;white-space:nowrap;font-weight:700}
+  .an-demo .btn em{font-style:normal;font-size:11px;font-weight:600;color:rgba(10,16,28,.72);margin-left:2px}
+  .an-six{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .an-six button{appearance:none;font:inherit;font-size:11.5px;color:var(--body);background:#0A101C;
+    border:1px solid var(--line2);border-radius:20px;padding:4px 12px;cursor:pointer;transition:.15s}
+  .an-six button:hover{border-color:var(--gold);color:var(--gold2);background:rgba(212,175,55,.08)}
+  .an-six .an-six-note{font-size:11px;color:var(--soft);margin-left:2px}
+  .an-sixout{border:1px solid rgba(52,211,153,.42);background:rgba(52,211,153,.08);border-radius:10px;
+    padding:12px 16px;margin-top:16px;font-size:12.5px;color:var(--body);line-height:1.65}
+  .an-sixout .hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+  .an-sixout .hd b{font-size:13.5px;color:#34D399}
+  .an-sixout .hd span{font-size:11.5px;color:var(--soft)}
+  .an-sixout .r1b{color:var(--ink)}
+  .an-sixout .r1b code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--crit);
+    border:1px solid rgba(251,113,133,.4);border-radius:4px;padding:1px 5px;margin-right:5px}
+  .an-sixout.bad{border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.1)}
+  .an-sixout .acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+  .an-sixout .acts button{appearance:none;font:inherit;font-size:11.5px;font-weight:700;color:var(--gold2);
+    background:none;border:1px solid rgba(212,175,55,.4);border-radius:6px;padding:4px 11px;cursor:pointer}
+  .an-sixout .acts button:hover{background:rgba(212,175,55,.12)}
+  .an-graph.flash{animation:anFlash 1.2s ease-out 2}
+  @keyframes anFlash{0%{box-shadow:0 0 0 2px rgba(212,175,55,.9) inset}100%{box-shadow:0 0 0 2px rgba(212,175,55,0) inset}}
+  .an-table tr.r1b td{background:rgba(251,113,133,.09)}
   .an-drop{border:1px dashed rgba(212,175,55,.34);border-radius:12px;background:
     radial-gradient(600px 200px at 50% 0%,rgba(212,175,55,.07),transparent 70%),var(--panel);
     padding:34px 24px;text-align:center;cursor:pointer;transition:.2s}
@@ -903,6 +934,24 @@ footer a{color:var(--muted)}
         생성된 파일의 경보를 CLI와 1:1로 대조하는 교차검증(<code>tests/test_browser_cli_parity.py</code>)까지 들어 있습니다.</p>
     </div>
     <div class="an-priv"><b>● 무전송</b> 업로드 없음 · 분석 중 네트워크 요청 0건 · SheetJS 로컬 번들 · 탭을 닫으면 메모리에서 사라집니다</div>
+    <div class="an-demo" id="anDemo" role="region" aria-label="6개 기관 통합 시연">
+      <div class="tx">
+        <b>🔥 6개 기관 통합 시연 — 한 번에 52건 → 23경보</b>
+        <span>국민·신한·농협·신협·가상자산(VASP)·핀테크 샘플 6종을 <b>병합 분석</b>해 경보 <b>23건</b>·위험도 <b>100/100</b>과
+          <b>R1b CRITICAL(신한·농협 복수기관 연계)</b> 자금 흐름을 바로 띄웁니다. 파일은 어디로도 전송되지 않습니다.</span>
+      </div>
+      <button class="btn primary" id="anSix" type="button">🔥 6개 기관 통합 시연 <em>52건 → 23경보 · R1b</em></button>
+    </div>
+    <div class="an-six" id="anSixList" role="group" aria-label="기관별 샘플 1클릭">
+      <span class="an-pl">기관별 1클릭</span>
+      <button type="button" data-sample="0">국민은행</button>
+      <button type="button" data-sample="1">신한은행</button>
+      <button type="button" data-sample="2">농협</button>
+      <button type="button" data-sample="3">신협</button>
+      <button type="button" data-sample="4">가상자산(VASP)</button>
+      <button type="button" data-sample="5">핀테크</button>
+      <span class="an-six-note">누른 기관만 분석 · 여섯 개를 다 넣으려면 위 통합 시연</span>
+    </div>
     <div class="an-presets" id="anPresets" role="group" aria-label="탐지 민감도 프리셋"></div>
     <div class="an-lens" id="anLens" role="group" aria-label="타 기관 적용 예시">
       <span class="an-pl">타 기관 1분 체험</span>
@@ -945,6 +994,7 @@ footer a{color:var(--muted)}
       </div>
     </div>
     <div class="an-map" id="anMap"></div>
+    <div class="an-sixout" id="anSixOut" hidden></div>
     <div class="an-kpis" id="anKpis"></div>
     <div class="an-cols">
       <div class="an-card">
@@ -1825,7 +1875,7 @@ v.addEventListener("error",()=>{
 <script src="assets/vendor/xlsx.full.min.js?v=6"></script>
 <script src="assets/legal-notes.js?v=1"></script>
 <script src="assets/kofiu_search.js?v=6"></script>
-<script src="assets/analyzer.js?v=15"></script>
+<script src="assets/analyzer.js?v=16"></script>
 <script src="assets/agency-lenses.js?v=1"></script>
 <script src="../assets/prompts-data.js?v=1"></script>
 <script src="assets/masker.js?v=4"></script>

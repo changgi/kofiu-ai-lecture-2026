@@ -48,6 +48,10 @@
   .top-cta{font-size:13px;font-weight:700;color:#fff;background:var(--blue);border-radius:8px;padding:9px 16px;
     transition:.18s;white-space:nowrap}
   .top-cta:hover{background:var(--blue-d)}
+  .top-pres{font-size:12.5px;font-weight:700;color:var(--ink2);border:1px solid var(--line2);border-radius:8px;
+    padding:8px 12px;white-space:nowrap;transition:.15s}
+  .top-pres:hover{border-color:var(--blue);color:var(--blue-d);background:var(--blue-t)}
+  @media(max-width:820px){.top-pres{display:none}}
   @media(max-width:900px){nav.main{display:none}}
   /* 모바일 메뉴 — 390px에서도 같은 링크가 닿는다 */
   .mnav{display:none}
@@ -469,6 +473,7 @@
     <button class="search-btn" id="searchBtn" type="button" aria-label="통합 검색 열기">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
     </button>
+    <a class="top-pres" href="presenter/" title="발표자 콘솔 — 보조 모니터용(덱과 동기화)">🎙 발표자 콘솔</a>
     <a class="top-cta" href="lecture_deck.html">웹 덱 열기 →</a>
   </div>
   <nav class="mnav" aria-label="모바일 메뉴">
@@ -782,7 +787,7 @@
         <a class="qcard" href="lecture_deck.html">
           <span class="tag">WEB DECK</span>
           <h3>24장 마스터 키노트 웹 덱</h3>
-          <p>←/→ 이동, N 발표자 노트, F 전체화면. 설치 없이 브라우저에서 바로 발표할 수 있습니다.</p>
+          <p>←/→ 이동, N 발표자 노트, F 전체화면. 설치 없이 브라우저에서 바로 발표할 수 있습니다. 보조 모니터에서는 <b>발표자 콘솔</b>(덱 우상단 <kbd>P</kbd>)을 열면 현재·다음 장표와 노트 24장·120분 타임키퍼가 함께 움직입니다.</p>
           <span class="go">열기 →</span>
         </a>
 
