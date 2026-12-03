@@ -495,8 +495,141 @@
     ]
   };
 
+  /* ── 3단계: AI 답변 로컬 복호화(역복원) ─────────────────────────────────
+   * 클라우드 AI가 돌려준 보고서의 가명 코드(`홍○동 #1`, `#1`, `#A01`)를
+   * 매핑표(로컬 전용)로 원문으로 되돌립니다. 서버 전송 0바이트.
+   * Python CLI(scripts/mask_pii.py --unmask)와 같은 규칙:
+   *   · 표시+코드와 코드만 모두 복원
+   *   · 긴 토큰 우선 + 경계 검사 — `#1` 이 `#10`·`#100` 을 건드리지 않음
+   *   · 코드가 빠진 표시는 옵션(shapes)일 때, 원문이 하나로 확정될 때만
+   */
+  var CODE_TOKEN_RE = /#[A-Za-z]?\d{1,3}/g;
+
+  function escRe(t) { return String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+  function unmaskKey(s) { return String(s).replace(/\s+/g, "").toLowerCase(); }
+
+  function buildUnmasker(mapping, opts) {
+    opts = opts || {};
+    var tokens = [], lookup = {}, shapeToOrig = {}, ambiguous = [], codeSet = {};
+    (mapping || []).forEach(function (row) {
+      var code = String(row.code || "").trim();
+      var shown = String(row.shown || "").trim();
+      var original = String(row.original == null ? "" : row.original);
+      if (!original || (!code && !shown)) return;
+      var shape = shown;
+      if (code && shape.toLowerCase().slice(-code.length) === code.toLowerCase()) {
+        shape = shape.slice(0, shape.length - code.length).trim();
+      }
+      var entry = { original: original, type: row.typ || "", code: code };
+      if (code) {
+        codeSet[code.toLowerCase()] = 1;
+        if (shape) {
+          tokens.push(escRe(shape) + "\\s*" + escRe(code));
+          lookup[unmaskKey(shape + code)] = entry;
+        }
+        tokens.push(escRe(code));
+        lookup[unmaskKey(code)] = entry;
+      }
+      if (shape) (shapeToOrig[shape] = shapeToOrig[shape] || {})[original] = 1;
+    });
+    if (opts.shapes) {
+      Object.keys(shapeToOrig).forEach(function (shape) {
+        var originals = Object.keys(shapeToOrig[shape]);
+        if (originals.length !== 1) { ambiguous.push(shape); return; }
+        tokens.push(escRe(shape) + "(?!\\s*#)");
+        lookup[unmaskKey(shape)] = { original: originals[0], type: "", code: "" };
+      });
+    }
+    var rx = null;
+    if (tokens.length) {
+      tokens.sort(function (a, b) { return b.length - a.length; });
+      rx = new RegExp("(?<![A-Za-z0-9_#])(?:" + tokens.join("|") + ")(?![0-9A-Za-z])", "gi");
+    }
+    return { rx: rx, lookup: lookup, codes: codeSet, ambiguous: ambiguous };
+  }
+
+  function unmaskText(text, unmasker) {
+    text = String(text == null ? "" : text);
+    var found = text.match(CODE_TOKEN_RE) || [];
+    var n = 0, counts = {}, used = {};
+    var out = unmasker.rx ? text.replace(unmasker.rx, function (m) {
+      var e = unmasker.lookup[unmaskKey(m)];
+      if (!e) return m;
+      n++;
+      var label = TYPE_LABELS[e.type] || e.type || "표시";
+      counts[label] = (counts[label] || 0) + 1;
+      if (e.code) used[e.code.toLowerCase()] = 1;
+      return e.original;
+    }) : text;
+    var unmatched = [];
+    found.forEach(function (c) {
+      if (!unmasker.codes[c.toLowerCase()] && unmatched.indexOf(c) < 0) unmatched.push(c);
+    });
+    var unused = Object.keys(unmasker.codes).filter(function (c) { return !used[c]; }).length;
+    return {
+      text: out, restored: n, counts: counts, unmatched: unmatched, unused: unused,
+      traces: (out.match(/○|\*{3,}/g) || []).length, ambiguous: unmasker.ambiguous.length
+    };
+  }
+
+  /* 매핑표 CSV(브라우저 내려받기·CLI 산출물) 한 줄씩 읽기 */
+  function parseCSV(text) {
+    var rows = [], row = [], cell = "", quote = false;
+    text = String(text || "").replace(/^\ufeff/, "");
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (quote) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { cell += '"'; i++; } else quote = false;
+        } else cell += ch;
+      } else if (ch === '"') quote = true;
+      else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+      else if (ch !== "\r") cell += ch;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (c) { return String(c).trim() !== ""; }); });
+  }
+
+  function mappingFromRows(rawRows) {
+    var list = rawRows;
+    if (rawRows && !Array.isArray(rawRows) && Array.isArray(rawRows.rows)) list = rawRows.rows;
+    if (!Array.isArray(list)) return [];
+    return list.map(function (r) {
+      return {
+        typ: r.typ || r["유형"] || r.type || "",
+        code: r.code || r["가명코드"] || "",
+        shown: r.shown || r["마스킹표시"] || "",
+        original: r.original || r["원문"] || ""
+      };
+    }).filter(function (r) { return r.original && (r.code || r.shown); });
+  }
+
+  function parseMappingFile(name, text) {
+    if (/\.json$/i.test(name)) {
+      var data = JSON.parse(text);
+      return mappingFromRows(data);
+    }
+    var rows = parseCSV(text);
+    var hi = -1;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].map(function (c) { return String(c).trim(); }).indexOf("가명코드") >= 0) { hi = i; break; }
+    }
+    if (hi < 0) return [];
+    var head = rows[hi].map(function (c) { return String(c).trim(); });
+    var out = [];
+    rows.slice(hi + 1).forEach(function (cells) {
+      var rec = {};
+      head.forEach(function (h, j) { rec[h] = cells[j] == null ? "" : cells[j]; });
+      var m = mappingFromRows([rec])[0];
+      if (m) out.push(m);
+    });
+    return out;
+  }
+
   /* ── 화면 ───────────────────────────────────────────────────────────── */
-  var state = { input: null, result: null, kind: null };
+  var state = { input: null, result: null, kind: null, umMapping: [], umText: "" };
 
   function q(id) { return document.getElementById(id); }
 
@@ -679,6 +812,7 @@
     q("mkPrompt").textContent = res.prompt;
     q("mkCopy").disabled = false;
     q("mkDlMap").disabled = false;
+    setUnmaskMapping(res.mapping, res.kind === "table" ? res.name : "자유 텍스트");
     q("mkDlCsv").onclick = function () {
       if (res.kind === "table") download(res.name.replace(/\.[^.]+$/, "") + "_masked.csv", res.csv, "text/csv;charset=utf-8");
       else download(res.name.replace(/\.[^.]+$/, "") + "_masked.txt", res.txt);
@@ -702,6 +836,140 @@
     try { document.execCommand("copy"); setStatus("AI용 안전 프롬프트를 복사했습니다.", "ok"); }
     catch (e) { setStatus("복사가 차단되었습니다. 프롬프트 미리보기를 직접 선택해 복사하세요.", "warn"); }
     ta.remove();
+  }
+
+  /* ── 3단계: AI 답변 복호화(역복원) 화면 ─────────────────────────────── */
+  function setUmStatus(msg, tone) {
+    var el = q("mkUmStatus");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "mk-status" + (tone ? " " + tone : "");
+  }
+
+  function setUnmaskMapping(mapping, note) {
+    state.umMapping = mapping || [];
+    var el = q("mkUmMap");
+    if (!el) return;
+    if (!state.umMapping.length) {
+      el.innerHTML = "1·2단계를 실행하면 이 브라우저의 매핑표가 여기에 잡힙니다. 이미 받아 둔 <code>매핑표_LOCAL_ONLY.csv</code>·<code>.json</code>을 올려도 됩니다.";
+      el.classList.remove("on");
+      return;
+    }
+    var byType = {};
+    state.umMapping.forEach(function (r) { byType[r.typ] = (byType[r.typ] || 0) + 1; });
+    var parts = TYPE_ORDER.filter(function (t) { return byType[t]; })
+      .map(function (t) { return TYPE_LABELS[t] + " " + byType[t]; });
+    Object.keys(byType).forEach(function (t) {
+      if (TYPE_LABELS[t]) return;
+      parts.push((t || "표시") + " " + byType[t]);
+    });
+    el.innerHTML = "<b>" + state.umMapping.length + "건</b> · " + parts.join(" · ") +
+      "<span>이 브라우저 메모리에만 · 서버 전송 0바이트" + (note ? " · " + esc(note) : "") + "</span>";
+    el.classList.add("on");
+  }
+
+  function exampleAnswer(mapping) {
+    var by = function (typ) { return (mapping || []).filter(function (r) { return r.typ === typ; }); };
+    var names = by("name"), accts = by("acct"), emails = by("email"), phones = by("phone");
+    var n1 = names[0] || null;
+    var n2 = names[1] || names[0] || null;
+    var a1 = accts[0] || null;
+    var e1 = emails[0] || null;
+    var p1 = phones[0] || null;
+    var lines = [
+      "# 자금 흐름 분석 보고서 — 클라우드 AI 답변(예시)",
+      "",
+      "> 마스킹된 표를 클라우드 AI에 넣으면 대개 이런 글이 돌아옵니다. 원문은 하나도 없습니다.",
+      "",
+      "## 1. 요약",
+    ];
+    if (n1 && a1) {
+      lines.push("- **" + n1.shown + "**의 계좌 **" + a1.shown + "**에서 09:40~09:43 사이 900,000원이 두 번 인출되었습니다. 같은 시간대 분할 인출 후보입니다.");
+    } else if (n1) {
+      lines.push("- **" + n1.shown + "**의 거래가 반복되었습니다.");
+    }
+    if (n2) lines.push("- 같은 날 " + n2.shown + " 계좌로 4,800,000원이 입금되었습니다.");
+    if (e1) lines.push("- 연락처로 " + e1.shown + " 이 표에 있습니다.");
+    if (p1) lines.push("- " + p1.shown + " 로 확인 연락을 권합니다.");
+    lines.push("", "## 2. 표에서 본 흐름", "", "| 시각 | 가명 | 금액 | 판단 |", "|---|---|---|---|");
+    if (n1) lines.push("| 09:40 | " + n1.shown + " | 900,000 | 분할 인출 후보 |");
+    if (n2) lines.push("| 14:02 | " + n2.shown + " | 1,850,000 | 간편송금 경유 |");
+    lines.push("", "## 3. 확인이 필요한 것");
+    if (n1 && a1) lines.push("- " + n1.code + " 와 " + a1.code + " 는 같은 흐름으로 묶입니다.");
+    lines.push("- #99 코드는 표에 없어 확인하지 못했습니다.");
+    return lines.join("\n");
+  }
+
+  function renderUnmaskResult(res, ms, net) {
+    var parts = ['<div class="mk-kpi total"><b>' + res.restored + "</b><span>복원 건수</span></div>"];
+    parts.push('<div class="mk-kpi' + (res.unmatched.length ? "" : " zero") + '"><b>' + res.unmatched.length + "</b><span>미매칭 코드</span></div>");
+    parts.push('<div class="mk-kpi' + (res.traces ? "" : " zero") + '"><b>' + res.traces + "</b><span>남은 흔적</span></div>");
+    parts.push('<div class="mk-kpi ghost"><b>' + state.umMapping.length + "</b><span>매핑표 항목</span></div>");
+    q("mkUmKpis").innerHTML = parts.join("");
+    q("mkUmOut").textContent = res.text;
+    q("mkUmCopy").disabled = !res.text;
+    q("mkUmDownload").disabled = !res.text;
+    var by = Object.keys(res.counts).filter(function (k) { return res.counts[k]; })
+      .map(function (k) { return (TYPE_LABELS[k] || k) + " " + res.counts[k]; }).join(" · ");
+    var msg = "복원 " + res.restored + "건" + (by ? " (" + by + ")" : "") + " · " + ms + "ms · 실행 중 네트워크 요청 " +
+      net + "건 · 서버 전송 0바이트";
+    if (res.unmatched.length) msg += " · 미매칭 코드 " + res.unmatched.slice(0, 4).join(" ");
+    setUmStatus(msg, res.restored ? "ok" : "warn");
+  }
+
+  function runUnmask() {
+    if (!state.umMapping.length) {
+      setUmStatus("먼저 1·2단계로 매핑표를 만들거나, 받아 둔 매핑표 CSV·JSON을 올려 주세요.", "warn");
+      return;
+    }
+    var text = q("mkUmPaste").value;
+    if (!text.trim()) {
+      setUmStatus("복원할 AI 답변을 붙여넣으세요. ‘예시 AI 답변 불러오기’로 1클릭 시연도 됩니다.", "warn");
+      return;
+    }
+    var before = performance.getEntriesByType("resource").length;
+    var t0 = performance.now();
+    try {
+      var un = buildUnmasker(state.umMapping, { shapes: q("mkUmShapes").checked });
+      var res = unmaskText(text, un);
+      var net = Math.max(0, performance.getEntriesByType("resource").length - before);
+      state.umText = res.text;
+      renderUnmaskResult(res, Math.round(performance.now() - t0), net);
+    } catch (err) {
+      setUmStatus("복원에 실패했습니다: " + err.message, "warn");
+    }
+  }
+
+  function loadExampleAnswer() {
+    if (!state.umMapping.length) {
+      if (!state.input) {
+        var t = loadTableFromRows([SAMPLE.header].concat(SAMPLE.rows), SAMPLE.name);
+        acceptInput({ kind: "table", name: SAMPLE.name, table: t, size: 0 });
+        runMasking();
+      } else if (!state.result) {
+        runMasking();
+      }
+    }
+    if (!state.umMapping.length) {
+      setUmStatus("매핑표를 만들지 못했습니다. 마스킹 규칙을 확인한 뒤 ‘마스킹 실행’을 눌러 주세요.", "warn");
+      return;
+    }
+    q("mkUmPaste").value = exampleAnswer(state.umMapping);
+    setUmStatus("예시 AI 답변을 채웠습니다. ‘0바이트로 원문 복원’을 누르면 원문으로 되돌립니다.", "ok");
+  }
+
+  function loadMappingFile(f) {
+    var reader = new FileReader();
+    reader.onerror = function () { setUmStatus("매핑표를 읽지 못했습니다.", "warn"); };
+    reader.onload = function () {
+      try {
+        var rows = parseMappingFile(f.name, String(reader.result || ""));
+        if (!rows.length) { setUmStatus("매핑표 형식이 아닙니다(‘가명코드’ 열 또는 rows 배열 필요).", "warn"); return; }
+        setUnmaskMapping(rows, "올린 파일: " + f.name);
+        setUmStatus("매핑표 " + rows.length + "건을 이 브라우저 메모리에 올렸습니다 — 서버로 보내지 않았습니다.", "ok");
+      } catch (err) { setUmStatus("매핑표 해석 실패: " + err.message, "warn"); }
+    };
+    reader.readAsText(f, "utf-8");
   }
 
   function init() {
@@ -733,6 +1001,12 @@
       q("mkFileMeta").classList.remove("on"); q("mkFileMeta").innerHTML = "";
       q("mkRun").disabled = true; q("mkPaste").value = ""; file.value = "";
       renderEmpty(); setStatus("초기화했습니다. 파일은 이미 메모리에서 사라졌습니다.", "");
+      setUnmaskMapping([]); state.umText = "";
+      if (q("mkUmPaste")) q("mkUmPaste").value = "";
+      if (q("mkUmOut")) q("mkUmOut").textContent = "AI 답변을 넣고 ‘0바이트로 원문 복원’을 누르면 원문으로 되돌린 보고서가 여기에 나옵니다.";
+      if (q("mkUmKpis")) q("mkUmKpis").innerHTML = '<div class="mk-kpi ghost"><b>—</b><span>복원 건수</span></div>';
+      if (q("mkUmCopy")) q("mkUmCopy").disabled = true;
+      if (q("mkUmDownload")) q("mkUmDownload").disabled = true;
     });
     q("mkPasteRun").addEventListener("click", function () {
       var text = q("mkPaste").value;
@@ -742,6 +1016,27 @@
     q("mkConsistent").addEventListener("change", function () {
       if (state.input) setStatus("설정이 바뀌었습니다. ‘마스킹 실행’을 다시 누르세요.", "");
     });
+    if (q("mkUmRun")) {
+      q("mkUmRun").addEventListener("click", runUnmask);
+      q("mkUmExample").addEventListener("click", loadExampleAnswer);
+      q("mkUmPickMap").addEventListener("click", function () { q("mkUmMapFile").click(); });
+      q("mkUmMapFile").addEventListener("change", function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (f) loadMappingFile(f);
+        e.target.value = "";
+      });
+      q("mkUmCopy").addEventListener("click", function () {
+        if (!state.umText) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(state.umText).then(function () {
+            setUmStatus("복원된 보고서를 복사했습니다. 이 PC 밖으로 내보내지 마세요.", "ok");
+          }, function () { fallbackCopy(state.umText); setUmStatus("복원된 보고서를 복사했습니다.", "ok"); });
+        } else { fallbackCopy(state.umText); setUmStatus("복원된 보고서를 복사했습니다.", "ok"); }
+      });
+      q("mkUmDownload").addEventListener("click", function () {
+        if (state.umText) download("AI답변_복원.md", state.umText, "text/markdown;charset=utf-8");
+      });
+    }
     document.querySelectorAll("#mkRules input").forEach(function (el) {
       el.addEventListener("change", function () {
         el.closest("label").classList.toggle("on", el.checked);
@@ -761,7 +1056,9 @@
     Masker: Masker, maskTable: maskTable, maskLines: maskLines, SAMPLE: SAMPLE,
     TYPE_LABELS: TYPE_LABELS, TYPE_ORDER: TYPE_ORDER, buildPrompt: buildPrompt,
     toCSV: toCSV, buildMappingCSV: buildMappingCSV, colKind: colKind, shapeName: shapeName,
-    shapeAcct: shapeAcct, shapeEmail: shapeEmail, personLike: personLike
+    shapeAcct: shapeAcct, shapeEmail: shapeEmail, personLike: personLike,
+    buildUnmasker: buildUnmasker, unmaskText: unmaskText, parseMappingFile: parseMappingFile,
+    exampleAnswer: exampleAnswer
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

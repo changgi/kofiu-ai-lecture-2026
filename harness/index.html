@@ -367,7 +367,7 @@ footer a{color:var(--muted)}
     <div><b>4</b><span>전문 에이전트</span></div>
     <div><b>5</b><span>실행형 스킬</span></div>
     <div><b>13</b><span>탐지 규칙(R1~R13)</span></div>
-    <div><b>238/238</b><span>회귀·교차검증 통과</span></div>
+    <div><b>267/267</b><span>회귀·교차검증 통과</span></div>
   </div>
 </div>
 
@@ -1029,6 +1029,18 @@ footer a{color:var(--muted)}
   .mk-line s{display:block;color:rgba(251,113,133,.6);font-size:11px;word-break:break-all}
   .mk-prompt{margin:0;padding:14px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.75;
     color:var(--body);white-space:pre-wrap;word-break:break-word;max-height:280px;overflow:auto;background:#060A12}
+  .mk-step{display:inline-block;font-size:11px;letter-spacing:.4px;color:var(--gold2);border:1px solid rgba(212,175,55,.42);
+    border-radius:20px;padding:1px 8px;margin-right:7px;font-weight:700;background:rgba(212,175,55,.08)}
+  .mk-um{display:grid;grid-template-columns:1.02fr .98fr;gap:16px;padding:16px 16px 0}
+  .mk-um-col{min-width:0}
+  .mk-um-map{display:none;border:1px solid rgba(94,234,212,.26);background:rgba(94,234,212,.05);border-radius:8px;
+    padding:9px 12px;font-size:12px;color:var(--body);line-height:1.6;overflow-wrap:anywhere}
+  .mk-um-map.on{display:block}
+  .mk-um-map b{color:var(--cyan);font-size:12.5px}
+  .mk-um-map span{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+  .mk-um-map code{color:var(--gold2);font-size:11.5px}
+  #mkUnmask .mk-prompt{max-height:320px}
+  @media(max-width:900px){.mk-um{grid-template-columns:1fr;padding:14px 13px 0}}
   @media(max-width:900px){.mk-grid{grid-template-columns:1fr}.mk-panel{padding:14px 13px}}
   @media(max-width:560px){.mk-drop{padding:20px 12px}.mk-rules label{font-size:11.5px}.mk-kpi b{font-size:17px}}
   </style>
@@ -1036,9 +1048,9 @@ footer a{color:var(--muted)}
     <div class="sec-head">
       <div><p class="sec-k">PII MASKER · ZERO BYTE · LOCAL ONLY</p><h2>지우고 나서,<br>클라우드 AI에 넣습니다</h2></div>
       <p>성명·계좌·주민번호·전화·이메일·카드를 한 번에 가리고, <b>같은 사람은 같은 가명</b>으로 남깁니다.
-        파일은 이 브라우저를 떠나지 않습니다 — 서버 전송 0바이트. 강의 중 시연용 가상 샘플도 1클릭으로 들어 있습니다.</p>
+        클라우드 AI가 돌려준 답변은 매핑표로 <b>다시 원문으로</b> 되돌립니다 — 마스킹 → AI 활용 → 복원까지 파일은 이 브라우저를 떠나지 않습니다(서버 전송 0바이트). 강의 중 시연용 가상 샘플도 1클릭입니다.</p>
     </div>
-    <div class="mk-priv"><b>● 0바이트</b> 업로드 없음 · 마스킹 중 네트워크 요청 0건 · SheetJS 로컬 번들 · 탭을 닫으면 메모리에서 사라집니다</div>
+    <div class="mk-priv"><b>● 0바이트</b> 업로드 없음 · 마스킹·복원 중 네트워크 요청 0건 · SheetJS 로컬 번들 · 탭을 닫으면 메모리에서 사라집니다</div>
     <span class="mk-fontwarm" aria-hidden="true">○ #A01 #R01 #P01 #E01 #C01 010-****-5678 110-***-****** ho***@example.com</span>
 
     <div class="mk-grid">
@@ -1096,18 +1108,57 @@ footer a{color:var(--muted)}
     </div>
 
     <div class="mk-out">
-      <div class="mk-hd"><h4>원문 → 마스킹 비교 미리보기</h4><span>바뀐 칸만 원문(취소선)과 마스킹본을 함께 보여 줍니다 · 이 화면은 내 PC 안에서만</span></div>
+      <div class="mk-hd"><h4><span class="mk-step">1–2단계</span>원문 → 마스킹 비교 미리보기</h4><span>바뀐 칸만 원문(취소선)과 마스킹본을 함께 보여 줍니다 · 이 화면은 내 PC 안에서만</span></div>
       <div id="mkPreview"><div class="mk-empty">파일을 넣고 <b>마스킹 실행</b>을 누르면 비교표가 여기에 나옵니다.</div></div>
     </div>
 
     <div class="mk-out">
-      <div class="mk-hd"><h4>AI용 안전 프롬프트</h4><span>치트시트의 ‘공직자 프롬프트 4선’과 같은 결 — 표까지 붙여 그대로 복사</span>
+      <div class="mk-hd"><h4><span class="mk-step">2단계</span>AI용 안전 프롬프트</h4><span>치트시트의 ‘공직자 프롬프트 4선’과 같은 결 — 표까지 붙여 그대로 복사</span>
         <button class="btn primary" id="mkCopy" type="button" disabled>프롬프트 복사</button></div>
       <pre class="mk-prompt" id="mkPrompt">마스킹을 실행하면 클라우드 AI에 붙여넣을 안전한 프롬프트가 만들어집니다.</pre>
     </div>
 
-    <p class="an-note">같은 규칙이 CLI에도 있습니다 — <code>python3 scripts/mask_pii.py --input practice --out out/masked</code>.
-      브라우저와 CLI는 같은 정규식·같은 가명 코드를 쓰므로, 화면에서 미리 보고 받은 CSV와 로컬 실행 결과가 같습니다.
+    <div class="mk-out" id="mkUnmask">
+      <div class="mk-hd"><h4><span class="mk-step">3단계</span>AI 답변 로컬 복호화(역복원)</h4>
+        <span>클라우드 AI가 돌려준 보고서의 가명 코드를, 이 브라우저 메모리의 매핑표로 원문으로 되돌립니다</span></div>
+      <div class="mk-um">
+        <div class="mk-um-col">
+          <div class="mk-sub" style="margin-top:0">① 매핑표 — 이 브라우저 메모리</div>
+          <div class="mk-um-map" id="mkUmMap" aria-live="polite">1·2단계를 실행하면 이 브라우저의 매핑표가 여기에 잡힙니다. 이미 받아 둔 <code>매핑표_LOCAL_ONLY.csv</code>·<code>.json</code>을 올려도 됩니다.</div>
+          <div class="mk-paste-acts"><button class="btn" id="mkUmPickMap" type="button">매핑표 CSV·JSON 올리기</button></div>
+          <input type="file" id="mkUmMapFile" accept=".csv,.json" hidden>
+          <div class="mk-sub">② 클라우드 AI가 준 답변 붙여넣기</div>
+          <textarea class="mk-paste" id="mkUmPaste" aria-label="복원할 AI 답변 붙여넣기"
+            placeholder="예) 김○상 #1 의 계좌 110-***-****** #A02 에서 900,000원이 두 번 인출되었습니다."></textarea>
+          <label class="mk-toggle" for="mkUmShapes">
+            <input type="checkbox" id="mkUmShapes">
+            <span><b>코드가 빠진 표시도 복원</b>
+              <span>AI가 #1 을 빼고 ‘홍○동’만 쓴 경우, 원문이 하나로 확정될 때만 되돌립니다(CLI는 --shapes).</span></span>
+          </label>
+          <div class="mk-paste-acts">
+            <button class="btn" id="mkUmExample" type="button">예시 AI 답변 불러오기</button>
+            <button class="btn primary" id="mkUmRun" type="button">0바이트로 원문 복원</button>
+          </div>
+          <div class="mk-status" id="mkUmStatus" aria-live="polite">매핑표와 AI 답변이 있으면 바로 복원합니다.</div>
+        </div>
+        <div class="mk-um-col">
+          <div class="mk-sub" style="margin-top:0">③ 복원 결과</div>
+          <div class="mk-kpis" id="mkUmKpis"><div class="mk-kpi ghost"><b>—</b><span>복원 건수</span></div></div>
+          <div class="mk-acts">
+            <button class="btn primary" id="mkUmCopy" type="button" disabled>복원된 보고서 복사</button>
+            <button class="btn" id="mkUmDownload" type="button" disabled>복원된 보고서 내려받기 (.md)</button>
+          </div>
+          <p class="mk-warn">복원 결과에는 원문 개인정보가 있습니다. <b>이 화면·파일도 로컬 전용</b> — 클라우드 AI·메일로 다시 보내지 마세요.</p>
+          <p class="mk-hint"><b>복원 규칙</b> — 표시+코드(<code>홍○동 #1</code>)와 코드만(<code>#1</code>)을 모두 원문으로 바꾸고,
+            긴 코드를 먼저 맞춰 <code>#1</code>이 <code>#10</code>·<code>#100</code>을 건드리지 않습니다. 매핑에 없는 코드는 그대로 두고 건수를 알려 줍니다.</p>
+        </div>
+      </div>
+      <pre class="mk-prompt" id="mkUmOut">AI 답변을 넣고 ‘0바이트로 원문 복원’을 누르면, 원문으로 되돌린 보고서가 여기에 나옵니다.</pre>
+    </div>
+
+    <p class="an-note">같은 규칙이 CLI에도 있습니다 — <code>python3 scripts/mask_pii.py --input practice --out out/masked</code>,
+      그리고 복원은 <code>python3 scripts/mask_pii.py --unmask out/masked/매핑표_LOCAL_ONLY.csv --input AI답변.md --out out/restored</code>.
+      브라우저와 CLI는 같은 정규식·같은 가명 코드·같은 복원 경계 규칙을 쓰므로, 화면에서 미리 보고 받은 CSV와 로컬 실행 결과가 같습니다.
       자유 텍스트의 성명은 ‘성명·예금주·고객명’ 표지어 뒤에서만 잡습니다(정밀도 우선).</p>
   </div>
 </section>
@@ -1293,7 +1344,7 @@ footer a{color:var(--muted)}
       <li><b>원문 판독·교차검증</b><span>스캔본은 페이지 이미지로 읽고, STR 1,084,143건·10개 기관 등 수치를 페이지 단위로 확인</span></li>
       <li><b>지식베이스 구조화</b><span>조문 원문·통계·유형·제재 사례를 JSON으로. 추측은 quote:false로 구분</span></li>
       <li><b>엔진 구현</b><span>pandas 벡터 연산으로 13개 규칙·생애주기·위험도. 5만건 2.6초</span></li>
-      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 238개 테스트(브라우저↔CLI 교차검증 20 · PII 마스킹 77 · 마스킹 교차검증 17 포함). 오차 0 확인</span></li>
+      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 267개 테스트(브라우저↔CLI 교차검증 20 · PII 마스킹 97 · 마스킹 교차검증 26 포함). 오차 0 확인</span></li>
       <li><b>문서·배포</b><span>STR 서식, 가이드, 웹 포털, 카드뉴스, 시연 영상</span></li>
     </ul>
   </div>
@@ -1346,7 +1397,7 @@ footer a{color:var(--muted)}
         <div class="fmt">ZIP</div><a href="visual-harness-guide-skill.zip" download>스킬·스크립트 ZIP 받기 ↓</a>
       </div>
       <div class="res-row">
-        <div><b>kofiu-harness.zip</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 238개 — 설치 후 <code>python3 scripts/run_full_audit.py --verify</code></small></div>
+        <div><b>kofiu-harness.zip</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 267개 — 설치 후 <code>python3 scripts/run_full_audit.py --verify</code></small></div>
         <div class="fmt">ZIP</div><a href="kofiu-harness.zip" download>내려받기 ↓</a>
       </div>
       <div class="res-row">
@@ -1449,7 +1500,7 @@ const SKILLS = [
   {name:"kofiu-regulations", cmd:'query_law.py --article "SFIA 제4조의2"', desc:"조문·실무 포인트 조회", out:"CTR 30일·1천만원·분할보고"},
   {name:"aml-lifecycle-tracer", cmd:"trace_lifecycle.py --input ./practice", desc:"유입→분할→종결 추적", out:"4계좌 · 현금 7.89M · VASP 6.25M"},
   {name:"fiu-annual-report-insights", cmd:"match_typology.py --input ./practice", desc:"공식 통계·유형 대조", out:"스머핑 65.7 · VASP 84.0"},
-  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 238개 테스트"}
+  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 267개 테스트"}
 ];
 
 const SCENARIOS = [
@@ -1680,7 +1731,7 @@ v.addEventListener("error",()=>{
 <script src="assets/kofiu_search.js?v=6"></script>
 <script src="assets/analyzer.js?v=13"></script>
 <script src="assets/agency-lenses.js?v=1"></script>
-<script src="assets/masker.js?v=1"></script>
+<script src="assets/masker.js?v=2"></script>
 <script src="assets/search.js?v=6"></script>
 </body>
 </html>
