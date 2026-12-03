@@ -924,17 +924,20 @@
       const g = n.g, right = g.x + g.w - 12;
       const ty = g.h > 84 ? [20, 48, 80] : g.h > 70 ? [20, 46, 64] : [19, 42, 58];
       const on = STATE.selFilter && STATE.selFilter.key === n.flt.key;
+      const hit = alerts.filter(n.flt.test).length;
+      const rl = n.rules.length ? n.rules.join(" · ") + (hit ? ` · ${hit}건` : "") : "";
       return `<g class="gn ${n.k} ${on ? "sel" : ""}" data-node="${n.idx}" tabindex="0" role="button"
         aria-pressed="${on}" aria-label="${esc(n.label)} ${shortMoney(n.amount)}원 ${esc(n.sub)} — 누르면 이 경로의 경보만 봅니다">
         <rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="10"/>
         <text class="gt" x="${g.x + 14}" y="${g.y + ty[0]}">${esc(n.label)}</text>
-        ${n.rules.length ? `<text class="gr" x="${right}" y="${g.y + ty[0]}" text-anchor="end">${esc(n.rules.join(" · "))}</text>` : ""}
+        ${rl ? `<text class="gr" x="${right}" y="${g.y + ty[0]}" text-anchor="end">${esc(rl)}</text>` : ""}
         <text class="gv" x="${g.x + 14}" y="${g.y + ty[1]}">${shortMoney(n.amount)}원</text>
         <text class="gs" x="${g.x + 14}" y="${g.y + ty[2]}">${esc(n.sub)}</text>
       </g>`;
     };
 
-    el.innerHTML = `<div class="an-gwrap"><svg viewBox="0 0 ${W} ${H}" role="img"
+    el.innerHTML = `<div class="an-gcap"><b>${esc(PRESETS[STATE.preset || "standard"].label)}</b> 민감도 · 경보 ${alerts.length}건 · 노드를 누르면 그 경로만 표시</div>
+      <div class="an-gwrap"><svg viewBox="0 0 ${W} ${H}" role="img"
       aria-label="자금 흐름 네트워크: 원천 유입에서 분할·경유를 거쳐 현금·가상자산·해외송금 종착지로">
       <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker></defs>
