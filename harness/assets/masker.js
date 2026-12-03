@@ -1,0 +1,769 @@
+/* masker.js — 0바이트 개인정보 마스킹·비식별화 (브라우저 로컬 전용)
+ * 서버 전송 없음: FileReader + SheetJS 메모리 처리. 탭을 닫으면 사라집니다.
+ * Python CLI(scripts/mask_pii.py)와 같은 규칙·같은 가명 코드를 씁니다.
+ */
+(function () {
+  "use strict";
+
+  var TYPE_LABELS = { name: "성명", acct: "계좌번호", rrn: "주민등록번호", phone: "전화번호", email: "이메일", card: "카드번호" };
+  var TYPE_ORDER = ["name", "acct", "rrn", "phone", "email", "card"];
+  var CODE_BASE = { name: "", acct: "A", rrn: "R", phone: "P", email: "E", card: "C" };
+
+  var NAME_COLS = ["성명", "이름", "고객명", "예금주", "상대성명", "상대방", "수취인", "송금인", "실명", "예금주명", "name", "customername", "accountholder", "holder", "counterparty", "counterpartyname", "beneficiary", "remitter"];
+  var ACCT_COLS = ["계좌", "계좌번호", "상대계좌", "상대계좌번호", "입금계좌", "출금계좌", "계좌넘버", "acct", "account", "accountno", "accountnumber", "acctno"];
+  var RRN_COLS = ["주민등록번호", "주민번호", "외국인등록번호", "rrn", "ssn", "residentno", "residentnumber"];
+  var PHONE_COLS = ["전화", "전화번호", "휴대폰", "휴대전화", "연락처", "핸드폰", "휴대전화번호", "mobile", "phone", "tel", "telephone", "contact"];
+  var EMAIL_COLS = ["이메일", "메일", "전자우편", "이메일주소", "email", "mail", "emailaddress"];
+  var CARD_COLS = ["카드", "카드번호", "card", "cardno", "cardnumber"];
+  var TEXT_COLS = ["적요", "메모", "비고", "내용", "기재", "특이사항", "거래내용", "remark", "memo", "note", "description", "detail", "purpose"];
+
+  var HEADER_HINTS = {};
+  [NAME_COLS, ACCT_COLS, RRN_COLS, PHONE_COLS, EMAIL_COLS, CARD_COLS, TEXT_COLS].forEach(function (arr) {
+    arr.forEach(function (h) { HEADER_HINTS[h] = 1; });
+  });
+  ["거래일시", "거래일자", "거래일", "날짜", "시간", "구분", "입금", "출금", "입금액", "출금액", "금액", "잔액", "거래금액", "원화금액", "거래유형", "거래채널", "은행", "기관"].forEach(function (h) { HEADER_HINTS[h] = 1; });
+
+  var ORG_TOKENS = ["(주)", "㈜", "주식회사", "(유)", "유한회사", "(사)", "사단법인", "재단법인", "(재)"];
+  var ORG_WORDS = ["은행", "거래소", "증권", "보험", "카드", "캐피탈", "저축", "신협", "농협", "수협", "핀테크", "테크", "시스템", "소프트", "정보통신", "전자", "물산", "상사", "무역", "건설", "공사", "재단", "협회", "조합", "병원", "의원", "약국", "마트", "편의점", "주유소", "카페", "커피", "식당", "호텔", "리조트", "아파트", "부동산", "학원", "학교", "대학", "연구원", "센터", "본부", "지점", "법인", "그룹", "홀딩스", "컴퍼니", "가상자산", "본인계좌", "본인", "atm", "현금", "자동화기기", "창구"];
+  var NONPERSON = {};
+  ORG_WORDS.concat(["입금", "출금", "송금", "이체", "충전", "매입", "매도", "급여", "상여", "사업소득", "타행", "타행이체", "고객", "대표", "담당", "팀장", "과장", "부장", "사장", "주무관", "선생", "교수", "박사", "기타", "미상", "없음", "합계", "총계", "소계"]).forEach(function (w) { NONPERSON[w] = 1; });
+  var ORG_WORDS_EN = ["inc", "corp", "ltd", "llc", "co.", "company", "bank", "exchange", "capital", "insurance", "holdings", "group", "systems", "tech"];
+
+  var RRN_RE = /(?<!\d)(\d{6})[- ]?([1-8])(\d{6})(?!\d)/g;
+  var CARD_RE = /(?<!\d)(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?(\d{4})(?!\d)/g;
+  var PHONE_RE = /(?<![\d-])(0\d{1,2})[-. ]?(\d{3,4})[-. ]?(\d{4})(?![\d-])/g;
+  var EMAIL_RE = /[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g;
+  var ACCT_RE = /(?<![\d-])(\d{2,6})-(\d{1,6})-(\d{2,8})(?![\d-])/g;
+  var ACCT1_RE = /(?<![\d-])(\d{2,6})-(\d{3,10})(?![\d-])/g;
+  var HANDLE_RE = /(?<![가-힣A-Za-z])(토스|카카오페이|네이버페이|페이코|머니그램)\s+([A-Za-z0-9._\-]{2,20})/g;
+  var LABELED_NAME_RE = /(성명|이름|고객명|예금주|수취인|송금인|실명|대표자)\s*[:：]?\s*([가-힣]{2,4})(?=\s|$|[,.)\]]|님|씨)/g;
+  var SUFFIX_NAME_RE = /(?<![가-힣])([가-힣]{2,4})\s*(?:씨|님)(?![가-힣])/g;
+  var DATE_LIKE_RE = /^\d{4}[-.]\d{1,2}[-.]\d{1,2}$/;
+
+  function normHeader(h) {
+    var t = String(h == null ? "" : h).trim().toLowerCase();
+    t = t.replace(/\(.*?\)|\[.*?\]/g, "");
+    return t.replace(/[\s_\-·.]/g, "");
+  }
+
+  function colKind(header) {
+    var n = normHeader(header);
+    if (!n) return "other";
+    var sets = [["rrn", RRN_COLS], ["email", EMAIL_COLS], ["card", CARD_COLS], ["phone", PHONE_COLS], ["acct", ACCT_COLS], ["name", NAME_COLS], ["text", TEXT_COLS]];
+    for (var i = 0; i < sets.length; i++) if (sets[i][1].indexOf(n) >= 0) return sets[i][0];
+    if (n.indexOf("주민") >= 0) return "rrn";
+    if (n.indexOf("이메일") >= 0 || n.indexOf("메일주소") >= 0) return "email";
+    if (n.indexOf("전화") >= 0 || n.indexOf("휴대") >= 0 || n.indexOf("연락처") >= 0 || n.indexOf("핸드폰") >= 0) return "phone";
+    if (n.indexOf("계좌") >= 0) return "acct";
+    if (n.indexOf("카드") >= 0) return "card";
+    if (n.indexOf("성명") >= 0 || n.indexOf("이름") >= 0 || n.indexOf("예금주") >= 0 || n.indexOf("고객명") >= 0 || n.indexOf("수취인") >= 0 || n.indexOf("송금인") >= 0) return "name";
+    if (n.indexOf("적요") >= 0 || n.indexOf("메모") >= 0 || n.indexOf("비고") >= 0 || n.indexOf("내용") >= 0 || n.indexOf("기재") >= 0) return "text";
+    return "other";
+  }
+
+  function shapeName(v) {
+    var t = String(v).replace(/\s+/g, "");
+    if (!t) return v;
+    if (/^[가-힣]+$/.test(t)) {
+      if (t.length <= 2) return t[0] + "○";
+      return t[0] + new Array(t.length - 1).join("○") + t[t.length - 1];
+    }
+    return String(v).split(/\s+/).filter(Boolean).map(function (p) {
+      return p.length > 1 ? p[0] + new Array(p.length).join("*") : p;
+    }).join(" ");
+  }
+
+  function shapeAcct(s) {
+    var out = "", seen = 0;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      if (/\d/.test(ch)) { seen++; out += seen <= 3 ? ch : "*"; } else out += ch;
+    }
+    return out;
+  }
+
+  function shapePhone(m, p1, p2, p3) {
+    return p1 + "-" + new Array(p2.length + 1).join("*") + "-" + p3;
+  }
+
+  function shapeEmail(s) {
+    var at = s.lastIndexOf("@");
+    var local = s.slice(0, at), domain = s.slice(at + 1);
+    var keep = local.length >= 3 ? local.slice(0, 2) : local.slice(0, 1);
+    return keep + "***@" + domain;
+  }
+
+  function isOrg(v) {
+    var t = String(v == null ? "" : v).trim();
+    if (!t) return true;
+    var low = t.toLowerCase();
+    for (var i = 0; i < ORG_WORDS_EN.length; i++) if (low.indexOf(ORG_WORDS_EN[i]) >= 0) return true;
+    for (var j = 0; j < ORG_TOKENS.length; j++) if (t.indexOf(ORG_TOKENS[j]) >= 0) return true;
+    for (var k = 0; k < ORG_WORDS.length; k++) if (t.indexOf(ORG_WORDS[k]) >= 0) return true;
+    return false;
+  }
+
+  function personLike(v) {
+    var t = String(v == null ? "" : v).replace(/\s+/g, "");
+    if (t.length < 2 || t.length > 4) {
+      var raw = String(v == null ? "" : v).trim();
+      return /^[A-Za-z][A-Za-z .'\-]{2,39}$/.test(raw) && (raw.match(/[A-Za-z]+/g) || []).length >= 2;
+    }
+    if (!/^[가-힣]+$/.test(t)) return false;
+    if (isOrg(t)) return false;
+    return !NONPERSON[t];
+  }
+
+  function looksLikeDate(s) {
+    if (DATE_LIKE_RE.test(s)) return true;
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
+    if (m) {
+      var y = +m[1], mo = +m[2], d = +m[3];
+      return y >= 1900 && y <= 2100 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31;
+    }
+    return false;
+  }
+
+  function toText(v) {
+    if (v == null) return "";
+    if (v instanceof Date) {
+      var p = function (n) { return String(n).padStart(2, "0"); };
+      var date = v.getFullYear() + "-" + p(v.getMonth() + 1) + "-" + p(v.getDate());
+      if (v.getHours() === 0 && v.getMinutes() === 0 && v.getSeconds() === 0) return date;
+      return date + " " + p(v.getHours()) + ":" + p(v.getMinutes()) + ":" + p(v.getSeconds());
+    }
+    if (typeof v === "number") return Number.isInteger(v) ? String(v) : String(v);
+    return String(v);
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ── 마스커 ─────────────────────────────────────────────────────────── */
+  function Masker(opts) {
+    opts = opts || {};
+    var rules = opts.rules || TYPE_ORDER;
+    this.rules = TYPE_ORDER.filter(function (t) { return rules.indexOf(t) >= 0; });
+    this.consistent = opts.consistent !== false;
+    this.codes = {};        // typ|canon → code
+    this.counts = {};       // typ|canon → n
+    this.display = {};
+    this.originals = {};
+    this.firstPos = {};
+    this.hits = {};         // typ → n
+    this.gazetteer = {};
+    this._nameRx = null;
+    this.codesByType = {};
+  }
+
+  Masker.prototype.has = function (t) { return this.rules.indexOf(t) >= 0; };
+
+  Masker.prototype.learn = function (value) {
+    if (!this.has("name")) return;
+    var v = String(value == null ? "" : value).trim();
+    if (!v || !personLike(v)) return;
+    var key = v.replace(/\s+/g, "");
+    if (!(key in this.gazetteer)) { this.gazetteer[key] = 1; this._nameRx = null; }
+  };
+
+  Masker.prototype._canon = function (typ, original) {
+    if (typ === "acct" || typ === "phone" || typ === "card" || typ === "rrn") return original.replace(/\D/g, "");
+    if (typ === "email") return original.toLowerCase();
+    return original.replace(/\s+/g, "");
+  };
+
+  Masker.prototype._code = function (typ, canon) {
+    if (!this.consistent) return "";
+    var key = typ + "|" + canon;
+    if (!(key in this.codes)) {
+      this.codesByType[typ] = (this.codesByType[typ] || 0) + 1;
+      var n = this.codesByType[typ], base = CODE_BASE[typ];
+      this.codes[key] = base ? ("#" + base + String(n).padStart(2, "0")) : ("#" + n);
+    }
+    return this.codes[key];
+  };
+
+  Masker.prototype._emit = function (typ, original, shaped, where) {
+    var canon = this._canon(typ, original);
+    var key = typ + "|" + canon;
+    var code = this._code(typ, canon);
+    var shown = code ? shaped + " " + code : shaped;
+    this.counts[key] = (this.counts[key] || 0) + 1;
+    this.hits[typ] = (this.hits[typ] || 0) + 1;
+    if (!(key in this.firstPos)) this.firstPos[key] = where || "";
+    this.display[key] = shown;
+    this.originals[key] = original;
+    return shown;
+  };
+
+  Masker.prototype._apply = function (text, typ, where, singleAcct) {
+    var self = this;
+    if (typ === "rrn") {
+      return text.replace(RRN_RE, function (m, g1, g2) {
+        if (looksLikeDate(m)) return m;
+        return self._emit("rrn", m, g1 + "-" + g2 + "******", where);
+      });
+    }
+    if (typ === "card") {
+      return text.replace(CARD_RE, function (m, g1, g2, g3, g4) {
+        return self._emit("card", m, g1 + "-****-****-" + g4, where);
+      });
+    }
+    if (typ === "phone") {
+      return text.replace(PHONE_RE, function (m, g1, g2, g3) {
+        if (looksLikeDate(m)) return m;
+        return self._emit("phone", m, shapePhone(m, g1, g2, g3), where);
+      });
+    }
+    if (typ === "email") {
+      return text.replace(EMAIL_RE, function (m) {
+        return self._emit("email", m, shapeEmail(m), where);
+      });
+    }
+    if (typ === "acct") {
+      var out = text.replace(ACCT_RE, function (m) {
+        if (looksLikeDate(m)) return m;
+        return self._emit("acct", m, shapeAcct(m), where);
+      });
+      if (singleAcct) {
+        out = out.replace(ACCT1_RE, function (m) {
+          if (looksLikeDate(m) || m.replace(/\D/g, "").length < 7) return m;
+          return self._emit("acct", m, shapeAcct(m), where);
+        });
+      }
+      return out;
+    }
+    return text;
+  };
+
+  Masker.prototype.maskText = function (value, where, priority) {
+    var s = String(value == null ? "" : value);
+    if (!s.trim()) return s;
+    var self = this;
+    if (this.has("name")) {
+      s = s.replace(LABELED_NAME_RE, function (m, label, cand) {
+        if (!personLike(cand)) return m;
+        var tail = m.slice(label.length, m.lastIndexOf(cand));
+        return label + tail + self._emit("name", cand, shapeName(cand), where);
+      });
+      s = s.replace(SUFFIX_NAME_RE, function (m, cand) {
+        if (!personLike(cand)) return m;
+        var tail = m.slice(m.lastIndexOf(cand) + cand.length);
+        return self._emit("name", cand, shapeName(cand), where) + tail;
+      });
+    }
+    var order = ["email", "rrn", "card", "phone", "acct"];
+    if (priority && order.indexOf(priority) >= 0) {
+      order.splice(order.indexOf(priority), 1);
+      order.unshift(priority);
+    }
+    order.forEach(function (typ) {
+      if (self.has(typ)) s = self._apply(s, typ, where, priority === "acct");
+    });
+    if (this.has("acct")) {
+      s = s.replace(HANDLE_RE, function (m, svc, id) {
+        return self._emit("acct", m, svc + " " + id[0] + "***", where);
+      });
+    }
+    if (this.has("name")) {
+      var rx = this._nameRegex();
+      if (rx) {
+        s = s.replace(rx, function (m) {
+          return self._emit("name", m, shapeName(m), where);
+        });
+      }
+    }
+    return s;
+  };
+
+  Masker.prototype._nameRegex = function () {
+    if (!this._nameRx && Object.keys(this.gazetteer).length) {
+      var names = Object.keys(this.gazetteer).sort(function (a, b) { return b.length - a.length; });
+      var escRe = function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); };
+      this._nameRx = new RegExp(names.map(escRe).join("|"), "g");
+    }
+    return this._nameRx;
+  };
+
+  Masker.prototype.maskCell = function (value, kind, where) {
+    var s = toText(value);
+    if (!s) return s;
+    var self = this;
+    if (kind === "name" && this.has("name")) {
+      if (personLike(s)) return this._emit("name", s.trim(), shapeName(s), where);
+      return this.maskText(s, where);
+    }
+    if (kind === "acct") {
+      if (this.has("acct")) s = this._apply(s, "acct", where, true);
+      ["card", "rrn", "phone", "email"].forEach(function (t) { if (self.has(t)) s = self._apply(s, t, where, false); });
+      if (this.has("acct")) {
+        s = s.replace(HANDLE_RE, function (m, svc, id) {
+          return self._emit("acct", m, svc + " " + id[0] + "***", where);
+        });
+      }
+      if (this.has("name")) {
+        var rx = this._nameRegex();
+        if (rx) s = s.replace(rx, function (m) { return self._emit("name", m, shapeName(m), where); });
+      }
+      return s;
+    }
+    return this.maskText(s, where, kind);
+  };
+
+  Masker.prototype.mapping = function () {
+    var self = this;
+    var rows = [];
+    Object.keys(this.codes).forEach(function (key) {
+      var typ = key.split("|")[0];
+      rows.push({ typ: typ, code: self.codes[key], shown: self.display[key] || "", original: self.originals[key] || "", n: self.counts[key] || 0, where: self.firstPos[key] || "" });
+    });
+    rows.sort(function (a, b) {
+      var d = TYPE_ORDER.indexOf(a.typ) - TYPE_ORDER.indexOf(b.typ);
+      if (d) return d;
+      return parseInt(a.code.replace(/\D/g, ""), 10) - parseInt(b.code.replace(/\D/g, ""), 10);
+    });
+    return rows;
+  };
+
+  /* ── 표 단위 처리 ───────────────────────────────────────────────────── */
+  function findHeaderRow(rows) {
+    var best = 0, bestN = -1;
+    for (var i = 0; i < Math.min(15, rows.length); i++) {
+      var vals = {}, n = 0;
+      rows[i].forEach(function (c) {
+        var h = normHeader(c);
+        if (h && HEADER_HINTS[h] && !vals[h]) { vals[h] = 1; n++; }
+      });
+      if (n > bestN) { bestN = n; best = i; }
+    }
+    return bestN >= 2 ? best : 0;
+  }
+
+  function dedupeHeaders(header) {
+    var seen = {}, out = [];
+    header.forEach(function (h, j) {
+      var name = String(h == null ? "" : h).trim() || ("열" + (j + 1));
+      if (seen[name]) { seen[name]++; name = name + "_" + seen[name]; }
+      else seen[name] = 1;
+      out.push(name);
+    });
+    return out;
+  }
+
+  /* table = {header: [...], rows: [[...]]} → 마스킹 결과 */
+  function maskTable(table, opts) {
+    opts = opts || {};
+    var rules = opts.rules && opts.rules.length ? opts.rules : TYPE_ORDER;
+    var mk = new Masker({ rules: rules, consistent: opts.consistent !== false });
+    var header = table.header.slice();
+    var rows = table.rows.map(function (r) { return r.map(toText); });
+    var kinds = header.map(colKind);
+
+    if (mk.has("name")) {
+      rows.forEach(function (r) {
+        kinds.forEach(function (k, j) { if (k === "name") mk.learn(r[j]); });
+      });
+    }
+    var masked = rows.map(function (r, i) {
+      return header.map(function (h, j) {
+        return mk.maskCell(r[j], kinds[j], "행 " + (i + 2) + "·" + h);
+      });
+    });
+    return { header: header, rows: masked, sourceRows: rows, kinds: kinds, counts: mk.hits,
+             total: Object.keys(mk.hits).reduce(function (s, k) { return s + mk.hits[k]; }, 0),
+             mapping: mk.mapping(), masker: mk };
+  }
+
+  function maskLines(text, opts) {
+    opts = opts || {};
+    var mk = new Masker({ rules: opts.rules, consistent: opts.consistent !== false });
+    var lines = String(text == null ? "" : text).split(/\r?\n/);
+    // 표지어에서 성명 학습 → 본문 전체에 적용
+    lines.forEach(function (ln) {
+      var m, rx = new RegExp(LABELED_NAME_RE.source, "g");
+      while ((m = rx.exec(ln)) !== null) { if (personLike(m[2])) mk.learn(m[2]); }
+    });
+    var out = lines.map(function (ln, i) { return mk.maskText(ln, "줄 " + (i + 1)); });
+    return { lines: out, counts: mk.hits, total: Object.keys(mk.hits).reduce(function (s, k) { return s + mk.hits[k]; }, 0),
+             mapping: mk.mapping(), masker: mk };
+  }
+
+  /* ── 내보내기 문자열 ────────────────────────────────────────────────── */
+  function csvEscape(v) {
+    var s = String(v == null ? "" : v);
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
+  function toCSV(header, rows) {
+    var lines = [header.map(csvEscape).join(",")];
+    rows.forEach(function (r) {
+      var cells = [];
+      for (var j = 0; j < header.length; j++) cells.push(csvEscape(r[j] == null ? "" : r[j]));
+      lines.push(cells.join(","));
+    });
+    return lines.join("\r\n") + "\r\n";
+  }
+
+  var PROMPT_BODY = [
+    "당신은 금융거래 분석 전문가입니다. 첨부한 표는 개인정보를 비식별화한 거래내역입니다.",
+    "원문 개인정보가 없으므로 없는 값을 추측하지 말고, 아래 표에 있는 값만 근거로 답하세요.",
+    "",
+    "요청",
+    "1) 자금 흐름을 시간순으로 요약하고, 분할·경유·종착 구간을 구분해 주세요.",
+    "2) 같은 가명(예: 홍○동 #1, 110-***-****** #A01)은 같은 사람·계좌입니다. 이를 연결해 추적하세요.",
+    "3) 이상 징후 후보를 근거(행·시각·금액)와 함께 3~5개 제시하고, 확실한 사실과 추정을 구분하세요.",
+    "4) 추가로 확인할 자료가 있으면 목록으로 제안하세요.",
+    "",
+    "표기 규칙",
+    "- ○와 *는 마스킹된 글자입니다. 원래 값을 추측해 채우지 마세요.",
+    "- #1·#A01 같은 코드는 동일 원문을 가리키는 가명입니다.",
+    "- 자료에 없는 값은 \"자료에 없음\"이라고 쓰세요."
+  ].join("\n");
+
+  function buildPrompt(name, header, rows, counts, maxRows) {
+    maxRows = maxRows || 200;
+    var summary = TYPE_ORDER.filter(function (t) { return counts[t]; })
+      .map(function (t) { return TYPE_LABELS[t] + " " + counts[t] + "건"; }).join(" · ") || "없음";
+    var lines = [];
+    lines.push("# " + name + " — 클라우드 AI용 비식별 자료");
+    lines.push("");
+    lines.push("> ⚠️ 이 문서에는 원문 개인정보가 없습니다. 복호화 매핑표는 로컬에만 두고 절대 함께 올리지 마세요.");
+    lines.push("");
+    lines.push("## 그대로 복사해 붙여넣을 프롬프트");
+    lines.push("");
+    lines.push("```text");
+    lines.push(PROMPT_BODY);
+    lines.push("```");
+    lines.push("");
+    lines.push("## 자료 요약");
+    lines.push("- 원본: `" + name + "`");
+    lines.push("- 행 " + rows.length + " · 열 " + header.length);
+    lines.push("- 마스킹: " + summary);
+    lines.push("- 가명 표기: 같은 값을 가진 칸은 같은 가명입니다(예: 홍○동 #1 = 같은 사람, #A01 = 같은 계좌).");
+    lines.push("");
+    lines.push("## 표 (마스킹본)");
+    if (rows.length > maxRows) lines.push("*전체 " + rows.length + "행 중 앞 " + maxRows + "행만 실었습니다.*");
+    lines.push("");
+    lines.push("| # | " + header.join(" | ") + " |");
+    lines.push("|---|" + header.map(function () { return "---"; }).join("|") + "|");
+    rows.slice(0, maxRows).forEach(function (r, i) {
+      var cells = header.map(function (_, j) { return String(r[j] == null ? "" : r[j]).replace(/\|/g, "\\|").replace(/\n/g, " "); });
+      lines.push("| " + (i + 1) + " | " + cells.join(" | ") + " |");
+    });
+    lines.push("");
+    lines.push("---");
+    lines.push("*이 표는 브라우저 안에서 생성했습니다. 서버 전송 0바이트 — 원본 파일은 이 PC를 떠나지 않았습니다.*");
+    return lines.join("\n");
+  }
+
+  function buildMappingCSV(mapping) {
+    var head = ["유형", "가명코드", "마스킹표시", "원문", "건수", "첫위치"];
+    var lines = ['"⚠️ 복호화 매핑표 — 로컬 전용. 클라우드 AI·메일·메신저로 반출 금지."', head.map(csvEscape).join(",")];
+    mapping.forEach(function (r) {
+      lines.push([TYPE_LABELS[r.typ], r.code, r.shown, r.original, r.n, r.where].map(csvEscape).join(","));
+    });
+    return "\ufeff" + lines.join("\r\n") + "\r\n";
+  }
+
+  function download(name, text, mime) {
+    var blob = new Blob([text], { type: mime || "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 400);
+  }
+
+  /* ── 가상 민감정보 샘플 (실제 개인정보 0건 · 시연용) ────────────────── */
+  var SAMPLE = {
+    name: "가상_민감정보_샘플.csv",
+    header: ["거래일시", "상대성명", "상대계좌", "주민등록번호", "연락처", "이메일", "카드번호", "적요", "금액"],
+    rows: [
+      ["2026-11-03 09:12", "홍길동", "110-552-778811", "900101-1234567", "010-1234-5678", "hong.gildong@example.com", "1234-5678-9012-3456", "급여 이체", "4200000"],
+      ["2026-11-03 09:40", "김가상", "110-245-889901", "880304-2345678", "010-9876-5432", "kim.gasang@example.com", "5678-1234-5678-9012", "ATM 분할 인출", "900000"],
+      ["2026-11-03 09:43", "김가상", "110-245-889901", "880304-2345678", "010-9876-5432", "kim.gasang@example.com", "5678-1234-5678-9012", "ATM 분할 인출", "900000"],
+      ["2026-11-03 10:02", "박정연", "1002-333-444555", "950712-4567890", "031-889-1234", "park.jy@example.com", "", "가상계좌 입금", "4800000"],
+      ["2026-11-03 11:20", "(주)한빛물산", "302-11-556677", "", "02-3475-8899", "billing@hanbit.example.com", "", "사업소득 입금", "12000000"],
+      ["2026-11-03 12:15", "김민수", "302-884-110022", "910203-1234567", "010-2233-4455", "minsu.kim@example.com", "4321-8765-4321-8765", "이체", "3000000"],
+      ["2026-11-03 13:44", "응우옌", "999-127-334455", "", "010-5566-7788", "nguyen@example.com", "", "해외송금", "4000000"],
+      ["2026-11-03 14:02", "최민서", "1002-333-444556", "010101-3456789", "010-3344-5566", "choi.ms@example.com", "", "간편송금 토스 haneul", "1850000"],
+      ["2026-11-03 15:30", "정하람", "110-000-111222", "920915-2678901", "02-123-4567", "haram.j@example.com", "", "카드대금 자동이체", "842000"],
+      ["2026-11-03 16:05", "본인", "110-245-889901", "", "010-9876-5432", "", "", "오픈뱅킹 충전", "9000000"]
+    ]
+  };
+
+  /* ── 화면 ───────────────────────────────────────────────────────────── */
+  var state = { input: null, result: null, kind: null };
+
+  function q(id) { return document.getElementById(id); }
+
+  function selectedRules() {
+    return Array.prototype.slice.call(document.querySelectorAll("#mkRules input:checked")).map(function (el) { return el.value; });
+  }
+
+  function setStatus(msg, tone) {
+    var el = q("mkStatus");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "mk-status" + (tone ? " " + tone : "");
+  }
+
+  function loadTableFromRows(rows, name) {
+    rows = rows.filter(function (r) { return r && r.some(function (c) { return String(c == null ? "" : c).trim() !== ""; }); });
+    if (!rows.length) throw new Error("빈 표입니다.");
+    var hdr = findHeaderRow(rows);
+    var header = dedupeHeaders(rows[hdr]);
+    var body = rows.slice(hdr + 1).map(function (r) {
+      var out = header.map(function (_, j) { return toText(r[j]); });
+      return out;
+    });
+    if (!body.length) throw new Error("머리글만 있고 데이터 행이 없습니다.");
+    return { name: name, header: header, rows: body };
+  }
+
+  function readFile(file) {
+    return new Promise(function (resolve, reject) {
+      var isText = /\.(txt|csv)$/i.test(file.name);
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error("파일을 읽지 못했습니다.")); };
+      if (/\.txt$/i.test(file.name)) {
+        reader.onload = function () {
+          var text = String(reader.result || "");
+          resolve({ kind: "text", name: file.name, text: text, size: file.size });
+        };
+        reader.readAsText(file, "utf-8");
+        return;
+      }
+      reader.onload = function () {
+        try {
+          var data = new Uint8Array(reader.result);
+          var wb = XLSX.read(data, { type: "array", cellDates: true });
+          var sheetName = wb.SheetNames.find(function (n) {
+            var aoa = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: "" });
+            return aoa.length > 1;
+          }) || wb.SheetNames[0];
+          var aoa = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, raw: true, defval: "" });
+          var table = loadTableFromRows(aoa, file.name);
+          table.sheetName = sheetName;
+          table.sheetCount = wb.SheetNames.length;
+          table.size = file.size;
+          resolve({ kind: "table", name: file.name, table: table, size: file.size });
+        } catch (err) { reject(err); }
+      };
+      reader.readAsArrayBuffer(file);
+    });
+  }
+
+  function acceptInput(input) {
+    state.input = input;
+    state.result = null;
+    var meta = q("mkFileMeta");
+    if (input.kind === "table") {
+      meta.innerHTML = "<b>" + esc(input.name) + "</b> <span>" + input.table.rows.length + "행 × " +
+        input.table.header.length + "열 · " + (input.size ? (input.size / 1024).toFixed(0) + "KB" : "") +
+        (input.table.sheetCount > 1 ? " · 시트 " + esc(input.table.sheetName) + "만 처리" : "") + " · 이 브라우저 안에서만</span>";
+    } else {
+      meta.innerHTML = "<b>" + esc(input.name) + "</b> <span>" + input.text.split(/\r?\n/).length + "줄 · 자유 텍스트</span>";
+    }
+    meta.classList.add("on");
+    q("mkRun").disabled = false;
+    renderEmpty();
+    setStatus("파일을 읽었습니다. 서버로 보내지 않았습니다 — 아래 ‘마스킹 실행’을 누르세요.", "ok");
+  }
+
+  function renderEmpty() {
+    q("mkKpis").innerHTML = '<div class="mk-kpi ghost"><b>—</b><span>마스킹 건수</span></div>';
+    q("mkPreview").innerHTML = '<div class="mk-empty">파일을 넣고 <b>마스킹 실행</b>을 누르면 원문 → 마스킹 비교가 여기에 나옵니다.</div>';
+    q("mkPrompt").textContent = "마스킹을 실행하면 클라우드 AI에 붙여넣을 안전한 프롬프트가 만들어집니다.";
+    ["mkDlCsv", "mkDlMap", "mkCopy"].forEach(function (id) { var el = q(id); if (el) el.disabled = true; });
+  }
+
+  function runMasking() {
+    if (!state.input) return;
+    var rules = selectedRules();
+    if (!rules.length) { setStatus("마스킹 규칙을 하나 이상 고르세요.", "warn"); return; }
+    var consistent = q("mkConsistent").checked;
+    var before = performance.getEntriesByType("resource").length;
+    var t0 = performance.now();
+    try {
+      if (state.input.kind === "table") {
+        var res = maskTable(state.input.table, { rules: rules, consistent: consistent });
+        state.result = { kind: "table", name: state.input.name, header: res.header, rows: res.rows,
+                         sourceRows: res.sourceRows, counts: res.counts, total: res.total,
+                         mapping: res.mapping, changed: diffCells(res.header, res.sourceRows, res.rows) };
+        state.result.prompt = buildPrompt(state.input.name.replace(/\.[^.]+$/, ""), res.header, res.rows, res.counts, 200);
+        state.result.csv = "\ufeff" + toCSV(res.header, res.rows);
+      } else {
+        var r2 = maskLines(state.input.text, { rules: rules, consistent: consistent });
+        var changed = [];
+        state.input.text.split(/\r?\n/).forEach(function (ln, i) { if (r2.lines[i] !== ln) changed.push({ r: i, before: ln, after: r2.lines[i] }); });
+        state.result = { kind: "text", name: state.input.name, lines: r2.lines, counts: r2.counts,
+                         total: r2.total, mapping: r2.mapping, changed: changed.length };
+        state.result.prompt = "# " + state.input.name + " — 클라우드 AI용 비식별 자료\n\n```text\n" + PROMPT_BODY + "\n```\n\n## 마스킹 본문\n\n```text\n" + r2.lines.join("\n") + "\n```\n";
+        state.result.txt = r2.lines.join("\n");
+      }
+      var after = performance.getEntriesByType("resource").length;
+      var ms = Math.round(performance.now() - t0);
+      state.result.ms = ms;
+      state.result.network = Math.max(0, after - before);
+      renderResult();
+      setStatus("마스킹 완료 · " + state.result.total + "건 · " + ms + "ms · 실행 중 네트워크 요청 " +
+        state.result.network + "건 · 서버 전송 0바이트", "ok");
+    } catch (err) {
+      setStatus("처리에 실패했습니다: " + err.message, "warn");
+    }
+  }
+
+  function diffCells(header, before, after) {
+    var n = 0;
+    before.forEach(function (r, i) {
+      r.forEach(function (v, j) { if (String(v) !== String(after[i][j])) n++; });
+    });
+    return n;
+  }
+
+  function renderResult() {
+    var res = state.result;
+    // KPI
+    var parts = ['<div class="mk-kpi total"><b>' + res.total + "</b><span>총 마스킹</span></div>"];
+    TYPE_ORDER.forEach(function (t) {
+      var shortLabel = t === "rrn" ? "주민번호" : TYPE_LABELS[t];
+      parts.push('<div class="mk-kpi' + (res.counts[t] ? "" : " zero") + '"><b>' + (res.counts[t] || 0) + "</b><span>" + shortLabel + "</span></div>");
+    });
+    q("mkKpis").innerHTML = parts.join("");
+
+    // 미리보기
+    if (res.kind === "table") {
+      var head = res.header.slice(0, 9);
+      var rows = res.rows.slice(0, 8);
+      var src = res.sourceRows.slice(0, 8);
+      var h = ['<div class="mk-scroll"><table class="mk-table"><thead><tr><th>#</th>'];
+      head.forEach(function (c) { h.push("<th>" + esc(c) + "</th>"); });
+      h.push("</tr></thead><tbody>");
+      src.forEach(function (r, i) {
+        h.push('<tr><td class="n">' + (i + 1) + "</td>");
+        head.forEach(function (_, j) {
+          var b = String(r[j] == null ? "" : r[j]), a = String(rows[i][j] == null ? "" : rows[i][j]);
+          if (a !== b) {
+            var cut = a.lastIndexOf(" #");
+            var shape = cut > 0 ? a.slice(0, cut) : a;
+            var code = cut > 0 ? a.slice(cut + 1) : "";
+            h.push('<td class="chg"><b><span>' + esc(shape) + "</span>" +
+              (code ? ' <span class="c">' + esc(code) + "</span>" : "") + "</b><s>" + esc(b) + "</s></td>");
+          } else {
+            h.push("<td>" + (b ? esc(b) : '<i class="dim">—</i>') + "</td>");
+          }
+        });
+        h.push("</tr>");
+      });
+      h.push("</tbody></table></div>");
+      h.push('<div class="mk-tnote">' + res.rows.length + "행 중 " + rows.length + "행 · " +
+        res.header.length + "열 중 " + head.length + "열 표시 · <b>굵은 글씨</b>=마스킹 후, <s>취소선</s>=원문(이 PC 안에서만)</div>");
+      q("mkPreview").innerHTML = h.join("");
+      q("mkDlCsv").disabled = false;
+      q("mkDlCsv").textContent = "마스킹된 CSV 내려받기 (" + res.rows.length + "행)";
+    } else {
+      var lines = [];
+      res.lines.slice(0, 30).forEach(function (ln, i) {
+        var orig = state.input.text.split(/\r?\n/)[i] || "";
+        lines.push('<div class="mk-line"><span class="n">' + (i + 1) + "</span><div>" + esc(ln) +
+          (ln !== orig ? '<s>' + esc(orig) + "</s>" : "") + "</div></div>");
+      });
+      q("mkPreview").innerHTML = '<div class="mk-lines">' + lines.join("") + "</div>";
+      q("mkDlCsv").disabled = false;
+      q("mkDlCsv").textContent = "마스킹된 텍스트 내려받기 (.txt)";
+    }
+    q("mkPrompt").textContent = res.prompt;
+    q("mkCopy").disabled = false;
+    q("mkDlMap").disabled = false;
+    q("mkDlCsv").onclick = function () {
+      if (res.kind === "table") download(res.name.replace(/\.[^.]+$/, "") + "_masked.csv", res.csv, "text/csv;charset=utf-8");
+      else download(res.name.replace(/\.[^.]+$/, "") + "_masked.txt", res.txt);
+    };
+    q("mkDlMap").onclick = function () {
+      download("매핑표_LOCAL_ONLY.csv", buildMappingCSV(res.mapping), "text/csv;charset=utf-8");
+    };
+    q("mkCopy").onclick = function () {
+      var txt = res.prompt;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { setStatus("AI용 안전 프롬프트를 복사했습니다. 클라우드 AI에 붙여넣으세요.", "ok"); },
+          function () { fallbackCopy(txt); });
+      } else fallbackCopy(txt);
+    };
+  }
+
+  function fallbackCopy(txt) {
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); setStatus("AI용 안전 프롬프트를 복사했습니다.", "ok"); }
+    catch (e) { setStatus("복사가 차단되었습니다. 프롬프트 미리보기를 직접 선택해 복사하세요.", "warn"); }
+    ta.remove();
+  }
+
+  function init() {
+    var drop = q("mkDrop"), file = q("mkFile");
+    if (!drop) return;
+    drop.addEventListener("click", function (e) { if (e.target.tagName !== "BUTTON") file.click(); });
+    drop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); file.click(); } });
+    ["dragenter", "dragover"].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); });
+    });
+    ["dragleave", "drop"].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); });
+    });
+    drop.addEventListener("drop", function (e) {
+      var f = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handleFile(f);
+    });
+    file.addEventListener("change", function () { if (file.files[0]) handleFile(file.files[0]); });
+    q("mkPick").addEventListener("click", function (e) { e.stopPropagation(); file.click(); });
+    q("mkSample").addEventListener("click", function (e) {
+      e.stopPropagation();
+      var t = loadTableFromRows([SAMPLE.header].concat(SAMPLE.rows), SAMPLE.name);
+      acceptInput({ kind: "table", name: SAMPLE.name, table: t, size: 0 });
+      setStatus("가상 민감정보 샘플을 불러왔습니다 — 실제 개인정보 0건. ‘마스킹 실행’을 누르세요.", "ok");
+    });
+    q("mkRun").addEventListener("click", runMasking);
+    q("mkReset").addEventListener("click", function () {
+      state.input = null; state.result = null;
+      q("mkFileMeta").classList.remove("on"); q("mkFileMeta").innerHTML = "";
+      q("mkRun").disabled = true; q("mkPaste").value = ""; file.value = "";
+      renderEmpty(); setStatus("초기화했습니다. 파일은 이미 메모리에서 사라졌습니다.", "");
+    });
+    q("mkPasteRun").addEventListener("click", function () {
+      var text = q("mkPaste").value;
+      if (!text.trim()) { setStatus("붙여넣은 내용이 없습니다.", "warn"); return; }
+      acceptInput({ kind: "text", name: "붙여넣은_텍스트.txt", text: text });
+    });
+    q("mkConsistent").addEventListener("change", function () {
+      if (state.input) setStatus("설정이 바뀌었습니다. ‘마스킹 실행’을 다시 누르세요.", "");
+    });
+    document.querySelectorAll("#mkRules input").forEach(function (el) {
+      el.addEventListener("change", function () {
+        el.closest("label").classList.toggle("on", el.checked);
+        if (state.input) setStatus("규칙이 바뀌었습니다. ‘마스킹 실행’을 다시 누르세요.", "");
+      });
+    });
+    renderEmpty();
+  }
+
+  function handleFile(f) {
+    if (f.size > 30 * 1024 * 1024) { setStatus("30MB 이하 파일을 권장합니다(브라우저 메모리).", "warn"); return; }
+    setStatus("파일을 읽는 중… (서버로 보내지 않습니다)", "");
+    readFile(f).then(acceptInput).catch(function (err) { setStatus("읽기 실패: " + err.message, "warn"); });
+  }
+
+  window.KOFIU_MASKER = {
+    Masker: Masker, maskTable: maskTable, maskLines: maskLines, SAMPLE: SAMPLE,
+    TYPE_LABELS: TYPE_LABELS, TYPE_ORDER: TYPE_ORDER, buildPrompt: buildPrompt,
+    toCSV: toCSV, buildMappingCSV: buildMappingCSV, colKind: colKind, shapeName: shapeName,
+    shapeAcct: shapeAcct, shapeEmail: shapeEmail, personLike: personLike
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

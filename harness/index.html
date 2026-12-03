@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KoFIU 실무 하네스 — 금융정보분석원 전용 AI 업무 도구</title>
 <meta name="description" content="금융정보분석원(KoFIU) 실무자를 위한 특정금융정보법·AML 전용 하네스. 은행 4개+가상자산거래소+핀테크 6개 기관 엑셀 통합, R1~R13 탐지, 7개 법령 매칭, CTR·CDD 자체감사, 브라우저 무전송 분석기, STR 초안까지 0.31초.">
@@ -10,6 +11,9 @@
 <meta property="og:image" content="assets/card_1.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- 마스킹 결과에 쓰는 ○ 글리프 대역을 미리 받아, 마스킹 실행 중에는 네트워크 요청이 0건이 되게 한다 -->
+<link rel="preload" as="font" type="font/woff2" crossorigin
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.26.woff2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
 <style>
 :root{
@@ -314,6 +318,7 @@ footer a{color:var(--muted)}
       <a href="#when">시나리오</a>
       <a href="#demo">시연</a>
       <a href="#analyzer">엑셀 분석기</a>
+      <a href="#masker">PII 마스킹</a>
       <a href="#explorer">탐색기</a>
       <a href="#agents">에이전트</a>
       <a href="#skills">스킬</a>
@@ -362,7 +367,7 @@ footer a{color:var(--muted)}
     <div><b>4</b><span>전문 에이전트</span></div>
     <div><b>5</b><span>실행형 스킬</span></div>
     <div><b>13</b><span>탐지 규칙(R1~R13)</span></div>
-    <div><b>144/144</b><span>회귀·교차검증 통과</span></div>
+    <div><b>238/238</b><span>회귀·교차검증 통과</span></div>
   </div>
 </div>
 
@@ -939,6 +944,174 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+<!-- PII MASKER -->
+<section id="masker" class="alt">
+  <style>
+  #masker .mk-priv{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);
+    border:1px solid rgba(94,234,212,.22);background:rgba(94,234,212,.05);border-radius:6px;padding:9px 14px;margin-bottom:16px}
+  #masker .mk-priv b{color:var(--cyan);font-size:11px;letter-spacing:1px}
+  .mk-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:16px;align-items:start}
+  .mk-panel{border:1px solid var(--line2);border-radius:12px;background:linear-gradient(180deg,rgba(94,234,212,.04),rgba(10,16,28,.5));padding:16px 16px 15px;min-width:0}
+  .mk-drop{border:1px dashed rgba(212,175,55,.34);border-radius:10px;background:
+    radial-gradient(520px 180px at 50% 0%,rgba(212,175,55,.07),transparent 70%),#080D17;
+    padding:26px 18px;text-align:center;cursor:pointer;transition:.2s}
+  .mk-drop:hover,.mk-drop.over{border-color:var(--gold);background:rgba(212,175,55,.06)}
+  .mk-drop .ic{font-size:23px;color:var(--gold);line-height:1;margin-bottom:6px}
+  .mk-drop b{display:block;font-size:15.5px;color:var(--ink);font-weight:700}
+  .mk-drop>span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+  .mk-drop .row{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .mk-drop .row .btn{font-size:12px;padding:7px 13px}
+  .mk-meta{display:none;margin-top:10px;border:1px solid var(--line2);border-radius:7px;background:#080D17;padding:9px 12px;font-size:12px}
+  .mk-meta.on{display:block}
+  .mk-meta b{color:var(--ink);font-size:12.5px;word-break:break-all}
+  .mk-meta span{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+  .mk-sub{font-size:11px;font-weight:700;letter-spacing:.9px;color:var(--soft);margin:14px 0 6px}
+  .mk-paste{width:100%;min-height:74px;resize:vertical;background:#080D17;border:1px solid var(--line2);border-radius:8px;
+    color:var(--ink);font-family:inherit;font-size:12.5px;line-height:1.7;padding:10px 12px;max-width:100%}
+  .mk-paste:focus{outline:none;border-color:var(--gold)}
+  .mk-paste::placeholder{color:var(--soft)}
+  .mk-paste-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:7px;flex-wrap:wrap}
+  .mk-paste-acts .btn{font-size:11.5px;padding:5px 11px}
+  .mk-rules{display:flex;flex-wrap:wrap;gap:6px}
+  .mk-rules label{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--body);
+    border:1px solid var(--line2);background:#080D17;border-radius:20px;padding:4px 11px 4px 8px;cursor:pointer;transition:.15s}
+  .mk-rules label:hover{border-color:var(--gold)}
+  .mk-rules input{accent-color:#D4AF37;width:13px;height:13px;margin:0}
+  .mk-rules label.on{border-color:rgba(212,175,55,.6);background:rgba(212,175,55,.1);color:var(--gold2)}
+  .mk-toggle{display:flex;align-items:flex-start;gap:9px;margin-top:12px;border:1px solid var(--line2);
+    border-radius:8px;background:#080D17;padding:9px 12px;cursor:pointer}
+  .mk-toggle input{accent-color:#5EEAD4;width:15px;height:15px;margin:2px 0 0}
+  .mk-toggle b{display:block;font-size:12.5px;color:var(--ink)}
+  .mk-toggle span{display:block;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:1px}
+  .mk-run{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .mk-run .btn.primary{font-size:13px;padding:9px 18px}
+  .mk-run .btn{font-size:12px;padding:8px 13px}
+  .mk-status{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:2px;min-height:18px;flex-basis:100%}
+  .mk-status.ok{color:var(--cyan)}
+  .mk-status.warn{color:var(--warn)}
+  .mk-fontwarm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;opacity:0;pointer-events:none}
+  .mk-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .mk-kpi{border:1px solid var(--line2);border-radius:8px;background:#080D17;padding:9px 8px;text-align:center}
+  .mk-kpi b{display:block;font-size:19px;line-height:1.15;color:var(--gold2);font-variant-numeric:tabular-nums}
+  .mk-kpi span{display:block;font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:.2px}
+  .mk-kpi.total{border-color:rgba(212,175,55,.45);background:rgba(212,175,55,.08)}
+  .mk-kpi.total b{color:var(--gold)}
+  .mk-kpi.zero b{color:var(--soft)}
+  .mk-kpi.ghost b{color:var(--soft)}
+  .mk-acts{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+  .mk-acts .btn{width:100%;justify-content:center;font-size:12.5px;padding:9px 12px}
+  .mk-acts .btn[disabled]{opacity:.4;cursor:not-allowed}
+  .mk-warn{font-size:11px;color:var(--soft);line-height:1.6;margin-top:10px;border-left:2px solid rgba(212,175,55,.45);padding-left:9px}
+  .mk-hint{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:12px;border-top:1px solid var(--line2);padding-top:10px}
+  .mk-hint b{color:var(--cyan);font-size:11px}
+  .mk-out{margin-top:16px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);overflow:hidden}
+  .mk-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line2);padding:11px 15px}
+  .mk-hd h4{font-size:13px;color:var(--ink);font-weight:700}
+  .mk-hd span{font-size:11.5px;color:var(--soft)}
+  .mk-hd .btn{margin-left:auto;font-size:11.5px;padding:5px 12px}
+  .mk-scroll{overflow-x:auto;max-width:100%;padding:0 0 2px}
+  .mk-table{width:100%;min-width:620px;border-collapse:collapse;font-size:11.5px}
+  .mk-table th{text-align:left;font-size:11px;letter-spacing:.4px;color:var(--soft);font-weight:700;
+    padding:8px 9px;border-bottom:1px solid var(--line2);white-space:nowrap;background:#0A101C}
+  .mk-table td{padding:7px 9px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--body);vertical-align:top}
+  .mk-table td.n{color:var(--soft);font-variant-numeric:tabular-nums;width:34px}
+  .mk-table td.chg b{display:block;color:var(--cyan);font-weight:600;overflow-wrap:anywhere}
+  .mk-table td.chg b span{display:inline-block;white-space:nowrap}
+  .mk-table td.chg b .c{color:var(--gold2);font-weight:700}
+  .mk-table td.chg s{display:block;color:rgba(251,113,133,.6);font-size:11px;text-decoration-color:rgba(251,113,133,.55);overflow-wrap:anywhere}
+  .mk-table .dim{color:var(--soft);font-style:normal}
+  .mk-tnote{font-size:11px;color:var(--soft);padding:8px 15px 10px;line-height:1.6}
+  .mk-empty{font-size:12.5px;color:var(--soft);padding:26px 16px;text-align:center}
+  .mk-empty b{color:var(--gold2)}
+  .mk-lines{padding:8px 0;max-height:320px;overflow-y:auto}
+  .mk-line{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:4px 15px;font-size:12px;color:var(--body)}
+  .mk-line .n{color:var(--soft);font-variant-numeric:tabular-nums;text-align:right}
+  .mk-line s{display:block;color:rgba(251,113,133,.6);font-size:11px;word-break:break-all}
+  .mk-prompt{margin:0;padding:14px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.75;
+    color:var(--body);white-space:pre-wrap;word-break:break-word;max-height:280px;overflow:auto;background:#060A12}
+  @media(max-width:900px){.mk-grid{grid-template-columns:1fr}.mk-panel{padding:14px 13px}}
+  @media(max-width:560px){.mk-drop{padding:20px 12px}.mk-rules label{font-size:11.5px}.mk-kpi b{font-size:17px}}
+  </style>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">PII MASKER · ZERO BYTE · LOCAL ONLY</p><h2>지우고 나서,<br>클라우드 AI에 넣습니다</h2></div>
+      <p>성명·계좌·주민번호·전화·이메일·카드를 한 번에 가리고, <b>같은 사람은 같은 가명</b>으로 남깁니다.
+        파일은 이 브라우저를 떠나지 않습니다 — 서버 전송 0바이트. 강의 중 시연용 가상 샘플도 1클릭으로 들어 있습니다.</p>
+    </div>
+    <div class="mk-priv"><b>● 0바이트</b> 업로드 없음 · 마스킹 중 네트워크 요청 0건 · SheetJS 로컬 번들 · 탭을 닫으면 메모리에서 사라집니다</div>
+    <span class="mk-fontwarm" aria-hidden="true">○ #A01 #R01 #P01 #E01 #C01 010-****-5678 110-***-****** ho***@example.com</span>
+
+    <div class="mk-grid">
+      <div class="mk-panel">
+        <div class="mk-drop" id="mkDrop" role="button" tabindex="0" aria-label="개인정보가 들어 있는 파일을 끌어다 놓는 곳">
+          <input type="file" id="mkFile" accept=".xlsx,.xls,.csv,.txt" hidden>
+          <div class="ic">🔒</div>
+          <b>개인정보가 든 파일을 여기로 끌어다 놓으세요</b>
+          <span>.xlsx .xls .csv .txt · 30MB 이하 · 파일은 이 브라우저 안에서만 열립니다</span>
+          <div class="row">
+            <button class="btn primary" id="mkPick" type="button">파일 선택</button>
+            <button class="btn" id="mkSample" type="button">가상 민감정보 샘플 1클릭</button>
+            <button class="btn ghost" id="mkReset" type="button">초기화</button>
+          </div>
+        </div>
+        <div class="mk-meta" id="mkFileMeta"></div>
+
+        <div class="mk-sub">또는 표·메모를 그대로 붙여넣기</div>
+        <textarea class="mk-paste" id="mkPaste" aria-label="마스킹할 표나 메모 붙여넣기"
+          placeholder="예) 홍길동, 110-552-778811, 900101-1234567, 010-1234-5678, hong@example.com"></textarea>
+        <div class="mk-paste-acts"><button class="btn" id="mkPasteRun" type="button">붙여넣은 내용 마스킹</button></div>
+
+        <div class="mk-sub">마스킹 규칙</div>
+        <div class="mk-rules" id="mkRules" role="group" aria-label="마스킹 규칙 선택">
+          <label class="on"><input type="checkbox" value="name" checked> 성명</label>
+          <label class="on"><input type="checkbox" value="acct" checked> 계좌번호</label>
+          <label class="on"><input type="checkbox" value="rrn" checked> 주민등록번호</label>
+          <label class="on"><input type="checkbox" value="phone" checked> 전화번호</label>
+          <label class="on"><input type="checkbox" value="email" checked> 이메일</label>
+          <label class="on"><input type="checkbox" value="card" checked> 카드번호</label>
+        </div>
+        <label class="mk-toggle" for="mkConsistent">
+          <input type="checkbox" id="mkConsistent" checked>
+          <span><b>일관 가명화 — 같은 원문은 같은 코드</b>
+            <span>홍○동 #1, 110-***-****** #A01 처럼 번호를 붙여, 여러 파일에 흩어진 같은 사람·계좌를 AI가 이어서 추적합니다.</span></span>
+        </label>
+
+        <div class="mk-run">
+          <button class="btn primary" id="mkRun" type="button" disabled>마스킹 실행</button>
+          <span class="mk-status" id="mkStatus" aria-live="polite">파일을 넣거나 샘플을 불러오세요.</span>
+        </div>
+      </div>
+
+      <div class="mk-panel">
+        <div class="mk-sub" style="margin-top:0">마스킹 건수 요약</div>
+        <div class="mk-kpis" id="mkKpis"><div class="mk-kpi ghost"><b>—</b><span>마스킹 건수</span></div></div>
+        <div class="mk-acts">
+          <button class="btn primary" id="mkDlCsv" type="button" disabled>마스킹된 CSV 내려받기</button>
+          <button class="btn" id="mkDlMap" type="button" disabled>복호화 매핑표 내려받기 (로컬 전용)</button>
+        </div>
+        <p class="mk-warn">⚠️ 매핑표에는 원문이 들어 있습니다. <b>로컬 전용</b> — 클라우드 AI·메일·메신저로 보내지 마세요. 업무 종료 후 안전하게 파기합니다.</p>
+        <p class="mk-hint"><b>연결성 유지</b> — 가명 코드는 성명 #1, 계좌 #A01, 주민번호 #R01, 연락처 #P01, 이메일 #E01, 카드 #C01 순서로 붙습니다.
+          같은 원문에는 항상 같은 코드가 붙으므로, 6개 기관 파일을 각각 마스킹해도 같은 사람을 이어서 볼 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="mk-out">
+      <div class="mk-hd"><h4>원문 → 마스킹 비교 미리보기</h4><span>바뀐 칸만 원문(취소선)과 마스킹본을 함께 보여 줍니다 · 이 화면은 내 PC 안에서만</span></div>
+      <div id="mkPreview"><div class="mk-empty">파일을 넣고 <b>마스킹 실행</b>을 누르면 비교표가 여기에 나옵니다.</div></div>
+    </div>
+
+    <div class="mk-out">
+      <div class="mk-hd"><h4>AI용 안전 프롬프트</h4><span>치트시트의 ‘공직자 프롬프트 4선’과 같은 결 — 표까지 붙여 그대로 복사</span>
+        <button class="btn primary" id="mkCopy" type="button" disabled>프롬프트 복사</button></div>
+      <pre class="mk-prompt" id="mkPrompt">마스킹을 실행하면 클라우드 AI에 붙여넣을 안전한 프롬프트가 만들어집니다.</pre>
+    </div>
+
+    <p class="an-note">같은 규칙이 CLI에도 있습니다 — <code>python3 scripts/mask_pii.py --input practice --out out/masked</code>.
+      브라우저와 CLI는 같은 정규식·같은 가명 코드를 쓰므로, 화면에서 미리 보고 받은 CSV와 로컬 실행 결과가 같습니다.
+      자유 텍스트의 성명은 ‘성명·예금주·고객명’ 표지어 뒤에서만 잡습니다(정밀도 우선).</p>
+  </div>
+</section>
+
 <!-- EXPLORER -->
 <section id="explorer" class="alt">
   <div class="wrap">
@@ -1120,7 +1293,7 @@ footer a{color:var(--muted)}
       <li><b>원문 판독·교차검증</b><span>스캔본은 페이지 이미지로 읽고, STR 1,084,143건·10개 기관 등 수치를 페이지 단위로 확인</span></li>
       <li><b>지식베이스 구조화</b><span>조문 원문·통계·유형·제재 사례를 JSON으로. 추측은 quote:false로 구분</span></li>
       <li><b>엔진 구현</b><span>pandas 벡터 연산으로 13개 규칙·생애주기·위험도. 5만건 2.6초</span></li>
-      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 144개 테스트(브라우저↔CLI 교차검증 20 포함). 오차 0 확인</span></li>
+      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 238개 테스트(브라우저↔CLI 교차검증 20 · PII 마스킹 77 · 마스킹 교차검증 17 포함). 오차 0 확인</span></li>
       <li><b>문서·배포</b><span>STR 서식, 가이드, 웹 포털, 카드뉴스, 시연 영상</span></li>
     </ul>
   </div>
@@ -1161,6 +1334,10 @@ footer a{color:var(--muted)}
     <div class="res reveal">
       <div class="res-row head"><span>자료</span><span>형식</span><span></span></div>
       <div class="res-row">
+        <div><b>0바이트 개인정보 마스킹·비식별화 전처리기</b><small>성명·계좌·주민번호·전화·이메일·카드 → 가명 코드 · 원문→마스킹 비교 · 마스킹 CSV·AI 프롬프트 · 서버 전송 0바이트 · 같은 규칙의 CLI <code>mask_pii.py</code></small></div>
+        <div class="fmt">HTML</div><a href="#masker">바로 열기 ↗</a>
+      </div>
+      <div class="res-row">
         <div><b>하네스 시각적 아키텍처 가이드</b><small>LLM 경계·규모 스펙트럼·도메인 루프·세션 분리·도구/컨텍스트·망분리·Freehand — 7개 SVG 다이어그램 · 10장</small></div>
         <div class="fmt">HTML</div><a href="visual-guide.html">열기 ↗</a>
       </div>
@@ -1169,7 +1346,7 @@ footer a{color:var(--muted)}
         <div class="fmt">ZIP</div><a href="visual-harness-guide-skill.zip" download>스킬·스크립트 ZIP 받기 ↓</a>
       </div>
       <div class="res-row">
-        <div><b>kofiu-harness.zip</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 144개 — 설치 후 <code>python3 scripts/run_full_audit.py --verify</code></small></div>
+        <div><b>kofiu-harness.zip</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 238개 — 설치 후 <code>python3 scripts/run_full_audit.py --verify</code></small></div>
         <div class="fmt">ZIP</div><a href="kofiu-harness.zip" download>내려받기 ↓</a>
       </div>
       <div class="res-row">
@@ -1272,7 +1449,7 @@ const SKILLS = [
   {name:"kofiu-regulations", cmd:'query_law.py --article "SFIA 제4조의2"', desc:"조문·실무 포인트 조회", out:"CTR 30일·1천만원·분할보고"},
   {name:"aml-lifecycle-tracer", cmd:"trace_lifecycle.py --input ./practice", desc:"유입→분할→종결 추적", out:"4계좌 · 현금 7.89M · VASP 6.25M"},
   {name:"fiu-annual-report-insights", cmd:"match_typology.py --input ./practice", desc:"공식 통계·유형 대조", out:"스머핑 65.7 · VASP 84.0"},
-  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 144개 테스트"}
+  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 238개 테스트"}
 ];
 
 const SCENARIOS = [
@@ -1503,6 +1680,7 @@ v.addEventListener("error",()=>{
 <script src="assets/kofiu_search.js?v=6"></script>
 <script src="assets/analyzer.js?v=13"></script>
 <script src="assets/agency-lenses.js?v=1"></script>
+<script src="assets/masker.js?v=1"></script>
 <script src="assets/search.js?v=6"></script>
 </body>
 </html>
