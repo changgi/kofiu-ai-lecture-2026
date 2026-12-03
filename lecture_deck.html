@@ -517,27 +517,28 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
 
 /* quiz */
 .quiz-grid{display:grid;grid-template-columns:990px 1fr;gap:40px;flex:1;min-height:0}
-.quiz{border:1px solid var(--line);border-radius:14px;padding:14px 28px 16px;position:relative;margin-bottom:14px;height:156px}
+.quiz-left{display:flex;flex-direction:column;min-height:0}
+.quiz{border:1px solid var(--line);border-radius:14px;padding:11px 26px 12px;position:relative;margin-bottom:10px;height:126px}
 .quiz::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue);border-radius:4px 0 0 4px}
-.qk{font-size:13px;font-weight:700;letter-spacing:1.1px;color:var(--blue)}
+.qk{font-size:12.5px;font-weight:700;letter-spacing:1.1px;color:var(--blue)}
 .reveal{position:absolute;right:22px;top:10px;font:inherit;font-size:13.5px;font-weight:700;color:var(--teal);
   background:var(--teal-t);border:1px solid var(--teal-t2);border-radius:16px;padding:6px 15px;cursor:pointer;z-index:3}
 .reveal:hover{background:var(--teal-t2)}
 .quiz.revealed .reveal{opacity:0;pointer-events:none}
 .quiz.revealed{box-shadow:0 0 0 1px var(--teal),0 16px 38px -20px rgba(13,148,136,.6)}
 .answer{position:absolute;inset:0;border-radius:14px;background:linear-gradient(135deg,#0F172A,#1E293B);color:#F8FAFC;
-  padding:16px 30px;display:flex;flex-direction:column;justify-content:center;gap:7px;opacity:0;visibility:hidden;
+  padding:12px 26px;display:flex;flex-direction:column;justify-content:center;gap:5px;opacity:0;visibility:hidden;
   transform:translateY(12px) scale(.985);transition:opacity .22s,transform .22s,visibility .22s;pointer-events:none;z-index:2}
 .quiz.revealed .answer{opacity:1;visibility:visible;transform:none;pointer-events:auto}
-.answer .ak{font-size:25px;font-weight:700;color:#5EEAD4;letter-spacing:.3px}
-.answer p{font-size:16.5px;line-height:1.5;color:#E2E8F0;max-width:900px}
+.answer .ak{font-size:21px;font-weight:700;color:#5EEAD4;letter-spacing:.3px}
+.answer p{font-size:15px;line-height:1.45;color:#E2E8F0;max-width:920px}
 .answer .hintk{font-style:normal;font-size:12px;color:#94A3B8}
-.q{font-size:20px;font-weight:700;line-height:1.35;margin-top:8px;max-width:800px}
-.opts{display:flex;gap:34px;font-size:17px;margin-top:12px}
-.prize{background:var(--amber-t);border:1px solid #FDE68A;border-radius:22px;padding:10px 22px;height:44px;
-  font-size:15.5px;font-weight:700;color:var(--amber);align-self:flex-start;display:flex;align-items:center}
-.qa{padding-top:30px;margin-top:auto}
-.qa b{font-size:60px;color:var(--line2);letter-spacing:.8px;display:block}
+.q{font-size:18.5px;font-weight:700;line-height:1.3;margin-top:5px;max-width:920px}
+.opts{display:flex;gap:30px;font-size:16.5px;margin-top:8px}
+.prize{background:var(--amber-t);border:1px solid #FDE68A;border-radius:22px;padding:8px 20px;height:40px;
+  font-size:15px;font-weight:700;color:var(--amber);align-self:flex-start;display:flex;align-items:center}
+.qa{padding-top:18px;margin-top:auto}
+.qa b{font-size:52px;color:var(--line2);letter-spacing:.8px;display:block}
 .qa p{font-size:18px;color:var(--muted);margin-top:4px}
 .qatip{font-style:normal;display:block;font-size:13px;color:var(--soft);margin-top:8px}
 .qatip kbd{font:inherit;font-weight:700;background:#fff;border:1px solid var(--line2);border-radius:4px;padding:1px 6px;color:var(--body)}
@@ -569,8 +570,44 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
 .notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:#0F172A;color:#E2E8F0;
   padding:22px 26px 30px;transform:translateY(100%);transition:transform .25s;z-index:20;pointer-events:none}
 .notes.open{transform:none;pointer-events:auto}
-.notes h3{font-size:12px;letter-spacing:.8px;color:#94A3B8;margin-bottom:12px;font-weight:700}
+.notes-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.notes h3{font-size:12px;letter-spacing:.8px;color:#94A3B8;font-weight:700}
+.notes-head h3{margin-bottom:0}
+.tkbtn{appearance:none;font:inherit;font-size:12px;font-weight:700;color:#CBD5E1;background:#1E293B;
+  border:1px solid #334155;border-radius:999px;padding:5px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.tkbtn:hover{border-color:#5EEAD4;color:#F1F5F9}
+.tkbtn[aria-pressed="true"]{background:#0E6E63;border-color:#0E6E63;color:#fff}
+.tkbtn kbd{background:#0B1220;border:1px solid #334155;border-radius:4px;padding:1px 5px;color:#CBD5E1}
 .notes p{font-size:15.5px;line-height:1.75;max-width:1200px}
+
+/* speaker timekeeper — hidden by default, T or the notes button opens it */
+.tk{position:fixed;right:18px;top:14px;width:300px;box-sizing:border-box;background:rgba(11,18,32,.96);
+  color:#E2E8F0;border:1px solid #334155;border-radius:14px;padding:13px 15px 12px;z-index:30;
+  box-shadow:0 26px 50px -26px rgba(2,6,23,.75);display:none;font-variant-numeric:tabular-nums}
+.tk.open{display:block}
+.tk-head{display:flex;align-items:center;gap:8px}
+.tk-head b{font-size:12.5px;letter-spacing:.5px;color:#94A3B8;font-weight:700}
+.tk-head .st{font-size:11px;font-weight:700;color:#5EEAD4;border:1px solid #334155;border-radius:999px;padding:1px 8px}
+.tk-head .st.paused{color:#94A3B8}
+.tk-close{margin-left:auto;appearance:none;font:inherit;font-size:13px;line-height:1;color:#94A3B8;background:none;
+  border:0;padding:4px 6px;cursor:pointer;border-radius:6px}
+.tk-close:hover{color:#F8FAFC;background:#1E293B}
+.tk-time{display:flex;align-items:baseline;gap:9px;margin-top:6px}
+.tk-time b{font-size:33px;line-height:1.05;letter-spacing:-.02em;color:#F8FAFC;font-weight:700;transition:color .35s}
+.tk-time span{font-size:11.5px;color:#94A3B8;font-weight:600}
+.tk.over .tk-time b{color:#FCD34D}
+.tk.over .tk-time span{color:#FCD34D}
+.tk-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.tk-chip{border:1px solid #334155;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;color:#5EEAD4;transition:color .3s,border-color .3s,background .3s}
+.tk-chip.warn{border-color:#B45309;color:#FCD34D;background:rgba(180,83,9,.16)}
+.tk-chip.rec{color:#93C5FD;border-color:#1E3A5F}
+.tk-next{margin-top:9px;border-top:1px solid #1E293B;padding-top:8px;color:#94A3B8;font-size:11px;line-height:1.45}
+.tk-next b{display:block;color:#E2E8F0;font-size:12.5px;font-weight:600;margin-top:2px}
+.tk-btns{display:flex;gap:7px;margin-top:10px}
+.tk-btns button{flex:1;appearance:none;font:inherit;font-size:11.5px;font-weight:700;color:#E2E8F0;background:#1E293B;
+  border:1px solid #334155;border-radius:9px;padding:7px 0;cursor:pointer;min-height:32px}
+.tk-btns button:hover{background:#273449}
+.tk-btns button.on{background:#0E6E63;border-color:#0E6E63;color:#fff}
 
 
 /* ---------------------------------------------------------------- 19 evidence base */
@@ -1154,7 +1191,12 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
     padding:16px 18px 20px;z-index:70;border-radius:14px 14px 0 0;
     transform:translateY(calc(100% + var(--mnav-h) + env(safe-area-inset-bottom)))}
   .notes h3{font-size:11px;margin-bottom:8px}
+  .notes-head{margin-bottom:8px}
+  .notes-head h3{margin-bottom:0}
   .notes p{font-size:13px;line-height:1.7;max-width:none}
+  .tk{right:10px;top:10px;left:auto;width:min(320px,calc(100vw - 20px));padding:12px 13px 11px;z-index:65}
+  .tk-time b{font-size:29px}
+  .tk-head b{font-size:11.5px}
 
   /* 19 evidence base */
   .ev-stats{grid-template-columns:1fr 1fr;gap:9px}
@@ -1265,7 +1307,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
   .slide{position:relative;display:flex!important;width:1920px;height:1080px;overflow:hidden;
     page-break-after:always;break-after:page;break-inside:avoid}
   .slide:last-child{page-break-after:auto;break-after:auto}
-  .hud,.mnav,.notes,.toc-sheet,.ov,.toast,.cbtn,.hudbtn,.playbtn,.plate-zoom{display:none!important}
+  .hud,.mnav,.notes,.toc-sheet,.ov,.toast,.cbtn,.hudbtn,.playbtn,.plate-zoom,.tk{display:none!important}
   .codecell{padding-right:18px}
   .pk-cmd{padding-right:18px}
   .pk-q{padding-right:12px}
@@ -2336,7 +2378,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
         <span class="pg">20 / 23</span></div>
     </section>
 
-    <section class="slide" data-notes="패키지로 묶었습니다. 목적은 하나입니다 — 교육생이 오늘 오후에 자기 PC에서 같은 화면을 띄우는 것. 압축을 풀고 macOS·Linux는 bash start.sh, Windows는 WSL2에서 start-wsl.ps1 한 줄이면 서버가 뜨고 브라우저가 열립니다. 왼쪽 여섯 블록이 안에 든 것입니다. ANA 런타임은 upstream channel-core.js를 고치지 않고 그대로 넣었고, KoFIU 하네스는 에이전트 4·스킬 5·법령 DB·시험 124건, revfactory harness 2.1.0과 harness-100(한국어 100·영어 100)도 원본 그대로 포함했습니다. 6개 기관 실습 데이터와 CTR·CDD 점검표 양식, 포털·대시보드, 실행 가이드 9쪽과 실무 매뉴얼 8쪽까지 한 폴더에 있습니다. 오른쪽은 매뉴얼에 실린 프롬프트 10선 중 셋입니다. 그대로 복사해 붙여넣으면 되고, 숫자와 기관명만 바꾸면 됩니다. 배포는 구글 드라이브 폴더로 하고 있습니다 — 12개 파일, 13.4MB, 링크만 주면 동료가 바로 받습니다. 한 가지 솔직하게 말씀드립니다. 이 환경에는 tmux와 Claude Code가 없어서 대화 주입은 테스트용 셰임으로 검증했습니다. 실기기에서 첫 로그인 한 번을 마치면 그때 실제 경로가 확인됩니다.">
+    <section class="slide" data-notes="패키지로 묶었습니다. 목적은 하나입니다 — 교육생이 오늘 오후에 자기 PC에서 같은 화면을 띄우는 것. 압축을 풀고 macOS·Linux는 bash start.sh, Windows는 WSL2에서 start-wsl.ps1 한 줄이면 서버가 뜨고 브라우저가 열립니다. 왼쪽 여섯 블록이 안에 든 것입니다. ANA 런타임은 upstream channel-core.js를 고치지 않고 그대로 넣었고, KoFIU 하네스는 에이전트 4·스킬 5·법령 DB·시험 124건, revfactory harness 2.1.0과 harness-100(한국어 100·영어 100)도 원본 그대로 포함했습니다. 6개 기관 실습 데이터와 CTR·CDD 점검표 양식, 포털·대시보드, 실행 가이드 9쪽과 실무 매뉴얼 8쪽까지 한 폴더에 있습니다. 오른쪽은 매뉴얼에 실린 프롬프트 10선 중 셋입니다. 그대로 복사해 붙여넣으면 되고, 숫자와 기관명만 바꾸면 됩니다. 배포는 구글 드라이브 폴더로 하고 있습니다 — 12개 파일, 12.8MB, 링크만 주면 동료가 바로 받습니다. 한 가지 솔직하게 말씀드립니다. 이 환경에는 tmux와 Claude Code가 없어서 대화 주입은 테스트용 셰임으로 검증했습니다. 실기기에서 첫 로그인 한 번을 마치면 그때 실제 경로가 확인됩니다.">
       
       <div class="kicker">MODULE 05 · DELIVERY PACKAGE<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
       <h1>ANA 스탠드얼론 올인원 패키지</h1>
@@ -2358,14 +2400,14 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
         <div class="pk-part"><span class="no">06</span><b>문서</b><p>실행 가이드 9쪽 · 실무 매뉴얼 8쪽 · README</p></div></div>
             <div class="pk-bench-row">
         <div class="pk-bench"><b>1,964</b><span>패키지 파일</span><em>압축 전 42MB</em></div>
-        <div class="pk-bench"><b>13.4MB</b><span>배포 zip</span><em>무결성 검사 통과</em></div>
+        <div class="pk-bench"><b>12.8MB</b><span>배포 zip</span><em>무결성 검사 통과</em></div>
         <div class="pk-bench"><b>8종</b><span>HTTP 200</span><em>대시보드·포털·PDF·엑셀</em></div>
         <div class="pk-bench"><b>124/124</b><span>회귀 테스트</span><em>전부 통과</em></div></div>
           </div>
           <aside class="pk-right">
             <a class="pk-drive" href="https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK" target="_blank" rel="noopener">
               <span class="pk-dk">구글 드라이브 배포</span>
-              <b>구글 드라이브 · 12개 파일 · 13.4MB</b>
+              <b>구글 드라이브 · 12개 파일 · 12.8MB</b>
               <code>https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK</code>
               <em>폴더 열기 ↗</em></a>
             <div class="ev-head" style="margin-top:18px"><span>매뉴얼의 프롬프트 10선 중</span><em>그대로 복사해 붙여넣기</em></div>
@@ -2425,11 +2467,11 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
         <span class="pg">22 / 23</span></div>
     </section>
 
-    <section class="slide" data-notes="마무리입니다. 퀴즈 2문항으로 오늘의 핵심을 확인하고, 6줄 요약으로 정리합니다. 정답자는 2명, 스타벅스 카드 2만원권을 드립니다. 남은 시간은 Q&amp;A로 — 각 기관 업무에 바로 붙일 수 있는 질문을 받습니다.">
+    <section class="slide" data-notes="마무리입니다. 퀴즈 3문항으로 오늘의 핵심을 확인하고, 6줄 요약으로 정리합니다. 정답자는 2명, 스타벅스 카드 2만원권을 드립니다. 남은 시간은 Q&amp;A로 — 각 기관 업무에 바로 붙일 수 있는 질문을 받습니다.">
       
       <div class="kicker">MODULE 05 · WRAP-UP<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
       <h1>정리와 퀴즈</h1>
-      <p class="sub">2문항 · 정답자 2명에게 스타벅스 충전식 카드 2만원권</p>
+      <p class="sub">3문항 · 정답자 2명에게 스타벅스 충전식 카드 2만원권</p>
       <div class="rule"></div>
       <div class="content">
         <div class="quiz-grid">
@@ -2437,23 +2479,34 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
             
         <article class="quiz" data-n="1">
           <span class="qk">QUIZ 01</span>
-          <p class="q">&#x27;실제 코드를 고치는 능력&#x27;을 가장 직접적으로 보여주는 지표는?</p>
-          <div class="opts"><span>① Arena Elo</span><span>② AA 지능</span><span>③ SWE-bench</span></div>
+          <p class="q">1870년 소문기의 약정 이자는?</p>
+          <div class="opts"><span>① 연 30%</span><span>② 연 35%</span><span>③ 연 3.5%</span></div>
           <button class="reveal" type="button">정답 보기</button>
           <div class="answer">
-            <span class="ak">정답 ③</span>
-            <p>SWE-bench는 실제 GitHub 이슈를 고쳐 테스트를 통과하는지로 채점합니다. Arena Elo는 사람의 블라인드 선호, AA 지능은 속도·비용을 섞은 종합 지수라 코드 수정 능력을 직접 보지 않습니다.</p>
+            <span class="ak">정답 ②</span>
+            <p>삼분오리(연 3푼 5리) = 연 35%입니다. 당시 법정 상한 30%를 5%포인트 넘긴 조건 — 오늘의 이자제한법으로 읽으면 그 자체가 위법 소지입니다.</p>
             <i class="hintk">한 번 더 누르면 답을 가립니다</i>
           </div>
         </article>
         <article class="quiz" data-n="2">
           <span class="qk">QUIZ 02</span>
-          <p class="q">여러 은행 엑셀을 통합할 때 가장 먼저 할 일은?</p>
-          <div class="opts"><span>① 그래프</span><span>② 열·날짜 형식 통일</span><span>③ 보고서</span></div>
+          <p class="q">오늘 실습한 여섯 기관 거래내역은 모두 몇 건?</p>
+          <div class="opts"><span>① 32건</span><span>② 52건</span><span>③ 72건</span></div>
           <button class="reveal" type="button">정답 보기</button>
           <div class="answer">
             <span class="ak">정답 ②</span>
-            <p>은행마다 열 이름과 날짜 형식이 달라, 통일 없이 합치면 시각·금액이 어긋납니다. 열·날짜를 먼저 통일해야 입금 → 분할 → 인출 → 종결이 한 줄기로 이어집니다.</p>
+            <p>은행 4 + 가상자산거래소 + 핀테크 간편송금, 12+9+6+4+9+12 = 52건입니다. 분석기는 이 52건에서 경보 23건을 0.31초에 잡아냅니다.</p>
+            <i class="hintk">한 번 더 누르면 답을 가립니다</i>
+          </div>
+        </article>
+        <article class="quiz" data-n="3">
+          <span class="qk">QUIZ 03</span>
+          <p class="q">무전송 분석기는 파일을 서버로 보내는가?</p>
+          <div class="opts"><span>① 보낸다</span><span>② 보내지 않는다</span></div>
+          <button class="reveal" type="button">정답 보기</button>
+          <div class="answer">
+            <span class="ak">정답 ②</span>
+            <p>아닙니다. 파일은 브라우저 메모리 안에서만 읽고 계산합니다 — 서버 전송 0바이트, 망분리 PC에서도 그대로 돌아갑니다.</p>
             <i class="hintk">한 번 더 누르면 답을 가립니다</i>
           </div>
         </article>
@@ -2481,7 +2534,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
 <div class="hud">
   <span class="count">01 / 23</span>
   <span class="bar"><i></i></span>
-  <span class="hint"><kbd>←</kbd> <kbd>→</kbd> 이동 · <kbd>N</kbd> 발표자 노트 · <kbd>F</kbd> 전체화면 · <a class="home" href="./">포털로</a></span>
+  <span class="hint"><kbd>←</kbd> <kbd>→</kbd> 이동 · <kbd>N</kbd> 발표자 노트 · <kbd>T</kbd> 타임키퍼 · <kbd>F</kbd> 전체화면 · <a class="home" href="./">포털로</a></span>
   <button class="hudbtn" id="ovBtn" type="button">⛶ 23장 전체 보기 <kbd>G</kbd></button>
 </div>
 <button class="hudbtn ovtop" id="ovTopBtn" type="button" aria-label="전체 장표 보기">⛶ 전체 보기</button>
@@ -2501,7 +2554,20 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
     <ol class="toc-list"><li><button type="button" data-goto="1"><span class="tn">01</span><span class="tt">생성형 인공지능(AI) 활용 역량 강화</span></button></li><li><button type="button" data-goto="2"><span class="tn">02</span><span class="tt">실시간 AI 성능 리더보드</span></button></li><li><button type="button" data-goto="3"><span class="tn">03</span><span class="tt">4대 Agent Tool: 무엇을 맡길까</span></button></li><li><button type="button" data-goto="4"><span class="tn">04</span><span class="tt">같은 AI, 어디서 돌리느냐</span></button></li><li><button type="button" data-goto="5"><span class="tn">05</span><span class="tt">로컬 LLM 구축과 GPU 임대</span></button></li><li><button type="button" data-goto="6"><span class="tn">06</span><span class="tt">에이전트형 AI 비서 7종</span></button></li><li><button type="button" data-goto="7"><span class="tn">07</span><span class="tt">특화 AI 6종: 기록에서 배포까지</span></button></li><li><button type="button" data-goto="8"><span class="tn">08</span><span class="tt">AI 영상 7종: 엔진 4 + 스튜디오 3</span></button></li><li><button type="button" data-goto="9"><span class="tn">09</span><span class="tt">도구가 아니라 구조를 만든다</span></button></li><li><button type="button" data-goto="10"><span class="tn">10</span><span class="tt">1870년 소문기 한 장</span></button></li><li><button type="button" data-goto="11"><span class="tn">11</span><span class="tt">한자, 뜻까지 알아야 읽힌다</span></button></li><li><button type="button" data-goto="12"><span class="tn">12</span><span class="tt">API · 플러그인 · 커넥터 · 스킬 · MCP</span></button></li><li><button type="button" data-goto="13"><span class="tn">13</span><span class="tt">실무에서 바로 쓰는 추천 라인업</span></button></li><li><button type="button" data-goto="14"><span class="tn">14</span><span class="tt">코딩 몰라도, 말 한마디로 만든다</span></button></li><li><button type="button" data-goto="15"><span class="tn">15</span><span class="tt">30분 만에 만드는 나의 AI 팀</span></button></li><li><button type="button" data-goto="16"><span class="tn">16</span><span class="tt">ANA (Agent-Native Agent)</span></button></li><li><button type="button" data-goto="17"><span class="tn">17</span><span class="tt">금융정보분석원 전용 업무 하네스 (kofiu-harness)</span></button></li><li><button type="button" data-goto="18"><span class="tn">18</span><span class="tt">여섯 기관 엑셀, 하나의 자금 생애주기</span></button></li><li><button type="button" data-goto="19"><span class="tn">19</span><span class="tt">공식 PDF 75건이 말하는 세 개의 숫자</span></button></li><li><button type="button" data-goto="20"><span class="tn">20</span><span class="tt">6개 기관 실습 — 무전송 분석기 3단계</span></button></li><li><button type="button" data-goto="21"><span class="tn">21</span><span class="tt">ANA 스탠드얼론 올인원 패키지</span></button></li><li><button type="button" data-goto="22"><span class="tn">22</span><span class="tt">붙임 PDF 4종 — 1쪽부터 그대로</span></button></li><li><button type="button" data-goto="23"><span class="tn">23</span><span class="tt">정리와 퀴즈</span></button></li></ol>
   </div>
 </div>
-<aside class="notes" id="notes"><h3>발표자 노트</h3><p></p></aside>
+<aside class="notes" id="notes"><div class="notes-head"><h3>발표자 노트</h3>
+  <button class="tkbtn" id="tkBtn" type="button" aria-pressed="false" aria-controls="tk">⏱ 120분 타임키퍼 <kbd>T</kbd></button></div><p></p></aside>
+<aside class="tk" id="tk" aria-label="강연자 타임키퍼" aria-hidden="true">
+  <div class="tk-head"><b>⏱ 타임키퍼</b><span class="st paused" id="tkState">대기</span>
+    <button class="tk-close" id="tkClose" type="button" aria-label="타임키퍼 닫기">✕</button></div>
+  <div class="tk-time"><b id="tkElapsed">00:00</b><span id="tkRemain">/ 120:00 남음</span></div>
+  <div class="tk-meta"><span class="tk-chip rec" id="tkSlide">S01 · 권장 9분</span><span class="tk-chip" id="tkOnSlide">이 장 00:00</span></div>
+  <div class="tk-next"><span id="tkNextNo">다음 · S02</span><b id="tkNextTitle">—</b></div>
+  <div class="tk-btns">
+    <button id="tkStart" type="button">▶ 시작</button>
+    <button id="tkPause" type="button">❚❚ 일시정지</button>
+    <button id="tkReset" type="button">↺ 리셋</button>
+  </div>
+</aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="ov" id="ovSheet" role="dialog" aria-modal="true" aria-label="전체 장표 보기">
   <div class="ov-panel">
@@ -2525,6 +2591,55 @@ const nextBtn=document.querySelector('.mnav .next');
 const MQ=window.matchMedia('(max-width:900px)');
 const isMobile=()=>MQ.matches;
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------------- speaker timekeeper (hidden; T or the notes button) ---------------- */
+const TK_REC=[9,5,7,6,6,7,5,5,3,4,3,3,2,3,3,4,7,3,2,8,3,2,3];
+const tk=document.getElementById('tk');
+const tkBtn=document.getElementById('tkBtn');
+let tkRun=false,tkAccum=0,tkBase=0,tkTick=0,tkSlideAt=0;
+const tf=sec=>{sec=Math.max(0,Math.floor(sec));const m=Math.floor(sec/60),s=sec%60;
+  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');};
+const tkNow=()=>tkAccum+(tkRun?(Date.now()-tkBase)/1000:0);
+function tkSync(){
+  if(!tk) return;
+  const el=tkNow(), total=120*60, rec=(TK_REC[i]||0)*60, on=el-tkSlideAt, rem=total-el;
+  document.getElementById('tkElapsed').textContent=tf(el);
+  document.getElementById('tkRemain').textContent=(rem>=0?'/ 120:00 중 '+tf(rem)+' 남음':'초과 +'+tf(-rem));
+  tk.classList.toggle('over',rem<0);
+  const chip=document.getElementById('tkSlide');
+  chip.textContent='S'+String(i+1).padStart(2,'0')+' · 권장 '+(TK_REC[i]||0)+'분';
+  chip.classList.toggle('warn',rec>0&&on>rec);
+  const osc=document.getElementById('tkOnSlide');
+  osc.textContent='이 장 '+tf(on);
+  osc.classList.toggle('warn',rec>0&&on>rec);
+  const nx=slides[i+1], t=nx?nx.querySelector('h1'):null;
+  document.getElementById('tkNextNo').textContent=nx?('다음 · S'+String(i+2).padStart(2,'0')):'마지막 장표';
+  document.getElementById('tkNextTitle').textContent=t?t.textContent.trim():'Q & A로 마무리';
+}
+function tkState(on){
+  tkRun=on;
+  document.getElementById('tkState').textContent=on?'진행 중':'일시정지';
+  document.getElementById('tkState').classList.toggle('paused',!on);
+  document.getElementById('tkStart').classList.toggle('on',on);
+  clearInterval(tkTick);
+  if(on) tkTick=setInterval(tkSync,500);
+  tkSync();
+}
+function tkToggle(force){
+  if(!tk) return;
+  const open = force===undefined ? !tk.classList.contains('open') : force;
+  tk.classList.toggle('open',open);
+  tk.setAttribute('aria-hidden',open?'false':'true');
+  if(tkBtn) tkBtn.setAttribute('aria-pressed',open?'true':'false');
+  if(open) tkSync();
+}
+if(tk){
+  document.getElementById('tkStart').addEventListener('click',()=>{ if(tkRun) return; tkBase=Date.now(); tkState(true); });
+  document.getElementById('tkPause').addEventListener('click',()=>{ if(!tkRun) return; tkAccum=tkNow(); tkState(false); });
+  document.getElementById('tkReset').addEventListener('click',()=>{ tkRun=false; tkAccum=0; tkSlideAt=0; tkState(false); });
+  document.getElementById('tkClose').addEventListener('click',()=>tkToggle(false));
+  if(tkBtn) tkBtn.addEventListener('click',()=>tkToggle());
+}
 
 /* ---------------- one-click copy ---------------- */
 const toast=document.getElementById('toast');
@@ -2674,6 +2789,7 @@ function show(n){
   if(nextBtn) nextBtn.disabled=(i===slides.length-1);
   bar.style.width=((i+1)/slides.length*100).toFixed(1)+'%';
   notesBody.textContent=slides[i].dataset.notes||'';
+  tkSlideAt=tkNow(); tkSync();
   const v=slides[i].querySelector('video[autoplay]');
   if(v){ v.currentTime=0; v.play().catch(()=>{}); }
   if(isMobile()){
@@ -2689,6 +2805,7 @@ addEventListener('keydown',e=>{
   else if(e.key==='Home'){show(0);}
   else if(e.key==='End'){show(slides.length-1);}
   else if(e.key==='n'||e.key==='N'){toggleNotes();}
+  else if(e.key==='t'||e.key==='T'){e.preventDefault();tkToggle();}
   else if(e.key==='a'||e.key==='A'){const qs=slides[i].querySelectorAll('.quiz.revealed');
     const on=qs.length>0; slides[i].querySelectorAll('.quiz').forEach(q=>q.classList.toggle('revealed',!on));}
   else if(e.key==='g'||e.key==='G'){e.preventDefault();toggleOverview();}
