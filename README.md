@@ -17,10 +17,10 @@
 | `assets/lecture/` | 전체 강의안 **100% 네이티브 PPTX**(23장, MP4 2편 내장) + **23쪽 PDF**(16:9, 인쇄용) + 고화질 PNG 23장(1920×1080) |
 | `assets/lecture/previews/` | 장표에 삽입된 실제 사이트·앱 캡처 34종 + 시각 가이드 도해 3종(스펙트럼·루프·세션) |
 | `assets/plan/` | 공식 교육계획서 — PDF · HWPX · MD, 페이지 미리보기 |
-| `assets/docs/` | **ANA 스탠드얼론 실행 가이드 PDF(9쪽) · 실무 매뉴얼 PDF(8쪽)** + 1쪽 미리보기 |
+| `assets/docs/` | **ANA 스탠드얼론 실행 가이드 PDF(9쪽) · 실무 매뉴얼 PDF(8쪽)** + **120분 실강연 큐시트 PDF(A4 8쪽)** + 1쪽 미리보기 |
 | `case-somungi/` | 1870년 소문기(疎文記) 사례 — 보고서 PDF·HWPX·MD, 발표 PPTX, 카드뉴스 5컷, 30초 영상 |
-| `harness/` | KoFIU 전용 하네스 — 무전송 분석기(R1~R13 히트 바·**탐지 민감도 3단 프리셋**·**SVG 노드/기관 클릭 필터**·SVG 자금 흐름·CSV·STR 초안·**A4 분석 리포트 인쇄/PDF**)·법령 탐색기·시각적 아키텍처 가이드, 에이전트 4·스킬 5, ZIP 배포 |
-| `harness/visual-guide.html` | **시각적 아키텍처 가이드** — Maarten 6축 · 6개 SVG 도해 · 그림마다 `SVG 저장`/`PNG 저장 ×2` · 상단 `PDF 저장 / 인쇄`(A4 11쪽) |
+| `harness/` | KoFIU 전용 하네스 — 무전송 분석기(R1~R13 히트 바·**탐지 민감도 3단 프리셋**·**SVG 노드/기관 클릭 필터**·**경보별 근거 조문 인라인 펼침**·**타 기관 1분 체험(관세청·공정위)**·SVG 자금 흐름·CSV·STR 초안·**A4 분석 리포트 인쇄/PDF**)·법령 탐색기·시각적 아키텍처 가이드, 에이전트 4·스킬 5·테스트 124개, ZIP 배포 |
+| `harness/visual-guide.html` | **시각적 아키텍처 가이드** — Maarten 6축 · 7개 SVG 도해 · 그림마다 `SVG 저장`/`PNG 저장 ×2` · 상단 `PDF 저장 / 인쇄`(A4 인쇄용 약 14쪽) |
 | `practice/` | 다중 기관 엑셀 실습 — 샘플 거래내역 6종(XLSX), 열 매핑표, 4단계 가이드, 프롬프트 |
 
 ## 붙임 PDF 4종
@@ -33,13 +33,14 @@
 | ANA 스탠드얼론 실무 사용법 매뉴얼 | 8 | 무전송 분석기·탐색기·실무 프롬프트 10선 | `assets/docs/` |
 
 각 PDF의 1쪽 미리보기 PNG는 `assets/plan/preview/`, `case-somungi/preview/`, `assets/docs/preview/`에 있고,
-포털 `index.html#resources`와 웹 덱 22장에서 바로 열립니다.
+포털 `index.html#resources`와 웹 덱 22장에서 바로 열립니다. 강연 운영용 **120분 실강연 큐시트**(A4 8쪽)는
+`assets/docs/120분_강연_큐시트.pdf` 에 있으며 포털 자료실·1단계 코스에서 열립니다.
 
 ## ANA 스탠드얼론 올인원 패키지
 
 구글 드라이브 배포 폴더: <https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK>
-`start.sh`·`start-wsl.ps1`, KoFIU 하네스(에이전트 4·스킬 5), revfactory harness + harness-100,
-6개 기관 실습 데이터, 실행 가이드·실무 매뉴얼이 한 묶음입니다.
+`start.sh`·`start-wsl.ps1`, KoFIU 하네스(에이전트 4·스킬 5·테스트 124개), revfactory harness + harness-100,
+6개 기관 실습 데이터, 실행 가이드·실무 매뉴얼·타 기관 확장 가이드가 한 묶음입니다.
 
 ## 영상 자료
 

@@ -361,7 +361,7 @@ footer a{color:var(--muted)}
     <div><b>4</b><span>전문 에이전트</span></div>
     <div><b>5</b><span>실행형 스킬</span></div>
     <div><b>13</b><span>탐지 규칙(R1~R13)</span></div>
-    <div><b>87/87</b><span>회귀 테스트 통과</span></div>
+    <div><b>124/124</b><span>회귀 테스트 통과</span></div>
   </div>
 </div>
 
@@ -499,6 +499,64 @@ footer a{color:var(--muted)}
   .an-table td{padding:8px 9px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--body);vertical-align:top}
   .an-table td.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
   .an-table code{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--cyan)}
+  .an-table .rulebtn{appearance:none;font:inherit;background:none;border:0;border-bottom:1px dashed rgba(34,211,238,.35);
+    padding:0 0 1px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+  .an-table .rulebtn:hover code,.an-table .rulebtn.on code{color:var(--gold2);border-color:var(--gold)}
+  .an-table .rulebtn em{font-style:normal;font-size:11px;color:var(--soft);white-space:nowrap;letter-spacing:.2px}
+  .an-table .rulebtn.on em{color:var(--gold)}
+  .an-table tr.legal-row td{padding:0;border-bottom:1px solid var(--line2);background:#0A101C}
+  .lg{background:#0A101C;padding:14px 15px 15px}
+  .lg-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--line2);padding-bottom:8px}
+  .lg-h b{font-size:12.5px;color:var(--gold2)}
+  .lg-h span{font-size:11.5px;color:var(--soft)}
+  .lg-h button{margin-left:auto;background:none;border:1px solid var(--line2);color:var(--muted);
+    font:inherit;font-size:11px;border-radius:14px;padding:2px 9px;cursor:pointer}
+  .lg-h button:hover{border-color:var(--gold);color:var(--gold2)}
+  .lg-arts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+  .lg-art{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:9px 11px}
+  .lg-no{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+  .lg-no b{font-size:11.5px;color:var(--cyan)}
+  .lg-no span{font-size:11px;color:var(--muted)}
+  .lg-no i{font-style:normal;font-size:11px;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:0 4px}
+  .lg-art p{font-size:11.5px;color:var(--body);line-height:1.65;margin-top:5px}
+  .lg-art ul{margin:5px 0 0 13px;list-style:disc}
+  .lg-art li{font-size:11px;color:var(--soft);line-height:1.55}
+  .lg-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .lg-foot div{font-size:11.5px;color:var(--body);line-height:1.6;background:rgba(212,175,55,.06);
+    border:1px solid rgba(212,175,55,.18);border-radius:5px;padding:7px 10px}
+  .lg-foot b{display:block;font-size:11px;letter-spacing:.6px;color:var(--gold);margin-bottom:2px}
+  @media(max-width:560px){.lg-arts{grid-template-columns:1fr}.lg-foot{grid-template-columns:1fr}}
+  .an-lens{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line2);
+    background:var(--panel);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+  .lens-toggle{appearance:none;font:inherit;margin-left:auto;background:none;border:1px solid var(--line2);
+    color:var(--muted);font-size:11.5px;border-radius:20px;padding:4px 11px;cursor:pointer}
+  .lens-toggle:hover{border-color:var(--gold);color:var(--gold2)}
+  .lens-panel{display:none;border:1px solid var(--line2);border-radius:8px;background:var(--panel);
+    margin-bottom:12px;padding:14px 16px 16px}
+  .lens-panel.open{display:block}
+  .lens-top{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+  .lens-lead{flex:1 1 380px;min-width:0}
+  .lens-tag{font-size:12px;font-weight:700;color:var(--gold2);letter-spacing:.3px}
+  .lens-tag em{font-style:normal;font-size:11px;font-weight:700;color:var(--cyan);border:1px solid rgba(34,211,238,.35);
+    background:rgba(6,182,212,.1);border-radius:20px;padding:2px 8px;margin-left:7px;letter-spacing:0}
+  .lens-lead p{font-size:12px;color:var(--muted);line-height:1.7;margin-top:6px}
+  .lens-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .lens-copy,.lens-guide{font:inherit;font-size:11.5px;border-radius:6px;padding:6px 11px;cursor:pointer;text-decoration:none;
+    border:1px solid var(--line2);background:#0A101C;color:var(--body)}
+  .lens-copy:hover,.lens-guide:hover{border-color:var(--gold);color:var(--gold2)}
+  .lens-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:14px}
+  .lens-col h5{font-size:11px;letter-spacing:1px;color:var(--soft);font-weight:700;margin-bottom:6px}
+  .lens-col h5:not(:first-child){margin-top:14px}
+  .lens-map{width:100%;border-collapse:collapse;font-size:11.5px}
+  .lens-map th{text-align:left;font-size:11px;color:var(--soft);font-weight:600;padding:4px 7px;border-bottom:1px solid var(--line2)}
+  .lens-map td{padding:5px 7px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--body);vertical-align:top}
+  .lens-map td:first-child{color:var(--gold2);white-space:nowrap}
+  .lens-map code{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--cyan)}
+  .lens-changes,.lens-steps{margin-left:15px}
+  .lens-changes li,.lens-steps li{font-size:11.5px;color:var(--body);line-height:1.6;margin-bottom:3px}
+  .lens-changes{list-style:disc}.lens-steps{list-style:decimal}
+  .lens-warn{font-size:11px;color:var(--soft);line-height:1.6;margin-top:10px;border-left:2px solid rgba(212,175,55,.4);padding-left:9px}
+  @media(max-width:820px){.lens-grid{grid-template-columns:1fr}}
   .sev{font-size:11px;letter-spacing:.5px;padding:1px 6px;border-radius:3px;white-space:nowrap}
   .sev.CRITICAL{color:#FECDD3;background:rgba(225,29,72,.28);border:1px solid rgba(251,113,133,.5)}
   .sev.HIGH{color:#FDE68A;background:rgba(217,119,6,.18);border:1px solid rgba(251,191,36,.4)}
@@ -726,6 +784,14 @@ footer a{color:var(--muted)}
     </div>
     <div class="an-priv"><b>● 무전송</b> 업로드 없음 · 분석 중 네트워크 요청 0건 · SheetJS 로컬 번들 · 탭을 닫으면 메모리에서 사라집니다</div>
     <div class="an-presets" id="anPresets" role="group" aria-label="탐지 민감도 프리셋"></div>
+    <div class="an-lens" id="anLens" role="group" aria-label="타 기관 적용 예시">
+      <span class="an-pl">타 기관 1분 체험</span>
+      <button class="an-preset on" type="button" data-lens="kofiu" aria-pressed="true"><b>금융정보분석원</b><i>기본 · CTR/CDD</i></button>
+      <button class="an-preset" type="button" data-lens="customs" aria-pressed="false"><b>관세청</b><i>외환 · 분할 신고</i></button>
+      <button class="an-preset" type="button" data-lens="ftc" aria-pressed="false"><b>공정위</b><i>하도급 · 자금</i></button>
+      <button class="lens-toggle" type="button" data-lens="toggle" aria-expanded="true" aria-controls="anLensPanel">열 매핑·규칙 접기 ▴</button>
+    </div>
+    <div class="lens-panel open" id="anLensPanel" aria-live="polite"></div>
     <div class="an-drop" id="anDrop" role="button" tabindex="0" aria-label="거래내역 파일을 끌어다 놓는 곳">
       <input type="file" id="anFile" multiple accept=".xlsx,.xls,.csv" hidden>
       <div class="ic">⇪</div>
@@ -947,7 +1013,7 @@ footer a{color:var(--muted)}
       <li><b>원문 판독·교차검증</b><span>스캔본은 페이지 이미지로 읽고, STR 1,084,143건·10개 기관 등 수치를 페이지 단위로 확인</span></li>
       <li><b>지식베이스 구조화</b><span>조문 원문·통계·유형·제재 사례를 JSON으로. 추측은 quote:false로 구분</span></li>
       <li><b>엔진 구현</b><span>pandas 벡터 연산으로 13개 규칙·생애주기·위험도. 5만건 2.6초</span></li>
-      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 87개 회귀 테스트. 오차 0 확인</span></li>
+      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 124개 회귀 테스트. 오차 0 확인</span></li>
       <li><b>문서·배포</b><span>STR 서식, 가이드, 웹 포털, 카드뉴스, 시연 영상</span></li>
     </ul>
   </div>
@@ -988,7 +1054,7 @@ footer a{color:var(--muted)}
     <div class="res reveal">
       <div class="res-row head"><span>자료</span><span>형식</span><span></span></div>
       <div class="res-row">
-        <div><b>하네스 시각적 아키텍처 가이드</b><small>LLM 경계·규모 스펙트럼·도메인 루프·세션 분리·도구/컨텍스트·망분리 — 6개 SVG 다이어그램</small></div>
+        <div><b>하네스 시각적 아키텍처 가이드</b><small>LLM 경계·규모 스펙트럼·도메인 루프·세션 분리·도구/컨텍스트·망분리·Freehand — 7개 SVG 다이어그램 · 10장</small></div>
         <div class="fmt">HTML</div><a href="visual-guide.html">열기 ↗</a>
       </div>
       <div class="res-row">
@@ -996,8 +1062,12 @@ footer a{color:var(--muted)}
         <div class="fmt">ZIP</div><a href="visual-harness-guide-skill.zip" download>스킬·스크립트 ZIP 받기 ↓</a>
       </div>
       <div class="res-row">
-        <div><b>kofiu-harness.zip</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 전체</small></div>
+        <div><b>kofiu-harness.zip</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 124개 — 설치 후 <code>python3 scripts/run_full_audit.py --verify</code></small></div>
         <div class="fmt">ZIP</div><a href="kofiu-harness.zip" download>내려받기 ↓</a>
+      </div>
+      <div class="res-row">
+        <div><b>다른 기관에서 10분 만에 쓰기</b><small>EXTENDING_FOR_YOUR_AGENCY.md — 열 이름·임계값·법령·서식 교체 순서와 새 규칙 추가법</small></div>
+        <div class="fmt">HTML</div><a href="docs-EXTENDING_FOR_YOUR_AGENCY.html">열기 ↗</a>
       </div>
       <div class="res-row">
         <div><b>ANA 스탠드얼론 올인원 패키지</b><small>start.sh·start-wsl.ps1 · 하네스 4·5 · harness-100 · 6개 기관 실습 · 가이드 PDF</small></div>
@@ -1095,7 +1165,7 @@ const SKILLS = [
   {name:"kofiu-regulations", cmd:'query_law.py --article "SFIA 제4조의2"', desc:"조문·실무 포인트 조회", out:"CTR 30일·1천만원·분할보고"},
   {name:"aml-lifecycle-tracer", cmd:"trace_lifecycle.py --input ./practice", desc:"유입→분할→종결 추적", out:"4계좌 · 현금 7.89M · VASP 6.25M"},
   {name:"fiu-annual-report-insights", cmd:"match_typology.py --input ./practice", desc:"공식 통계·유형 대조", out:"스머핑 65.7 · VASP 84.0"},
-  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 87개 테스트"}
+  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 124개 테스트"}
 ];
 
 const SCENARIOS = [
@@ -1322,8 +1392,10 @@ v.addEventListener("error",()=>{
 },{once:true});
 </script>
 <script src="assets/vendor/xlsx.full.min.js?v=6"></script>
+<script src="assets/legal-notes.js?v=1"></script>
 <script src="assets/kofiu_search.js?v=6"></script>
-<script src="assets/analyzer.js?v=10"></script>
+<script src="assets/analyzer.js?v=11"></script>
+<script src="assets/agency-lenses.js?v=1"></script>
 <script src="assets/search.js?v=6"></script>
 </body>
 </html>

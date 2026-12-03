@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>다른 기관에서 10분 만에 쓰기 — EXTENDING_FOR_YOUR_AGENCY</title>
+<style>
+:root{--ink:#141A24;--body:#33405A;--muted:#5B6577;--soft:#8A8478;--gold:#9A7418;--gold2:#B4881F;
+  --line:#E6E0D2;--line2:#EFE9DB;--paper:#FFFDF8;--wash:#FBF7EC;--teal:#0E6E63}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F5F1E7;color:var(--body);
+  font-family:"Noto Sans KR","Apple SD Gothic Neo",-apple-system,sans-serif;font-size:15px;line-height:1.8;word-break:keep-all}
+.doc{max-width:880px;margin:0 auto;background:var(--paper);min-height:100vh;
+  box-shadow:0 0 0 1px var(--line),0 30px 80px -50px rgba(20,26,36,.35)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 34px;
+  border-bottom:1px solid var(--line);background:var(--wash);position:sticky;top:0;z-index:2}
+.top a{font-size:13px;color:var(--teal);text-decoration:none;font-weight:600}
+.top a:hover{text-decoration:underline}
+.top .kick{font-size:11px;letter-spacing:1.4px;color:var(--gold);font-weight:700}
+main{padding:26px 34px 60px}
+h1{font-size:30px;line-height:1.3;letter-spacing:-.6px;color:var(--ink);margin:6px 0 18px;
+  border-left:5px solid var(--gold);padding-left:14px}
+h2{font-size:22px;color:var(--ink);letter-spacing:-.3px;margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;color:var(--ink);margin:26px 0 8px}
+h4{font-size:15px;color:var(--ink);margin:18px 0 6px}
+p{margin:10px 0}
+strong{color:var(--ink);font-weight:700}
+a{color:var(--teal)}
+code{font-family:"NanumGothicCoding",ui-monospace,Menlo,monospace;font-size:.86em;background:var(--wash);
+  border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#5B4A18}
+pre{background:#141A24;color:#E8E3D6;border-radius:8px;padding:14px 16px;overflow:auto;line-height:1.65}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:12.5px}
+blockquote{margin:14px 0;padding:12px 16px;background:var(--wash);border-left:3px solid var(--gold);
+  border-radius:4px;color:#4A5160;font-size:14px}
+blockquote p{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:13.5px}
+th{background:#F3EEDF;color:#4A3F1C;text-align:left;font-size:12.5px;padding:8px 10px;border:1px solid var(--line)}
+td{padding:8px 10px;border:1px solid var(--line2);vertical-align:top}
+tbody tr:nth-child(even) td{background:#FCFAF4}
+.tw{overflow-x:auto}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.cb{display:inline-block;width:10px;height:10px;border:1.3px solid var(--soft);border-radius:2px;margin-right:6px;vertical-align:-1px;background:#fff}
+li.task{list-style:none;margin-left:-20px}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+@media(max-width:640px){main{padding:20px 18px 44px}.top{padding:12px 18px}h1{font-size:24px}h2{font-size:19px}}
+</style></head>
+<body><div class="doc">
+<div class="top">
+  <span class="kick">KOFIU HARNESS · EXTENDING FOR YOUR AGENCY</span>
+  <a href="index.html#analyzer">← 무전송 분석기로 돌아가기</a>
+</div>
+<main><h1>다른 기관에서 10분 만에 쓰기 — EXTENDING_FOR_YOUR_AGENCY</h1>
+<blockquote>
+<p><strong>대상</strong> 감사원·국세청·관세청·공정거래위원회·건강보험공단처럼 <strong>대량 거래·신고·계약 데이터를
+규정 위반 신호로 걸러내는</strong> 일을 하는 공공기관 실무자.
+<strong>전제</strong> Python 3.10+ 와 엑셀 파일. Claude Code 가 없어도 CLI 만으로 끝까지 돕니다.</p>
+</blockquote>
+<p><code>kofiu-harness</code> 는 금융정보분석원 전용으로 만들었지만, <strong>뼈대는 기관에 매이지 않습니다.</strong>
+정규화 → 규칙 탐지 → 생애주기 추적 → 근거 붙은 초안 → 오프라인 리포트, 이 다섯 단계는
+감사·세무·통관·공정거래에서 이름만 바꾸면 그대로 성립합니다.</p>
+<pre><code class="language-bash"># ① 배포 zip 풀기 (드라이브 「04_금융정보분석원_업무하네스」의 kofiu-harness.zip)
+unzip kofiu-harness.zip &amp;&amp; cd kofiu-harness
+bash install.sh
+python3 scripts/run_full_audit.py --verify
+</code></pre>
+<p>사내 저장소에 포크해 두었다면 <code>git clone &lt;사내 저장소 URL&gt;</code> 로 받아도 결과는 같습니다.</p>
+<p>이 세 줄이 끝나면 <strong>실습 6개 기관 52건 → 경보 23건 · 위험도 100 · 검사 124개 통과</strong>가 화면에 뜹니다.
+그 숫자가 그대로 나오면 설치가 정상입니다. 이제 10분 동안 자기 기관 것으로 바꿉니다.</p>
+<hr>
+<h2>0. 원칙 — 무엇을 고정하고 무엇을 열어 두는가</h2>
+<p>MSRA <strong>Freehand</strong>(2026.12, arXiv:2612.02442)의 실험은 이렇게 말합니다.
+<em>고정된 프롬프트·도구·타임아웃은 약한 모델에는 <strong>목발</strong>이지만, 강한 모델에는 <strong>감옥</strong>이 된다.</em>
+프론티어 모델 3종·11개 설정 전부에서 고정을 걷어낸 쪽이 이겼고(+2.5~7.6점), 비용은 49% 낮았습니다.
+반대로 하위 모델 3종에서는 1차 하네스가 5.1~6.7점 앞섰습니다.</p>
+<p>그래서 이 하네스가 고정한 것은 <strong>실력이 아니라 책임</strong>입니다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>고정한다 (코드·파일)</th>
+<th>열어 둔다 (모델의 판단)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>계산</strong> — 금액 합계·시계열 윈도·비율·가중치</td>
+<td><strong>판단</strong> — 이 묶음이 의심스러운가, 어떤 순서로 볼 것인가</td>
+</tr>
+<tr>
+<td><strong>법령</strong> — 조문 번호와 원문(<code>data/kofiu_legal_db.json</code>)</td>
+<td><strong>서술</strong> — 보고서 문장, 왜 그렇게 묶었는지의 설명</td>
+</tr>
+<tr>
+<td><strong>가드레일</strong> — 외부 전송 0바이트, 비밀유지, 사람의 승인</td>
+<td><strong>도구 선택</strong> — 어떤 파일을 어떤 순서로 열지</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>기억</strong> — 세션을 넘는 맥락(산출물 파일·원장)</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>시나리오</strong> — 기관이 어떤 위험을 먼저 볼지</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>기관을 바꿀 때 <strong>왼쪽 칸은 되도록 건드리지 마세요.</strong> 오른쪽 칸은 얼마든지 바꿔도 됩니다.
+왼쪽을 느슨하게 만들면 그 순간 "AI가 쓴 그럴듯한 보고서"가 되고, 오른쪽을 묶으면
+기관마다 다른 위험 판단을 못 하게 됩니다.</p>
+</blockquote>
+<hr>
+<h2>1. 10분 타임박스</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>시간</th>
+<th>할 일</th>
+<th>명령·파일</th>
+<th>끝났는지 확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00–1:30</td>
+<td>설치·기준선 확인</td>
+<td><code>bash install.sh</code> → <code>python3 scripts/run_full_audit.py --verify</code></td>
+<td><code>124 통과 / 0 실패</code>, <code>52건 · 23건 · 위험도 100</code></td>
+</tr>
+<tr>
+<td>1:30–3:30</td>
+<td><strong>열 이름 등록</strong></td>
+<td><code>data/agency_profile.example.json</code> → <code>data/agency_profile.json</code></td>
+<td><code>--input</code> 폴더가 <code>rows_kept</code> 0 이 아니게</td>
+</tr>
+<tr>
+<td>3:30–5:30</td>
+<td><strong>임계값·규칙 문구</strong></td>
+<td><code>data/detection_rules.json</code></td>
+<td><code>alerts_by_rule</code> 에 우리 규칙이 뜸</td>
+</tr>
+<tr>
+<td>5:30–7:00</td>
+<td><strong>법령 근거 교체</strong></td>
+<td><code>data/kofiu_legal_db.json</code></td>
+<td>리포트의 <code>legal_hook</code> 이 우리 법령</td>
+</tr>
+<tr>
+<td>7:00–8:30</td>
+<td><strong>기관명·서식</strong></td>
+<td><code>--agency</code>, <code>.claude/agents/*.md</code>, <code>templates/*</code></td>
+<td>HTML 제목·STR 초안 머리글이 우리 기관</td>
+</tr>
+<tr>
+<td>8:30–10:00</td>
+<td><strong>기대값 고정</strong></td>
+<td><code>tests/test_expectations.py</code></td>
+<td><code>python3 scripts/run_full_audit.py --verify</code> 재통과</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1:30–3:30 — 열 이름 등록 (코드 수정 없음)</h3>
+<p>기관마다 엑셀 열 이름이 다릅니다. <code>data/agency_profile.json</code> 하나로 흡수합니다.</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;국세청&quot;,
+  &quot;base&quot;: &quot;KB국민은행&quot;,
+  &quot;required&quot;: [&quot;거래일자&quot;, &quot;거래시간&quot;, &quot;구분&quot;, &quot;금액&quot;],
+  &quot;date_cols&quot;: [&quot;거래일자&quot;],
+  &quot;time_col&quot;: &quot;거래시간&quot;,
+  &quot;amount_col&quot;: &quot;금액&quot;,
+  &quot;dir_col&quot;: &quot;구분&quot;,
+  &quot;cp_name_col&quot;: &quot;상대방&quot;,
+  &quot;cp_acct_col&quot;: &quot;상대계좌&quot;,
+  &quot;memo_col&quot;: &quot;적요&quot;,
+  &quot;dir_in_pat&quot;: &quot;입금|수입|충전|수취|매수&quot;
+}
+</code></pre>
+<ul>
+<li><code>base</code> 에 기존 프로파일 이름(<code>KB국민은행</code>·<code>신한은행</code>·<code>농협은행</code>·<code>신협</code>·<code>우리은행</code>·<code>하나은행</code>·
+  <code>가상자산거래소</code>·<code>핀테크간편송금</code>)을 적으면 <strong>그 설정을 상속</strong>하고 적은 항목만 덮어씁니다.</li>
+<li>파일이 있으면 하네스가 시작할 때 자동으로 맨 앞에 등록합니다.
+  다른 경로를 쓰려면 <code>KOFIU_AGENCY_PROFILE=/경로/파일.json</code>.</li>
+<li>표준 스키마는 <strong>거래일시·계좌·방향·금액·상대방·상대계좌·채널</strong> 일곱 개뿐입니다.
+  이 일곱 칸에 들어가면 나머지 분석은 전부 그대로 돌아갑니다.</li>
+</ul>
+<blockquote>
+<p>확인: <code>python3 scripts/run_full_audit.py --input ./우리기관_샘플 --out out/우리기관</code>
+<code>rows_kept</code> 가 0 이면 열 이름이 하나도 안 맞은 것입니다. <code>summary.json</code> 의 <code>files[].columns</code> 를 열어
+실제 헤더와 대조하세요. 헤더가 1~2행 병합이어도 앞 15행에서 자동으로 찾습니다.</p>
+</blockquote>
+<h3>3:30–5:30 — 임계값과 규칙 문구</h3>
+<p><code>data/detection_rules.json</code> 은 세 덩어리입니다.</p>
+<pre><code class="language-json">{
+  &quot;meta&quot;:     {&quot;name&quot;: &quot;...&quot;, &quot;version&quot;: &quot;1.0.0&quot;, &quot;basis&quot;: [&quot;...법 제○조&quot;]},
+  &quot;thresholds&quot;: {&quot;ctr_threshold&quot;: 10000000, &quot;window_min&quot;: 30, &quot;min_split_count&quot;: 3, &quot;...&quot;: &quot;...&quot;},
+  &quot;rules&quot;:    [{&quot;id&quot;: &quot;R1_STRUCTURING_CASH&quot;, &quot;name&quot;: &quot;동일 계좌 분할 현금 인출&quot;,
+                &quot;logic&quot;: &quot;동일 계좌에서 30분 내 현금 인출 3회 이상&quot;,
+                &quot;severity&quot;: &quot;HIGH&quot;,
+                &quot;legal_hook&quot;: &quot;특정금융정보법 제4조의2제2항, 제4조&quot;,
+                &quot;false_positive&quot;: &quot;급여일 현금 분할 인출, 자영업자 일일 정산&quot;,
+                &quot;action&quot;: &quot;STR 검토, 인출 장소·시간대 확인&quot;}]
+}
+</code></pre>
+<p>바꾸는 순서는 <strong>① 기준금액 ② 시간창 ③ 건수 ④ 문구</strong> 입니다. 기준금액부터 바꾸면
+다른 규칙의 <code>false_positive</code> 문구가 어긋나므로, 마지막에 문구를 손보세요.</p>
+<p>기관별로 갈리는 대표 값:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>기관</th>
+<th>KoFIU 의 무엇</th>
+<th>이 기관의 무엇으로</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>금융정보분석원</td>
+<td>CTR 1거래일 현금 1,000만원</td>
+<td>그대로(법정 기준)</td>
+</tr>
+<tr>
+<td>국세청</td>
+<td>분할 입금·차명계좌</td>
+<td>사업자·개인 계좌 혼용, 현금매출 누락 신호</td>
+</tr>
+<tr>
+<td>관세청</td>
+<td>분할 송금</td>
+<td>분할 신고·과세가격 회피(신고 단가 반복)</td>
+</tr>
+<tr>
+<td>감사원</td>
+<td>자금 분산</td>
+<td>동일 업체 분할 발주(수의계약 회피), 예산 이월 집행</td>
+</tr>
+<tr>
+<td>공정위</td>
+<td>다계좌 분산</td>
+<td>동일 입찰가 반복(담합 징후), 하도급 대금 지연</td>
+</tr>
+<tr>
+<td>건강보험공단</td>
+<td>다기관 분산</td>
+<td>동일 환자·다기관 중복 청구</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>임계값은 <strong>기관의 위험기반접근(RBA)</strong> 값입니다. 바꿀 때는 <code>meta.basis</code> 에 근거(법령·고시·내규
+문서번호)를 반드시 남기세요. 나중에 "왜 이 숫자냐"는 질문은 이 한 줄로 답합니다.</p>
+</blockquote>
+<h3>5:30–7:00 — 법령 근거 교체</h3>
+<p><code>data/kofiu_legal_db.json</code> 은 <code>meta</code> / <code>statutes</code> / <code>regulations</code> / <code>quick_lookup</code> 네 덩어리이고,
+<code>articles[]</code> 의 각 항목이 <code>id</code>·조문·<code>quote</code>(원문 여부)를 가집니다. 리포트의 <code>legal_hook</code> 과
+법률 에이전트가 인용하는 곳이 여기입니다.</p>
+<ul>
+<li><strong><code>quote: true</code> 는 국가법령정보센터 원문을 그대로 옮긴 것만</strong> 두세요. 요약이면 <code>false</code> 로 내립니다.</li>
+<li>조문을 못 찾겠으면 <strong>비워 두는 편이 낫습니다.</strong> 그럴듯한 조문 번호를 채우는 순간 하네스 전체의
+  신뢰가 무너집니다(이 하네스가 가장 경계하는 실패입니다).</li>
+<li>시행일이 바뀌면 <code>meta.basis</code> 의 시행일과 법률 번호를 함께 갱신하세요.</li>
+</ul>
+<h3>7:00–8:30 — 기관명·서식</h3>
+<pre><code class="language-bash">python3 scripts/run_full_audit.py --agency &quot;국세청 조사국&quot;        # 리포트·STR 초안 머리글
+python3 scripts/run_full_audit.py --audit-ctr 보고대장.xlsx --audit-cdd 점검표.xlsx   # 자체감사 규칙
+</code></pre>
+<ul>
+<li><code>.claude/agents/*.md</code> — 에이전트 이름과 역할 설명. <code>str-analyst</code> → <code>신고분석관</code> 처럼 바꿔도 되지만
+  <strong>파일명은 그대로</strong> 두세요(스킬이 파일명으로 부릅니다).</li>
+<li><code>CLAUDE.md</code> 의 "트리거" 문단 — 우리 기관에서 실제로 쓰는 말로 바꾸면 호출이 정확해집니다.</li>
+<li><code>templates/*.md</code> — STR·심사분석서·EDD·CTR 서식. 표 항목만 우리 서식에 맞추면 됩니다.</li>
+</ul>
+<h3>8:30–10:00 — 기대값 고정</h3>
+<p>바꾼 뒤에는 <strong>숫자를 못 박습니다.</strong> <code>tests/test_expectations.py</code> 에 우리 샘플의 기대값을 한 줄씩 추가:</p>
+<pre><code class="language-python">check(&quot;우리 샘플 정규화 건수&quot;, s[&quot;transactions&quot;] == 137)
+check(&quot;분할 발주 경보 3건&quot;, sby[&quot;R2_FAN_OUT&quot;] == 3)
+check(&quot;위험도 82&quot;, s[&quot;risk&quot;][&quot;score&quot;] == 82)
+</code></pre>
+<p>그리고 <code>python3 scripts/run_full_audit.py --verify</code> 로 124개 + 우리 검사가 함께 통과하는지 봅니다.
+이것이 <strong>다음 사람이 실수로 규칙을 망가뜨렸을 때 바로 알게 하는 장치</strong>입니다.</p>
+<hr>
+<h2>2. 바꾸는 파일 / 그대로 두는 파일</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>파일</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✏️ 바꾼다</td>
+<td><code>data/agency_profile.json</code></td>
+<td>열 이름</td>
+</tr>
+<tr>
+<td>✏️ 바꾼다</td>
+<td><code>data/detection_rules.json</code></td>
+<td>임계값·규칙 문구·근거</td>
+</tr>
+<tr>
+<td>✏️ 바꾼다</td>
+<td><code>data/kofiu_legal_db.json</code></td>
+<td>조문 원문</td>
+</tr>
+<tr>
+<td>✏️ 바꾼다</td>
+<td><code>CLAUDE.md</code>·<code>HARNESS.md</code>·<code>.claude/agents/*.md</code></td>
+<td>기관명·업무 범위·호출어</td>
+</tr>
+<tr>
+<td>✏️ 바꾼다</td>
+<td><code>templates/*.md</code></td>
+<td>우리 서식</td>
+</tr>
+<tr>
+<td>✏️ 바꾼다</td>
+<td><code>tests/test_expectations.py</code></td>
+<td>기대값 고정</td>
+</tr>
+<tr>
+<td>✏️ 바꾼다</td>
+<td><code>practice/</code></td>
+<td>우리 샘플(가상 데이터)</td>
+</tr>
+<tr>
+<td>🔒 그대로</td>
+<td><code>scripts/kofiu_core.py</code></td>
+<td>계산·연결·추적 엔진</td>
+</tr>
+<tr>
+<td>🔒 그대로</td>
+<td><code>scripts/run_full_audit.py</code></td>
+<td>원커맨드 CLI</td>
+</tr>
+<tr>
+<td>🔒 그대로</td>
+<td><code>rules/00-core.md</code></td>
+<td>사실/추정 분리, 사람의 승인</td>
+</tr>
+<tr>
+<td>🔒 그대로</td>
+<td><code>audit_report.html</code> 생성부</td>
+<td>외부 전송 0건 보장</td>
+</tr>
+</tbody>
+</table></div>
+<p>계산을 바꿔야 할 때만 <code>kofiu_core.py</code> 를 엽니다. 그때도 <strong>바꾼 함수 하나에 대한 테스트를 먼저</strong>
+쓰고 고치세요. 계산은 이 하네스에서 유일하게 "틀리면 조용히 틀리는" 부분입니다.</p>
+<hr>
+<h2>3. 새 규칙을 하나 추가하는 법 (예: 분할 발주)</h2>
+<p><strong>① JSON 에 규칙을 적는다</strong> — 문구·심각도·근거만으로는 이것으로 충분합니다.</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;R14_SPLIT_ORDER&quot;,
+  &quot;name&quot;: &quot;동일 업체 분할 발주&quot;,
+  &quot;logic&quot;: &quot;동일 업체·동일 품목 30일 내 3건 이상, 건당 수의계약 한도 이하&quot;,
+  &quot;severity&quot;: &quot;HIGH&quot;,
+  &quot;legal_hook&quot;: &quot;국가계약법 시행령 제26조(수의계약), 감사원 「계약업무 처리기준」&quot;,
+  &quot;false_positive&quot;: &quot;연간 단가계약 후 회차별 발주, 긴급 복구 공사&quot;,
+  &quot;action&quot;: &quot;발주 담당자 확인, 분할 의도 여부 검토&quot;
+}
+</code></pre>
+<p><strong>② 임계값을 넣는다</strong> — <code>thresholds</code> 에 <code>"split_order_min_count": 3</code>, <code>"split_order_days": 30</code>.</p>
+<p><strong>③ 계산이 필요하면 함수 하나</strong> — 화면에 보이는 패턴(같은 업체, 같은 품목, 기간 내 건수)은
+<code>kofiu_core.py</code> 의 기존 <code>_rolling_flags</code>/<code>_cluster_pick</code> 을 그대로 쓸 수 있습니다.
+<code>detect_alerts</code> 안, R1 블록과 같은 모양으로 붙입니다.</p>
+<pre><code class="language-python"># kofiu_core.py — detect_alerts() 안, 기존 규칙 블록과 같은 모양
+outs = df[df.direction.eq(&quot;출금&quot;)].copy()
+if not outs.empty:
+    c = _rolling_flags(outs, [&quot;counterparty&quot;], cfg[&quot;split_order_days&quot;] * 1440,
+                       cfg[&quot;split_order_min_count&quot;])
+    hit = _cluster_pick(c, [&quot;counterparty&quot;], cfg[&quot;split_order_days&quot;] * 1440,
+                        cfg[&quot;split_order_min_count&quot;])
+    for r in hit.to_dict(&quot;records&quot;):
+        alerts.append({
+            &quot;rule&quot;: &quot;R14_SPLIT_ORDER&quot;, &quot;severity&quot;: &quot;HIGH&quot;,
+            &quot;bank&quot;: r[&quot;bank&quot;], &quot;subject&quot;: r[&quot;subject&quot;], &quot;dt&quot;: str(r[&quot;dt&quot;]),
+            &quot;amount&quot;: float(r[&quot;amount&quot;]), &quot;counterparty&quot;: r[&quot;counterparty&quot;],
+            &quot;window_count&quot;: int(r[&quot;win_count&quot;]), &quot;window_sum&quot;: float(r[&quot;win_sum&quot;]),
+            &quot;detail&quot;: f&quot;{cfg['split_order_days']}일 내 동일 업체 발주 {int(r['win_count'])}건, &quot;
+                      f&quot;합계 {r['win_sum']:,.0f}원&quot;,
+            &quot;legal_hook&quot;: &quot;국가계약법 시행령 제26조(수의계약)&quot;,
+            &quot;confidence&quot;: 0.85,
+        })
+</code></pre>
+<p>임계값은 <code>detect_alerts()</code> 안의 <code>cfg</code> 기본값에 <code>"split_order_days": 30, "split_order_min_count": 3</code>
+으로 넣습니다. <code>data/detection_rules.json</code> 의 <code>thresholds</code> 가 같은 이름이면 자동으로 덮어씁니다.</p>
+<p><strong>④ 가중치를 정한다</strong> — <code>RULE_WEIGHTS</code> 에 <code>"R14_SPLIT_ORDER": 15</code>. 위험도 100점 포화에
+기여하는 정도입니다. 세금·국민 안전처럼 무거운 위반은 20~28, 절차 누락은 5~10이 적당합니다.</p>
+<p><strong>⑤ 테스트를 쓴다</strong> — 샘플에 해당 패턴을 넣고 <code>alerts_by_rule["R14_SPLIT_ORDER"] == 1</code> 을 고정.</p>
+<hr>
+<h2>4. 하지 말아야 할 다섯 가지</h2>
+<ol>
+<li><strong>조문 번호를 모델에게 맡기지 않는다.</strong> 조문은 파일에서만 나옵니다. 모델은 "이 거래가 어느 조문에
+   해당하는지"를 설명하고, 번호는 DB 에서 인용합니다.</li>
+<li><strong>판단 기준을 프롬프트에 못 박지 않는다.</strong> "반드시 3건이면 의심"처럼 쓰면 새 유형을 못 잡습니다.
+   기준은 <code>thresholds</code>(계산)에, 해석은 에이전트(판단)에 둡니다.</li>
+<li><strong>실데이터를 외부로 보내지 않는다.</strong> 분석은 로컬 파이썬과 브라우저 메모리에서만 돕니다.
+   <code>audit_report.html</code> 은 CDN·폰트·스크립트를 하나도 부르지 않습니다(테스트가 <code>http</code> 0건을 검사).</li>
+<li><strong>결과를 그대로 제출하지 않는다.</strong> STR·통보·처분은 <strong>보고책임자 승인</strong> 뒤에 나갑니다.
+   하네스가 만드는 것은 언제나 "근거가 붙은 초안"입니다.</li>
+<li><strong>실패를 숨기지 않는다.</strong> 파일 인식 실패·연결 신뢰도 0.8 미만은 리포트 한계 절에 남깁니다.</li>
+</ol>
+<hr>
+<h2>5. 실데이터 투입 전 체크리스트</h2>
+<ul>
+<li class="task"><span class="cb"></span> 샘플은 <strong>가상 데이터</strong>로 먼저 끝까지 돌려 보았다 (<code>practice/</code>)</li>
+<li class="task"><span class="cb"></span> 개인정보(주민번호·계좌번호) 마스킹 규칙을 정했다 — 원본은 망분리 저장소에만</li>
+<li class="task"><span class="cb"></span> 분석 결과의 <strong>보존 기간·접근 권한</strong>을 소관 규정으로 확인했다</li>
+<li class="task"><span class="cb"></span> 임계값 변경 근거를 <code>meta.basis</code> 에 적었다</li>
+<li class="task"><span class="cb"></span> <code>--verify</code> 통과, 우리 기관 기대값이 테스트에 고정됐다</li>
+<li class="task"><span class="cb"></span> 리포트를 <strong>보고책임자</strong>가 검토하는 절차가 정해져 있다</li>
+</ul>
+<hr>
+<h2>6. 자주 묻는 질문</h2>
+<p><strong>Q. Claude Code 없이도 되나?</strong>
+됩니다. <code>run_full_audit.py</code> 는 순수 파이썬(pandas·openpyxl)이고, 리포트·HTML·STR 초안까지 혼자 만듭니다.
+에이전트 4명은 "왜 이렇게 묶였는지 설명해 달라" 같은 <strong>대화형 후속 작업</strong>에서 값을 합니다.</p>
+<p><strong>Q. 엑셀이 아니라 CSV·HWP·PDF면?</strong>
+CSV 는 <code>.xlsx</code> 로 저장하면 그대로 됩니다. HWP/PDF 는 텍스트 추출 후 표준 스키마 CSV 로 바꿔 넣으세요.
+스캔본은 페이지 이미지 → 표 추출이 필요하고, 이때는 사람이 한 번 검수해야 합니다.</p>
+<p><strong>Q. 우리 기관은 거래가 수십만 건인데?</strong>
+5만 건 기준 연결 0.11초·탐지 1.68초·추적 0.87초(합계 2.66초, 18,900건/초)입니다.
+수십만 건이면 기관·월 단위로 파일을 나눠 병렬로 돌리고, 결과만 합치세요.</p>
+<p><strong>Q. 위험도 100이 늘 나오는데?</strong>
+가중치 합이 100에서 포화되기 때문입니다. 점수는 요약 지표일 뿐이고, 실제 판단은 <strong>규칙별 근거</strong>로
+합니다. 점수만 보지 말고 <code>alerts.csv</code> 의 <code>legal_hook</code> 과 <code>confidence</code> 를 보세요.</p>
+<p><strong>Q. 다른 기관에 배포할 때 라이선스는?</strong>
+MIT 입니다. 데이터·서식은 공공 자료 기반, 실습 데이터는 가상입니다. 기관 로고·내규를 넣어
+사내 배포해도 됩니다. 법령 DB 만큼은 배포 시점의 원문과 시행일을 함께 표기하세요.</p>
+<hr>
+<h2>7. 한 장 요약</h2>
+<pre><code>설치 3줄  →  열 이름 5개  →  기준금액 3개  →  조문 교체  →  --agency  →  --verify
+  1분          2분            2분            1.5분        1.5분       2분
+</code></pre>
+<p><strong>고정은 책임에만, 판단은 모델에게.</strong> 이 한 줄이 이 하네스를 다른 기관으로 옮길 때도 지켜야 할
+유일한 규칙입니다.</p>
+<hr>
+<p><em>작성 2026-12-03 · kofiu-harness v1.1 · 검사 124개(6개 기관 46 + R9~R13 41 + CLI 37)</em>
+<em>Freehand: Zeng·Zhao 외, 「Freehand: The Bitter Lesson Comes to Agent Harnesses」, MSRA·Xi'an Jiaotong·Zhejiang·Fudan, 2026-12, arXiv:2612.02442</em>
+<em>구조 프레임: Maarten Grootendorst, 「A Visual Guide to Agent Harnesses」, 2026-11-30</em></p></main>
+</div></body></html>

@@ -754,7 +754,7 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const dfmt = (d) => d ? `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` : "";
 
-  let STATE = { tx: [], alerts: [], risk: null, files: [], elapsed: 0, preset: "standard", selFilter: null };
+  let STATE = { tx: [], alerts: [], risk: null, files: [], elapsed: 0, preset: "standard", selFilter: null, legalOpen: null };
 
   function sortAlerts(alerts) {
     alerts.sort((a, b) => (SEV_ORDER[a.severity] - SEV_ORDER[b.severity]) ||
@@ -825,6 +825,33 @@
       map.set(no, o);
     });
     return map;
+  }
+
+  // ---------------------------------------------------------------- 경보 → 근거 조문 펼침
+  // 조문 요약은 assets/legal-notes.js (data/kofiu_legal_db.json 에서 생성) 에서만 읽는다.
+  const LEGAL = (window.KOFIU_LEGAL_NOTES && window.KOFIU_LEGAL_NOTES.rules) || {};
+  function legalBadge(ruleId) {
+    const n = LEGAL[ruleId];
+    if (!n || !n.articles || !n.articles.length) return "";
+    return `<em>${esc(n.badges[0] || n.articles[0].no)}</em>`;
+  }
+  function legalRow(ruleId) {
+    const n = LEGAL[ruleId];
+    if (!n) return `<tr class="legal-row"><td colspan="6"><div class="lg"><div class="lg-h"><b>근거 조문</b><span>이 규칙의 조문 요약이 번들에 없습니다.</span><button type="button" data-legal-close>닫기 ✕</button></div></div></td></tr>`;
+    const arts = (n.articles || []).map((a) => `
+      <div class="lg-art">
+        <div class="lg-no"><b>${esc(a.law)} ${esc(a.no)}</b><span>${esc(a.title)}</span>${a.quote ? "" : '<i>요약</i>'}</div>
+        <p>${esc(a.summary)}</p>
+        ${(a.points && a.points.length) ? `<ul>${a.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+      </div>`).join("");
+    return `<tr class="legal-row"><td colspan="6"><div class="lg">
+      <div class="lg-h"><b>근거 조문 · ${esc(n.name || ruleId)}</b><span>${esc(n.hook)}</span><button type="button" data-legal-close>닫기 ✕</button></div>
+      <div class="lg-arts">${arts}</div>
+      <div class="lg-foot">
+        <div><b>심사 포인트</b>${esc(n.check || "—")}</div>
+        <div><b>오탐 주의</b>${esc(n.fp || "—")}</div>
+      </div>
+    </div></td></tr>`;
   }
 
   function renderRuleBar(alerts) {
@@ -1034,7 +1061,10 @@
       <table><thead><tr><th>ID</th><th>심각도</th><th>규칙</th><th>기관</th><th>내용</th><th>금액</th></tr></thead>
       <tbody>${list.length ? list.map((a) => `<tr class="s-${a.severity}">
         <td>${a.alert_id}</td><td><span class="sev ${a.severity}">${a.severity}</span></td>
-        <td><code>${a.rule}</code></td><td>${esc(a.bank)}</td><td>${esc(a.detail)}</td><td class="num">${won(a.windowSum)}</td></tr>`).join("") :
+        <td><button type="button" class="rulebtn ${STATE.legalOpen === a.rule ? "on" : ""}" data-legal="${esc(a.rule)}"
+          aria-expanded="${STATE.legalOpen === a.rule}" title="근거 법령 조문 펼치기"><code>${a.rule}</code>${legalBadge(a.rule)}</button></td>
+        <td>${esc(a.bank)}</td><td>${esc(a.detail)}</td><td class="num">${won(a.windowSum)}</td></tr>
+        ${STATE.legalOpen === a.rule ? legalRow(a.rule) : ""}`).join("") :
         `<tr><td colspan="6" class="an-tempty">선택한 ${sel ? (sel.kind === "node" ? "노드" : "기관") : "조건"}에 해당하는 경보가 없습니다. <button type="button" data-clearsel>선택 해제</button></td></tr>`}
       </tbody></table></div>`;
     $("#anAlerts").querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => {
@@ -1042,6 +1072,14 @@
     }));
     $("#anAlerts").querySelectorAll("[data-clearsel]").forEach((b) => b.addEventListener("click", () => {
       STATE.selFilter = null; renderResult();
+    }));
+    $("#anAlerts").querySelectorAll("[data-legal]").forEach((b) => b.addEventListener("click", () => {
+      const v = b.dataset.legal;
+      STATE.legalOpen = (STATE.legalOpen === v) ? null : v;
+      renderResult();
+    }));
+    $("#anAlerts").querySelectorAll("[data-legal-close]").forEach((b) => b.addEventListener("click", () => {
+      STATE.legalOpen = null; renderResult();
     }));
 
     // 생애주기 카드 + 자금 흐름 네트워크
@@ -1251,7 +1289,7 @@
     renderPresets();
     const reset = $("#anReset");
     if (reset) reset.addEventListener("click", () => {
-      STATE = { tx: [], alerts: [], risk: null, files: [], elapsed: 0, preset: "standard",
+      STATE = { tx: [], alerts: [], risk: null, files: [], elapsed: 0, preset: "standard", legalOpen: null,
         selFilter: null, counts: null, ruleFilter: null, filter: "ALL" };
       TH = PRESETS.standard.th;
       input.value = ""; renderFiles(); renderResult(); renderPresets();
