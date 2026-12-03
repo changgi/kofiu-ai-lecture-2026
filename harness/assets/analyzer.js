@@ -193,17 +193,18 @@
     return i < 0 ? null : row[i];
   }
 
-  function normalize(rows, fileName) {
+  function normalize(rows, fileName, map) {
     if (!rows || rows.length < 2) throw new Error("행이 없습니다");
-    const h = findHeader(rows);
+    const h = (map && map.headerRow != null && rows[map.headerRow]) ? map.headerRow : findHeader(rows);
     const cols = rows[h].map((x) => String(x == null ? "" : x).trim());
-    const prof = profileFor(cols);
+    const prof = map ? profileFromMap(map, fileName) : profileFor(cols);
+    let skipped = 0;
     const tx = [];
     for (let r = h + 1; r < rows.length; r++) {
       const row = rows[r];
       if (!row || row.every((v) => v === null || v === "")) continue;
       const dt = toDate(get(row, cols, prof.date), prof.time ? get(row, cols, prof.time) : null);
-      if (!dt || isNaN(dt)) continue;
+      if (!dt || isNaN(dt)) { skipped++; continue; }
       let amount, direction;
       if (prof.inCol || prof.outCol) {
         const inc = toAmount(get(row, cols, prof.inCol));
@@ -252,7 +253,197 @@
     tx.forEach((t, i) => { t.id = `${t.bank}-${i}`; });
     const inflow = tx.filter((t) => t.direction === "입금").reduce((s, t) => s + t.amount, 0);
     const outflow = tx.filter((t) => t.direction === "출금").reduce((s, t) => s + t.amount, 0);
-    return { tx, profile: prof.name, rowsRaw: rows.length - h - 1, inflow, outflow, cols };
+    return { tx, profile: prof.name, rowsRaw: rows.length - h - 1, skipped, inflow, outflow, cols };
+  }
+
+  // ---------------------------------------------------------------- 열 매핑 (대화형 컬럼 매퍼)
+  // 표준 7필드: 거래일시 · 계좌 · 방향 · 금액 · 상대방 · 상대계좌 · 채널
+  // 파일마다 열 이름이 달라도 자동 추측 → 드롭다운 조정 → 즉시 재분석 → agency_profile.json 저장.
+  const MAP_DEFAULT_IN = "입금|수입|충전|수취|매수|입고";
+  const RX = {
+    date: /^(거래일시|거래일자|거래일|거래발생일시|거래발생일|발생일시|처리일시|처리일|신고일시|신고일|지급일|승인일시|승인일|일시|일자|날짜|거래날짜|datetime|date)$/i,
+    time: /^(거래시간|거래시각|시간|시각|체결시간|승인시간|time)$/i,
+    in: /^(입금액|입금금액|입금|수입금액|수입|입고금액|매수금액|credit|deposit)$/i,
+    out: /^(출금액|출금금액|출금|지출금액|지출|매도금액|debit|withdraw|withdrawal)$/i,
+    amount: /^(금액|거래금액|원화금액|신고금액|지급액|정산금액|결제금액|amount|amt|value)$/i,
+    dir: /^(구분|거래구분|거래유형|입출구분|수출입구분|지급구분|방향|type|direction)$/i,
+    cp: /^(상대성명|상대방|상대방명|상대명|상대|거래상대방|상호|거래처|수취인|수취인명|송금인|partner|counterparty|beneficiary|payee)$/i,
+    cpAcct: /^(상대계좌|상대계좌번호|상대국|상대은행|계약번호|partner_?acct|counterparty_?acct|beneficiary_?acct)$/i,
+    channel: /^(거래채널|채널|매체|경로|거래경로|channel)$/i,
+    memo: /^(적요|거래내용|내용|품명|비고|메모|요약|memo|description|summary|remark)$/i,
+    own: /^(계좌번호|계좌|본인계좌|출금계좌|사업자등록번호|account|account_?no)$/i,
+  };
+  const DIR_WORD = /(입금|출금|입|출|충전|송금|수취|매수|매도|지급|수령|수입|지출|환전|결제|수출|수입)/;
+
+  const cleanHeader = (c) => String(c == null ? "" : c).replace(/\(.*?\)|\[.*?\]/g, "").replace(/\s+/g, "");
+
+  function looksDate(v) {
+    if (v instanceof Date) return !isNaN(v);
+    if (typeof v === "number") return v > 20000 && v < 80000;
+    const s = String(v == null ? "" : v).trim();
+    return /^\d{4}[-.\/년]\s?\d{1,2}[-.\/월]\s?\d{1,2}/.test(s) || /^\d{8}$/.test(s) ||
+      /^\d{1,2}[-.\/]\d{1,2}[-.\/]\d{2,4}$/.test(s);
+  }
+  function looksTime(v) {
+    if (v instanceof Date) return true;
+    const s = String(v == null ? "" : v).trim();
+    if (/^\d{1,2}:\d{2}(:\d{2})?$/.test(s)) return true;
+    if (/^\d{3,4}$/.test(s)) { const n = +s; return n >= 0 && n <= 2359; }
+    return false;
+  }
+  function looksNum(v) {
+    if (typeof v === "number") return isFinite(v);
+    const s = String(v == null ? "" : v).trim().replace(/[,\s원₩]/g, "");
+    return s !== "" && /^-?\d+(\.\d+)?$/.test(s);
+  }
+
+  function colStats(rows, h, idx, cap) {
+    let n = 0, num = 0, date = 0, time = 0, short = 0;
+    const uniq = new Set();
+    const vals = [];
+    for (let r = h + 1; r < rows.length && n < (cap || 400); r++) {
+      const v = rows[r] ? rows[r][idx] : null;
+      if (v === null || v === undefined || String(v).trim() === "") continue;
+      n++;
+      const s = String(v).trim();
+      if (!uniq.has(s) && vals.length < 12) vals.push(s);
+      uniq.add(s);
+      if (s.length <= 8) short++;
+      if (looksDate(v)) date++; else if (looksNum(v)) num++;
+      if (looksTime(v)) time++;
+    }
+    return { n, num, date, time, short, uniq: uniq.size, vals,
+      rNum: n ? num / n : 0, rDate: n ? date / n : 0, rTime: n ? time / n : 0 };
+  }
+
+  function pick(cols, used, re) {
+    for (let i = 0; i < cols.length; i++) {
+      if (!used.has(i) && re.test(cleanHeader(cols[i]))) { used.add(i); return cols[i]; }
+    }
+    return null;
+  }
+  function pickByValue(cols, used, rows, h, test, min) {
+    let best = null, bestScore = 0;
+    cols.forEach((c, i) => {
+      if (used.has(i)) return;
+      const sc = test(colStats(rows, h, i, 200));
+      if (sc > bestScore) { bestScore = sc; best = i; }
+    });
+    if (best != null && bestScore >= (min || 0.6)) { used.add(best); return cols[best]; }
+    return null;
+  }
+
+  // 기존 8개 기관 프로파일과 정확히 일치하면 그 프로파일을 그대로 매핑으로 쓴다(기준선 불변).
+  function matchProfile(cols) {
+    let best = null, bestScore = 0;
+    PROFILES.forEach((p) => {
+      const s = p.req.filter((c) => cols.includes(c)).length;
+      if (s > bestScore) { best = p; bestScore = s; }
+    });
+    return best && best.req.length && bestScore === best.req.length ? best : null;
+  }
+
+  function mapFromProfile(p) {
+    const split = !!(p.inCol || p.outCol);
+    return { name: p.name, mode: split ? "split" : "single",
+      date: p.date, time: p.time || null,
+      inCol: p.inCol || null, outCol: p.outCol || null,
+      amount: p.amount || null, dir: p.dir || null,
+      cp: p.cp || null, cpAcct: p.cpAcct || null, channel: p.channel || null,
+      memo: p.memo || null, own: p.own || null,
+      dirInPat: p.dirIn ? String(p.dirIn.source) : MAP_DEFAULT_IN,
+      headerRow: null, guessed: false };
+  }
+
+  function agencyNameFromFile(name) {
+    let b = String(name || "").replace(/\.[^.]+$/, "").replace(/^샘플\s*\d+\s*[_-]\s*/, "");
+    b = b.replace(/\s*[_-]?\s*20\d{2}[-.]?\d{0,2}$/, "").trim();
+    return b || String(name || "우리기관");
+  }
+
+  // 다른 기관·타 부서 엑셀: 열 이름과 값 분포로 표준 7필드를 추측한다.
+  function guessMapping(cols, rows, h, fileName) {
+    const prof = matchProfile(cols);
+    if (prof) return mapFromProfile(prof);
+    const used = new Set();
+    let date = pick(cols, used, RX.date);
+    let time = pick(cols, used, RX.time);
+    let inCol = pick(cols, used, RX.in);
+    let outCol = pick(cols, used, RX.out);
+    let amount = pick(cols, used, RX.amount);
+    let dir = pick(cols, used, RX.dir);
+    let cpAcct = pick(cols, used, RX.cpAcct);
+    let cp = pick(cols, used, RX.cp);
+    let channel = pick(cols, used, RX.channel);
+    let memo = pick(cols, used, RX.memo);
+    let own = pick(cols, used, RX.own);
+    const stat = (c) => (c == null ? null : colStats(rows, h, cols.indexOf(c), 200));
+
+    if (date && stat(date).rDate < 0.5) date = null;
+    if (!date) date = pickByValue(cols, used, rows, h, (s) => s.rDate, 0.6);
+    if (time && stat(time).rTime < 0.5) time = null;
+    if (inCol && stat(inCol).rNum < 0.5) inCol = null;
+    if (outCol && stat(outCol).rNum < 0.5) outCol = null;
+    if (amount && stat(amount).rNum < 0.5) amount = null;
+    if (dir) { const s = stat(dir); if (s.uniq > 12 || s.short < s.n * 0.8) dir = null; }
+    if (cp) { const s = stat(cp); if (s.rNum > 0.7) cp = null; }
+    if (!dir) dir = pickByValue(cols, used, rows, h,
+      (s) => (s.uniq >= 1 && s.uniq <= 10 && s.vals.some((v) => DIR_WORD.test(v)) ? 1 : 0), 0.99);
+    if (!amount && !inCol && !outCol) amount = pickByValue(cols, used, rows, h, (s) => s.rNum, 0.7);
+    if (!own) own = pickByValue(cols, used, rows, h,
+      (s) => (s.uniq >= 1 && s.uniq <= 3 && s.uniq < s.n * 0.6 && s.rNum < 0.3
+        && s.vals.some((v) => /^\d[\d-]{6,}$/.test(v.replace(/\s/g, ""))) ? 1 : 0), 0.99);
+    if (!cp) cp = pickByValue(cols, used, rows, h,
+      (s) => (s.rNum < 0.4 && s.uniq >= 3 ? Math.min(1, s.uniq / Math.max(1, s.n)) : 0), 0.35);
+    if (!channel) channel = pickByValue(cols, used, rows, h,
+      (s) => (s.uniq > 0 && s.uniq <= 12 && s.short === s.n ? 0.8 : 0), 0.79);
+
+    let mode = (inCol || outCol) ? "split" : "single";
+    return { name: agencyNameFromFile(fileName), mode, date, time,
+      inCol: inCol || null, outCol: outCol || null, amount: amount || null, dir: dir || null,
+      cp: cp || null, cpAcct: cpAcct || null, channel: channel || null,
+      memo: memo || null, own: own || null,
+      dirInPat: MAP_DEFAULT_IN, headerRow: h, guessed: true };
+  }
+
+  function safeReg(s, fb) { try { return new RegExp(s); } catch (e) { return fb; } }
+
+  function profileFromMap(map, fileName) {
+    const split = map.mode === "split";
+    return {
+      name: map.name || agencyNameFromFile(fileName), date: map.date, time: map.time || null,
+      inCol: split ? (map.inCol || null) : null,
+      outCol: split ? (map.outCol || null) : null,
+      amount: split ? null : (map.amount || null),
+      dir: split ? null : (map.dir || null),
+      dirIn: safeReg(map.dirInPat || MAP_DEFAULT_IN, /입금|수입|입/),
+      cp: map.cp || null, cpAcct: map.cpAcct || null, channel: map.channel || null,
+      memo: map.memo || null, own: map.own || null,
+    };
+  }
+
+  // kofiu-harness CLI 의 data/agency_profile.json 과 같은 스키마로 내보낸다.
+  function profileJson(m) {
+    const split = m.mode === "split";
+    const req = [m.date, split ? (m.inCol || m.outCol) : m.amount, m.cp].filter(Boolean);
+    return {
+      "_설명": "무전송 분석기(대화형 열 매핑)에서 만든 기관 프로파일입니다. data/agency_profile.json 으로 복사하면 kofiu_analyze.py·run_full_audit.py 가 이 기관 파일을 자동 인식합니다.",
+      name: m.name || "우리기관",
+      base: null,
+      required: req,
+      date_cols: m.date ? [m.date] : [],
+      time_col: m.time || null,
+      amount_col: split ? null : (m.amount || null),
+      dir_col: split ? null : (m.dir || null),
+      in_col: split ? (m.inCol || null) : null,
+      out_col: split ? (m.outCol || null) : null,
+      cp_name_col: m.cp || null,
+      cp_acct_col: m.cpAcct || null,
+      channel_col: m.channel || null,
+      memo_col: m.memo || null,
+      own_acct_col: m.own || null,
+      dir_in_pat: m.dirInPat || MAP_DEFAULT_IN,
+    };
   }
 
   // ---------------------------------------------------------------- 규칙
@@ -309,17 +500,23 @@
       });
     });
 
-    // R1b 다기관 ATM 연쇄
+    // R1b 다기관 ATM 연쇄 — 30분 슬라이딩 창(양끝 포함), O(n)
     if (cashOut.length) {
       let best = null;
+      const bankCnt = new Map();
+      let lo = 0, sum = 0;
       cashOut.forEach((t, i) => {
-        let n = 0, sum = 0; const banks = new Set();
-        for (let j = i; j >= 0; j--) {
-          if (t.dt - cashOut[j].dt > th.r1b[0] * MIN) break;
-          n++; sum += cashOut[j].amount; banks.add(cashOut[j].bank);
+        const win = th.r1b[0] * MIN;
+        while (lo < i && t.dt - cashOut[lo].dt > win) {
+          const b = cashOut[lo].bank, c = bankCnt.get(b) - 1;
+          if (c <= 0) bankCnt.delete(b); else bankCnt.set(b, c);
+          sum -= cashOut[lo].amount; lo++;
         }
-        if (n >= th.r1b[1] && banks.size >= th.r1b[2]) {
-          if (!best || n >= best.n) best = { t, n, sum, banks: banks.size };
+        bankCnt.set(t.bank, (bankCnt.get(t.bank) || 0) + 1);
+        sum += t.amount;
+        const n = i - lo + 1;
+        if (n >= th.r1b[1] && bankCnt.size >= th.r1b[2]) {
+          if (!best || n >= best.n) best = { t, n, sum, banks: bankCnt.size };
         }
       });
       if (best) push({ rule: "R1b_INTERBANK_ATM_RELAY", severity: "CRITICAL", bank: "복수기관",
@@ -349,20 +546,26 @@
       });
     });
 
-    // R3 신속 통과
+    // R3 신속 통과 — 유입별 [t, t+창] 유출을 이분 탐색+누적합으로 O(n log n)
     groupBy(tx, key).forEach((rows) => {
       const ins = rows.filter((t) => t.direction === "입금");
       const os = rows.filter((t) => t.direction === "출금");
       if (!ins.length || !os.length) return;
+      const odts = os.map((o) => o.dt.getTime());
+      const psum = [0];
+      os.forEach((o, i) => psum.push(psum[i] + o.amount));
+      const lower = (t) => { let lo = 0, hi = odts.length; while (lo < hi) { const m = (lo + hi) >> 1; if (odts[m] < t) lo = m + 1; else hi = m; } return lo; };
+      const upper = (t) => { let lo = 0, hi = odts.length; while (lo < hi) { const m = (lo + hi) >> 1; if (odts[m] <= t) lo = m + 1; else hi = m; } return lo; };
+      const win = th.r3[0] * MIN;
       const cand = [];
       ins.forEach((t) => {
-        let n = 0, sum = 0, lastGap = 0;
-        os.forEach((o) => {
-          const g = (o.dt - t.dt) / MIN;
-          if (g > th.r3[0] || g < 0) return;
-          n++; sum += o.amount; if (g > lastGap) lastGap = g;
-        });
-        if (n > 0 && t.amount > 0 && sum >= t.amount * th.r3[1]) cand.push({ t, n, sum, gap: lastGap });
+        const t0 = t.dt.getTime();
+        const i = lower(t0), j = upper(t0 + win);
+        if (j <= i) return;
+        const n = j - i, sum = psum[j] - psum[i];
+        if (n > 0 && t.amount > 0 && sum >= t.amount * th.r3[1]) {
+          cand.push({ t, n, sum, gap: (odts[j - 1] - t0) / MIN });
+        }
       });
       if (!cand.length) return;
       // 같은 창의 중복은 가장 큰 유입 1건만
@@ -724,6 +927,16 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
 
+  // JSON은 BOM 없이 저장한다(python json.load 가 첫 키를 못 읽는 것을 막는다).
+  function downloadText(name, text, mime) {
+    const blob = new Blob([text], { type: mime || "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
   // ---------------------------------------------------------------- CSV 내보내기
   function csvCell(v) {
     const s = String(v == null ? "" : v);
@@ -754,7 +967,8 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const dfmt = (d) => d ? `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` : "";
 
-  let STATE = { tx: [], alerts: [], risk: null, files: [], elapsed: 0, preset: "standard", selFilter: null, legalOpen: null };
+  let STATE = { tx: [], alerts: [], risk: null, files: [], raw: [], maps: {}, activeFile: null,
+    elapsed: 0, preset: "standard", selFilter: null, legalOpen: null };
 
   function sortAlerts(alerts) {
     alerts.sort((a, b) => (SEV_ORDER[a.severity] - SEV_ORDER[b.severity]) ||
@@ -1007,6 +1221,162 @@
       </div>`).join("");
   }
 
+  // ---------------------------------------------------------------- 대화형 열 매핑 UI
+  const mpOptions = (cols, val, blank) => `<option value="">${esc(blank || "— 없음 —")}</option>` +
+    cols.map((c) => `<option value="${esc(c)}"${c === val ? " selected" : ""}>${esc(c)}</option>`).join("");
+  const mpSel = (id, cols, val, blank) => `<select id="${id}">${mpOptions(cols, val, blank)}</select>`;
+
+  function rawItem() {
+    return (STATE.raw || []).find((r) => r.name === STATE.activeFile) || null;
+  }
+
+  function renderMapper() {
+    const el = $("#anMap");
+    if (!el) return;
+    const raws = STATE.raw || [];
+    if (!raws.length) {
+      el.innerHTML = `<div class="mp-hd"><div class="mp-title"><b>열 매핑</b><span>파일마다 자동 추측 · 드롭다운으로 조정</span></div>
+          <span class="mp-badge idle">대기</span></div>
+        <div class="an-empty">파일을 넣으면 이 자리에 표준 7필드(거래일시·계좌·방향·금액·상대방·상대계좌·채널) 매핑이 나옵니다. 열 이름이 달라도 드롭다운으로 바로 고칠 수 있습니다.</div>`;
+      return;
+    }
+    const item = raws.find((r) => r.name === STATE.activeFile) || raws[0];
+    STATE.activeFile = item.name;
+    const m = STATE.maps[item.name] || guessMapping(item.cols, item.rows, item.h, item.name);
+    STATE.maps[item.name] = m;
+    const split = m.mode === "split";
+    const cols = item.cols;
+    const tabs = raws.length > 1 ? `<div class="mp-tabs">${raws.map((r) =>
+      `<button type="button" class="${r.name === item.name ? "on" : ""}" data-mpfile="${esc(r.name)}">${esc(r.name)}</button>`).join("")}</div>` : "";
+    el.innerHTML = `
+      <div class="mp-hd">
+        <div class="mp-title"><b>열 매핑</b><span>${esc(item.name)} · ${cols.length}개 열 → 표준 7필드</span></div>
+        <span class="mp-badge ${m.guessed ? "" : "auto"}">${m.guessed ? "자동 추측" : "기관 프로파일 인식"}</span>
+      </div>
+      ${tabs}
+      <div class="mp-body">
+        <div class="mp-fields">
+          <label class="mp-row"><span>거래일시 <em>필수</em></span>
+            <div class="mp-pair">${mpSel("mpDate", cols, m.date)}${mpSel("mpTime", cols, m.time, "시간 열 (선택)")}</div></label>
+          <label class="mp-row"><span>계좌 <small>본인 계좌번호</small></span>${mpSel("mpOwn", cols, m.own)}</label>
+          <label class="mp-row"><span>방향</span>${split
+            ? `<span class="mp-fixed">입금액 / 출금액 열에서 자동 판정</span>`
+            : mpSel("mpDir", cols, m.dir, "구분 열 (선택)")}</label>
+          <label class="mp-row"><span>금액 <em>필수</em></span>${split
+            ? `<div class="mp-pair">${mpSel("mpIn", cols, m.inCol, "입금액 열")}${mpSel("mpOut", cols, m.outCol, "출금액 열")}</div>`
+            : mpSel("mpAmount", cols, m.amount)}</label>
+          <label class="mp-row"><span>상대방</span>${mpSel("mpCp", cols, m.cp)}</label>
+          <label class="mp-row"><span>상대계좌</span>${mpSel("mpCpAcct", cols, m.cpAcct)}</label>
+          <label class="mp-row"><span>채널</span>${mpSel("mpChannel", cols, m.channel)}</label>
+          <details class="mp-adv"><summary>고급 — 적요 · 입금 판정 패턴</summary>
+            <label class="mp-row"><span>적요</span>${mpSel("mpMemo", cols, m.memo)}</label>
+            <label class="mp-row"><span>입금으로 볼 값</span><input id="mpDirPat" type="text" value="${esc(m.dirInPat || MAP_DEFAULT_IN)}"></label>
+          </details>
+        </div>
+        <aside class="mp-side">
+          <label class="mp-name">기관명<input id="mpName" type="text" value="${esc(m.name || "")}" placeholder="예: 국세청"></label>
+          <div class="mp-mode" role="group" aria-label="금액 구조">
+            <button type="button" data-mpmode="split" class="${split ? "on" : ""}" aria-pressed="${split}">입금·출금 분리</button>
+            <button type="button" data-mpmode="single" class="${split ? "" : "on"}" aria-pressed="${!split}">단일 금액 + 구분</button>
+          </div>
+          <div class="mp-acts">
+            <button type="button" class="btn primary w" id="mpApply">이 매핑으로 즉시 분석</button>
+            <button type="button" class="btn w" id="mpSave">agency_profile.json 저장</button>
+            <button type="button" class="btn ghost w" id="mpRe">자동 추측으로 되돌리기</button>
+          </div>
+          <p class="mp-cmd">저장한 파일은 <code>data/agency_profile.json</code>에 두거나, 환경변수 <code>KOFIU_AGENCY_PROFILE</code>로 경로를 지정하면 CLI가 그대로 읽습니다.</p>
+        </aside>
+      </div>
+      <div class="mp-preview" id="mpPreview"></div>
+      <p class="mp-status" id="mpStatus" aria-live="polite"></p>`;
+    el.querySelectorAll("[data-mpfile]").forEach((b) => b.addEventListener("click", () => {
+      if (STATE.activeFile === b.dataset.mpfile) return;
+      collectMap();
+      STATE.activeFile = b.dataset.mpfile;
+      renderMapper();
+      refreshPreview();
+    }));
+    el.querySelectorAll("select").forEach((s) => s.addEventListener("change", () => { collectMap(); refreshPreview(); }));
+    const nm = $("#mpName"); if (nm) nm.addEventListener("input", () => { collectMap(); refreshPreview(); });
+    const dp = $("#mpDirPat"); if (dp) dp.addEventListener("change", () => { collectMap(); refreshPreview(); });
+    el.querySelectorAll("[data-mpmode]").forEach((b) => b.addEventListener("click", () => {
+      collectMap();
+      const cur = STATE.maps[STATE.activeFile];
+      const next = b.dataset.mpmode;
+      if (cur.mode === next) return;
+      cur.mode = next;
+      if (next === "single" && !cur.amount) cur.amount = cur.inCol || cur.outCol || null;
+      if (next === "split" && !cur.inCol && !cur.outCol) { cur.inCol = cur.amount; cur.amount = null; }
+      renderMapper();
+      refreshPreview();
+    }));
+    $("#mpApply").addEventListener("click", () => { collectMap(); refreshPreview(); runAnalysis(); });
+    $("#mpRe").addEventListener("click", () => {
+      const it = rawItem(); if (!it) return;
+      STATE.maps[it.name] = guessMapping(it.cols, it.rows, it.h, it.name);
+      renderMapper();
+      refreshPreview();
+    });
+    $("#mpSave").addEventListener("click", () => { collectMap(); saveProfile(); });
+    refreshPreview();
+  }
+
+  function collectMap() {
+    const it = rawItem();
+    if (!it) return null;
+    const m = STATE.maps[it.name];
+    const g = (id, k) => { const el = document.getElementById(id); if (el) m[k] = el.value || null; };
+    g("mpDate", "date"); g("mpTime", "time"); g("mpIn", "inCol"); g("mpOut", "outCol");
+    g("mpAmount", "amount"); g("mpDir", "dir"); g("mpCp", "cp"); g("mpCpAcct", "cpAcct");
+    g("mpChannel", "channel"); g("mpOwn", "own"); g("mpMemo", "memo");
+    const nm = document.getElementById("mpName");
+    if (nm && nm.value.trim()) m.name = nm.value.trim();
+    const dp = document.getElementById("mpDirPat");
+    if (dp) m.dirInPat = dp.value.trim() || MAP_DEFAULT_IN;
+    return m;
+  }
+
+  function refreshPreview() {
+    const it = rawItem(), pv = $("#mpPreview"), st = $("#mpStatus");
+    if (!it || !pv) return;
+    const m = STATE.maps[it.name];
+    const h = (m.headerRow != null && it.rows[m.headerRow]) ? m.headerRow : it.h;
+    const slice = it.rows.slice(0, h + 1201);
+    const warn = [];
+    if (!m.date) warn.push("거래일시 열이 없습니다 — 일시를 읽지 못하면 분석되지 않습니다.");
+    if (m.mode === "split" && !m.inCol && !m.outCol) warn.push("입금액·출금액 열을 하나 이상 지정하세요.");
+    if (m.mode !== "split" && !m.amount) warn.push("금액 열을 지정하세요.");
+    let res = null, err = "";
+    try { res = normalize(slice, it.name, m); } catch (e) { err = e.message || String(e); }
+    if (err) {
+      pv.innerHTML = `<div class="mp-pv-empty">⚠ ${esc(err)}</div>`;
+    } else {
+      const rows = res.tx.slice(0, 5);
+      pv.innerHTML = `<div class="mp-pv-hd"><b>미리보기</b>
+          <span>앞 ${Math.max(0, slice.length - h - 1).toLocaleString("ko-KR")}행 → 표준화 <b>${res.tx.length.toLocaleString("ko-KR")}</b>건${res.skipped ? ` · 일시 인식 실패 ${res.skipped}건` : ""}</span></div>
+        <div class="mp-pv-tw"><table><thead><tr><th>일시</th><th>방향</th><th>금액</th><th>상대방</th><th>채널</th></tr></thead><tbody>
+        ${rows.map((t) => `<tr><td>${dfmt(t.dt)}</td><td>${t.direction}</td><td class="num">${won(t.amount)}</td>
+          <td>${esc(t.counterparty || "—")}</td><td>${esc(t.channel || "—")}</td></tr>`).join("")}
+        </tbody></table></div>`;
+    }
+    if (st) {
+      st.textContent = warn.length ? warn.join(" ") : "매핑이 정상입니다. 바꾼 뒤 ‘이 매핑으로 즉시 분석’을 누르면 전체 파일에 적용됩니다.";
+      st.className = "mp-status" + (warn.length ? " warn" : "");
+    }
+  }
+
+  function saveProfile() {
+    const it = rawItem();
+    if (!it) return;
+    const obj = profileJson(STATE.maps[it.name]);
+    downloadText("agency_profile.json", JSON.stringify(obj, null, 2), "application/json;charset=utf-8");
+    const st = $("#mpStatus");
+    if (st) {
+      st.className = "mp-status ok";
+      st.textContent = `agency_profile.json 저장됨 — name: ${obj.name} · 일시: ${obj.date_cols[0] || "미지정"}. data/ 폴더에 넣고 CLI를 실행하세요.`;
+    }
+  }
+
   function renderResult() {
     const { tx, alerts, risk } = STATE;
     const kpis = $("#anKpis");
@@ -1188,29 +1558,52 @@
 
   async function analyzeFiles(fileList) {
     const t0 = performance.now();
-    STATE.files = []; STATE.tx = []; STATE.auditAlerts = [];
+    STATE.raw = []; STATE.maps = {}; STATE.auditAlerts = []; STATE.files = [];
     const files = [...fileList];
     for (const f of files) {
       try {
         const buf = await f.arrayBuffer();
         const wb = XLSX.read(buf, { type: "array", cellDates: true });
         const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: null });
-        const cols = (rows[findHeader(rows)] || []).map((x) => String(x == null ? "" : x).trim());
+        const h = findHeader(rows);
+        const cols = (rows[h] || []).map((x) => String(x == null ? "" : x).trim());
         const sig = auditSignature(cols);
         if (sig) {
           const found = auditAlerts(sig, rows);
           STATE.auditAlerts = STATE.auditAlerts.concat(found);
           STATE.files.push({ name: f.name, profile: sig === "ctr" ? "CTR 보고대장" : "CDD 고객확인대장",
-            rows: rows.length - findHeader(rows) - 1, inflow: 0, outflow: 0,
+            rows: rows.length - h - 1, inflow: 0, outflow: 0,
             size: (f.size / 1024).toFixed(0) + "KB", audit: found.length });
           continue;
         }
-        const res = normalize(rows, f.name);
-        STATE.tx = STATE.tx.concat(res.tx);
-        STATE.files.push({ name: f.name, profile: res.profile, rows: res.tx.length, inflow: res.inflow,
-          outflow: res.outflow, size: (f.size / 1024).toFixed(0) + "KB" });
+        const map = guessMapping(cols, rows, h, f.name);
+        STATE.raw.push({ name: f.name, rows, cols, h });
+        STATE.maps[f.name] = map;
+        STATE.files.push({ name: f.name, profile: map.name, rows: rows.length - h - 1,
+          inflow: 0, outflow: 0, size: (f.size / 1024).toFixed(0) + "KB" });
       } catch (e) {
         STATE.files.push({ name: f.name, error: e.message || "파싱 실패", size: (f.size / 1024).toFixed(0) + "KB" });
+      }
+    }
+    if (!STATE.activeFile || !STATE.raw.some((r) => r.name === STATE.activeFile)) {
+      STATE.activeFile = STATE.raw.length ? STATE.raw[0].name : null;
+    }
+    runAnalysis(t0);
+  }
+
+  // 현재 열 매핑으로 전체 파일을 다시 계산한다(파일을 새로 읽지 않는다).
+  function runAnalysis(t0) {
+    t0 = t0 || performance.now();
+    STATE.tx = [];
+    for (const item of STATE.raw || []) {
+      const fe = STATE.files.find((f) => f.name === item.name);
+      try {
+        const res = normalize(item.rows, item.name, STATE.maps[item.name]);
+        STATE.tx = STATE.tx.concat(res.tx);
+        if (fe) Object.assign(fe, { profile: res.profile, rows: res.tx.length,
+          inflow: res.inflow, outflow: res.outflow, error: null, skipped: res.skipped });
+      } catch (e) {
+        if (fe) Object.assign(fe, { error: e.message || "분석 실패", rows: 0, inflow: 0, outflow: 0 });
       }
     }
     STATE.tx.sort((a, b) => a.dt - b.dt);
@@ -1218,10 +1611,10 @@
     STATE.alerts = STATE.tx.length ? detect(STATE.tx, TH).concat(STATE.auditAlerts || []) : (STATE.auditAlerts || []);
     sortAlerts(STATE.alerts);
     STATE.risk = riskScore(STATE.alerts);
-    STATE.elapsed = Math.round(performance.now() - t0);
+    STATE.elapsed = Math.max(1, Math.round(performance.now() - t0));
     STATE.selFilter = null;
     STATE.counts = presetCounts();
-    renderFiles(); renderResult(); renderPresets();
+    renderFiles(); renderResult(); renderPresets(); renderMapper();
     const btn = $("#anStr"); if (btn) btn.disabled = !STATE.tx.length;
     const csv = $("#anCsv"); if (csv) csv.disabled = !STATE.alerts.length;
     const pr = $("#anPrint"); if (pr) pr.disabled = !(STATE.tx.length || STATE.alerts.length);
@@ -1287,12 +1680,14 @@
     });
     window.addEventListener("afterprint", closePrintReport);
     renderPresets();
+    renderMapper();
     const reset = $("#anReset");
     if (reset) reset.addEventListener("click", () => {
-      STATE = { tx: [], alerts: [], risk: null, files: [], elapsed: 0, preset: "standard", legalOpen: null,
+      STATE = { tx: [], alerts: [], risk: null, files: [], raw: [], maps: {}, activeFile: null,
+        elapsed: 0, preset: "standard", legalOpen: null,
         selFilter: null, counts: null, ruleFilter: null, filter: "ALL" };
       TH = PRESETS.standard.th;
-      input.value = ""; renderFiles(); renderResult(); renderPresets();
+      input.value = ""; renderFiles(); renderResult(); renderPresets(); renderMapper();
       $("#anKpis").innerHTML = ""; $("#anBars").innerHTML = ""; $("#anDrivers").innerHTML = "";
       $("#anStr").disabled = true;
       const c = $("#anCsv"); if (c) c.disabled = true;
@@ -1305,7 +1700,8 @@
 
   window.KOFIU_ANALYZER = { init, analyzeFiles, loadSamples, detect, riskScore, normalize,
     auditAlerts, auditSignature, sidebar: byInstitution, state: () => STATE, strDraft,
-    alertsCsv, ruleSummary, reportHtml, openPrintReport, closePrintReport };
+    alertsCsv, ruleSummary, reportHtml, openPrintReport, closePrintReport,
+    guessMapping, profileFromMap, profileJson, runAnalysis, renderMapper, refreshPreview };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

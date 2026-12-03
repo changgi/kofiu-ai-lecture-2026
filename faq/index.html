@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>현장 Q&amp;A 예상답변집 | KoFIU 2026-12-21 특강 · 송창기</title>
+<meta name="description" content="금융정보분석원 전 직원 대상 「생성형 AI 활용 역량 강화」 특강 현장 질의응답 대비 — 망분리 0바이트 보안, 오탐·미탐과 법적 책임, 특정금융정보법 시행령 제7조 보고서 초안 범위, 대용량 처리, 타 부서 엑셀 매핑, 모델 교체 전략까지 12문항을 근거 법령·실측 수치로 정리했습니다.">
+<meta property="og:title" content="현장 Q&amp;A 예상답변집 — KoFIU 2026-12-21 특강">
+<meta property="og:description" content="기획·심사분석·제도운영·보안 담당이 물을 12가지. 근거 법령과 실측 수치로 답합니다.">
+<meta property="og:image" content="../assets/docs/preview/KoFIU_현장_QnA_예상답변집_001.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<style>
+  :root{
+    --ink:#0F172A; --ink2:#1E293B; --body:#334155; --muted:#64748B; --soft:#94A3B8;
+    --line:#E2E8F0; --line2:#CBD5E1; --bg:#FFFFFF; --surf:#F8FAFC; --surf2:#F1F5F9;
+    --blue:#2563EB; --blue-d:#1D4ED8; --blue-t:#EFF6FF; --blue-t2:#DBEAFE;
+    --teal:#0D9488; --teal-d:#0F766E; --teal-t:#F0FDFA; --teal-t2:#CCFBF1;
+    --amber:#B45309; --amber-t:#FFFBEB; --red:#B91C1C; --red-t:#FEF2F2;
+    --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    --serif:'Noto Serif KR',serif;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:86px}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;
+    word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+  .mono{font-variant-numeric:tabular-nums}
+
+  /* header */
+  header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);
+    backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:var(--max);margin:0 auto;padding:13px 32px;display:flex;align-items:center;gap:24px}
+  .brand{display:flex;flex-direction:column;line-height:1.3}
+  .brand b{font-size:14px;letter-spacing:.01em}
+  .brand span{font-size:11.5px;color:var(--soft)}
+  nav.main{margin-left:auto;display:flex;gap:22px;font-size:13px;color:var(--body);align-items:center}
+  nav.main a{padding:4px 0;border-bottom:1px solid transparent;transition:.18s}
+  nav.main a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+  .top-cta{font-size:12.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:8px;padding:8px 14px;white-space:nowrap}
+  .top-cta:hover{background:var(--blue-d)}
+  @media(max-width:980px){nav.main{display:none}}
+
+  /* hero */
+  .hero{border-bottom:1px solid var(--line);background:
+    radial-gradient(700px 260px at 88% 0%,rgba(37,99,235,.07),transparent 70%),
+    radial-gradient(600px 260px at 4% 100%,rgba(13,148,136,.06),transparent 70%),#fff;
+    padding:54px 0 40px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:1.3px;color:var(--blue)}
+  h1{font-family:var(--serif);font-size:clamp(30px,4.2vw,46px);line-height:1.28;letter-spacing:-.045em;margin-top:14px;font-weight:600}
+  h1 em{font-style:normal;color:var(--blue)}
+  .lede{font-size:15.5px;color:var(--muted);line-height:1.85;margin-top:16px;max-width:760px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .meta span{font-size:11.5px;color:var(--body);border:1px solid var(--line2);background:#fff;border-radius:20px;padding:4px 11px}
+  .meta span b{color:var(--ink)}
+  .brief{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+  .brief div{border:1px solid var(--line);border-left:3px solid var(--blue);background:var(--surf);border-radius:8px;padding:14px 16px}
+  .brief b{display:block;font-size:12px;letter-spacing:.4px;color:var(--blue);margin-bottom:5px}
+  .brief p{font-size:13px;color:var(--body);line-height:1.7}
+  @media(max-width:820px){.brief{grid-template-columns:1fr}}
+
+  /* layout */
+  main{padding:34px 0 70px}
+  .cols{display:grid;grid-template-columns:236px 1fr;gap:40px;align-items:start}
+  .cols>*{min-width:0}
+  @media(max-width:980px){.cols{grid-template-columns:1fr;gap:20px}}
+  aside.toc{position:sticky;top:86px}
+  .toc-h{font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--soft);margin-bottom:10px}
+  .toc ol{list-style:none;border-left:1px solid var(--line)}
+  .toc li a{display:block;padding:6px 0 6px 13px;font-size:12.5px;color:var(--muted);line-height:1.5;
+    border-left:2px solid transparent;margin-left:-1px}
+  .toc li a:hover{color:var(--ink);border-left-color:var(--line2)}
+  .toc li a b{color:var(--soft);font-weight:600;font-size:11px;margin-right:5px}
+  .toc .toc-sub{font-size:11px;color:var(--soft);margin:14px 0 6px;letter-spacing:.6px}
+  .toc-actions{display:flex;flex-direction:column;gap:6px;margin-top:18px}
+  .toc-actions button,.toc-actions a{font:inherit;font-size:11.5px;border:1px solid var(--line2);background:#fff;
+    border-radius:7px;padding:7px 10px;text-align:center;cursor:pointer;color:var(--body)}
+  .toc-actions button:hover,.toc-actions a:hover{border-color:var(--blue);color:var(--blue)}
+  @media(max-width:980px){aside.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;border-left:0;gap:4px}
+    .toc li a{border:1px solid var(--line);border-radius:16px;padding:4px 10px;margin:0}
+    .toc-actions{flex-direction:row;flex-wrap:wrap}}
+
+  /* filter */
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+  .filters button{font:inherit;font-size:12px;color:var(--body);background:#fff;border:1px solid var(--line2);
+    border-radius:20px;padding:5px 13px;cursor:pointer}
+  .filters button.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+  .filters .cnt{color:var(--soft);font-size:11px;margin-left:4px}
+  .filters button.on .cnt{color:#CBD5E1}
+
+  /* qa card */
+  .qa{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:16px;overflow:hidden;
+    box-shadow:0 1px 0 rgba(15,23,42,.02)}
+  .qa[hidden]{display:none}
+  .qa-h{display:flex;gap:14px;align-items:flex-start;padding:20px 22px 14px}
+  .qa-h .no{flex:none;width:34px;height:34px;border-radius:9px;background:var(--blue-t);color:var(--blue-d);
+    display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.02em}
+  .qa-h .cat{font-size:11px;font-weight:700;letter-spacing:.7px;color:var(--teal-d)}
+  .qa-h h2{font-size:18.5px;line-height:1.45;letter-spacing:-.025em;margin-top:3px;font-weight:700}
+  .qa-h .tg{margin-left:auto;flex:none;font:inherit;font-size:11.5px;color:var(--muted);background:#fff;
+    border:1px solid var(--line2);border-radius:16px;padding:3px 10px;cursor:pointer}
+  .qa-h .tg:hover{border-color:var(--blue);color:var(--blue)}
+  .qa-b{padding:0 22px 20px 70px;min-width:0}
+  @media(max-width:700px){.qa-h{padding:16px 16px 10px}.qa-b{padding:0 16px 16px}.qa-h h2{font-size:16.5px}
+    .qa-h .no{width:28px;height:28px;font-size:12px;border-radius:7px}}
+  .qa-b>p{margin-bottom:10px}
+  .lead{font-size:14px;color:var(--ink2);background:var(--surf);border-left:3px solid var(--teal);
+    border-radius:0 8px 8px 0;padding:11px 14px;line-height:1.75}
+  .lead b{color:var(--teal-d);font-size:11.5px;letter-spacing:.5px}
+  .lead>b:first-child{display:block;margin-bottom:3px}
+  .qa-b h3{font-size:13.5px;color:var(--ink);margin:16px 0 6px;letter-spacing:-.01em}
+  .qa-b ul,.qa-b ol{margin:6px 0 10px 18px}
+  .qa-b li{font-size:13.5px;color:var(--body);margin:4px 0;line-height:1.75}
+  .qa-b li b{color:var(--ink)}
+  .qa-b p{font-size:13.5px;color:var(--body);line-height:1.8}
+  .qa-b code{font-family:ui-monospace,Menlo,'D2Coding',monospace;font-size:.92em;background:var(--surf2);
+    border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#0F4C81}
+  td small{font-size:11px;color:var(--muted)}
+  .tw{overflow-x:auto;margin:8px 0 12px;max-width:100%}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px}
+  th{background:var(--surf);color:var(--ink2);text-align:left;font-size:11.5px;font-weight:700;
+    padding:7px 10px;border:1px solid var(--line)}
+  td{padding:7px 10px;border:1px solid var(--line);color:var(--body);vertical-align:top;line-height:1.65}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+  td b{color:var(--ink)}
+  .ev{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line2)}
+  .ev span{font-size:11px;border-radius:5px;padding:3px 8px;line-height:1.4}
+  .ev .k{background:var(--ink);color:#fff;font-weight:700;letter-spacing:.4px}
+  .ev .law{background:var(--blue-t);color:var(--blue-d);border:1px solid var(--blue-t2)}
+  .ev .num{background:var(--teal-t);color:var(--teal-d);border:1px solid var(--teal-t2)}
+  .ev .file{background:var(--surf2);color:var(--body);border:1px solid var(--line2)}
+  .say{margin:12px 0 0;padding:11px 14px;background:var(--amber-t);border:1px solid #FDE68A;border-radius:8px;
+    font-size:13px;color:#78350F;line-height:1.7}
+  .say b{display:block;font-size:11px;letter-spacing:.5px;color:var(--amber);margin-bottom:3px}
+  .warnbox{margin:10px 0 0;padding:10px 13px;background:var(--red-t);border:1px solid #FECACA;border-radius:8px;
+    font-size:12.5px;color:#7F1D1D;line-height:1.7}
+  .warnbox b{color:var(--red)}
+
+  /* closing */
+  .closing{margin-top:30px;border:1px solid var(--line);border-radius:14px;background:var(--surf);padding:24px 26px}
+  .closing h2{font-size:19px;letter-spacing:-.02em;margin-bottom:10px}
+  .closing ol{margin-left:18px}
+  .closing li{font-size:13.5px;color:var(--body);margin:5px 0;line-height:1.75}
+  .nn{font-size:12px;color:var(--soft);margin-top:16px;line-height:1.7}
+  footer{border-top:1px solid var(--line);background:var(--surf);padding:26px 0 34px}
+  footer .in{max-width:var(--max);margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  footer p{font-size:12px;color:var(--muted);line-height:1.7}
+  footer b{color:var(--ink)}
+
+  /* print — A4 */
+  @media print{
+    @page{size:A4;margin:14mm 13mm 13mm}
+    html{scroll-padding-top:0}
+    body{background:#fff;font-size:10.5pt;line-height:1.65}
+    header.top,.hero .meta,.filters,aside.toc,.qa-h .tg,.toc-actions,.say,.no-print{display:none!important}
+    .hero{padding:0 0 14px;border-bottom:2px solid var(--ink);background:#fff}
+    h1{font-size:23pt;margin-top:6px;line-height:1.25}
+    .lede{font-size:9.5pt;margin-top:8px;max-width:none}
+    .brief{grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:12px}
+    .brief div{padding:8px 10px;background:#fff;border-color:var(--line2)}
+    .brief b{font-size:8pt}.brief p{font-size:8.5pt;line-height:1.55}
+    main{padding:14px 0 0}
+    .cols{display:block}
+    .qa{break-inside:auto;page-break-inside:auto;border:1px solid var(--line2);border-radius:0;
+      margin-bottom:9px;box-shadow:none}
+    .qa-h{padding:9px 12px 5px;break-after:avoid;page-break-after:avoid}
+    .qa-h h2{font-size:11.5pt;line-height:1.4}
+    .qa-h .no{width:22px;height:22px;font-size:8.5pt;border-radius:5px;background:#EFF6FF;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .qa-b{padding:0 12px 10px 46px}
+    .qa-b p,.qa-b li{font-size:9pt;line-height:1.6}
+    .lead{font-size:9pt;padding:7px 9px;background:#F8FAFC;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+      break-inside:avoid;page-break-inside:avoid;break-after:avoid-page}
+    .ev{break-inside:avoid;page-break-inside:avoid}
+    .tw{break-inside:avoid;page-break-inside:avoid}
+    .qa-b h3{font-size:9.5pt;margin:9px 0 3px}
+    .tw{margin:4px 0 7px}
+    table{font-size:8.3pt;min-width:0}
+    th{font-size:8pt;padding:4px 6px;background:#F1F5F9;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    td{padding:4px 6px}
+    .ev{margin-top:7px;padding-top:6px}
+    .ev span{font-size:7.5pt;padding:2px 5px;border:1px solid var(--line2);
+      -webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .qa-b details{display:block}
+    .qa-b details>summary{display:none}
+    .closing{break-inside:avoid;page-break-inside:avoid;padding:12px 14px;background:#fff}
+    .closing h2{font-size:12pt}
+    .closing li{font-size:9pt}
+    footer{background:#fff;border-top:1px solid var(--line2);padding:10px 0 0}
+    footer p{font-size:8pt}
+    a{color:inherit}
+    .pfoot{display:block!important;font-size:7.5pt;color:#64748B;border-top:1px solid var(--line);
+      margin-top:8px;padding-top:5px}
+  }
+  .pfoot{display:none}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html">
+      <b>KoFIU 특강 · 현장 Q&amp;A 예상답변집</b>
+      <span>2026-12-21 (월) 14:00–16:00 · 전 직원 온나라 PC영상회의</span>
+    </a>
+    <nav class="main">
+      <a href="../index.html">강의 홈</a>
+      <a href="../harness/#analyzer">무전송 분석기</a>
+      <a href="../harness/docs-EXTENDING_FOR_YOUR_AGENCY.html">타 기관 확장</a>
+      <a href="../harness/visual-guide.html">시각 가이드</a>
+      <a href="../index.html#resources">자료실</a>
+    </nav>
+    <a class="top-cta" href="../assets/docs/KoFIU_현장_QnA_예상답변집.pdf" download>답변집 PDF ↓</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">FIELD Q&amp;A · 12 QUESTIONS · EVIDENCE-BASED</p>
+    <h1>강연 직후,<br><em>이렇게 답합니다</em></h1>
+    <p class="lede">기획·심사분석·제도운영·보안 담당이 실제로 던질 질문 12개를 골라, <b>근거 법령</b>과 <b>이 PC에서 잰 실측 수치</b>로 답을 준비했습니다.
+      답이 갈리는 지점(책임의 한계, 보고서 초안의 범위, 로컬·클라우드 기준)은 선을 분명히 그었습니다.</p>
+    <div class="meta">
+      <span><b>12문항</b> · 4개 영역</span>
+      <span>근거 법령 <b>7개 · 조문 63</b></span>
+      <span>실측 <b>2026-12-03</b> · 이 PC</span>
+      <span>인쇄용 <b>A4</b></span>
+    </div>
+    <div class="brief">
+      <div><b>먼저 이 세 문장</b><p>“파일은 PC를 떠나지 않습니다. 계산은 코드가, 판단은 사람이 합니다. 보고 의무와 책임은 기관과 보고책임자에게 그대로 있습니다.”</p></div>
+      <div><b>숫자는 이렇게</b><p>6개 기관 52건 → 경보 23건 · 위험도 100 · 검사 124개. 이 기준선이 나오면 설치가 정상입니다.</p></div>
+      <div><b>모르면 이렇게</b><p>“그 부분은 오늘 자료에 없습니다. 확인해서 내일까지 회신드리겠습니다.” — 추측으로 답하지 않는 것이 보안·법령 질문의 원칙입니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap cols">
+    <aside class="toc no-print">
+      <p class="toc-h">목차</p>
+      <ol>
+        <li><a href="#q1"><b>01</b>정말 0바이트인가</a></li>
+        <li><a href="#q2"><b>02</b>폐쇄망 반입·설치</a></li>
+        <li><a href="#q3"><b>03</b>로컬 LLM vs 클라우드</a></li>
+        <li><a href="#q4"><b>04</b>오탐·미탐과 책임</a></li>
+        <li><a href="#q5"><b>05</b>시행령 제7조 초안</a></li>
+        <li><a href="#q6"><b>06</b>비밀유지·공유 범위</a></li>
+        <li><a href="#q7"><b>07</b>수만 건 대용량</a></li>
+        <li><a href="#q8"><b>08</b>타 부서 엑셀 매핑</a></li>
+        <li><a href="#q9"><b>09</b>규칙이 안 맞을 때</a></li>
+        <li><a href="#q10"><b>10</b>모델 교체 전략</a></li>
+        <li><a href="#q11"><b>11</b>개발자 없이 도입</a></li>
+        <li><a href="#q12"><b>12</b>검증과 정착</a></li>
+      </ol>
+      <p class="toc-sub">바로 쓰기</p>
+      <div class="toc-actions">
+        <button type="button" id="openAll">모두 펼치기</button>
+        <button type="button" id="printBtn">A4로 인쇄 · PDF</button>
+        <a href="../assets/docs/KoFIU_현장_QnA_예상답변집.pdf" download>답변집 PDF 내려받기</a>
+        <a href="../assets/docs/KoFIU_AI_실무_치트시트_1쪽.pdf">수강생 1쪽 치트시트</a>
+      </div>
+    </aside>
+
+    <div>
+      <div class="filters no-print" role="group" aria-label="질문 영역 필터">
+        <button type="button" class="on" data-f="all">전체 <span class="cnt">12</span></button>
+        <button type="button" data-f="sec">보안·망분리 <span class="cnt">3</span></button>
+        <button type="button" data-f="law">법령·책임 <span class="cnt">3</span></button>
+        <button type="button" data-f="tech">기술·성능 <span class="cnt">4</span></button>
+        <button type="button" data-f="ops">도입·운영 <span class="cnt">2</span></button>
+      </div>
+
+      <!-- Q1 -->
+      <article class="qa" id="q1" data-cat="sec">
+        <div class="qa-h"><span class="no">01</span><div><span class="cat">보안 · 망분리</span>
+          <h2>“정말 서버로 안 보낸다면서요?” — 0바이트를 어떻게 증명합니까?</h2></div>
+          <button class="tg no-print" type="button" aria-expanded="true">접기</button></div>
+        <div class="qa-b">
+          <p class="lead"><b>한 줄 답</b>파일은 <code>FileReader</code>로 이 탭의 메모리에만 올라가고, 분석 경로에는 네트워크 호출이 한 줄도 없습니다. <b>인터넷을 끊어도 그대로 돕니다.</b></p>
+          <details open>
+            <summary>증거 3단</summary>
+            <h3>① 코드 — 보낼 곳이 없다</h3>
+            <ul>
+              <li>파일은 <code>f.arrayBuffer()</code>로 읽고, 파싱은 페이지에 포함된 <b>SheetJS 로컬 번들</b>이 합니다.</li>
+              <li>분석 스크립트에는 업로드 API·<code>fetch</code>·<code>XMLHttpRequest</code>·<code>WebSocket</code> 호출이 없습니다. <code>fetch</code>는 <b>샘플 6종 불러오기 버튼</b>에만 쓰입니다.</li>
+              <li>결과를 저장하지 않습니다 — <code>localStorage</code>도 쓰지 않고, 탭을 닫으면 메모리에서 사라집니다.</li>
+            </ul>
+            <h3>② 실행 — 끊어도 된다</h3>
+            <ul>
+              <li>페이지를 연 뒤 <b>네트워크를 끄고</b> 임의 열 이름 파일을 넣었습니다: <b>22건 → 경보 9건 · 7ms</b>, STR 초안 <code>.md</code> 다운로드까지 정상(0.43초).</li>
+              <li>파일 분석 중 발생한 네트워크 요청은 <b>0건</b>이었습니다. 관측된 1건은 이미 떠 있던 화면 서체(폰트) 파일입니다.</li>
+            </ul>
+            <h3>③ 감사 — 화면에서 직접</h3>
+            <ul>
+              <li>개발자도구(F12) → Network 탭을 열고 파일을 넣으면 <b>요청 0건</b>을 그 자리에서 보여줄 수 있습니다.</li>
+              <li>폐쇄망에서는 zip을 풀어 <code>index.html</code>을 열면 됩니다. 폰트는 시스템 폰트로 대체되고 기능은 같습니다(샘플 버튼만 로컬 서버 필요).</li>
+            </ul>
+          </details>
+          <div class="ev"><span class="k">근거</span><span class="num">실측 2026-12-03 · 오프라인 22건/9경보 · 요청 0건</span>
+            <span class="law">특정금융정보법 제12조①(비밀보장)</span><span class="law">개인정보 보호법 제29조(안전성 확보조치)</span>
+            <span class="file">harness/assets/analyzer.js</span></div>
+          <p class="say"><b>현장 멘트</b>“의심되시면 지금 이 자리에서 와이파이를 끄고 파일을 넣어보시죠. 결과가 똑같이 나오면 그게 증명입니다.”</p>
+        </div>
+      </article>
+
+      <!-- Q2 -->
+      <article class="qa" id="q2" data-cat="sec">
+        <div class="qa-h"><span class="no">02</span><div><span class="cat">보안 · 망분리</span>
+          <h2>폐쇄망 PC에는 무엇을 어떻게 반입합니까? 설치가 어렵지 않습니까?</h2></div>
+          <button class="tg no-print" type="button" aria-expanded="true">접기</button></div>
+        <div class="qa-b">
+          <p class="lead"><b>한 줄 답</b>브라우저판은 <b>설치 0</b>(정적 파일 약 1.1MB), CLI판은 <b>Python 3.10+와 세 줄</b>입니다. 둘 다 실행 중 외부 통신이 없습니다.</p>
+          <div class="tw"><table>
+            <thead><tr><th>구성</th><th>내용</th><th>설치</th><th>외부 통신</th></tr></thead>
+            <tbody>
+              <tr><td><b>브라우저 분석기</b></td><td>HTML·CSS·JS + SheetJS 로컬 번들(<code>kofiu-harness.zip</code> 안)</td><td>압축 해제 후 열기</td><td>없음</td></tr>
+              <tr><td><b>CLI 엔진</b></td><td><code>kofiu_core.py</code>·<code>kofiu_analyze.py</code>·법령 DB·규칙·테스트 124</td><td><code>bash install.sh</code></td><td>없음</td></tr>
+              <tr><td><b>에이전트(선택)</b></td><td>에이전트 4 · 스킬 5 (Markdown + Python)</td><td>Claude Code 등에서 폴더 열기</td><td>모델 호출 시에만</td></tr>
+            </tbody></table></div>
+          <h3>반입 심사에 내는 것</h3>
+          <ul>
+            <li><b>파일 목록·해시</b>: zip 안 구성(문서·스크립트·데이터·서식·실습 6파일)과 SHA-256.</li>
+            <li><b>의존성</b>: Python 표준 + <code>pandas</code>·<code>openpyxl</code>. 설치 스크립트가 버전 확인 후 없을 때만 pip를 부릅니다 — <b>폐쇄망은 오프라인 wheel 또는 기 설치 환경</b>을 쓰면 됩니다.</li>
+            <li><b>라이선스</b>: 패키지 AGPL-3.0, SheetJS Apache-2.0. 사내 배포·수정 조건은 두 라이선스를 따릅니다.</li>
+          </ul>
+          <h3>설치 확인 한 줄</h3>
+          <p><code>python3 scripts/run_full_audit.py --verify</code> → 6개 기관 52건·경보 23건·위험도 100·검사 124개 통과가 6.3초 안에 출력되면 정상입니다.</p>
+          <div class="ev"><span class="k">근거</span><span class="num">검사 124 · 6.28초</span>
+            <span class="file">install.sh · kofiu-harness.zip</span><span class="file">LICENSE (AGPL-3.0)</span></div>
+          <p class="say"><b>현장 멘트</b>“전산 담당께는 이 목록과 해시만 드리면 됩니다. 인터넷을 쓰는 프로그램이 아니라는 점이 심사에서 가장 중요합니다.”</p>
+        </div>
+      </article>
+
+      <!-- Q3 -->
+      <article class="qa" id="q3" data-cat="sec">
+        <div class="qa-h"><span class="no">03</span><div><span class="cat">보안 · 망분리</span>
+          <h2>로컬 LLM을 써야 합니까, 클라우드에 마스킹해서 보내도 됩니까?</h2></div>
+          <button class="tg no-print" type="button" aria-expanded="true">접기</button></div>
+        <div class="qa-b">
+          <p class="lead"><b>한 줄 답</b>기준은 모델이 아니라 <b>데이터 등급</b>입니다. 원본 거래 원장은 외부 전송 금지(브라우저·로컬 LLM), 집계·요약만 클라우드, 법령·서식·코드는 제한 없음.</p>
+          <div class="tw"><table>
+            <thead><tr><th>등급</th><th>예</th><th>어디까지</th></tr></thead>
+            <tbody>
+              <tr><td><b>① 원본</b></td><td>계좌번호·이름·주민번호·거래 원장</td><td>브라우저 무전송 분석기, 폐쇄망 로컬 LLM(Ollama·LM Studio·vLLM)</td></tr>
+              <tr><td><b>② 요약</b></td><td>건수·금액 구간·패턴·시계열(식별자 제거)</td><td>사내 승인 클라우드 가능</td></tr>
+              <tr><td><b>③ 공개</b></td><td>법령 원문·서식·코드·교육자료</td><td>제한 없음</td></tr>
+            </tbody></table></div>
+          <h3>판단 3문</h3>
+          <ol>
+            <li><b>식별정보가 남아 있는가</b> — 이름을 지워도 계좌 끝자리·일시·금액의 조합으로 다시 찾아낼 수 있습니다.</li>
+            <li><b>되돌릴 수 있는가</b> — 가명정보도 다른 정보와 결합하면 재식별됩니다.</li>
+            <li><b>목적이 법정 의무인가</b> — STR 검토·보고 목적이면 목적 외 이용·제공 제한이 그대로 적용됩니다.</li>
+          </ol>
+          <p>그래서 이 하네스는 <b>모델을 바꿔도 계산은 코드가</b> 하도록 만들었습니다. 로컬 LLM이 약해도 금액·시계열·가중치는 흔들리지 않고, 모델은 “무엇을 먼저 볼지·어떻게 쓸지”만 맡습니다.</p>
+          <div class="ev"><span class="k">근거</span>
+            <span class="law">개인정보 보호법 제17조(제3자 제공)</span><span class="law">제28조의2(가명정보)</span><span class="law">제29조(안전성 확보조치)</span>
+            <span class="law">특정금융정보법 제12조①</span></div>
+          <p class="say"><b>현장 멘트</b>“클라우드가 나쁘다는 게 아닙니다. 원장을 보낼 이유가 없다는 겁니다. 원장은 여기서 계산하고, 요약만 물어보세요.”</p>
+        </div>
+      </article>
+
+      <!-- Q4 -->
+      <article class="qa" id="q4" data-cat="law">
+        <div class="qa-h"><span class="no">04</span><div><span class="cat">법령 · 책임</span>
+          <h2>오탐이 많으면 어떻게 합니까? 놓치면(미탐) 책임은 누구에게 있습니까?</h2></div>
+          <button class="tg no-print" type="button" aria-expanded="true">접기</button></div>
+        <div class="qa-b">
+          <p class="lead"><b>한 줄 답</b>이 도구는 <b>확률 모델이 아니라 규칙 기반</b>입니다. 경보는 “STR 대상”이 아니라 <b>검토 후보</b>이고, 최종 판단과 보고 의무는 기관과 보고책임자에게 있습니다.</p>
+          <h3>오탐 — 줄이는 손잡이가 셋</h3>
+          <ul>
+            <li><b>근거를 함께 보여줍니다</b>: 경보마다 구간·건수·비율·신뢰도(0~1)가 붙어, 왜 걸렸는지 확인하고 버릴 수 있습니다.</li>
+            <li><b>민감도 3단</b>: 표준(기본) / 정밀(고위험 집중) / 광역(조기 경보). 같은 자료를 다시 돌려 업무에 맞춥니다. R12·R13은 법정 기준이라 고정입니다.</li>
+            <li><b>규칙 조정</b>: 임계값은 <code>data/detection_rules.json</code>에서 바꾸고, 테스트 기대값을 함께 갱신합니다.</li>
+          </ul>
+          <h3>미탐 — 도구가 보장하지 않는 것</h3>
+          <p>규칙에 없는 패턴은 잡지 못합니다. 그래서 <b>과거 STR 사례 20~30건으로 정답셋</b>을 만들어 precision/recall을 재는 것을 권합니다(→ Q12). 이 하네스의 124개 검사는 “규칙이 정의대로 도는가”를 보장할 뿐, “실제 의심거래를 다 잡는다”를 보장하지 않습니다.</p>
+          <h3>책임의 선</h3>
+          <ul>
+            <li>보고 의무자: <b>금융회사등</b>과 그 <b>보고책임자</b>. 도구는 “의심되는 합당한 근거”를 정리한 초안까지입니다.</li>
+            <li>STR 초안·리포트에 <b>“보고책임자 검토·승인 필요”</b> 문구가 내장되어 있고, 자동 제출 기능은 <b>의도적으로 없습니다</b>.</li>
+            <li>거짓 보고는 별도 처벌 대상입니다 — <b>1년 이하 징역 또는 1천만원 이하 벌금</b>. 그래서 “그대로 제출”을 막습니다.</li>
+          </ul>
+          <div class="ev"><span class="k">근거</span><span class="num">6개 기관 52건 → 경보 23건(치명 2·높음 17·보통 4)</span>
+            <span class="law">특정금융정보법 제4조①·③</span><span class="law">제17조③1(거짓 보고)</span><span class="law">시행령 제8조(참고유형)</span></div>
+          <p class="say"><b>현장 멘트</b>“23건이 나왔다고 23건을 보고하는 게 아닙니다. 23건을 30분 안에 다 읽어보고, 남길 것을 고르는 겁니다.”</p>
+        </div>
+      </article>
+
+      <!-- Q5 -->
+      <article class="qa" id="q5" data-cat="law">
+        <div class="qa-h"><span class="no">05</span><div><span class="cat">법령 · 책임</span>
+          <h2>시행령 제7조 보고서 초안은 어디까지 써도 됩니까? 그대로 제출해도 됩니까?</h2></div>
+          <button class="tg no-print" type="button" aria-expanded="true">접기</button></div>
+        <div class="qa-b">
+          <p class="lead"><b>한 줄 답</b>초안은 제7조 ①~⑥항목을 <b>1:1로 채워</b> 줍니다. 다만 <b>그대로 제출하는 문서가 아니라</b>, 보고책임자가 사실관계를 확인하고 서명하는 <b>내부 심사 문서</b>입니다.</p>
+          <div class="tw"><table>
+            <thead><tr><th>시행령 제7조①</th><th>초안의 해당 장</th><th>사람이 확인할 것</th></tr></thead>
+            <tbody>
+              <tr><td>1. 보고하는 금융회사 명칭·소재지</td><td>1. 보고하는 금융회사</td><td>실제 기관명·소재지로 교체</td></tr>
+              <tr><td>2. 거래 일자·장소</td><td>2. 거래 일시·장소</td><td>기간·채널 확인</td></tr>
+              <tr><td>3. 거래 상대방</td><td>3. 거래 상대방</td><td>실명·계좌 일치</td></tr>
+              <tr><td>4. 거래 내용</td><td>4. 거래 내용</td><td>현금·가상자산·해외송금 합계</td></tr>
+              <tr><td>5. 의심되는 합당한 근거</td><td>5. 의심되는 합당한 근거</td><td><b>사실관계와 법령 훅 검토</b></td></tr>
+              <tr><td>6. 그 밖에 필요한 사항</td><td>6. 후속 조치</td><td>CDD·Travel Rule·지급정지</td></tr>
+            </tbody></table></div>
+          <h3>활용 범위</h3>
+          <ol>
+            <li><b>내부 심사</b>: 경보 → 초안 → 검토 회의록. 이 단계까지가 도구의 몫입니다.</li>
+            <li><b>보고책임자 검토</b>: ⑤의 문장을 사실로 확인하고 고칩니다.</li>
+            <li><b>공식 서식 전사</b>: 금융정보분석원이 정한 서식으로 옮겨 제출합니다.</li>
+          </ol>
+          <div class="warnbox"><b>주의</b> 초안의 ‘기관명’은 파일에서 읽은 임시 이름입니다. 그대로 제출하면 ①항목이 틀립니다. 저장 전에 열 매핑의 <b>기관명</b>을 실제 명칭으로 바꾸세요.</div>
+          <div class="ev"><span class="k">근거</span><span class="law">특정금융정보법 시행령 제7조①</span>
+            <span class="law">특정금융정보법 제4조①·③</span><span class="law">제5조의4(5년 보존)</span>
+            <span class="file">STR_심사분석서_초안.md</span></div>
+          <p class="say"><b>현장 멘트</b>“초안은 ‘빈칸을 채운 답안지’가 아니라 ‘근거를 모아둔 참고자료’입니다. 서명은 사람이 합니다.”</p>
+        </div>
+      </article>
+
+      <!-- Q6 -->
+      <article class="qa" id="q6" data-cat="law">
+        <div class="qa-h"><span class="no">06</span><div><span class="cat">법령 · 책임</span>
+          <h2>분석 결과를 부서 밖과 공유해도 됩니까? 화면 공유는요?</h2></div>
+          <button class="tg no-print" type="button" aria-expanded="true">접기</button></div>
+        <div class="qa-b">
+          <p class="lead"><b>한 줄 답</b>직무상 알게 된 특정금융거래정보는 <b>제공·누설·목적 외 사용이 금지</b>됩니다. 공유는 need-to-know, 화면에는 원장이 아니라 <b>집계·경보</b>만 띄웁니다.</p>
+          <h3>실무 3원칙</h3>
+          <ul>
+            <li><b>부서 내</b>: 업무상 필요한 사람에게만. 리포트·CSV에는 비밀유지 문구가 자동으로 들어갑니다.</li>
+            <li><b>부서 밖</b>: 원장·경보 표를 그대로 넘기지 않습니다. 필요하면 집계(건수·금액 구간)로 바꿔서.</li>
+            <li><b>화면 공유·교육</b>: 실데이터 대신 <b>샘플 6종</b>을 씁니다. 강연·시연은 전부 샘플로 돌아갑니다.</li>
+          </ul>
+          <h3>파일이 남는 곳</h3>
+          <ul>
+            <li>브라우저판: 저장하지 않습니다. 탭을 닫으면 사라집니다(다운로드한 STR 초안·CSV는 사용자가 정한 위치에 남음).</li>
+            <li>CLI판: <code>out/</code> 폴더에 산출물이 남습니다 — 보존 기간·접근 권한을 기관 규정에 맞춰 정하세요.</li>
+          </ul>
+          <div class="ev"><span class="k">근거</span><span class="law">특정금융정보법 제12조①(비밀보장)</span>
+            <span class="law">개인정보 보호법 제17조·제29조</span><span class="law">제5조의4(5년 보존)</span></div>
+          <p class="say"><b>현장 멘트</b>“오늘 시연은 전부 샘플입니다. 여러분 파일은 제 노트북에도 남지 않습니다.”</p>
+        </div>
+      </article>
+
+      <!-- Q7 -->
+      <article class="qa" id="q7" data-cat="tech">
+        <div class="qa-h"><span class="no">07</span><div><span class="cat">기술 · 성능</span>
+          <h2>우리는 한 달에 수만 건입니다. 이걸로 감당이 됩니까?</h2></div>
+          <button class="tg no-print" type="button" aria-expanded="true">접기</button></div>
+        <div class="qa-b">
+          <p class="lead"><b>한 줄 답</b>됩니다 — 다만 <b>어디서 돌리느냐</b>가 다릅니다. 브라우저는 2만~5만 건, CLI는 10만 건까지 이 PC에서 실측했습니다.</p>
+          <div class="tw"><table>
+            <thead><tr><th>규모</th><th>브라우저 분석기</th><th>CLI 엔진</th></tr></thead>
+            <tbody>
+              <tr><td>6개 기관 52건</td><td class="num">68ms</td><td class="num">0.36초</td></tr>
+              <tr><td>2만 건 (xlsx)</td><td class="num">1.06초 <small>(읽기 포함 2.3초)</small></td><td class="num">—</td></tr>
+              <tr><td>5만 건 (csv)</td><td class="num">2.13초 <small>(포함 3.4초)</small></td><td class="num">2.77초 (18,082건/초)</td></tr>
+              <tr><td>10만 건</td><td class="num">권장하지 않음</td><td class="num">5.13초 (19,480건/초)</td></tr>
+            </tbody></table></div>
+          <h3>실무 권장</h3>
+          <ul>
+            <li><b>월 단위·기관별로 나눠</b> 넣습니다. 한 파일에 여러 기관을 섞으면 열이 달라 매핑이 어긋납니다.</li>
+            <li><b>CSV가 xlsx보다 빠릅니다</b>. 내보내기 할 때 CSV를 고르면 읽기 시간이 줄어듭니다.</li>
+            <li>엑셀은 시트당 <b>1,048,576행</b>이 한계이고, 브라우저는 메모리를 씁니다. 100만 건 이상은 DB·배치(Parquet) 영역입니다.</li>
+            <li>경보가 수천 건이면 표에서 <b>심각도·규칙·기관 필터</b>로 좁혀 보세요.</li>
+          </ul>
+          <div class="warnbox"><b>주의</b> 대용량 파일은 분석 중 탭이 잠깐 멈출 수 있습니다. 화면이 멈춰도 계산은 계속되며, 끝나면 결과가 나타납니다.</div>
+          <div class="ev"><span class="k">근거</span><span class="num">실측 2026-12-03 · 20,000행/50,000행/100,000행</span>
+            <span class="file">benchmark.py · analyzer.js v12</span></div>
+          <p class="say"><b>현장 멘트</b>“한 달 치 검토는 브라우저에서 2초, 연 단위 전수는 CLI에서 5초입니다. 엑셀로 며칠 걸리던 것이 몇 분이 됩니다.”</p>
+        </div>
+      </article>
+
+      <!-- Q8 -->
+      <article class="qa" id="q8" data-cat="tech">
+        <div class="qa-h"><span class="no">08</span><div><span class="cat">기술 · 성능</span>
+          <h2>우리 부서 엑셀은 열 이름이 완전히 다릅니다. 코드를 고쳐야 합니까?</h2></div>
+          <button class="tg no-print" type="button" aria-expanded="true">접기</button></div>
+        <div class="qa-b">
+          <p class="lead"><b>한 줄 답</b>코드를 고치지 않습니다. 파일을 넣으면 표준 7필드를 <b>자동 추측</b>하고, 드롭다운으로 고친 뒤 <b>“이 매핑으로 즉시 분석”</b>을 누르면 끝입니다.</p>
+          <h3>표준 7필드</h3>
+          <p><b>거래일시 · 계좌 · 방향 · 금액 · 상대방 · 상대계좌 · 채널</b> (입금·출금이 따로 있으면 두 열로, 하나면 금액+구분으로 읽습니다)</p>
+          <h3>실측 — 낯선 열 이름 두 가지</h3>
+          <div class="tw"><table>
+            <thead><tr><th>파일</th><th>열 이름</th><th>자동 인식</th><th>결과</th></tr></thead>
+            <tbody>
+              <tr><td>xlsx</td><td>일자·시각·입출구분·거래금액·거래상대방·상대계좌번호·거래매체·적요</td><td>7필드 전부</td><td class="num">22건 · 경보 10건</td></tr>
+              <tr><td>csv</td><td>traded_at·kind·won·partner·partner_acct·route·note</td><td>값 분포로 추정</td><td class="num">22건 · 경보 9건</td></tr>
+            </tbody></table></div>
+          <h3>저장하면 CLI가 그대로 읽습니다</h3>
+          <p><b>“agency_profile.json 저장”</b> → <code>data/agency_profile.json</code>에 넣거나 <code>KOFIU_AGENCY_PROFILE=/경로/agency_profile.json</code>으로 지정.</p>
+          <p>실측: 저장한 프로파일로 같은 파일을 CLI에 돌려 <b>22건 · 경보 11건 · 0.22초</b>, 기관명도 지정한 이름으로 출력됐습니다.</p>
+          <div class="warnbox"><b>참고</b> 브라우저판과 CLI는 같은 규칙·임계값을 쓰지만, 같은 시간창의 중복 경보를 묶는 방식이 달라 파일에 따라 <b>±1~2건</b> 차이가 날 수 있습니다. 제출용 수치는 CLI로 다시 산출하세요.</div>
+          <div class="ev"><span class="k">근거</span><span class="num">실측 · 매핑 7/7 자동 · CLI 0.22초</span>
+            <span class="file">harness/#analyzer 열 매핑</span><span class="file">data/agency_profile.json</span></div>
+          <p class="say"><b>현장 멘트</b>“옆 부서 파일을 지금 가져오시면, 이 자리에서 3분 안에 우리 기관 프로파일로 만들어 드리겠습니다.”</p>
+        </div>
+      </article>
+
+      <!-- Q9 -->
+      <article class="qa" id="q9" data-cat="tech">
+        <div class="qa-h"><span class="no">09</span><div><span class="cat">기술 · 성능</span>
+          <h2>R1~R13 규칙이 우리 업무와 맞지 않으면 어떻게 바꿉니까?</h2></div>
+          <button class="tg no-print" type="button" aria-expanded="true">접기</button></div>
+        <div class="qa-b">
+          <p class="lead"><b>한 줄 답</b>세 층을 나눠 두었습니다 — <b>계산은 코드(고정)</b>, <b>판단은 모델</b>, <b>법령은 DB</b>. 임계값과 기관 열 이름은 파일에서, 새 규칙은 규칙 파일에서 바꿉니다.</p>
+          <div class="tw"><table>
+            <thead><tr><th>바꾸는 것</th><th>어디서</th><th>주의</th></tr></thead>
+            <tbody>
+              <tr><td>열 이름</td><td>웹 <b>열 매핑</b> → <code>agency_profile.json</code></td><td>저장 후 CLI 재검증</td></tr>
+              <tr><td>임계값</td><td><code>data/detection_rules.json</code> · 민감도 프리셋</td><td>기준선 52→23과 테스트 기대값 갱신</td></tr>
+              <tr><td>규칙 추가</td><td>규칙 정의 + 테스트 1건</td><td>법령 훅(legal_hook)을 반드시 붙임</td></tr>
+              <tr><td>법령·서식</td><td><code>data/kofiu_legal_db.json</code></td><td>시행일·조문 번호 확인</td></tr>
+            </tbody></table></div>
+          <h3>타 기관 예시가 이미 들어 있습니다</h3>
+          <ul>
+            <li><b>관세청</b>: R11을 7일 → 30일, 신고 기준 USD 1만(원화 1,300만)으로 — 외국환거래법 제16조·제18조.</li>
+            <li><b>공정위</b>: R2를 “동일 원사업자 → 다수 수급사업자 분할 지급”으로, R3를 “지급 직후 유용”으로 — 하도급법 제13조·제13조의2.</li>
+          </ul>
+          <p>바꾸는 순서는 <a href="../harness/docs-EXTENDING_FOR_YOUR_AGENCY.html"><b>다른 기관에서 10분 만에 쓰기</b></a>에 명령과 함께 정리돼 있습니다.</p>
+          <div class="ev"><span class="k">근거</span><span class="num">R1~R13 · 세부 변형 16 · 프리셋 3단</span>
+            <span class="file">detection_rules.json · agency_profile.example.json</span></div>
+          <p class="say"><b>현장 멘트</b>“규칙을 우리 업무에 맞추는 건 코드 수정이 아니라 표 채우기입니다. 단, 바꾸면 테스트 기대값도 같이 바꿔야 합니다.”</p>
+        </div>
+      </article>
+
+      <!-- Q10 -->
+      <article class="qa" id="q10" data-cat="tech">
+        <div class="qa-h"><span class="no">10</span><div><span class="cat">기술 · 성능</span>
+          <h2>모델을 바꾸면(클로드 → 다른 모델, 또는 로컬 LLM) 하네스가 무너지지 않습니까?</h2></div>
+          <button class="tg no-print" type="button" aria-expanded="true">접기</button></div>
+        <div class="qa-b">
+          <p class="lead"><b>한 줄 답</b>이 하네스가 고정한 것은 <b>실력이 아니라 책임</b>입니다. 계산·법령·테스트는 코드에 있고, 모델은 판단·서술만 맡으므로 모델을 바꿔도 뼈대는 유지됩니다.</p>
+          <h3>근거 — Freehand(2026.12)의 교훈</h3>
+          <p>프롬프트·도구·타임아웃을 미리 고정하는 방식은 <b>약한 모델에는 목발</b>, <b>프론티어 모델에는 감옥</b>이 됩니다. 5개 도메인·3개 프론티어 모델 패밀리·11개 설정에서 고정을 걷어낸 쪽이 평균 <b>5.1점 높고 비용은 49% 낮았습니다</b>. 반대로 하위 모델에서는 기존 하네스가 다시 이깁니다.</p>
+          <p>그래서 이 하네스는 “모델에게 일을 시키는 프롬프트”가 아니라 <b>모델이 틀려도 숫자가 틀리지 않는 계산기</b>를 먼저 만들었습니다.</p>
+          <h3>모델 교체 체크리스트 — 4개만 통과하면 됩니다</h3>
+          <ol>
+            <li><code>python3 scripts/run_full_audit.py --verify</code> → <b>124개 검사 통과</b></li>
+            <li>기준선 <b>52건 → 23건 · 위험도 100</b> 불변</li>
+            <li>STR 초안이 <b>시행령 제7조 6항목</b> 형식을 유지</li>
+            <li>금지선 유지 — <b>자동 제출 없음</b>, 비밀 문구 삽입</li>
+          </ol>
+          <p>스킬·에이전트는 Markdown과 Python이라 Claude Code·Codex·Gemini CLI 어디서든 읽힙니다. 모델만 갈아 끼우면 됩니다.</p>
+          <div class="ev"><span class="k">근거</span><span class="num">검사 124 · 기준선 23/100</span>
+            <span class="file">arXiv:2612.02442 (Freehand)</span><span class="file">EXTENDING_FOR_YOUR_AGENCY.md</span></div>
+          <p class="say"><b>현장 멘트</b>“모델은 바뀝니다. 1년 뒤에 지금 모델이 없을 수도 있죠. 바뀌어도 숫자가 같으면 하네스는 살아 있는 겁니다.”</p>
+        </div>
+      </article>
+
+      <!-- Q11 -->
+      <article class="qa" id="q11" data-cat="ops">
+        <div class="qa-h"><span class="no">11</span><div><span class="cat">도입 · 운영</span>
+          <h2>개발자가 없어도 공무원이 혼자 쓸 수 있습니까? 어디서부터 시작합니까?</h2></div>
+          <button class="tg no-print" type="button" aria-expanded="true">접기</button></div>
+        <div class="qa-b">
+          <p class="lead"><b>한 줄 답</b>웹은 <b>설치 0</b>, CLI는 <b>세 줄</b>입니다. 실무자 한 명이 1시간 교육이면 반복 업무를 혼자 돌릴 수 있습니다.</p>
+          <h3>30 / 60 / 90일</h3>
+          <div class="tw"><table>
+            <thead><tr><th>기간</th><th>할 일</th><th>확인 지표</th></tr></thead>
+            <tbody>
+              <tr><td><b>1주</b></td><td>우리 부서 파일 1개 → 열 매핑 → 분석 → 리포트 PDF</td><td>경보가 근거와 함께 나오는가</td></tr>
+              <tr><td><b>1개월</b></td><td><code>agency_profile.json</code> 저장 · 임계값 조정 · 과거 STR 20~30건 정답셋</td><td>오탐·미탐이 업무 기준에 맞는가</td></tr>
+              <tr><td><b>3개월</b></td><td>R12·R13 내부통제 연동 · 월간 배치 · 보고서 서식화</td><td>월 1회 정기 검토가 자동으로 도는가</td></tr>
+            </tbody></table></div>
+          <h3>필요한 사람</h3>
+          <ul>
+            <li><b>실무자 1명</b>: 규칙과 보고 절차를 아는 사람. 도구 사용은 클릭 수준.</li>
+            <li><b>전산 1명(초기만)</b>: 반입·설치·권한. 이후에는 개입이 거의 없습니다.</li>
+          </ul>
+          <div class="ev"><span class="k">근거</span><span class="num">웹 설치 0 · CLI 3줄 · 교육 1시간</span>
+            <span class="file">01_실행방법_가이드.pdf · 02_실무_사용법_매뉴얼.pdf</span></div>
+          <p class="say"><b>현장 멘트</b>“오늘 강의 끝나고 30분만 남으시면, 우리 부서 파일로 한 번 같이 돌려보겠습니다.”</p>
+        </div>
+      </article>
+
+      <!-- Q12 -->
+      <article class="qa" id="q12" data-cat="ops">
+        <div class="qa-h"><span class="no">12</span><div><span class="cat">도입 · 운영</span>
+          <h2>결과를 어떻게 믿습니까? 테스트 124개는 무엇을 보장합니까?</h2></div>
+          <button class="tg no-print" type="button" aria-expanded="true">접기</button></div>
+        <div class="qa-b">
+          <p class="lead"><b>한 줄 답</b>124개는 <b>“규칙이 정의대로 도는가”</b>를 보장합니다. <b>“실제 의심거래를 다 잡는가”</b>는 보장하지 않으므로, 기관의 과거 사례로 정답셋을 만들어야 합니다.</p>
+          <h3>124개의 구성</h3>
+          <div class="tw"><table>
+            <thead><tr><th>검사</th><th>개수</th><th>보는 것</th></tr></thead>
+            <tbody>
+              <tr><td><code>test_expectations.py</code></td><td class="num">46</td><td>기관별 정규화·날짜 6형식·금액 표기·기준선</td></tr>
+              <tr><td><code>test_rules_r9_r13.py</code></td><td class="num">41</td><td>R9~R13 임계·경계값</td></tr>
+              <tr><td><code>test_run_full_audit.py</code></td><td class="num">35</td><td>산출물 형식·요약 수치·리포트</td></tr>
+              <tr><td>CLI 자기검증</td><td class="num">2</td><td>전체 감사 재현</td></tr>
+            </tbody></table></div>
+          <p>실행: <code>bash scripts/run_all_tests.sh</code> 또는 <code>python3 scripts/run_full_audit.py --verify</code> (6.28초).</p>
+          <h3>보장하는 것 / 보장하지 않는 것</h3>
+          <ul>
+            <li><b>보장</b>: 같은 입력에 같은 결과, 임계값 경계, 기관 서식 흡수, 산출물 형식, 회귀.</li>
+            <li><b>미보장</b>: 실제 STR 정답률·법적 판단. 규칙은 법령·감독규정 기준이지 판례가 아닙니다.</li>
+            <li><b>보완</b>: 과거 STR 20~30건 정답셋으로 precision/recall 측정 → 임계값 조정 → 다시 테스트.</li>
+          </ul>
+          <div class="warnbox"><b>브라우저판 참고</b> 기준선(52건→23건·위험도 100)은 CLI와 동일합니다. 시간창 중복 경보를 묶는 방식 차이로 개별 파일에서 ±1~2건 차이가 날 수 있어, 제출용 수치는 CLI로 산출하세요.</div>
+          <div class="ev"><span class="k">근거</span><span class="num">46+41+35+2 = 124 · 6.28초</span>
+            <span class="num">기준선 52건 → 23건(치명 2·높음 17·보통 4) · 100</span>
+            <span class="file">tests/ · run_full_audit.py</span></div>
+          <p class="say"><b>현장 멘트</b>“설치가 됐는지 확인하는 방법은 하나입니다. 52건 넣어서 23건, 위험도 100이 나오면 정상입니다.”</p>
+        </div>
+      </article>
+
+      <div class="closing">
+        <h2>질문이 예상과 다를 때 — 세 가지 원칙</h2>
+        <ol>
+          <li><b>추측하지 않습니다.</b> 법령·수치·기관 정책은 “확인 후 회신”이 맞습니다. 틀린 확신 한 마디가 신뢰를 다 깎습니다.</li>
+          <li><b>출처를 붙입니다.</b> 법령은 조문 번호, 수치는 “이 PC에서 잰 값”과 날짜를 함께 말합니다.</li>
+          <li><b>선을 그어 줍니다.</b> 도구가 하는 일(계산·근거 정리)과 사람이 하는 일(판단·서명)을 매번 구분합니다.</li>
+        </ol>
+        <p class="nn">이 답변집의 실측 수치는 2026-12-03 기준 이 PC(브라우저 Chromium · Python 3.12)에서 잰 값입니다. 기관 PC 환경에 따라 달라질 수 있습니다.
+          법령 조문은 국가법령정보센터·금융정보분석원 고시를 기준으로 정리했으며, 실제 보고·제재 판단 시에는 현행 원문과 기관 지침을 다시 확인하십시오.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <p><b>2026년도 FIU 전직원 기록물관리 기본 교육</b> · 「생성형 인공지능(AI) 활용 역량 강화」<br>
+      2026-12-21 (월) 14:00–16:00 · 온나라 PC영상회의 · 강사 송창기(국가기록원 기록관리교육센터)</p>
+    <p>자료 · <a href="../index.html#resources">강의 자료실</a> · <a href="../harness/">KoFIU 실무 하네스</a> · <a href="../assets/docs/KoFIU_현장_QnA_예상답변집.pdf">답변집 PDF</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var qs = [].slice.call(document.querySelectorAll(".qa"));
+  // 접기/펼치기
+  qs.forEach(function(q){
+    var tg = q.querySelector(".tg"), det = q.querySelector("details");
+    if (!tg || !det) return;
+    tg.addEventListener("click", function(){
+      det.open = !det.open;
+      tg.setAttribute("aria-expanded", String(det.open));
+      tg.textContent = det.open ? "접기" : "펼치기";
+    });
+    det.addEventListener("toggle", function(){
+      tg.setAttribute("aria-expanded", String(det.open));
+      tg.textContent = det.open ? "접기" : "펼치기";
+    });
+  });
+  var all = document.getElementById("openAll");
+  if (all) all.addEventListener("click", function(){
+    var closed = qs.some(function(q){ var d=q.querySelector("details"); return d && !d.open; });
+    qs.forEach(function(q){
+      var d=q.querySelector("details"); if(!d) return;
+      d.open = closed;
+      var tg=q.querySelector(".tg"); if(tg){ tg.setAttribute("aria-expanded", String(closed)); tg.textContent = closed ? "접기" : "펼치기"; }
+    });
+    all.textContent = closed ? "모두 접기" : "모두 펼치기";
+  });
+  // 영역 필터
+  var fbtns = [].slice.call(document.querySelectorAll(".filters button"));
+  fbtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      fbtns.forEach(function(x){ x.classList.toggle("on", x === b); });
+      var f = b.dataset.f;
+      qs.forEach(function(q){ q.hidden = !(f === "all" || q.dataset.cat === f); });
+      var first = qs.filter(function(q){ return !q.hidden; })[0];
+      if (first) first.scrollIntoView({block:"start", behavior:"smooth"});
+    });
+  });
+  // 인쇄 전부 펼치기
+  var pb = document.getElementById("printBtn");
+  function openAll(){ qs.forEach(function(q){ var d=q.querySelector("details"); if(d) d.open = true; }); }
+  if (pb) pb.addEventListener("click", function(){ openAll(); setTimeout(function(){ window.print(); }, 80); });
+  window.addEventListener("beforeprint", openAll);
+})();
+</script>
+</body>
+</html>
