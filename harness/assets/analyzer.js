@@ -35,6 +35,35 @@
     "13": "CDD 누락·재확인",
   };
 
+  // ---------------------------------------------------------------- 탐지 민감도 프리셋
+  // 같은 R1~R13 규칙을 임계값만 바꿔 다시 계산한다. 표준 = kofiu_core.py 기본값이며
+  // 기존 검증치(6개 기관 52건 → 경보 23건 · 위험도 100)가 그대로 유지된다.
+  // R12·R13은 법정 기준(CTR 30일·CDD 8항목·재확인 1/3년)이라 프리셋과 무관하게 고정이다.
+  const PRESETS = {
+    standard: {
+      label: "표준", sub: "kofiu_core 기본",
+      note: "R1 30분 3회 · R2 30분 3건 500만 · R3 60분 80% · R11 7일",
+      th: { r1: [30, 3], r1b: [30, 3, 2], r2: [30, 3, 5000000], r3: [60, 0.8],
+        r4: [0.9, 2], r5: [0.9], r7: 3, r8: [0.95, 3], r9: [60, 3, 3, 2],
+        r10: [24, 5000000, 3, 0.8], r11: [7, 2] },
+    },
+    precise: {
+      label: "정밀", sub: "고위험 집중",
+      note: "R1 20분 4회 · R2 20분 4건 800만 · R3 45분 90% · R11 3일",
+      th: { r1: [20, 4], r1b: [20, 4, 2], r2: [20, 4, 8000000], r3: [45, 0.9],
+        r4: [0.95, 3], r5: [0.95], r7: 4, r8: [0.98, 4], r9: [45, 4, 4, 3],
+        r10: [24, 7000000, 3, 0.9], r11: [3, 2] },
+    },
+    wide: {
+      label: "광역", sub: "조기 경보",
+      note: "R1 60분 2회 · R2 60분 2건 300만 · R3 120분 60% · R11 14일",
+      th: { r1: [60, 2], r1b: [60, 2, 2], r2: [60, 2, 3000000], r3: [120, 0.6],
+        r4: [0.8, 1], r5: [0.8], r7: 2, r8: [0.9, 2], r9: [120, 2, 2, 1],
+        r10: [48, 3000000, 2, 0.6], r11: [14, 2] },
+    },
+  };
+  let TH = PRESETS.standard.th;
+
   const SAMPLES = [
     "샘플1_국민은행_2026-11.xlsx",
     "샘플2_신한은행_2026-11.xlsx",
@@ -258,22 +287,23 @@
     return out;
   }
 
-  function detect(tx) {
+  function detect(tx, th) {
+    th = th || TH;
     const alerts = [];
     const push = (o) => alerts.push(Object.assign({ confidence: 0.8 }, o));
 
     // R1 동일 계좌 분할 현금 인출
     const cashOut = tx.filter((t) => t.isCash && t.direction === "출금");
     groupBy(cashOut, key).forEach((rows, k) => {
-      const st = windowStats(rows, 30, (t) => t.amount);
-      clusters(rows, 30).forEach((cl) => {
+      const st = windowStats(rows, th.r1[0], (t) => t.amount);
+      clusters(rows, th.r1[0]).forEach((cl) => {
         let bi = -1, best = 0;
-        cl.forEach((i) => { if (st[i].n >= 3 && st[i].n > best) { best = st[i].n; bi = i; } });
+        cl.forEach((i) => { if (st[i].n >= th.r1[1] && st[i].n > best) { best = st[i].n; bi = i; } });
         if (bi >= 0) {
           const r = rows[bi], s = st[bi];
           push({ rule: "R1_STRUCTURING_CASH", severity: "HIGH", bank: r.bank, subject: r.subject,
             dt: r.dt, amount: r.amount, counterparty: r.counterparty, windowCount: s.n, windowSum: s.sum,
-            detail: `30분 내 현금 인출 ${s.n}회, 합계 ${won(s.sum)}원`,
+            detail: `${th.r1[0]}분 내 현금 인출 ${s.n}회, 합계 ${won(s.sum)}원`,
             legal_hook: "특정금융정보법 제4조의2제2항(분할보고), 제4조(STR)", confidence: 0.9 });
         }
       });
@@ -285,36 +315,36 @@
       cashOut.forEach((t, i) => {
         let n = 0, sum = 0; const banks = new Set();
         for (let j = i; j >= 0; j--) {
-          if (t.dt - cashOut[j].dt > 30 * MIN) break;
+          if (t.dt - cashOut[j].dt > th.r1b[0] * MIN) break;
           n++; sum += cashOut[j].amount; banks.add(cashOut[j].bank);
         }
-        if (n >= 3 && banks.size >= 2) {
+        if (n >= th.r1b[1] && banks.size >= th.r1b[2]) {
           if (!best || n >= best.n) best = { t, n, sum, banks: banks.size };
         }
       });
       if (best) push({ rule: "R1b_INTERBANK_ATM_RELAY", severity: "CRITICAL", bank: "복수기관",
         subject: "연결계좌군", dt: best.t.dt, amount: best.sum, counterparty: "ATM 복수",
         windowCount: best.n, windowSum: best.sum,
-        detail: `30분 내 ${best.banks}개 은행 ATM에서 ${best.n}회 인출, 합계 ${won(best.sum)}원`,
+        detail: `${th.r1b[0]}분 내 ${best.banks}개 은행 ATM에서 ${best.n}회 인출, 합계 ${won(best.sum)}원`,
         legal_hook: "특정금융정보법 제4조(STR), 시행령 제8조(참고유형)", confidence: 0.95 });
     }
 
     // R2 단기 분할 이체
     const outs = tx.filter((t) => t.direction === "출금" && !t.isCash);
     groupBy(outs, key).forEach((rows) => {
-      const st = windowStats(rows, 30, (t) => t.amount);
-      clusters(rows, 30).forEach((cl) => {
+      const st = windowStats(rows, th.r2[0], (t) => t.amount);
+      clusters(rows, th.r2[0]).forEach((cl) => {
         let bi = -1, best = 0;
-        cl.forEach((i) => { if (st[i].n >= 3 && st[i].sum >= 5000000 && st[i].n > best) { best = st[i].n; bi = i; } });
+        cl.forEach((i) => { if (st[i].n >= th.r2[1] && st[i].sum >= th.r2[2] && st[i].n > best) { best = st[i].n; bi = i; } });
         if (bi < 0) return;
         const r = rows[bi], s = st[bi];
         const cps = new Set();
-        for (let j = bi; j >= 0 && r.dt - rows[j].dt <= 30 * MIN; j--) {
+        for (let j = bi; j >= 0 && r.dt - rows[j].dt <= th.r2[0] * MIN; j--) {
           cps.add(rows[j].cpAcct.replace(/[^0-9A-Za-z]/g, "") || normName(rows[j].counterparty));
         }
         push({ rule: "R2_FAN_OUT", severity: "HIGH", bank: r.bank, subject: r.subject, dt: r.dt,
           amount: r.amount, counterparty: r.counterparty, windowCount: s.n, windowSum: s.sum,
-          detail: `30분 내 ${cps.size}개 상대에게 분할 이체 ${s.n}회, 합계 ${won(s.sum)}원`,
+          detail: `${th.r2[0]}분 내 ${cps.size}개 상대에게 분할 이체 ${s.n}회, 합계 ${won(s.sum)}원`,
           legal_hook: "특정금융정보법 제4조(STR), 시행령 제8조", confidence: 0.9 });
       });
     });
@@ -329,17 +359,17 @@
         let n = 0, sum = 0, lastGap = 0;
         os.forEach((o) => {
           const g = (o.dt - t.dt) / MIN;
-          if (g > 60 || g < 0) return;
+          if (g > th.r3[0] || g < 0) return;
           n++; sum += o.amount; if (g > lastGap) lastGap = g;
         });
-        if (n > 0 && t.amount > 0 && sum >= t.amount * 0.8) cand.push({ t, n, sum, gap: lastGap });
+        if (n > 0 && t.amount > 0 && sum >= t.amount * th.r3[1]) cand.push({ t, n, sum, gap: lastGap });
       });
       if (!cand.length) return;
       // 같은 창의 중복은 가장 큰 유입 1건만
       const cl = [];
       let cur = [];
       cand.forEach((c) => {
-        if (cur.length && c.t.dt - cur[cur.length - 1].t.dt > 60 * MIN) { cl.push(cur); cur = []; }
+        if (cur.length && c.t.dt - cur[cur.length - 1].t.dt > th.r3[0] * MIN) { cl.push(cur); cur = []; }
         cur.push(c);
       });
       if (cur.length) cl.push(cur);
@@ -362,7 +392,7 @@
       o.total += t.amount; o.n++; daily.set(k, o);
     });
     daily.forEach((o) => {
-      if (o.total >= CTR_THRESHOLD * 0.9 && o.total < CTR_THRESHOLD && o.n >= 2) {
+      if (o.total >= CTR_THRESHOLD * th.r4[0] && o.total < CTR_THRESHOLD && o.n >= th.r4[1]) {
         push({ rule: "R4_CTR_THRESHOLD_HUGGING", severity: "MEDIUM", bank: o.bank, subject: o.subject,
           dt: o.dt, amount: o.total, counterparty: "현금", windowCount: o.n, windowSum: o.total,
           detail: `1일 현금 ${won(o.total)}원(${o.n}회) — CTR 기준 1천만원 직하`,
@@ -370,7 +400,7 @@
       }
     });
     cashOut.forEach((t) => {
-      if (t.amount >= CTR_THRESHOLD * 0.9 && t.amount < CTR_THRESHOLD) {
+      if (t.amount >= CTR_THRESHOLD * th.r5[0] && t.amount < CTR_THRESHOLD) {
         push({ rule: "R5_NEAR_THRESHOLD_SINGLE", severity: "MEDIUM", bank: t.bank, subject: t.subject,
           dt: t.dt, amount: t.amount, counterparty: t.counterparty, windowCount: 1, windowSum: t.amount,
           detail: `현금 ${won(t.amount)}원 — CTR 기준 직하 단건`,
@@ -390,7 +420,7 @@
     const named = tx.filter((t) => t.counterparty.trim() && !t.isCash && normAcct(t.cpAcct));
     groupBy(named, (t) => normName(t.counterparty)).forEach((rows, nm) => {
       const accts = new Set(rows.map((t) => normAcct(t.cpAcct)));
-      if (accts.size >= 3) {
+      if (accts.size >= th.r7) {
         const total = rows.reduce((s, t) => s + t.amount, 0);
         push({ rule: "R7_NAME_MULTI_ACCOUNT", severity: "HIGH", bank: "복수기관", subject: "연결계좌군",
           dt: "", amount: total, counterparty: nm, windowCount: accts.size, windowSum: total,
@@ -404,7 +434,7 @@
       const inflow = rows.filter((t) => t.direction === "입금").reduce((s, t) => s + t.amount, 0);
       const o = rows.filter((t) => t.direction === "출금");
       const outflow = o.reduce((s, t) => s + t.amount, 0);
-      if (inflow > 0 && outflow >= inflow * 0.95 && o.length >= 3) {
+      if (inflow > 0 && outflow >= inflow * th.r8[0] && o.length >= th.r8[1]) {
         const f = rows[0];
         push({ rule: "R8_PASS_THROUGH_ACCOUNT", severity: "MEDIUM", bank: f.bank, subject: f.subject,
           dt: "", amount: outflow, counterparty: "계좌 단위", windowCount: o.length, windowSum: outflow,
@@ -420,40 +450,40 @@
       rows.forEach((t, i) => {
         let n = 0, sum = 0; const cps = new Set(), chs = new Set();
         for (let j = i; j >= 0; j--) {
-          if (t.dt - rows[j].dt > 60 * MIN) break;
+          if (t.dt - rows[j].dt > th.r9[0] * MIN) break;
           n++; sum += rows[j].amount;
           cps.add(rows[j].cpAcct.replace(/[^0-9A-Za-z]/g, "") || normName(rows[j].counterparty));
           chs.add(String(rows[j].channel || "기타").trim() || "기타");
         }
         t._win = { n, sum, cp: cps.size, ch: chs.size };
       });
-      const ok = rows.filter((t) => t._win.n >= 3 && (t._win.cp >= 3 || t._win.ch >= 2));
+      const ok = rows.filter((t) => t._win.n >= th.r9[1] && (t._win.cp >= th.r9[2] || t._win.ch >= th.r9[3]));
       if (!ok.length) return;
       const t = ok[ok.length - 1], w = t._win;
       push({ rule: "R9_VA_CHANNEL_HOP", severity: "HIGH", bank: t.bank, subject: t.subject, dt: t.dt,
         amount: w.sum, counterparty: t.counterparty, windowCount: w.n, windowSum: w.sum,
-        detail: `가상계좌·오픈뱅킹·간편송금 채널로 60분 내 ${w.n}건·상대 ${w.cp}곳·채널 ${w.ch}종 분산 이체, 합계 ${won(w.sum)}원`,
+        detail: `가상계좌·오픈뱅킹·간편송금 채널로 ${th.r9[0]}분 내 ${w.n}건·상대 ${w.cp}곳·채널 ${w.ch}종 분산 이체, 합계 ${won(w.sum)}원`,
         legal_hook: "특정금융정보법 제4조(STR), 전자금융거래법 제6조(접근매체), 시행령 제8조", confidence: 0.8 });
     });
 
     // R10 신규·휴면계좌 급격 유입
     groupBy(tx, key).forEach((rows) => {
       const first = rows[0].dt;
-      const winMs = 24 * 3600000;
-      const incs = rows.filter((t) => t.direction === "입금" && t.dt - first <= winMs && t.amount >= 5000000);
+      const winMs = th.r10[0] * 3600000;
+      const incs = rows.filter((t) => t.direction === "입금" && t.dt - first <= winMs && t.amount >= th.r10[1]);
       if (!incs.length) return;
       const top = incs.reduce((a, b) => (b.amount > a.amount ? b : a));
       const os = rows.filter((t) => t.direction === "출금" && t.dt >= top.dt && t.dt - top.dt <= winMs);
-      if (os.length < 3) return;
+      if (os.length < th.r10[2]) return;
       const sum = os.reduce((s, t) => s + t.amount, 0);
       const ratio = sum / Math.max(top.amount, 1);
-      if (ratio < 0.8) return;
+      if (ratio < th.r10[3]) return;
       const marked = rows.some((t) => NEWACCT_PATTERN.test(t.channel + " " + t.memo));
       if (!marked) return;
       push({ rule: "R10_NEW_ACCOUNT_BURST", severity: "HIGH", bank: top.bank, subject: top.subject,
         dt: os[os.length - 1].dt, amount: top.amount, counterparty: top.counterparty,
         windowCount: os.length, windowSum: sum,
-        detail: `신규·휴면 해제 계좌에 ${won(top.amount)}원 유입 후 24시간 내 ${os.length}회 출금 ${won(sum)}원(${Math.round(ratio * 100)}%)`,
+        detail: `신규·휴면 해제 계좌에 ${won(top.amount)}원 유입 후 ${th.r10[0]}시간 내 ${os.length}회 출금 ${won(sum)}원(${Math.round(ratio * 100)}%)`,
         legal_hook: "특정금융정보법 제4조(STR), 제5조의2(CDD), 시행령 제8조(경제적 합리성)", confidence: 0.85 });
     });
 
@@ -471,14 +501,14 @@
       }
       const thr = FX_REPORT_USD * FX_KRW;
       const small = rows.filter((t) => t.amount < thr);
-      if (small.length < 2) return;
+      if (small.length < th.r11[1]) return;
       const sum = small.reduce((s, t) => s + t.amount, 0);
       if (sum < thr) return;
-      if ((small[small.length - 1].dt - small[0].dt) / 86400000 > 7) return;
+      if ((small[small.length - 1].dt - small[0].dt) / 86400000 > th.r11[0]) return;
       const last = small[small.length - 1];
       push({ rule: "R11_FX_SPLIT", severity: "HIGH", bank: last.bank, subject: last.subject, dt: last.dt,
         amount: sum, counterparty: last.counterparty, windowCount: small.length, windowSum: sum,
-        detail: `해외·외화 송금 ${small.length}건이 건당 ${won(thr)}원 미만으로 분할 (${won(sum)}원, 7일 내) — 신고기준 회피 의심`,
+        detail: `해외·외화 송금 ${small.length}건이 건당 ${won(thr)}원 미만으로 분할 (${won(sum)}원, ${th.r11[0]}일 내) — 신고기준 회피 의심`,
         legal_hook: "외국환거래법 제16조·제18조(신고), 특정금융정보법 제4조(STR), 제4조의2제2항", confidence: 0.75 });
     });
 
@@ -724,7 +754,63 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const dfmt = (d) => d ? `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` : "";
 
-  let STATE = { tx: [], alerts: [], risk: null, files: [], elapsed: 0 };
+  let STATE = { tx: [], alerts: [], risk: null, files: [], elapsed: 0, preset: "standard", selFilter: null };
+
+  function sortAlerts(alerts) {
+    alerts.sort((a, b) => (SEV_ORDER[a.severity] - SEV_ORDER[b.severity]) ||
+      ((a.dt ? new Date(a.dt).getTime() : 0) - (b.dt ? new Date(b.dt).getTime() : 0)));
+    alerts.forEach((a, i) => { a.alert_id = "A" + String(i + 1).padStart(3, "0"); });
+    return alerts;
+  }
+
+  // ---------------------------------------------------------------- 민감도 프리셋 UI
+  function presetCounts() {
+    if (!STATE.tx.length || STATE.tx.length > 8000) return null;
+    const out = {};
+    Object.keys(PRESETS).forEach((k) => {
+      const list = detect(STATE.tx, PRESETS[k].th).concat(STATE.auditAlerts || []);
+      out[k] = { n: list.length, risk: riskScore(list).score };
+    });
+    return out;
+  }
+
+  function renderPresets() {
+    const el = $("#anPresets");
+    if (!el) return;
+    const cur = STATE.preset || "standard";
+    const counts = STATE.counts || null;
+    el.innerHTML = `<span class="an-pl">탐지 민감도</span>` +
+      Object.keys(PRESETS).map((k) => {
+        const p = PRESETS[k], c = counts && counts[k];
+        return `<button type="button" class="an-preset ${k === cur ? "on" : ""}" data-preset="${k}" aria-pressed="${k === cur}" title="${esc(p.label)} (${esc(p.sub)}) — ${esc(p.note)}">
+          <b>${esc(p.label)}</b><i>${esc(p.sub)}</i>${c ? `<em>${c.n}건</em>` : ""}</button>`;
+      }).join("") +
+      `<span class="an-ph">${esc(PRESETS[cur].note)}</span>`;
+    el.querySelectorAll("[data-preset]").forEach((b) => {
+      b.addEventListener("click", () => applyPreset(b.dataset.preset));
+    });
+  }
+
+  function applyPreset(k) {
+    if (!PRESETS[k] || k === STATE.preset) return;
+    STATE.preset = k;
+    TH = PRESETS[k].th;
+    STATE.selFilter = null;
+    if (STATE.tx.length) {
+      const t0 = performance.now();
+      STATE.alerts = sortAlerts(detect(STATE.tx, TH).concat(STATE.auditAlerts || []));
+      STATE.risk = riskScore(STATE.alerts);
+      STATE.elapsed = Math.round(performance.now() - t0);
+      renderResult();
+    }
+    renderPresets();
+  }
+
+  function toggleFilter(f) {
+    const cur = STATE.selFilter;
+    STATE.selFilter = (cur && cur.key === f.key) ? null : f;
+    renderResult();
+  }
 
   // ---------------------------------------------------------------- 규칙 요약 (R1~R13)
   function ruleSummary(alerts) {
@@ -780,17 +866,27 @@
     const W = 1020, H = 392;
     const nodes = [];
     const add = (o) => { o.idx = nodes.length; nodes.push(o); return o; };
+    // 노드 → 경보 필터 (같은 노드를 다시 누르면 해제)
+    const flt = (key, label, test) => ({ kind: "node", key, label, test });
+    const oSubject = L.origin.subject, oBank = L.origin.bank;
     const origin = add({ k: "origin", label: "원천 유입", amount: L.origin.amount, g: { x: 16, y: 146, w: 216, h: 92 },
-      sub: `${L.origin.bank} · ${dfmt(L.origin.dt)}`, rules: rulesFor(/^R(2|7)_/) });
+      sub: `${L.origin.bank} · ${dfmt(L.origin.dt)}`, rules: rulesFor(/^R(2|7)_/),
+      flt: flt("origin", `원천 유입 · ${oBank}`,
+        (a) => a.subject === oSubject || a.bank === oBank) });
     const splits = L.splits.slice(0, 4).map((t, n) => add({ k: "split", label: `분할 이체 ${n + 1}`,
       amount: t.amount, g: { x: 318, y: 0, w: 196, h: 64 },
-      sub: `${t.bank} · ${dfmt(t.dt)}`, rules: rulesFor(/^R(1|3|8)_/) }));
+      sub: `${t.bank} · ${dfmt(t.dt)}`, rules: rulesFor(/^R(1|3|8)_/),
+      flt: flt("split" + n, `분할 이체 ${n + 1} · ${t.bank}`,
+        (a) => a.subject === oSubject && /^R(2|3|8)/.test(a.rule)) }));
     const cash = L.atm.length ? add({ k: "cash", label: "현금 인출", amount: L.atmSum, g: { x: 730, y: 0, w: 274, h: 76 },
-      sub: `${L.atm.length}회 · 전체 기관`, rules: rulesFor(/^R(1|4|5)(_|b)/) }) : null;
+      sub: `${L.atm.length}회 · 전체 기관`, rules: rulesFor(/^R(1|4|5)(_|b)/),
+      flt: flt("cash", `현금 인출 · R1·R4·R5`, (a) => /^R(1|4|5)(_|b)/.test(a.rule)) }) : null;
     const vn = vasp.length ? add({ k: "vasp", label: "가상자산 이체", amount: sum(vasp), g: { x: 730, y: 0, w: 274, h: 76 },
-      sub: `${vasp.length}건 · VASP`, rules: rulesFor(/^R(6|9)/) }) : null;
+      sub: `${vasp.length}건 · VASP`, rules: rulesFor(/^R(6|9)/),
+      flt: flt("vasp", `가상자산 이체 · R6·R9`, (a) => /^R(6|9)/.test(a.rule)) }) : null;
     const fn = fx.length ? add({ k: "fx", label: "해외·외화 송금", amount: sum(fx), g: { x: 730, y: 0, w: 274, h: 76 },
-      sub: `${fx.length}건 · 외환`, rules: rulesFor(/^R(11)/) }) : null;
+      sub: `${fx.length}건 · 외환`, rules: rulesFor(/^R(11)/),
+      flt: flt("fx", `해외·외화 송금 · R11`, (a) => /^R(11)/.test(a.rule)) }) : null;
     const terms = [cash, vn, fn].filter(Boolean);
 
     if (!splits.length && !terms.length) {
@@ -827,8 +923,9 @@
     const nodeSvg = (n) => {
       const g = n.g, right = g.x + g.w - 12;
       const ty = g.h > 84 ? [20, 48, 80] : g.h > 70 ? [20, 46, 64] : [19, 42, 58];
-      return `<g class="gn ${n.k}" data-node="${n.idx}" tabindex="0" role="button"
-        aria-label="${esc(n.label)} ${shortMoney(n.amount)}원 ${esc(n.sub)}">
+      const on = STATE.selFilter && STATE.selFilter.key === n.flt.key;
+      return `<g class="gn ${n.k} ${on ? "sel" : ""}" data-node="${n.idx}" tabindex="0" role="button"
+        aria-pressed="${on}" aria-label="${esc(n.label)} ${shortMoney(n.amount)}원 ${esc(n.sub)} — 누르면 이 경로의 경보만 봅니다">
         <rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="10"/>
         <text class="gt" x="${g.x + 14}" y="${g.y + ty[0]}">${esc(n.label)}</text>
         ${n.rules.length ? `<text class="gr" x="${right}" y="${g.y + ty[0]}" text-anchor="end">${esc(n.rules.join(" · "))}</text>` : ""}
@@ -860,7 +957,10 @@
       const n = nodes[+gEl.dataset.node];
       gEl.addEventListener("mouseenter", (ev) => place(ev, n));
       gEl.addEventListener("focus", (ev) => place(ev, n));
-      gEl.addEventListener("click", (ev) => { ev.stopPropagation(); place(ev, n); gEl.classList.add("sel"); });
+      gEl.addEventListener("click", (ev) => { ev.stopPropagation(); tip.classList.remove("on"); toggleFilter(n.flt); });
+      gEl.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); tip.classList.remove("on"); toggleFilter(n.flt); }
+      });
       gEl.addEventListener("mouseleave", () => tip.classList.remove("on"));
       gEl.addEventListener("blur", () => tip.classList.remove("on"));
     });
@@ -887,39 +987,58 @@
     const inst = byInstitution(alerts, tx);
     const crit = alerts.filter((a) => a.severity === "CRITICAL").length;
     const high = alerts.filter((a) => a.severity === "HIGH").length;
+    const pset = PRESETS[STATE.preset || "standard"];
     kpis.innerHTML = `
       <div class="an-kpi"><span>분석 거래</span><b>${tx.length}</b><small>${new Set(tx.map(t=>t.bank)).size}개 기관</small></div>
-      <div class="an-kpi"><span>탐지 경보</span><b>${alerts.length}</b><small>CRITICAL ${crit} · HIGH ${high}</small></div>
+      <div class="an-kpi"><span>탐지 경보</span><b>${alerts.length}</b><small>CRITICAL ${crit} · HIGH ${high} · ${esc(pset.label)}</small></div>
       <div class="an-kpi risk"><span>위험도</span><b>${risk.score}<em>/100</em></b><small>${risk.band}${risk.score>=100?" · 척도 포화":""}</small></div>
       <div class="an-kpi"><span>처리 시간</span><b>${STATE.elapsed}<em>ms</em></b><small>서버 전송 0회</small></div>`;
 
-    // 기관별 위험도 + 막대
+    // 기관별 위험도 — 행을 누르면 그 기관 경보만 표에 남는다
     const maxScore = Math.max(100, ...inst.map((i) => i.score));
+    const selBank = STATE.selFilter && STATE.selFilter.kind === "inst" ? STATE.selFilter.bank : null;
     $("#anBars").innerHTML = inst.map((i) => `
-      <div class="an-bar"><b>${esc(i.bank)}</b>
+      <button type="button" class="an-bar ${i.alerts ? "" : "zero"} ${selBank === i.bank ? "on" : ""}" data-bank="${esc(i.bank)}"
+        ${i.alerts ? "" : "disabled"} aria-pressed="${selBank === i.bank}"
+        title="${esc(i.bank)} — 경보 ${i.alerts}건 · 위험도 ${i.score}">
+        <b>${esc(i.bank)}</b>
         <div class="track"><i style="width:${Math.max(4, i.score / maxScore * 100)}%"></i></div>
-        <span>${i.score}</span></div>`).join("");
+        <span>${i.score}<em>${i.alerts}</em></span></button>`).join("");
+    $("#anBars").querySelectorAll("[data-bank]").forEach((b) => b.addEventListener("click", () => {
+      const bank = b.dataset.bank;
+      toggleFilter({ kind: "inst", key: "inst:" + bank, bank, label: bank,
+        test: (a) => a.bank === bank });
+    }));
 
     // 규칙별 히트 요약 (R1~R13)
     renderRuleBar(alerts);
 
-    // 경보 표
+    // 경보 표 — 심각도·규칙·노드/기관 선택 필터가 함께 적용된다
     const filter = STATE.filter || "ALL";
     const rf = STATE.ruleFilter;
+    const sel = STATE.selFilter;
     const list = alerts.filter((a) => filter === "ALL" || a.severity === filter)
-      .filter((a) => !rf || String(a.rule).startsWith(rf));
+      .filter((a) => !rf || String(a.rule).startsWith(rf))
+      .filter((a) => !sel || sel.test(a));
+    const selChip = sel ? `<span class="an-selchip">${sel.kind === "node" ? "노드" : "기관"} · ${esc(sel.label)}
+      <b>${list.length}건</b><button type="button" data-clearsel aria-label="선택 해제">✕</button></span>` : "";
     $("#anAlerts").innerHTML = `
       <div class="an-filter">
         ${["ALL", "CRITICAL", "HIGH", "MEDIUM"].map((f) => `<button data-f="${f}" class="${f === filter ? "on" : ""}">${f === "ALL" ? "전체" : f} ${f === "ALL" ? alerts.length : alerts.filter(a=>a.severity===f).length}</button>`).join("")}
+        ${selChip}
       </div>
       <div class="an-table">
       <table><thead><tr><th>ID</th><th>심각도</th><th>규칙</th><th>기관</th><th>내용</th><th>금액</th></tr></thead>
-      <tbody>${list.map((a) => `<tr class="s-${a.severity}">
+      <tbody>${list.length ? list.map((a) => `<tr class="s-${a.severity}">
         <td>${a.alert_id}</td><td><span class="sev ${a.severity}">${a.severity}</span></td>
-        <td><code>${a.rule}</code></td><td>${esc(a.bank)}</td><td>${esc(a.detail)}</td><td class="num">${won(a.windowSum)}</td></tr>`).join("")}
+        <td><code>${a.rule}</code></td><td>${esc(a.bank)}</td><td>${esc(a.detail)}</td><td class="num">${won(a.windowSum)}</td></tr>`).join("") :
+        `<tr><td colspan="6" class="an-tempty">선택한 ${sel ? (sel.kind === "node" ? "노드" : "기관") : "조건"}에 해당하는 경보가 없습니다. <button type="button" data-clearsel>선택 해제</button></td></tr>`}
       </tbody></table></div>`;
     $("#anAlerts").querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => {
       STATE.filter = b.dataset.f; renderResult();
+    }));
+    $("#anAlerts").querySelectorAll("[data-clearsel]").forEach((b) => b.addEventListener("click", () => {
+      STATE.selFilter = null; renderResult();
     }));
 
     // 생애주기 카드 + 자금 흐름 네트워크
@@ -985,7 +1104,7 @@
       <div class="rp-head">
         <p class="rp-k">금융정보분석원(KoFIU) · 의심거래 분석 리포트</p>
         <h1>다중 기관 거래내역 통합 분석 결과</h1>
-        <p class="rp-meta">생성 ${stamp} · 브라우저 로컬 분석(서버 전송 0바이트) · R1~R13 임계값은 kofiu_core.py와 동일 · A4 인쇄용 요약</p>
+        <p class="rp-meta">생성 ${stamp} · 브라우저 로컬 분석(서버 전송 0바이트) · 탐지 민감도 ${esc(PRESETS[STATE.preset || "standard"].label)}(${esc(PRESETS[STATE.preset || "standard"].sub)}) · R12·R13은 법정 기준 고정 · A4 인쇄용 요약</p>
       </div>
       <div class="rp-kpis">
         <div class="rp-kpi"><span>분석 거래</span><b>${tx.length}</b><small>${new Set(tx.map((t) => t.bank)).size}개 기관 · ${STATE.files.length}개 파일</small></div>
@@ -1005,7 +1124,7 @@
         <th style="width:9%">금액</th><th>판단 근거 · 법적 근거</th></tr></thead><tbody>${rows}</tbody></table>
       <div class="rp-foot">
         <b>비밀유지(특정금융정보법 제12조)</b> 이 리포트는 분석 보조 자료이며, STR 제출 전 보고책임자 검토가 필요합니다.
-        파일과 거래 원장은 이 PC의 브라우저 메모리에서만 처리되었고 서버로 전송되지 않았습니다(0 byte) · kofiu-analyzer.js v9 · 무전송 분석기
+        파일과 거래 원장은 이 PC의 브라우저 메모리에서만 처리되었고 서버로 전송되지 않았습니다(0 byte) · kofiu-analyzer.js v10 · 무전송 분석기
       </div>`;
   }
 
@@ -1055,13 +1174,13 @@
     }
     STATE.tx.sort((a, b) => a.dt - b.dt);
     STATE.tx.forEach((t, i) => { t.id = `${t.bank}-${i}`; });
-    STATE.alerts = STATE.tx.length ? detect(STATE.tx).concat(STATE.auditAlerts || []) : (STATE.auditAlerts || []);
-    STATE.alerts.sort((a, b) => (SEV_ORDER[a.severity] - SEV_ORDER[b.severity]) ||
-      ((a.dt ? new Date(a.dt).getTime() : 0) - (b.dt ? new Date(b.dt).getTime() : 0)));
-    STATE.alerts.forEach((a, i) => { a.alert_id = "A" + String(i + 1).padStart(3, "0"); });
+    STATE.alerts = STATE.tx.length ? detect(STATE.tx, TH).concat(STATE.auditAlerts || []) : (STATE.auditAlerts || []);
+    sortAlerts(STATE.alerts);
     STATE.risk = riskScore(STATE.alerts);
     STATE.elapsed = Math.round(performance.now() - t0);
-    renderFiles(); renderResult();
+    STATE.selFilter = null;
+    STATE.counts = presetCounts();
+    renderFiles(); renderResult(); renderPresets();
     const btn = $("#anStr"); if (btn) btn.disabled = !STATE.tx.length;
     const csv = $("#anCsv"); if (csv) csv.disabled = !STATE.alerts.length;
     const pr = $("#anPrint"); if (pr) pr.disabled = !(STATE.tx.length || STATE.alerts.length);
@@ -1104,6 +1223,8 @@
     const pick = $("#anPick"); if (pick) pick.addEventListener("click", (e) => { e.stopPropagation(); input.click(); });
     const sample = $("#anSample");
     if (sample) sample.addEventListener("click", (e) => { e.stopPropagation(); loadSamples(); });
+    // 체험 코스용: ?sample=1 로 열면 샘플 6종을 바로 분석해 둔다(비개발자·발표장에서 클릭 한 번 줄이기)
+    if (/[?&]sample=1(?:&|$)/.test(location.search)) setTimeout(() => { loadSamples(); }, 150);
     const str = $("#anStr");
     if (str) str.addEventListener("click", () => {
       if (!STATE.tx.length) return;
@@ -1124,10 +1245,13 @@
       setTimeout(() => window.print(), 60);
     });
     window.addEventListener("afterprint", closePrintReport);
+    renderPresets();
     const reset = $("#anReset");
     if (reset) reset.addEventListener("click", () => {
-      STATE = { tx: [], alerts: [], risk: null, files: [], elapsed: 0 };
-      input.value = ""; renderFiles(); renderResult();
+      STATE = { tx: [], alerts: [], risk: null, files: [], elapsed: 0, preset: "standard",
+        selFilter: null, counts: null, ruleFilter: null, filter: "ALL" };
+      TH = PRESETS.standard.th;
+      input.value = ""; renderFiles(); renderResult(); renderPresets();
       $("#anKpis").innerHTML = ""; $("#anBars").innerHTML = ""; $("#anDrivers").innerHTML = "";
       $("#anStr").disabled = true;
       const c = $("#anCsv"); if (c) c.disabled = true;

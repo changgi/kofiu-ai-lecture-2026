@@ -503,12 +503,36 @@ footer a{color:var(--muted)}
   .sev.CRITICAL{color:#FECDD3;background:rgba(225,29,72,.28);border:1px solid rgba(251,113,133,.5)}
   .sev.HIGH{color:#FDE68A;background:rgba(217,119,6,.18);border:1px solid rgba(251,191,36,.4)}
   .sev.MEDIUM{color:#A5F3FC;background:rgba(6,182,212,.14);border:1px solid rgba(34,211,238,.35)}
-  .an-bars .an-bar{display:grid;grid-template-columns:112px 1fr 34px;gap:8px;align-items:center;
-    font-size:11.5px;margin-bottom:7px;color:var(--muted)}
+  .an-bars .an-bar{appearance:none;font:inherit;width:100%;background:none;border:0;border-radius:5px;padding:3px 5px;
+    display:grid;grid-template-columns:96px 1fr 56px;gap:8px;align-items:center;
+    font-size:11.5px;margin-bottom:5px;color:var(--muted);cursor:pointer;text-align:left;transition:.15s}
+  .an-bars .an-bar:hover{background:rgba(255,255,255,.04)}
+  .an-bars .an-bar.on{background:rgba(212,175,55,.12);box-shadow:inset 0 0 0 1px rgba(212,175,55,.45)}
+  .an-bars .an-bar.zero{opacity:.45;cursor:default}
   .an-bar b{color:var(--body);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .an-bar .track{height:6px;background:#0A101C;border-radius:3px;overflow:hidden}
   .an-bar .track i{display:block;height:100%;background:linear-gradient(90deg,#2DD4BF,#FBBF24,#FB7185)}
   .an-bar span{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+  .an-bar span em{font-style:normal;color:var(--soft);font-size:11px;margin-left:4px}
+  .an-presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line2);
+    background:var(--panel);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+  .an-pl{font-size:11.5px;font-weight:700;letter-spacing:1px;color:var(--soft)}
+  .an-preset{appearance:none;font:inherit;text-align:left;background:#0A101C;border:1px solid var(--line2);
+    border-radius:6px;padding:6px 11px;cursor:pointer;color:var(--body);display:flex;align-items:baseline;gap:6px;transition:.15s}
+  .an-preset b{font-size:12.5px;color:var(--ink)}
+  .an-preset i{font-style:normal;font-size:11px;color:var(--soft)}
+  .an-preset em{font-style:normal;font-size:11px;color:var(--cyan);font-variant-numeric:tabular-nums}
+  .an-preset:hover{border-color:var(--gold)}
+  .an-preset.on{border-color:var(--gold);background:rgba(212,175,55,.12)}
+  .an-preset.on b{color:var(--gold2)}
+  .an-ph{font-size:11px;color:var(--soft);margin-left:auto;line-height:1.5}
+  .an-selchip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--gold2);
+    border:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.1);border-radius:20px;padding:3px 6px 3px 11px}
+  .an-selchip b{color:var(--ink);font-size:11px}
+  .an-selchip button{appearance:none;background:none;border:0;color:var(--gold2);font-size:12px;cursor:pointer;padding:0 4px;line-height:1}
+  .an-tempty{font-size:12px;color:var(--soft);text-align:center;padding:18px 10px}
+  .an-tempty button{appearance:none;font:inherit;font-size:11.5px;color:var(--gold2);background:none;
+    border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:2px 9px;cursor:pointer;margin-left:6px}
   .an-drv{list-style:none}
   .an-drv li{display:grid;grid-template-columns:1fr auto 44px;gap:8px;padding:6px 0;border-top:1px solid var(--line2);
     font-size:11.5px;align-items:center}
@@ -695,9 +719,11 @@ footer a{color:var(--muted)}
     <div class="sec-head">
       <div><p class="sec-k">ZERO-UPLOAD ANALYZER · 100% CLIENT-SIDE</p><h2>파일은 내 PC를<br>떠나지 않습니다</h2></div>
       <p>은행 4개에 가상자산거래소·핀테크를 더한 <b>6개 기관</b> 엑셀을 그대로 끌어다 놓으세요.
-        서버 전송 없이 이 브라우저 안에서 R1~R13을 계산해 위험도·경보·자금 흐름·STR 초안을 만듭니다. 망분리 PC에서도 그대로 동작합니다.</p>
+        서버 전송 없이 이 브라우저 안에서 R1~R13을 계산해 위험도·경보·자금 흐름·STR 초안을 만듭니다. 망분리 PC에서도 그대로 동작합니다.
+        같은 자료를 <b>표준·정밀·광역</b> 3단 민감도로 다시 돌려 보거나, 노드·기관을 눌러 해당 경보만 추려 볼 수 있습니다.</p>
     </div>
     <div class="an-priv"><b>● 무전송</b> 업로드 없음 · 분석 중 네트워크 요청 0건 · SheetJS 로컬 번들 · 탭을 닫으면 메모리에서 사라집니다</div>
+    <div class="an-presets" id="anPresets" role="group" aria-label="탐지 민감도 프리셋"></div>
     <div class="an-drop" id="anDrop" role="button" tabindex="0" aria-label="거래내역 파일을 끌어다 놓는 곳">
       <input type="file" id="anFile" multiple accept=".xlsx,.xls,.csv" hidden>
       <div class="ic">⇪</div>
@@ -718,7 +744,7 @@ footer a{color:var(--muted)}
         <div id="anAlerts"><div class="an-empty">파일을 넣으면 R1~R13 경보가 여기에 나옵니다.</div></div>
       </div>
       <aside>
-        <div class="an-card"><div class="hd"><h4>기관별 위험도</h4><span>규칙 가중 합</span></div><div id="anBars" class="an-bars"><div class="an-empty">—</div></div></div>
+        <div class="an-card"><div class="hd"><h4>기관별 위험도</h4><span>규칙 가중 합 · 누르면 그 기관 경보만</span></div><div id="anBars" class="an-bars"><div class="an-empty">—</div></div></div>
         <div class="an-card"><div class="hd"><h4>위험도 기여</h4><span>상위 규칙</span></div><ul id="anDrivers" class="an-drv"></ul></div>
         <div class="an-card"><div class="hd"><h4>STR 초안</h4><span>시행령 제7조 6항목</span></div>
           <button class="btn primary w" id="anStr" type="button" disabled>심사분석서 초안 (.md) 내려받기</button>
@@ -728,7 +754,7 @@ footer a{color:var(--muted)}
       </aside>
     </div>
     <div class="an-card" style="margin-top:12px">
-      <div class="hd"><h4>자금 흐름 네트워크</h4><span>원천 → 분할·경유 → 종착 · 노드를 누르면 금액·규칙</span></div>
+      <div class="hd"><h4>자금 흐름 네트워크</h4><span>원천 → 분할·경유 → 종착 · 노드를 누르면 그 경로 경보만 (다시 누르면 해제)</span></div>
       <div id="anGraph" class="an-graph"><div class="an-empty">분석하면 의심 거래 경로를 그립니다.</div></div>
       <div class="an-sub">생애주기 4단계</div>
       <div id="anFlow"><div class="an-empty">—</div></div>
@@ -1295,7 +1321,7 @@ v.addEventListener("error",()=>{
 </script>
 <script src="assets/vendor/xlsx.full.min.js?v=6"></script>
 <script src="assets/kofiu_search.js?v=6"></script>
-<script src="assets/analyzer.js?v=9"></script>
+<script src="assets/analyzer.js?v=10"></script>
 <script src="assets/search.js?v=6"></script>
 </body>
 </html>

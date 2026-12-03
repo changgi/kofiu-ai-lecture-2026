@@ -178,6 +178,46 @@
   .case.photo img{width:100%;height:180px;object-fit:cover;object-position:center 30%}
   @media(max-width:820px){.cases{grid-template-columns:1fr}}
 
+  /* ---------- 3단계 체험 코스 ---------- */
+  .course-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);
+    background:#fff;border-radius:14px;padding:16px 22px;margin-bottom:20px}
+  .course-top .ct{font-size:13px;color:var(--muted)}
+  .course-top .ct b{font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:2px}
+  .course-track{flex:1;min-width:150px;height:8px;background:var(--surf2);border-radius:4px;overflow:hidden}
+  .course-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));transition:width .3s}
+  .course-reset{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line2);border-radius:8px;
+    padding:6px 12px;cursor:pointer}
+  .course-reset:hover{border-color:var(--ink);color:var(--ink)}
+  .course{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cstep{border:1px solid var(--line);border-radius:16px;background:#fff;padding:26px 24px 20px;
+    display:flex;flex-direction:column;transition:.2s}
+  .cstep:hover{border-color:var(--line2);box-shadow:0 18px 40px -30px rgba(15,23,42,.45)}
+  .cstep.done{border-color:#5EEAD4;background:var(--teal-t)}
+  .cstep .chead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cstep .ctime{font-size:11.5px;font-weight:700;letter-spacing:.8px;color:var(--blue-d);
+    background:var(--blue-t);border:1px solid var(--blue-t2);border-radius:20px;padding:3px 10px;white-space:nowrap}
+  .cstep .cnum{font-size:25px;font-weight:700;color:var(--line2);line-height:1}
+  .cstep h3{font-size:19px;letter-spacing:-.025em;margin-top:14px;line-height:1.4}
+  .cstep p{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+  .clist{list-style:none;margin-top:12px;border-top:1px solid var(--line)}
+  .clist li{font-size:13px;color:var(--body);padding:9px 0;border-bottom:1px solid var(--line);line-height:1.6}
+  .clist b{color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
+  .clist code{font-family:'D2Coding',ui-monospace,Menlo,monospace;font-size:12px;background:var(--surf2);
+    border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+  .cactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;margin-bottom:14px}
+  .clink{font-size:12.5px;font-weight:700;border:1px solid var(--line2);border-radius:8px;
+    padding:8px 12px;background:#fff;color:var(--ink);transition:.15s}
+  .clink:hover{border-color:var(--ink)}
+  .clink.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .clink.primary:hover{background:var(--blue-d);border-color:var(--blue-d)}
+  .cdone{margin-top:auto;font-size:12.5px;font-weight:600;color:var(--teal-d);background:var(--teal-t);
+    border:1px solid var(--teal-t2);border-radius:8px;padding:9px 12px;cursor:pointer;text-align:left}
+  .cstep.done .cdone{background:var(--teal);border-color:var(--teal);color:#fff}
+  .course-note{font-size:12.5px;color:var(--soft);margin-top:18px;line-height:1.8}
+  @media(max-width:900px){.course{grid-template-columns:1fr}}
+  @media(max-width:820px){.course-top{padding:14px 16px;gap:10px}.cstep{padding:22px 20px 18px}
+    .cstep h3{font-size:18px}.course-track{order:3;flex-basis:100%}}
+
   /* footer */
   footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--surf)}
   .foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
@@ -248,6 +288,7 @@
     </a>
     <nav class="main">
       <a href="#program">커리큘럼</a>
+      <a href="#course">3단계 코스</a>
       <a href="#quick">바로가기</a>
       <a href="#resources">자료실</a>
       <a href="case-somungi/">소문기 사례</a>
@@ -313,6 +354,78 @@
         <div><b>75</b><span>공식 PDF 분석</span></div>
         <div><b>0.31s</b><span>6개 기관 분석</span></div>
       </div>
+    </div>
+  </section>
+
+  <section class="block" id="course" style="background:linear-gradient(180deg,#F8FAFC 0%,#FFFFFF 100%);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">HANDS-ON · 12.21</p>
+          <h2>12·21 특강 3단계 체험 코스</h2>
+        </div>
+        <p>설치도 로그인도 필요 없습니다. 1분 → 3분 → 5분, 순서대로만 따라오세요.
+          발표장 화면과 같은 순서라 강의 중에 그대로 같이 눌러 보면 됩니다.</p>
+      </div>
+
+      <div class="course-top">
+        <span class="ct"><b id="courseDone">0</b>/ 3 단계 완료</span>
+        <div class="course-track" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="courseBar"><i id="courseFill"></i></div>
+        <button class="course-reset" id="courseReset" type="button">처음부터</button>
+      </div>
+
+      <div class="course">
+        <article class="cstep" data-step="1">
+          <div class="chead"><span class="ctime">STEP 1 · 1분</span><span class="cnum">01</span></div>
+          <h3>핵심 장표 두 장만<br>먼저 봅니다</h3>
+          <p>23장 전체를 읽지 않아도 됩니다. 오늘의 줄기는 두 장에 다 있습니다.</p>
+          <ul class="clist">
+            <li><b>S10</b>1870년 소문기 — 기록 한 장이 곧 데이터</li>
+            <li><b>S17</b>KoFIU 하네스 — 6개 기관이 0.31초에 한 줄로</li>
+          </ul>
+          <div class="cactions">
+            <a class="clink primary" href="lecture_deck.html#p10">S10 소문기 열기</a>
+            <a class="clink" href="lecture_deck.html#p17">S17 하네스 열기</a>
+          </div>
+          <button class="cdone" type="button" data-done="1" aria-pressed="false">이 단계 완료 표시</button>
+        </article>
+
+        <article class="cstep" data-step="2">
+          <div class="chead"><span class="ctime">STEP 2 · 3분</span><span class="cnum">02</span></div>
+          <h3>무전송 분석기로<br>직접 돌려 봅니다</h3>
+          <p>파일을 올리는 것이 아니라, 이 브라우저 안에서만 계산합니다. 서버 전송 0바이트.</p>
+          <ul class="clist">
+            <li><b>샘플</b>6종 원클릭 → 52건 · 경보 23건 · 위험도 100</li>
+            <li><b>민감도</b>표준 · 정밀 · 광역으로 같은 자료 다시 보기</li>
+            <li><b>리포트</b>A4 인쇄 / PDF로 결과 남기기</li>
+          </ul>
+          <div class="cactions">
+            <a class="clink primary" href="harness/index.html?sample=1#analyzer">샘플 6종 바로 분석</a>
+            <a class="clink" href="harness/#analyzer">분석기 열기</a>
+          </div>
+          <button class="cdone" type="button" data-done="2" aria-pressed="false">이 단계 완료 표시</button>
+        </article>
+
+        <article class="cstep" data-step="3">
+          <div class="chead"><span class="ctime">STEP 3 · 5분</span><span class="cnum">03</span></div>
+          <h3>도해는 저장하고,<br>내 PC에서도 돌려 봅니다</h3>
+          <p>강의 뒤에 혼자 복습할 수 있게 그림과 실행 파일을 챙겨 갑니다.</p>
+          <ul class="clist">
+            <li><b>도해</b>시각 가이드 그림 02~04의 ‘PNG 저장 ×2’</li>
+            <li><b>실행</b>ANA 압축 해제 → <code>bash start.sh</code> (Windows는 start-wsl.ps1)</li>
+            <li><b>동일</b>같은 분석기가 로컬에서도 그대로</li>
+          </ul>
+          <div class="cactions">
+            <a class="clink primary" href="harness/visual-guide.html#spectrum">시각 가이드 열기</a>
+            <a class="clink" href="https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK" target="_blank" rel="noopener">ANA 패키지 받기</a>
+            <a class="clink" href="assets/docs/01_실행방법_가이드.pdf">실행 가이드 PDF</a>
+          </div>
+          <button class="cdone" type="button" data-done="3" aria-pressed="false">이 단계 완료 표시</button>
+        </article>
+      </div>
+
+      <p class="course-note">※ 진행 표시는 이 브라우저에만 저장됩니다(서버 전송 없음). 같은 자리에서 다시 열면 이어서 볼 수 있습니다.
+        발표 중에는 STEP 2의 <b>‘샘플 6종 바로 분석’</b>을 누르면 분석이 끝난 화면이 바로 열립니다.</p>
     </div>
   </section>
 
@@ -661,6 +774,44 @@
 </footer>
 
 <script>
+// 3단계 체험 코스 진행 표시 (브라우저에만 저장)
+(function () {
+  const KEY = 'kofiu-course-2026-12-21';
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+  const steps = [...document.querySelectorAll('.cstep')];
+  const fill = document.getElementById('courseFill');
+  const num = document.getElementById('courseDone');
+  const bar = document.getElementById('courseBar');
+  function paint() {
+    let c = 0;
+    steps.forEach((s) => {
+      const on = !!done[s.dataset.step];
+      s.classList.toggle('done', on);
+      const b = s.querySelector('.cdone');
+      b.textContent = on ? '완료 ✓ (다시 누르면 취소)' : '이 단계 완료 표시';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) c++;
+    });
+    num.textContent = c;
+    fill.style.width = (c / steps.length * 100) + '%';
+    if (bar) bar.setAttribute('aria-valuenow', c);
+  }
+  steps.forEach((s) => s.querySelector('.cdone').addEventListener('click', () => {
+    const k = s.dataset.step;
+    done[k] = !done[k];
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+    paint();
+  }));
+  const reset = document.getElementById('courseReset');
+  if (reset) reset.addEventListener('click', () => {
+    done = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+
 document.getElementById('copyBtn').addEventListener('click', async (e) => {
   const txt = `/plugin marketplace add revfactory/harness\n/plugin install harness@harness-marketplace\n"하네스 구성해줘"\n/harness:evolve`;
   try {
