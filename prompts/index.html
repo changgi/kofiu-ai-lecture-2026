@@ -125,7 +125,7 @@
   .cats button.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
   .cats button .n{font-size:11px;color:var(--soft);margin-left:3px}
   .cats button.on .n{color:#CBD5E1}
-  .tlist{list-style:none;max-height:560px;overflow-y:auto}
+  .tlist{list-style:none;max-height:min(720px,calc(100vh - 190px));overflow-y:auto}
   @media(max-width:980px){
     .tlist{display:flex;overflow-x:auto;max-height:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
     .tlist::-webkit-scrollbar{display:none}
