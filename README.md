@@ -7,16 +7,16 @@
 - **대상** 금융정보분석원 전 직원 (기획·심사분석·제도운영)
 - **방식** 온나라 PC 영상회의 (실시간 비대면)
 - **강사** 송창기 (국가기록원 기록관리교육센터 · 인공지능 담당)
-- **사이트** <https://changgi.github.io/kofiu-ai-lecture-2026/>
+- **사이트** <https://kofiu.archives.ai.kr/>
 
 ## 한눈에
 
 | 항목 | 수 | 어디에 |
 |---|---|---|
-| 웹 페이지 | 9 | 포털 · 웹 덱 · 하네스 · 시각 가이드 · 브라우저 에이전트 · 실습 · 현장 Q&A · 소문기 사례 · **실무 프롬프트** |
+| 웹 페이지 | 10 | 포털 · 웹 덱 · 하네스 · 시각 가이드 · 브라우저 에이전트 · 실습 · 현장 Q&A · 소문기 사례 · **실무 프롬프트** · **실전 퀴즈/체크리스트** |
 | 강의 장표 | 24장 (5개 모듈) | `lecture_deck.html` · PPTX · PDF · PNG 24장 |
 | 실무 프롬프트 | 12종 (4분류) | `prompts/` — 변수 치환 · 마스킹 슬롯 · 출력 형식 고정 · 원클릭 복사 |
-| 통합 검색 인덱스 | 152항목 | 장표 24 · 페이지 절 53 · 자료 10 · 도구·용어 65 (`assets/search-index.js`) |
+| 통합 검색 인덱스 | 153항목 | 장표 24 · 페이지 절 54 · 자료 10 · 도구·용어 65 (`assets/search-index.js`) |
 | 도구 추천 조합 | 18가지 (3×3×2) | 포털 `#tool-finder` |
 | 하네스 검사 | 362/362 | `kofiu-harness` — 브라우저↔CLI 교차검증 포함 |
 | 배포 PDF | 8종 | 계획서 · 소문기 · 실행 가이드 · 실무 매뉴얼 · Q&A · 큐시트 · 치트시트 · 전체 강의안 |
@@ -38,17 +38,18 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 특강 포털 — 개요, **통합 검색(Ctrl K)**, **우리 부서 AI 도구 1분 추천기**, 12·21 3단계 체험 코스, 5개 모듈 커리큘럼, 바로가기, 자료실(붙임 PDF 미리보기) |
-| `assets/search-index.js` | **정적 검색 인덱스 134항목** — 장표 제목·키워드, 페이지 절, PDF·ZIP, 도구·용어. 생성기 `tools/build_search_index.py` |
+| `assets/search-index.js` | **정적 검색 인덱스 153항목** — 장표 제목·키워드, 페이지 절, PDF·ZIP, 도구·용어. 생성기 `tools/build_search_index.py` |
 | `lecture_deck.html` | **24장 웹 덱**(단일 HTML, 244K) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면, `G` 24장 전체 보기, 프롬프트·명령 원클릭 복사, 모바일 하단 고정 내비·스와이프 |
 | `assets/lecture/` | 전체 강의안 **100% 네이티브 PPTX**(24장, MP4 2편 내장) + **24쪽 PDF**(16:9, 인쇄용) + 고화질 PNG 24장(1920×1080) |
 | `assets/lecture/previews/` | 장표에 삽입된 실제 사이트·앱 캡처 34종 + 시각 가이드 도해 3종 |
 | `assets/plan/` | 공식 교육계획서 — PDF · HWPX · MD, 페이지 미리보기 |
-| `assets/docs/` | ANA 스탠드얼론 실행 가이드(9쪽) · 실무 매뉴얼(8쪽) · **120분 실강연 큐시트**(A4 9쪽) · **수강생 1쪽 치트시트** · **현장 Q&A 예상답변집**(7쪽) + 1쪽 미리보기 |
+| `assets/docs/` | ANA 스탠드얼론 실행 가이드(10쪽) · 실무 매뉴얼(8쪽) · **120분 실강연 큐시트**(A4 9쪽) · **수강생 1쪽 치트시트** · **현장 Q&A 예상답변집**(8쪽) + 1쪽 미리보기 |
 | `harness/` | **KoFIU 전용 하네스** — 무전송 분석기(R1~R13 · 탐지 민감도 3단 · 열 매핑 · 타 기관 1분 체험 · SVG 자금 흐름 · CSV · STR 초안 · A4 리포트 인쇄) · **0바이트 개인정보 마스킹·비식별화(`#masker`)** · 법령 탐색기 · 시각적 아키텍처 가이드, 에이전트 4 · 스킬 5 · **검사 362개**, ZIP 배포 |
 | `harness/visual-guide.html` | 시각적 아키텍처 가이드 — Maarten 6축 · 7개 SVG 도해 · 그림마다 `SVG 저장`/`PNG 저장 ×2` · `PDF 저장 / 인쇄`(A4 약 14쪽) |
 | `browser-agents/` | **AI 에이전트용 브라우저 도구 6종 비교** — 컴퓨터 유즈 vs 브라우저 유즈 3계층, 인라인 SVG 두 축, 6종 카드·비교표, **빅테크 크롬 에디션 3사**(Claude in Chrome · Gemini in Chrome · ChatGPT 확장), 상황별 선택, 보안 8체크, 용어 8개 (S18 상세판) |
 | `practice/` | 다중 기관 엑셀 실습 — 샘플 거래내역 6종(XLSX), 열 매핑표, 4단계 가이드, 프롬프트, 라이브 3클릭 |
 | `faq/` | **현장 Q&A 예상답변집 12문항** — 보안·망분리 3, 법령·책임 3, 기술·성능 4, 도입·운영 2 (근거 법령·실측 수치) |
+| `quiz/` | **실전 5문항 퀴즈 & 내 업무 체크리스트** — 보기 선택 즉시 정오답·해설·관련 페이지 딥링크, 5항목 체크로 내일 아침 1~2분 액션 요약·복사, `localStorage` 저장, **외부 요청 0건**(망분리 PC에서도 동작) |
 | `prompts/` | **실무 프롬프트 빌더 12종** — 4분류 · 입력 변수 즉시 치환 · 마스킹 자료 슬롯 · 출력 형식 고정(보고서/표/개조식) · 원클릭 복사 · `#p01`~`#p12` 딥링크 · 전부 브라우저 안에서(0바이트) |
 | `assets/prompts-data.js` | 프롬프트 12종 정의(목적·변수·슬롯·출력 형식·본문) — `/prompts/`와 `#masker` 2단계가 함께 읽는 한 곳 |
 | `case-somungi/` | 1870년 소문기(疎文記) 사례 — 보고서 PDF·HWPX·MD, 발표 PPTX, 카드뉴스 5컷, 30초 영상 |
@@ -128,9 +129,9 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 |---|---|---|---|
 | 2026_FIU 기록물관리 AI교육계획서 | 2 | 공문 주제·일시·세부 내용 1:1 매칭 | `assets/plan/` |
 | 고문서 한 장으로 보는 조선시대 금융대차 분석 | 2 | 1870년 소문기 원문 탈초·국역, STR 시사점 | `case-somungi/` |
-| ANA 스탠드얼론 실행방법 가이드 | 9 | `start.sh` · `start-wsl.ps1` · 첫 로그인 | `assets/docs/` |
+| ANA 스탠드얼론 실행방법 가이드 | 10 | `start.bat`(Windows 더블클릭) · `start.sh` · 첫 로그인 | `assets/docs/` |
 | ANA 스탠드얼론 실무 사용법 매뉴얼 | 8 | 무전송 분석기·탐색기·실무 프롬프트 10선 | `assets/docs/` |
-| 현장 Q&A 예상답변집 | 7 | 12문항 — 근거 법령과 실측 수치 | `assets/docs/` |
+| 현장 Q&A 예상답변집 | 8 | 12문항 — 근거 법령과 실측 수치 | `assets/docs/` |
 
 추가 배포물: **120분 실강연 큐시트**(A4 9쪽), **수강생 1쪽 실무 치트시트**, **전체 강의안 PDF 24쪽**.
 각 PDF의 1쪽 미리보기 PNG는 `assets/plan/preview/`, `case-somungi/preview/`, `assets/docs/preview/`에 있고,
@@ -196,9 +197,9 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 `check_rehearsal.py`가 보는 것:
 
 1. `run_all_tests.sh` — **362/362**
-2. 라이브 GitHub Pages **9개 페이지 + 5개 PDF + 2개 ZIP** — HTTP 200 · 최신 문구 · **로컬 파일과 SHA 일치**
+2. 라이브 **10개 페이지 + 5개 PDF + 4개 ZIP** (`https://kofiu.archives.ai.kr`) — HTTP 200 · 최신 문구 · **로컬 파일과 SHA 일치**
 3. `kofiu-ana-standalone.zip` — `testzip` 무결성 · 필수 구성원 12종 · 금지 항목(`__pycache__`·`.git`) 0
-4. 로컬 산출물 — 포털·검색 인덱스·웹 덱·PDF·ZIP·슬라이드 PNG 24장
+4. 로컬 산출물 — 포털·검색 인덱스·웹 덱·PDF·ZIP·퀴즈·슬라이드 PNG 24장
 5. 검색 인덱스가 생성기와 같은지(`--check`) + 브라우저 점검(Playwright)
 
 점검 결과는 `downloads/kofiu-rehearsal/latest.json` · `latest.md` 에 남습니다.
@@ -207,7 +208,7 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 ## ANA 스탠드얼론 올인원 패키지
 
 구글 드라이브 배포 폴더: <https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK>
-`start.sh`·`start-wsl.ps1`, KoFIU 하네스(에이전트 4·스킬 5·검사 362개), revfactory harness + harness-100,
+`start.bat`(Windows)·`start.sh`(macOS/Linux), KoFIU 하네스(에이전트 4·스킬 5·검사 362개), revfactory harness + harness-100,
 6개 기관 실습 데이터, 실행 가이드·실무 매뉴얼·현장 Q&A, 타 기관 확장 가이드가 한 묶음입니다.
 
 ```bash

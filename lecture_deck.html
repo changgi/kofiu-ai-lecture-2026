@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>생성형 인공지능(AI) 활용 역량 강화 — 2026 FIU 전직원 특강 웹 덱</title>
+<link rel="canonical" href="https://kofiu.archives.ai.kr/lecture_deck.html">
+<meta property="og:url" content="https://kofiu.archives.ai.kr/lecture_deck.html">
 <meta name="description" content="2026년 12월 21일 금융정보분석원(KoFIU) 전 직원 대상 생성형 인공지능(AI) 활용 역량 강화 특강 — 24장 웹 덱.">
 <meta name="theme-color" content="#0B1220">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -592,6 +594,9 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
 .qa p{font-size:18px;color:var(--muted);margin-top:4px}
 .qatip{font-style:normal;display:block;font-size:13px;color:var(--soft);margin-top:8px}
 .qatip kbd{font:inherit;font-weight:700;background:#fff;border:1px solid var(--line2);border-radius:4px;padding:1px 6px;color:var(--body)}
+.qlink{display:flex;width:fit-content;align-items:center;gap:6px;margin-top:16px;font-style:normal;font-size:13.5px;font-weight:700;
+  color:#fff;background:var(--blue);border-radius:99px;padding:6px 16px;text-decoration:none;transition:.16s}
+.qlink:hover{background:var(--blue-d)}
 .summary{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:20px 26px 0;display:flex;flex-direction:column;height:430px}
 .summary .label{font-size:14px;font-weight:700;letter-spacing:1px;color:var(--blue)}
 .summary ol{list-style:none;margin-top:8px}
@@ -2260,7 +2265,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
         <span class="pg">16 / 24</span></div>
     </section>
 
-    <section class="slide" data-notes="여기서부터는 도구 이야기가 아니라 &#x27;내 업무용으로 개조한 사례&#x27;입니다. 이 하네스는 금융정보분석원 공식 PDF 75건 — 연차보고서 6개 판본(2019~2024), 제재공시 31건, 보도자료 33건 — 을 내려받아 읽고, 스캔본은 페이지 이미지로 직접 판독해 수치를 페이지 단위로 확인한 뒤 코드로 옮긴 것입니다. 에이전트 4명이 역할을 나눕니다 — str-analyst가 여섯 기관(은행 4 + 가상자산거래소 + 핀테크 간편송금)의 엑셀을 표준 스키마로 합쳐 R1~R13으로 탐지하고, kofiu-legal-advisor가 7개 법령의 조문을 인용하며, cdd-sanction-checker가 고객확인과 CTR·CDD 자체감사를 검증하고, aml-report-writer가 시행령 제7조 6항목으로 공문 초안을 씁니다. R9~R13은 은행·핀테크 서비스 구조에서 나온 규칙입니다. 가상계좌·오픈뱅킹·간편송금 경유(R9), 비대면 신규계좌의 고액 유입 후 일괄출금(R10), 해외송금·환치기 분할(R11), 그리고 제재공시에서 반복된 CTR 지연·CDD 누락(R12·R13)입니다. 특히 이번 4차 버전의 핵심은 오른쪽 세 번째 카드입니다 — 포털의 &#x27;엑셀 분석기&#x27;는 파일을 서버로 보내지 않고 브라우저 안에서만 SheetJS로 읽어 R1~R13을 계산합니다. 망분리 PC에서도 그대로 돌아가고, 분석이 끝나면 STR 초안을 마크다운으로 바로 내려받습니다. 숫자는 실측입니다. 6개 기관 52건은 0.31초에 통합·탐지·추적이 끝나고(경보 23건, 위험도 100/100), 5만 건 합성 거래는 2.6초에 처리되며, 회귀 검사 362개가 전부 통과합니다. 교육생이 자기 부서 엑셀을 그대로 넣어도 됩니다 — 열 이름이 달라도 일곱 개 표준 필드(거래일시·계좌·방향·금액·상대방·상대계좌·채널)를 정규식과 값 분포로 자동 추측하는 대화형 컬럼 매퍼가 있고, 드롭다운으로 한 번 고치면 즉시 다시 분석하며 그 매핑을 agency_profile.json으로 저장해 CLI와 똑같이 씁니다. 실데이터가 없으면 브라우저에서 가상 2만 건을 0.5초에 만들어 0.6초에 분석합니다(경보 220건, 서버 전송 0바이트). 같은 파일을 CLI로 돌려도 경보가 231건으로 1:1 일치하는 것을 교차검증 20개로 고정해 두었습니다. 주소는 changgi.github.io/kofiu-ai-lecture-2026/harness — 3분 시연, kofiu-harness.zip, 샘플 6종을 바로 받을 수 있습니다. 오른쪽 아래 도해는 이 하네스의 실행 순서를 한 장으로 그린 것입니다 — 왼쪽 반원이 ReAct 루프(추론·행동·관찰), 오른쪽 9단계가 실측 파이프라인입니다. 이 도해와 세션·가드레일 도해는 강의 사이트의 &#x27;시각적 아키텍처 가이드&#x27;(harness/visual-guide.html)에 전체 판으로 있고, 그림마다 SVG·PNG로 내려받아 과제 보고서에 그대로 붙일 수 있습니다.">
+    <section class="slide" data-notes="여기서부터는 도구 이야기가 아니라 &#x27;내 업무용으로 개조한 사례&#x27;입니다. 이 하네스는 금융정보분석원 공식 PDF 75건 — 연차보고서 6개 판본(2019~2024), 제재공시 31건, 보도자료 33건 — 을 내려받아 읽고, 스캔본은 페이지 이미지로 직접 판독해 수치를 페이지 단위로 확인한 뒤 코드로 옮긴 것입니다. 에이전트 4명이 역할을 나눕니다 — str-analyst가 여섯 기관(은행 4 + 가상자산거래소 + 핀테크 간편송금)의 엑셀을 표준 스키마로 합쳐 R1~R13으로 탐지하고, kofiu-legal-advisor가 7개 법령의 조문을 인용하며, cdd-sanction-checker가 고객확인과 CTR·CDD 자체감사를 검증하고, aml-report-writer가 시행령 제7조 6항목으로 공문 초안을 씁니다. R9~R13은 은행·핀테크 서비스 구조에서 나온 규칙입니다. 가상계좌·오픈뱅킹·간편송금 경유(R9), 비대면 신규계좌의 고액 유입 후 일괄출금(R10), 해외송금·환치기 분할(R11), 그리고 제재공시에서 반복된 CTR 지연·CDD 누락(R12·R13)입니다. 특히 이번 4차 버전의 핵심은 오른쪽 세 번째 카드입니다 — 포털의 &#x27;엑셀 분석기&#x27;는 파일을 서버로 보내지 않고 브라우저 안에서만 SheetJS로 읽어 R1~R13을 계산합니다. 망분리 PC에서도 그대로 돌아가고, 분석이 끝나면 STR 초안을 마크다운으로 바로 내려받습니다. 숫자는 실측입니다. 6개 기관 52건은 0.31초에 통합·탐지·추적이 끝나고(경보 23건, 위험도 100/100), 5만 건 합성 거래는 2.6초에 처리되며, 회귀 검사 362개가 전부 통과합니다. 교육생이 자기 부서 엑셀을 그대로 넣어도 됩니다 — 열 이름이 달라도 일곱 개 표준 필드(거래일시·계좌·방향·금액·상대방·상대계좌·채널)를 정규식과 값 분포로 자동 추측하는 대화형 컬럼 매퍼가 있고, 드롭다운으로 한 번 고치면 즉시 다시 분석하며 그 매핑을 agency_profile.json으로 저장해 CLI와 똑같이 씁니다. 실데이터가 없으면 브라우저에서 가상 2만 건을 0.5초에 만들어 0.6초에 분석합니다(경보 220건, 서버 전송 0바이트). 같은 파일을 CLI로 돌려도 경보가 231건으로 1:1 일치하는 것을 교차검증 20개로 고정해 두었습니다. 주소는 kofiu.archives.ai.kr/harness — 3분 시연, kofiu-harness.zip, 샘플 6종을 바로 받을 수 있습니다. 오른쪽 아래 도해는 이 하네스의 실행 순서를 한 장으로 그린 것입니다 — 왼쪽 반원이 ReAct 루프(추론·행동·관찰), 오른쪽 9단계가 실측 파이프라인입니다. 이 도해와 세션·가드레일 도해는 강의 사이트의 &#x27;시각적 아키텍처 가이드&#x27;(harness/visual-guide.html)에 전체 판으로 있고, 그림마다 SVG·PNG로 내려받아 과제 보고서에 그대로 붙일 수 있습니다.">
       
       <div class="kicker">MODULE 05 · KOFIU DOMAIN HARNESS<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
       <h1>금융정보분석원 전용 업무 하네스 (kofiu-harness)</h1>
@@ -2269,8 +2274,8 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       <div class="content">
         <div class="kh-grid">
           <div class="kh-left">
-            <figure class="shot"><a class="imgwrap" href="https://changgi.github.io/kofiu-ai-lecture-2026/harness/" target="_blank" rel="noopener" aria-label="KoFIU 하네스 라이브 화면 공식 사이트 열기"><img src="assets/lecture/previews/kofiu_harness.jpg" alt="KoFIU 하네스 라이브 화면" loading="lazy"><span class="sitechip">kofiu-harness</span></a>
-              <figcaption>changgi.github.io/kofiu-ai-lecture-2026/harness — 6개 기관 52건 · 경보 23건 · 위험도 100 · 0.31초</figcaption></figure>
+            <figure class="shot"><a class="imgwrap" href="https://kofiu.archives.ai.kr/harness/" target="_blank" rel="noopener" aria-label="KoFIU 하네스 라이브 화면 공식 사이트 열기"><img src="assets/lecture/previews/kofiu_harness.jpg" alt="KoFIU 하네스 라이브 화면" loading="lazy"><span class="sitechip">kofiu-harness</span></a>
+              <figcaption>kofiu.archives.ai.kr/harness — 6개 기관 52건 · 경보 23건 · 위험도 100 · 0.31초</figcaption></figure>
             <div class="kh-bench-row">
         <div class="kh-bench b0"><b>0.31s</b><span>6개 기관 · 52건</span><em>통합 → 탐지 → 추적</em></div>
         <div class="kh-bench b1"><b>23건</b><span>경보 · 위험도 100</span><em>R1~R13 전 규칙 가동</em></div>
@@ -2324,7 +2329,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
             </div>
           </div>
         </div>
-        <p class="source">출처 · changgi.github.io/kofiu-ai-lecture-2026/harness · kofiu.go.kr 공식자료 75건(연차보고서·제재공시·보도자료) 분석 · 도해: harness/visual-guide.html</p>
+        <p class="source">출처 · kofiu.archives.ai.kr/harness · kofiu.go.kr 공식자료 75건(연차보고서·제재공시·보도자료) 분석 · 도해: harness/visual-guide.html</p>
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
@@ -2420,7 +2425,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
         <div class="bt-pick"><span class="k">로그인 필요</span><b>BrowserSkill</b><span>내 Chrome에 확장 — 공유 제어로 범위를 좁힘</span></div>
         <div class="bt-pick"><span class="k">제품·대량 실행</span><b>Browser Use 1.0</b><span>브라우저를 갈아탈 땐 ego lite · Aside</span></div></div>
         <div class="strip"><span>한 줄</span><p>로그인 없으면 새 브라우저 · 있으면 내 브라우저 · 제품에 넣으면 Browser Use — 로그인 세션은 넘겨주는 권한</p></div>
-        <p class="source">출처 · curtis.tistory.com 6종 비교(2026-11-11) · 각 공식 문서·README · 상세 비교: changgi.github.io/kofiu-ai-lecture-2026/browser-agents/</p>
+        <p class="source">출처 · curtis.tistory.com 6종 비교(2026-11-11) · 각 공식 문서·README · 상세 비교: kofiu.archives.ai.kr/browser-agents/</p>
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
@@ -2568,18 +2573,18 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
         <span class="pg">21 / 24</span></div>
     </section>
 
-    <section class="slide" data-notes="패키지로 묶었습니다. 목적은 하나입니다 — 교육생이 오늘 오후에 자기 PC에서 같은 화면을 띄우는 것. 압축을 풀고 macOS·Linux는 bash start.sh, Windows는 start.bat 더블클릭(WSL 불필요), macOS·Linux는 bash start.sh 한 줄이면 서버가 뜨고 브라우저가 열립니다. 왼쪽 여섯 블록이 안에 든 것입니다. ANA 런타임은 upstream channel-core.js를 고치지 않고 그대로 넣었고, KoFIU 하네스는 에이전트 4·스킬 5·법령 DB·검사 362개, revfactory harness 2.1.0과 harness-100(한국어 100·영어 100)도 원본 그대로 포함했습니다. 6개 기관 실습 데이터와 CTR·CDD 점검표 양식, 포털·대시보드, 실행 가이드 10쪽과 실무 매뉴얼 8쪽까지 한 폴더에 있습니다. 오른쪽은 매뉴얼에 실린 프롬프트 10선 중 셋입니다. 그대로 복사해 붙여넣으면 되고, 숫자와 기관명만 바꾸면 됩니다. 배포는 구글 드라이브 폴더로 하고 있습니다 — 12개 파일, 33.3MB, 링크만 주면 동료가 바로 받습니다. 한 가지 솔직하게 말씀드립니다. 이 환경에는 tmux와 Claude Code가 없어서 대화 주입은 테스트용 셰임으로 검증했습니다. 실기기에서 첫 로그인 한 번을 마치면 그때 실제 경로가 확인됩니다.">
+    <section class="slide" data-notes="패키지로 묶었습니다. 목적은 하나입니다 — 교육생이 오늘 오후에 자기 PC에서 같은 화면을 띄우는 것. 압축을 풀고 Windows는 start.bat 더블클릭(WSL 불필요), macOS·Linux는 bash start.sh 한 줄이면 서버가 뜨고 브라우저가 열립니다. WSL2를 쓰는 조직은 start-wsl.ps1도 그대로 들어 있습니다. 왼쪽 여섯 블록이 안에 든 것입니다. ANA 런타임은 upstream channel-core.js를 고치지 않고 그대로 넣었고, KoFIU 하네스는 에이전트 4·스킬 5·법령 DB·검사 362개, revfactory harness 2.1.0과 harness-100(한국어 100·영어 100)도 원본 그대로 포함했습니다. 6개 기관 실습 데이터와 CTR·CDD 점검표 양식, 포털·대시보드, 실행 가이드 10쪽과 실무 매뉴얼 8쪽까지 한 폴더에 있습니다. 오른쪽은 매뉴얼에 실린 프롬프트 10선 중 셋입니다. 그대로 복사해 붙여넣으면 되고, 숫자와 기관명만 바꾸면 됩니다. 배포는 구글 드라이브 폴더로 하고 있습니다 — 12개 파일, 33.7MB, 링크만 주면 동료가 바로 받습니다. 한 가지 솔직하게 말씀드립니다. 이 환경에는 tmux와 Claude Code가 없어서 대화 주입은 테스트용 셰임으로 검증했습니다. 실기기에서 첫 로그인 한 번을 마치면 그때 실제 경로가 확인됩니다.">
       
       <div class="kicker">MODULE 05 · DELIVERY PACKAGE<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
       <h1>ANA 스탠드얼론 올인원 패키지</h1>
-      <p class="sub">start.sh 한 줄로 시작 — 하네스 4·5 + harness-100 + 6개 기관 실습 + 가이드 2종</p>
+      <p class="sub">start.bat 더블클릭(Windows) · start.sh(macOS/Linux) — 하네스 4·5 + harness-100 + 실습 6기관 + 가이드 2종</p>
       <div class="rule"></div>
       <div class="content">
         <div class="pk-grid">
           <div class="pk-left">
             <div class="pk-cmds">
-        <div class="pk-cmd"><span>macOS · Linux</span><code>$ bash start.sh</code><button class="cbtn pkb" type="button" data-copy="bash start.sh" aria-label="클립보드에 복사">복사</button></div>
-        <div class="pk-cmd"><span>Windows (WSL2)</span><code>$ powershell -ExecutionPolicy Bypass -File start-wsl.ps1</code><button class="cbtn pkb" type="button" data-copy="powershell -ExecutionPolicy Bypass -File start-wsl.ps1" aria-label="클립보드에 복사">복사</button></div></div>
+        <div class="pk-cmd"><span>Windows 10 / 11 — 더블클릭 (WSL 불필요)</span><code>start.bat</code><button class="cbtn pkb" type="button" data-copy="start.bat" aria-label="클립보드에 복사">복사</button></div>
+        <div class="pk-cmd"><span>macOS · Linux — 터미널</span><code>$ bash start.sh</code><button class="cbtn pkb" type="button" data-copy="bash start.sh" aria-label="클립보드에 복사">복사</button></div></div>
             <div class="ev-head" style="margin-top:18px"><span>패키지 구성</span><em>한 폴더 · 압축 해제 후 바로 실행</em></div>
             <div class="pk-parts">
         <div class="pk-part"><span class="no">01</span><b>ANA 런타임</b><p>channel-core.js 무수정 · tmux + Claude Code · AGPL-3.0</p></div>
@@ -2587,17 +2592,17 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
         <div class="pk-part"><span class="no">03</span><b>revfactory harness</b><p>v2.1.0 원본 + harness-100 (ko 100 · en 100)</p></div>
         <div class="pk-part"><span class="no">04</span><b>실습 데이터</b><p>6개 기관 엑셀 52건 · CTR·CDD 점검표 양식</p></div>
         <div class="pk-part"><span class="no">05</span><b>포털·대시보드</b><p>무전송 분석기 · 탐색기 · 채팅 · 터미널 드로어</p></div>
-        <div class="pk-part"><span class="no">06</span><b>문서</b><p>실행 가이드 10쪽 · 실무 매뉴얼 8쪽 · README</p></div></div>
+        <div class="pk-part"><span class="no">06</span><b>문서·프롬프트</b><p>가이드 10쪽 · 매뉴얼 8쪽 · 프롬프트 12종(/prompts/)</p></div></div>
             <div class="pk-bench-row">
-        <div class="pk-bench"><b>2,060</b><span>패키지 파일</span><em>압축 전 57MB</em></div>
-        <div class="pk-bench"><b>33.3MB</b><span>배포 zip</span><em>무결성 검사 통과</em></div>
+        <div class="pk-bench"><b>2,070</b><span>패키지 파일</span><em>압축 전 42.8MB</em></div>
+        <div class="pk-bench"><b>33.7MB</b><span>배포 zip</span><em>무결성 검사 통과</em></div>
         <div class="pk-bench"><b>8종</b><span>HTTP 200</span><em>대시보드·포털·PDF·엑셀</em></div>
         <div class="pk-bench"><b>362/362</b><span>회귀 검사</span><em>전부 통과</em></div></div>
           </div>
           <aside class="pk-right">
             <a class="pk-drive" href="https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK" target="_blank" rel="noopener">
               <span class="pk-dk">구글 드라이브 배포</span>
-              <b>구글 드라이브 · 12개 파일 · 33.3MB</b>
+              <b>구글 드라이브 · 12개 파일 · 33.7MB</b>
               <code>https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK</code>
               <em>폴더 열기 ↗</em></a>
             <div class="ev-head" style="margin-top:18px"><span>매뉴얼의 프롬프트 10선 중</span><em>그대로 복사해 붙여넣기</em></div>
@@ -2605,7 +2610,7 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
             <div class="pk-more"><span>나머지 6선</span><ul><li><b>⑤</b>STR·심사분석서 초안</li><li><b>⑥</b>내부통제 자체감사 R12·R13</li><li><b>⑦</b>가상자산 종결·제재 검증</li><li><b>⑧</b>대시보드에 새 기능 추가</li><li><b>⑨</b>/harness:evolve 로 진화</li><li><b>⑩</b>harness-100으로 팀 하나 더</li></ul></div>
           </aside>
         </div>
-        <div class="strip"><span>첫 실행</span><p>bash start.sh → tmux attach -t kofiu-ana-claude → Claude 로그인 1회 — 이후 대화→분석→STR 초안</p></div>
+        <div class="strip"><span>첫 실행</span><p>Windows는 start.bat 더블클릭 · macOS/Linux는 bash start.sh → tmux attach -t kofiu-ana-claude → Claude 로그인 1회 (WSL2는 start-wsl.ps1)</p></div>
         <p class="source">출처 · repos/kofiu-ana-standalone · drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK</p>
       </div>
       
@@ -2650,14 +2655,14 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
             <code>assets/docs/</code>
             <span class="open">PDF 열기 →</span></span></a></div>
         <div class="strip"><span>자료실</span><p>index.html#resources — 1쪽 미리보기와 함께 바로 열리는 PDF 4종 · HWPX·MD 원본 동봉</p></div>
-        <p class="source">출처 · changgi.github.io/kofiu-ai-lecture-2026 · assets/plan · case-somungi · assets/docs</p>
+        <p class="source">출처 · kofiu.archives.ai.kr · assets/plan · case-somungi · assets/docs</p>
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
         <span class="pg">23 / 24</span></div>
     </section>
 
-    <section class="slide" data-notes="마무리입니다. 퀴즈 3문항으로 오늘의 핵심을 확인하고, 6줄 요약으로 정리합니다. 정답자는 2명, 스타벅스 카드 2만원권을 드립니다. 남은 시간은 Q&amp;A로 — 각 기관 업무에 바로 붙일 수 있는 질문을 받습니다. 닫기 전에 한 줄만 더 붙입니다 — 오늘 가져가실 도구는 세 가지입니다. 무전송 분석기(파일이 PC를 떠나지 않는다), 대화형 컬럼 매퍼(우리 부서 열 이름 그대로), 그리고 개인정보 마스킹(넣기 전에 지우고, 답을 받고, 내 PC에서 되돌린다). 세 가지 모두 /harness/ 한 주소에 있습니다.">
+    <section class="slide" data-notes="마무리입니다. 퀴즈 3문항으로 오늘의 핵심을 확인하고, 6줄 요약으로 정리합니다. 정답자는 2명, 스타벅스 카드 2만원권을 드립니다. 남은 시간은 Q&amp;A로 — 각 기관 업무에 바로 붙일 수 있는 질문을 받습니다. 닫기 전에 두 가지만 더 붙입니다. 첫째, 방금 푼 3문항은 강연장 퀴즈이고, 같은 내용을 더 깊게 확인하는 실전 5문항과 내 업무 체크리스트를 quiz/ 주소에 올려 두었습니다 — 폰으로 지금 풀어 보시고, 체크한 항목으로 내일 아침 1~2분 액션이 만들어집니다. 둘째, 오늘 가져가실 도구는 세 가지입니다. 무전송 분석기(파일이 PC를 떠나지 않는다), 대화형 컬럼 매퍼(우리 부서 열 이름 그대로), 그리고 개인정보 마스킹(넣기 전에 지우고, 답을 받고, 내 PC에서 되돌린다). 세 가지 모두 /harness/ 한 주소에 있습니다.">
       
       <div class="kicker">MODULE 05 · WRAP-UP<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
       <h1>정리와 퀴즈</h1>
@@ -2701,6 +2706,7 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
           </div>
         </article>
             <div class="prize">정답자 2명 · 스타벅스 충전식 카드 2만원권</div>
+            <a class="qlink" href="quiz/">📱 폰으로 실전 5문항 퀴즈 · 내 업무 체크리스트 →</a>
             <div class="qa"><b>Q &amp; A</b><p>질문은 편하게 — 우리 부서 데이터로 바로 해보는 시간입니다.</p>
               <i class="qatip">퀴즈 카드를 누르거나 <kbd>A</kbd> 키로 정답을 띄웁니다</i></div>
           </div>
@@ -2709,7 +2715,7 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
             <ol><li><span>01</span><p>성능은 리더보드, 업무는 모델을 섞어 배치</p></li><li><span>02</span><p>브라우저·데스크톱·터미널은 권한이 다르다</p></li><li><span>03</span><p>민감 자료는 로컬 LLM, 큰 연산은 GPU 임대</p></li><li><span>04</span><p>비서는 끝까지 처리, 승인과 볼트로 통제</p></li><li><span>05</span><p>만든 도구는 GitHub·Vercel·Supabase로 배포</p></li><li><span>06</span><p>마지막 판단은 사람이, 근거는 원문으로</p></li></ol>
             <div class="thanks"><b>감사합니다 · 질문은 편하게</b><span>송창기 · 국가기록원 기록관리교육센터</span>
               <div class="hr"></div>
-              <a href="https://changgi.github.io/kofiu-ai-lecture-2026/">자료 · changgi.github.io/kofiu-ai-lecture-2026</a>
+              <a href="https://kofiu.archives.ai.kr/">자료 · kofiu.archives.ai.kr</a>
             </div>
           </aside>
         </div>

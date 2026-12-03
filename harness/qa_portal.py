@@ -4,7 +4,7 @@
 import json, time
 from playwright.sync_api import sync_playwright
 
-URL = "https://changgi.github.io/kofiu-ai-lecture-2026/harness/"
+URL = "https://kofiu.archives.ai.kr/harness/"
 OUT = "/workspace/browser"
 res = {"console_errors": [], "checks": {}}
 

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실전 5문항 퀴즈 &amp; 내 업무 체크리스트 | KoFIU 2026-12-21 특강 · 송창기</title>
+<meta name="description" content="KoFIU 전직원 특강 마지막 10분 — 데이터 등급 판단·0바이트 마스킹과 역복원·R1~R13 경보의 의미·Windows 네이티브 실행·브라우저 에이전트 경계를 5문항으로 확인하고, 내 업무에 바로 붙일 5항목 체크리스트로 내일 아침 1~2분 액션을 뽑습니다. 보기 선택 즉시 정오답·해설·관련 페이지 링크. 외부 요청 0건.">
+<meta property="og:title" content="실전 5문항 퀴즈 &amp; 내 업무 체크리스트 — KoFIU 2026-12-21 특강">
+<meta property="og:description" content="눌러서 푸는 5문항, 바로 나오는 해설과 딥링크. 체크한 항목만으로 내일 아침 1~2분 액션 요약이 만들어집니다.">
+<meta name="og:image" content="../assets/lecture/slide_01.png">
+<link rel="canonical" href="https://kofiu.archives.ai.kr/quiz/">
+<style>
+  :root{
+    --ink:#0F172A; --ink2:#1E293B; --body:#334155; --muted:#64748B; --soft:#94A3B8;
+    --line:#E2E8F0; --line2:#CBD5E1; --bg:#FFFFFF; --surf:#F8FAFC; --surf2:#F1F5F9;
+    --blue:#2563EB; --blue-d:#1D4ED8; --blue-t:#EFF6FF; --blue-t2:#DBEAFE;
+    --teal:#0D9488; --teal-d:#0F766E; --teal-t:#F0FDFA; --teal-t2:#CCFBF1;
+    --amber:#B45309; --amber-t:#FFFBEB;
+    --red:#B91C1C; --red-t:#FEF2F2;
+    --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    --serif:'Noto Serif KR','Apple SD Gothic Neo','Malgun Gothic',serif;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;
+    word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+  .mono{font-variant-numeric:tabular-nums}
+
+  /* header */
+  header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:var(--max);margin:0 auto;padding:13px 32px;display:flex;align-items:center;gap:22px}
+  .brand{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+  .brand b{font-size:14px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span{font-size:11.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  nav.main{margin-left:auto;display:flex;gap:18px;font-size:13px;color:var(--body);align-items:center}
+  nav.main a{padding:4px 0;border-bottom:1px solid transparent;transition:.18s;white-space:nowrap}
+  nav.main a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+  nav.main a.on{color:var(--blue);font-weight:700;border-bottom-color:var(--blue)}
+  .top-cta{font-size:12.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:8px;padding:8px 14px;white-space:nowrap}
+  .top-cta:hover{background:var(--blue-d)}
+  @media(max-width:980px){nav.main{display:none}}
+  .mnav{display:none}
+  @media(max-width:980px){
+    header.top .top-in{padding:11px 16px 0;gap:10px}
+    .mnav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px 9px;
+      scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .mnav::-webkit-scrollbar{display:none}
+    .mnav a{flex:none;font-size:11.5px;line-height:1.4;color:var(--body);background:#fff;
+      border:1px solid var(--line2);border-radius:14px;padding:4px 10px;white-space:nowrap}
+    .mnav a.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+    html{scroll-padding-top:112px}
+  }
+
+  /* hero */
+  .hero{border-bottom:1px solid var(--line);background:
+    radial-gradient(760px 300px at 88% 0%,rgba(37,99,235,.10),transparent 70%),
+    radial-gradient(620px 280px at 0% 100%,rgba(13,148,136,.08),transparent 70%),#fff;
+    padding:56px 0 40px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:1.3px;color:var(--blue)}
+  h1{font-family:var(--serif);font-size:clamp(30px,4.2vw,46px);line-height:1.24;letter-spacing:-.045em;margin-top:14px;font-weight:600}
+  h1 em{font-style:normal;color:var(--blue)}
+  .lede{font-size:15.5px;color:var(--muted);line-height:1.85;margin-top:16px;max-width:800px}
+  .lede b{color:var(--ink2)}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .meta span{font-size:11.5px;color:var(--body);border:1px solid var(--line2);background:#fff;border-radius:20px;padding:4px 11px}
+  .meta span b{color:var(--ink)}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;background:#fff;
+    border:1px solid var(--line2);border-radius:9px;padding:10px 16px;cursor:pointer;transition:.18s;color:var(--ink)}
+  .btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-d);border-color:var(--blue-d)}
+
+  /* section */
+  section.block{padding:54px 0 60px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px;flex-wrap:wrap}
+  .sec-k{font-size:11.5px;font-weight:700;letter-spacing:1.3px;color:var(--blue)}
+  .sec-head h2{font-size:clamp(23px,2.6vw,32px);letter-spacing:-.035em;line-height:1.25;margin-top:8px}
+  .sec-head p{font-size:14px;color:var(--muted);max-width:480px;line-height:1.7}
+
+  /* progress */
+  .prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surf);border:1px solid var(--line);
+    border-radius:12px;padding:12px 16px;margin-bottom:22px}
+  .prog .lbl{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.4px}
+  .prog .bar{flex:1;min-width:120px;height:7px;background:#E8EDF4;border-radius:99px;overflow:hidden}
+  .prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));transition:width .35s}
+  .prog .num{font-size:13px;font-weight:800;letter-spacing:-.01em}
+  .prog .num b{color:var(--blue);font-size:17px}
+  .prog .reset{margin-left:auto;font-size:12px;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .prog .reset:hover{color:var(--ink)}
+
+  /* quiz cards */
+  .qlist{display:grid;gap:14px}
+  .q{border:1px solid var(--line);border-radius:14px;background:#fff;padding:20px 22px;transition:.18s}
+  .q.done{border-color:var(--line2);background:#FCFDFF}
+  .q.ok{border-left:4px solid var(--teal)}
+  .q.ng{border-left:4px solid var(--red)}
+  .qh{display:flex;gap:12px;align-items:flex-start}
+  .qn{flex:none;width:34px;height:34px;border-radius:10px;background:var(--blue-t);color:var(--blue-d);
+    font-size:13px;font-weight:800;display:grid;place-items:center;letter-spacing:-.02em}
+  .q.ok .qn{background:var(--teal-t);color:var(--teal-d)}
+  .q.ng .qn{background:var(--red-t);color:var(--red)}
+  .qt{font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1.5}
+  .qk{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--soft);margin-bottom:3px}
+  .opts{display:grid;gap:8px;margin-top:14px}
+  .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;font-size:14px;line-height:1.6;
+    color:var(--body);background:#fff;border:1px solid var(--line2);border-radius:10px;padding:10px 14px;cursor:pointer;transition:.15s}
+  .opt:hover{border-color:var(--blue);background:var(--blue-t)}
+  .opt:focus-visible{outline:3px solid var(--blue-t2);outline-offset:1px}
+  .opt .mk{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;
+    font-size:11px;font-weight:800;color:var(--muted);margin-top:1px}
+  .opt[disabled]{cursor:default}
+  .opt.pick{border-color:var(--ink);background:var(--surf)}
+  .opt.right{border-color:var(--teal);background:var(--teal-t)}
+  .opt.right .mk{border-color:var(--teal);background:var(--teal);color:#fff}
+  .opt.wrong{border-color:var(--red);background:var(--red-t)}
+  .opt.wrong .mk{border-color:var(--red);background:var(--red);color:#fff}
+  .opt.dim{opacity:.55}
+  .fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.75;display:none}
+  .fb.show{display:block;animation:pop .2s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+  .fb.ok{background:var(--teal-t);border:1px solid var(--teal-t2);color:#134E4A}
+  .fb.ng{background:var(--red-t);border:1px solid #FECACA;color:#7F1D1D}
+  .fb .r{display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px;letter-spacing:-.01em}
+  .fb p{margin-top:5px}
+  .fb .ln{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(15,23,42,.12)}
+  .fb .ln a{font-size:11.5px;font-weight:700;color:var(--blue-d);background:#fff;border:1px solid var(--line2);
+    border-radius:99px;padding:3px 10px;transition:.15s}
+  .fb .ln a:hover{border-color:var(--blue);background:var(--blue-t)}
+  .fb .ln span{font-size:11px;color:var(--muted);align-self:center;font-weight:700}
+
+  /* score */
+  .score{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fff,#F8FAFC);
+    padding:20px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .score .big{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1}
+  .score .big small{font-size:14px;font-weight:700;color:var(--muted);margin-left:3px}
+  .score .msg{font-size:14px;color:var(--body);flex:1;min-width:220px}
+  .score .msg b{color:var(--ink)}
+
+  /* checklist */
+  #checklist.block{background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .cl-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+  @media(max-width:900px){.cl-grid{grid-template-columns:1fr}}
+  .cl{display:grid;gap:10px}
+  .cli{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:#fff;border-radius:12px;
+    padding:14px 16px;cursor:pointer;transition:.16s}
+  .cli:hover{border-color:var(--line2);box-shadow:0 6px 18px -14px rgba(15,23,42,.4)}
+  .cli.on{border-color:var(--blue);background:var(--blue-t)}
+  .cli input{position:absolute;opacity:0;width:0;height:0}
+  .cli .bx{flex:none;width:22px;height:22px;border:1.5px solid var(--line2);border-radius:7px;background:#fff;
+    display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;margin-top:1px;transition:.15s}
+  .cli.on .bx{background:var(--blue);border-color:var(--blue)}
+  .cli .tx{min-width:0}
+  .cli b{display:block;font-size:14px;letter-spacing:-.015em;line-height:1.5}
+  .cli span{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.6}
+  .cli .tm{flex:none;margin-left:auto;font-size:11px;font-weight:800;color:var(--blue-d);background:#fff;
+    border:1px solid var(--blue-t2);border-radius:99px;padding:2px 9px;white-space:nowrap}
+  .cli.on .tm{background:#fff}
+  .out{border:1px solid var(--line);background:#fff;border-radius:14px;padding:18px 20px;position:sticky;top:96px}
+  .out-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .out-h b{font-size:13px;letter-spacing:.2px}
+  .out-h .cnt{font-size:11.5px;font-weight:800;color:var(--blue-d);background:var(--blue-t);border-radius:99px;padding:2px 9px}
+  .out ol{list-style:none;display:grid;gap:9px;margin:0}
+  .out li{display:grid;grid-template-columns:20px 1fr;gap:9px;font-size:13px;line-height:1.6;color:var(--body)}
+  .out li i{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--blue);border-radius:50%;
+    width:20px;height:20px;display:grid;place-items:center;margin-top:1px}
+  .out li b{color:var(--ink)}
+  .out li em{font-style:normal;display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .out .empty{font-size:13px;color:var(--muted);line-height:1.75;border:1px dashed var(--line2);border-radius:10px;
+    padding:20px 16px;text-align:center;background:var(--surf)}
+  .out .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .out .note{font-size:11px;color:var(--soft);line-height:1.6;margin-top:10px}
+  .out .ok-msg{font-size:11.5px;font-weight:700;color:var(--teal-d);margin-top:8px;min-height:1em}
+
+  /* next links */
+  .next{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px}
+  @media(max-width:900px){.next{grid-template-columns:1fr 1fr}}
+  .next a{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;transition:.16s}
+  .next a:hover{border-color:var(--blue);transform:translateY(-1px)}
+  .next b{display:block;font-size:13px}
+  .next span{font-size:11.5px;color:var(--muted);display:block;margin-top:3px;line-height:1.6}
+
+  footer{border-top:1px solid var(--line);background:#fff;padding:26px 0 34px}
+  footer .in{max-width:var(--max);margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  footer p{font-size:12px;color:var(--muted);line-height:1.7}
+  footer b{color:var(--ink)}
+
+  @media(max-width:640px){
+    .wrap{padding:0 16px}
+    .hero{padding:38px 0 28px}
+    .lede{font-size:14.5px}
+    section.block{padding:40px 0 44px}
+    .q{padding:16px 15px}
+    .qt{font-size:15px}
+    .opt{font-size:13.5px;padding:10px 12px}
+    .out{position:static}
+    .cli{flex-wrap:wrap}
+    .cli .tm{margin-left:34px}
+    footer .in{padding:0 16px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html">
+      <b>KoFIU 특강 · 실전 퀴즈 &amp; 체크리스트</b>
+      <span>2026-12-21 (월) 14:00–16:00 · 전 직원 온나라 PC영상회의</span>
+    </a>
+    <nav class="main">
+      <a href="../index.html">강의 홈</a>
+      <a href="index.html" class="on">실전 퀴즈</a>
+      <a href="../harness/#analyzer">무전송 분석기</a>
+      <a href="../harness/#masker">PII 마스킹</a>
+      <a href="../prompts/">실무 프롬프트</a>
+      <a href="../faq/">현장 Q&amp;A</a>
+      <a href="../index.html#resources">자료실</a>
+    </nav>
+    <a class="top-cta" href="#checklist">내 업무 체크리스트 ↓</a>
+  </div>
+  <nav class="mnav" aria-label="모바일 메뉴">
+    <a href="../">강의 홈</a>
+    <a href="index.html" class="on">실전 퀴즈</a>
+    <a href="../harness/#analyzer">무전송 분석기</a>
+    <a href="../harness/#masker">PII 마스킹</a>
+    <a href="../prompts/">실무 프롬프트</a>
+    <a href="../faq/">현장 Q&amp;A</a>
+    <a href="../index.html#resources">자료실</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">LIVE QUIZ · 5 QUESTIONS · 2 MIN</p>
+    <h1>눌러서 푸는 <em>실전 5문항</em>,<br>내 업무에 붙이는 체크리스트</h1>
+    <p class="lede">오늘 120분에서 <b>반드시 남아야 할 다섯 가지</b>만 골랐습니다. 보기를 누르면 그 자리에서 정오답과 해설,
+      그리고 <b>그 내용을 직접 해보는 페이지 링크</b>가 열립니다. 아래 체크리스트에서 내 업무에 해당하는 항목을 고르면
+      <b>내일 아침 1~2분 액션</b>이 자동으로 정리됩니다.</p>
+    <div class="meta">
+      <span><b>5문항</b> · 즉시 해설</span>
+      <span>체크리스트 <b>5항목</b></span>
+      <span>외부 요청 <b>0건</b> · 망분리 PC에서도 동작</span>
+      <span>정답률 <b>이 브라우저에만</b> 저장</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn primary" href="#quiz">퀴즈 시작 →</a>
+      <a class="btn" href="#checklist">체크리스트로 바로</a>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="block" id="quiz">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-k">STEP 1 · 5 QUESTIONS</p>
+        <h2>다섯 문항 — 고르면 바로 채점</h2>
+      </div>
+      <p>틀려도 괜찮습니다. 해설 아래 링크가 그 내용을 직접 해보는 화면으로 연결합니다.</p>
+    </div>
+
+    <div class="prog" aria-live="polite">
+      <span class="lbl">진행</span>
+      <span class="bar"><i id="progBar"></i></span>
+      <span class="num"><b id="progDone">0</b> / 5 정답</span>
+      <button class="reset" type="button" id="resetQuiz">처음부터 다시 풀기</button>
+    </div>
+
+    <div class="qlist" id="qlist">
+
+      <!-- Q1 -->
+      <article class="q" data-q="1" data-a="2">
+        <div class="qh">
+          <span class="qn">01</span>
+          <div>
+            <span class="qk">데이터 등급 판단</span>
+            <p class="qt">고객 거래 원장(성명·계좌·금액)을 클라우드 AI에 정리시키려 합니다. 오늘 기준으로 맞는 판단은?</p>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" type="button" data-i="1"><span class="mk">1</span><span>성능 좋은 모델이면 원본 그대로 넣어도 된다.</span></button>
+          <button class="opt" type="button" data-i="2"><span class="mk">2</span><span>기준은 모델이 아니라 데이터 등급 — 원본 원장은 외부 전송 금지, 브라우저·로컬 LLM에서 처리한다.</span></button>
+          <button class="opt" type="button" data-i="3"><span class="mk">3</span><span>요약문만 있으면 원본 표도 함께 보내도 된다.</span></button>
+        </div>
+        <div class="fb" role="status">
+          <div class="r"></div>
+          <p>정답은 <b>②</b>입니다. 판단 기준은 “어떤 모델이냐”가 아니라 <b>데이터 등급</b>입니다 — 원본 거래 원장은 외부 전송 금지(브라우저·로컬 LLM), 집계·요약만 클라우드, 법령·서식·코드는 제한 없음. 개인정보는 넣기 전에 <code>#masker</code>로 가명 처리하고, 답을 받은 뒤 이 PC에서 되돌립니다.</p>
+          <div class="ln"><span>바로 해보기</span>
+            <a href="../harness/#masker">PII 마스킹 · 역복원</a>
+            <a href="../faq/#q3">FAQ Q3 데이터 등급</a>
+            <a href="../prompts/#grade">프롬프트 전 데이터 등급 3갈래</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q2 -->
+      <article class="q" data-q="2" data-a="2">
+        <div class="qh">
+          <span class="qn">02</span>
+          <div>
+            <span class="qk">0바이트 마스킹 · 역복원</span>
+            <p class="qt">마스킹한 자료로 클라우드 AI에서 좋은 답을 받았습니다. 원문 이름·계좌로 되돌리는 올바른 순서는?</p>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" type="button" data-i="1"><span class="mk">1</span><span>가명↔원문 매핑표를 AI에게 함께 주고 원문으로 고쳐 달라고 한다.</span></button>
+          <button class="opt" type="button" data-i="2"><span class="mk">2</span><span>매핑표는 내 PC에 두고, 돌려받은 답변을 이 브라우저(또는 <code>--unmask</code>)에서 역복원한다.</span></button>
+          <button class="opt" type="button" data-i="3"><span class="mk">3</span><span>원문을 다시 붙여 넣고 “아까 그 이름”이라고 물어본다.</span></button>
+        </div>
+        <div class="fb" role="status">
+          <div class="r"></div>
+          <p>정답은 <b>②</b>입니다. 3단계는 <b>① 마스킹(내 PC) → ② 클라우드 AI는 가명 데이터로만 → ③ 답변을 내 PC에서 역복원</b>입니다. 매핑표가 클라우드로 나가면 마스킹한 의미가 없습니다. 화면의 <b>3단계 역복원</b>이나 CLI <code>python3 scripts/mask_pii.py --unmask</code>가 같은 매핑표를 씁니다.</p>
+          <div class="ln"><span>바로 해보기</span>
+            <a href="../harness/#masker">#masker 3단계</a>
+            <a href="../faq/#q1">FAQ Q1 0바이트 증명</a>
+            <a href="../prompts/#p12">P12 비식별화 감수</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q3 -->
+      <article class="q" data-q="3" data-a="2">
+        <div class="qh">
+          <span class="qn">03</span>
+          <div>
+            <span class="qk">R1~R13 이상거래 핵심</span>
+            <p class="qt">6개 기관 52건을 돌려 <b>경보 23건</b>이 떴습니다. 이 23건의 의미는?</p>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" type="button" data-i="1"><span class="mk">1</span><span>STR(의심거래보고) 대상으로 확정된 23건이다.</span></button>
+          <button class="opt" type="button" data-i="2"><span class="mk">2</span><span>검토 후보 23건 — 최종 판단과 보고 의무는 사람(보고책임자)에게 그대로 있다.</span></button>
+          <button class="opt" type="button" data-i="3"><span class="mk">3</span><span>오탐이 섞여 있으니 통계용으로만 보고 실제로는 쓰지 않는다.</span></button>
+        </div>
+        <div class="fb" role="status">
+          <div class="r"></div>
+          <p>정답은 <b>②</b>입니다. 이 도구는 확률 모델이 아니라 <b>규칙 기반</b>입니다. 경보는 “STR 대상”이 아니라 <b>검토 후보</b>이고, 규칙 코드와 근거 조문이 함께 붙습니다. 최종 판단과 보고 의무는 기관과 보고책임자에게 있습니다 — 그래서 경보마다 <b>유지·오탐·보류</b> 판단을 남깁니다.</p>
+          <div class="ln"><span>바로 해보기</span>
+            <a href="../harness/#analyzer">무전송 분석기</a>
+            <a href="../faq/#q4">FAQ Q4 오탐·미탐과 책임</a>
+            <a href="../prompts/#p08">P08 규칙 검증 리뷰</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q4 -->
+      <article class="q" data-q="4" data-a="2">
+        <div class="qh">
+          <span class="qn">04</span>
+          <div>
+            <span class="qk">Windows 네이티브 실행</span>
+            <p class="qt">하네스 ZIP을 받아 압축을 풀었습니다. Windows PC에서 가장 빠른 시작 방법은?</p>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" type="button" data-i="1"><span class="mk">1</span><span>WSL2와 리눅스 배포판을 먼저 설치한 뒤 <code>start-wsl.ps1</code>을 돌린다.</span></button>
+          <button class="opt" type="button" data-i="2"><span class="mk">2</span><span><code>start.bat</code>을 더블클릭한다 — WSL 없이 네이티브로 뜨고, 포털·분석기·마스킹이 그대로 열린다.</span></button>
+          <button class="opt" type="button" data-i="3"><span class="mk">3</span><span>도커를 설치하고 컨테이너로 띄운다.</span></button>
+        </div>
+        <div class="fb" role="status">
+          <div class="r"></div>
+          <p>정답은 <b>②</b>입니다. 이번 배포부터 Windows는 <b>start.bat 더블클릭</b>이 기본입니다(Python 3.10+만 있으면 되고 WSL 불필요). macOS·Linux는 <code>bash start.sh</code>, WSL2를 쓰는 조직은 <code>start-wsl.ps1</code>도 그대로 남아 있습니다. 실행 뒤 <b>362/362 검사</b>가 통과하면 설치가 정상입니다.</p>
+          <div class="ln"><span>바로 해보기</span>
+            <a href="../harness/#resources">하네스 ZIP · 실행 안내</a>
+            <a href="../faq/#q2">FAQ Q2 폐쇄망 반입·설치</a>
+            <a href="../index.html#resources">자료실 전체</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q5 -->
+      <article class="q" data-q="5" data-a="2">
+        <div class="qh">
+          <span class="qn">05</span>
+          <div>
+            <span class="qk">브라우저 에이전트 / 하네스 경계</span>
+            <p class="qt">브라우저 에이전트에게 맡기면 <b>안 되는</b> 일은?</p>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" type="button" data-i="1"><span class="mk">1</span><span>공개 공고문 세 개를 열어 조건만 비교표로 정리한다.</span></button>
+          <button class="opt" type="button" data-i="2"><span class="mk">2</span><span>로그인된 사내 시스템에서 원장 원문을 읽어 외부 AI로 넘긴다.</span></button>
+          <button class="opt" type="button" data-i="3"><span class="mk">3</span><span>공개 페이지에서 필요한 숫자만 뽑아 요약한다.</span></button>
+        </div>
+        <div class="fb" role="status">
+          <div class="r"></div>
+          <p>정답은 <b>②</b>입니다. 로그인 세션을 넘기는 순간 <b>권한까지 넘어갑니다</b>. 공개 자료 조사·비교는 맡겨도 되지만, 로그인된 사내 원장은 브라우저 에이전트의 접근 범위 밖에 두고 <b>무전송 분석기·하네스</b>로 이 PC 안에서 처리합니다. 프롬프트 인젝션도 이 경계에서 사고가 납니다.</p>
+          <div class="ln"><span>바로 해보기</span>
+            <a href="../browser-agents/#security">보안 8체크</a>
+            <a href="../browser-agents/#choose">상황별 선택 가이드</a>
+            <a href="../harness/">KoFIU 하네스</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="score">
+      <div class="big"><span id="scoreNum">0</span><small>/ 5</small></div>
+      <div class="msg" id="scoreMsg">아직 시작 전입니다 — 첫 문항의 보기를 눌러 보세요. <b>틀린 문항의 해설 링크</b>가 오늘 배운 것을 그 자리에서 다시 열어 줍니다.</div>
+      <button class="btn" type="button" id="copyScore">결과 복사</button>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="checklist">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-k">STEP 2 · MY CHECKLIST</p>
+        <h2>내 업무에 바로 적용 — 5항목</h2>
+      </div>
+      <p>내 업무에 해당하는 것만 고르세요. 고른 항목으로 <b>내일 아침 1~2분 액션</b>을 만들어 복사할 수 있습니다.</p>
+    </div>
+
+    <div class="cl-grid">
+      <div class="cl" id="clList">
+        <label class="cli">
+          <input type="checkbox" value="analyzer">
+          <span class="bx">✓</span>
+          <span class="tx"><b>우리 부서 엑셀을 무전송 분석기에 넣어 본다</b>
+            <span>샘플 6종으로 한 번 돌린 뒤, 우리 열 이름 그대로 넣고 경보 수를 확인합니다.</span></span>
+          <span class="tm">1분</span>
+        </label>
+        <label class="cli">
+          <input type="checkbox" value="masker">
+          <span class="bx">✓</span>
+          <span class="tx"><b>성명·계좌가 있는 파일 하나를 가명 처리하고 매핑표를 로컬에 둔다</b>
+            <span>마스킹 실행 → 가명 데이터만 AI에 → 돌아온 답변을 이 PC에서 역복원. 매핑표는 반출 금지.</span></span>
+          <span class="tm">2분</span>
+        </label>
+        <label class="cli">
+          <input type="checkbox" value="prompts">
+          <span class="bx">✓</span>
+          <span class="tx"><b>자주 쓰는 문서 하나를 프롬프트 12종에서 골라 변수만 바꿔 저장한다</b>
+            <span>STR 심사요지서·공문 요약·열 매핑·수치 검산 중 내 업무와 가장 가까운 하나.</span></span>
+          <span class="tm">1분</span>
+        </label>
+        <label class="cli">
+          <input type="checkbox" value="harness">
+          <span class="bx">✓</span>
+          <span class="tx"><b>내 PC에 하네스를 풀고 362/362을 확인한다</b>
+            <span>Windows는 <code>start.bat</code> 더블클릭, macOS·Linux는 <code>bash start.sh</code> — 검사가 전부 통과하면 기준선(경보 23·위험도 100)이 그대로.</span></span>
+          <span class="tm">2분</span>
+        </label>
+        <label class="cli">
+          <input type="checkbox" value="share">
+          <span class="bx">✓</span>
+          <span class="tx"><b>부서 동료 한 명에게 3단계(마스킹→AI→역복원)를 시연한다</b>
+            <span>같은 화면을 두 사람이 알면, 부서 안에서 원본이 밖으로 나가는 경로가 하나 줄어듭니다.</span></span>
+          <span class="tm">2분</span>
+        </label>
+      </div>
+
+      <aside class="out" aria-live="polite">
+        <div class="out-h"><b>내일 아침 1~2분 액션</b><span class="cnt" id="clCount">0 / 5 선택</span></div>
+        <div class="empty" id="clEmpty">왼쪽에서 내 업무에 해당하는 항목을 고르면<br>여기에 <b>실행 순서</b>가 정리됩니다.</div>
+        <ol id="clOut" hidden></ol>
+        <div class="acts">
+          <button class="btn primary" type="button" id="copyAct" disabled>액션 요약 복사</button>
+          <button class="btn" type="button" id="clearCl" disabled>선택 지우기</button>
+        </div>
+        <p class="ok-msg" id="copyMsg"></p>
+        <p class="note">선택은 이 브라우저에만 저장됩니다. 서버로 보내지 않습니다 — 이 페이지는 외부 요청 없이 동작합니다.</p>
+      </aside>
+    </div>
+
+    <div class="next">
+      <a href="../harness/#analyzer"><b>무전송 분석기</b><span>파일이 PC를 떠나지 않고 R1~R13 · STR 초안</span></a>
+      <a href="../harness/#masker"><b>PII 마스킹 · 역복원</b><span>3단계 — 넣기 전에 지우고, 답을 받고, 되돌린다</span></a>
+      <a href="../prompts/"><b>실무 프롬프트 12종</b><span>변수만 바꿔 복사 · 가명 데이터 전용</span></a>
+      <a href="../faq/"><b>현장 Q&amp;A 12문항</b><span>근거 법령과 실측 수치로 답하는 연습</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <p><b>2026년도 FIU 전직원 기록물관리 기본 교육</b> · 「생성형 인공지능(AI) 활용 역량 강화」<br>
+      2026-12-21 (월) 14:00–16:00 · 온나라 PC영상회의 · 강사 송창기(국가기록원 기록관리교육센터)</p>
+    <p>자료 · <a href="../index.html#resources">강의 자료실</a> · <a href="../harness/">KoFIU 실무 하네스</a> · <a href="../prompts/">실무 프롬프트</a></p>
+  </div>
+</footer>
+
+<script>
+/* ── 퀴즈: 보기 선택 → 즉시 채점·해설·딥링크 (외부 요청 0건) ── */
+(function () {
+  var KEY_Q = "kofiu.quiz.v1", KEY_C = "kofiu.checklist.v1";
+  var qs = Array.prototype.slice.call(document.querySelectorAll("#qlist .q"));
+  var doneMap = {};
+
+  function load(key) {
+    try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  function save(key, v) {
+    try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {}
+  }
+
+  function paintProgress() {
+    var n = Object.keys(doneMap).filter(function (k) { return doneMap[k].ok; }).length;
+    document.getElementById("progDone").textContent = n;
+    document.getElementById("scoreNum").textContent = n;
+    document.getElementById("progBar").style.width = (n / qs.length * 100) + "%";
+    var msg = document.getElementById("scoreMsg");
+    if (!Object.keys(doneMap).length) {
+      msg.innerHTML = '아직 시작 전입니다 — 첫 문항의 보기를 눌러 보세요. <b>틀린 문항의 해설 링크</b>가 오늘 배운 것을 그 자리에서 다시 열어 줍니다.';
+      return;
+    }
+    var t = "다섯 문항 중 <b>" + n + "문항</b> 정답입니다.";
+    if (n === 5) t += " 오늘 내용은 그대로 남았습니다 — 아래 체크리스트로 <b>내 업무</b>에 붙이면 끝입니다.";
+    else if (n >= 3) t += " 틀린 문항의 <b>해설 링크</b>만 눌러 확인하면 충분합니다.";
+    else t += " 괜찮습니다 — 틀린 문항의 해설이 그대로 오늘의 복습입니다. <b>링크를 눌러 직접 해보세요.</b>";
+    msg.innerHTML = t;
+  }
+
+  function render(q, picked) {
+    var art = document.querySelector('#qlist .q[data-q="' + q + '"]');
+    if (!art) return;
+    var ans = parseInt(art.getAttribute("data-a"), 10);
+    art.classList.add("done");
+    art.classList.toggle("ok", picked === ans);
+    art.classList.toggle("ng", picked !== ans);
+    Array.prototype.forEach.call(art.querySelectorAll(".opt"), function (b) {
+      var i = parseInt(b.getAttribute("data-i"), 10);
+      b.disabled = true;
+      b.classList.toggle("right", i === ans);
+      b.classList.toggle("wrong", i === picked && picked !== ans);
+      if (i !== ans && i !== picked) b.classList.add("dim");
+      if (i === picked) b.classList.add("pick");
+    });
+    var fb = art.querySelector(".fb");
+    fb.classList.add("show", picked === ans ? "ok" : "ng");
+    fb.classList.remove(picked === ans ? "ng" : "ok");
+    var r = fb.querySelector(".r");
+    r.innerHTML = picked === ans
+      ? '<span class="mk" style="width:18px;height:18px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:11px">✓</span> 정답입니다'
+      : '<span class="mk" style="width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:11px">✕</span> 다시 — 정답은 ' + ans + '번';
+    doneMap[q] = { ok: picked === ans, pick: picked };
+    save(KEY_Q, doneMap);
+    paintProgress();
+  }
+
+  function applyState() {
+    qs.forEach(function (art) {
+      var q = parseInt(art.getAttribute("data-q"), 10);
+      var st = doneMap[q];
+      if (st) render(q, st.pick);
+    });
+    paintProgress();
+  }
+
+  document.getElementById("qlist").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".opt") : null;
+    if (!b || b.disabled) return;
+    var art = b.closest(".q");
+    var q = parseInt(art.getAttribute("data-q"), 10);
+    render(q, parseInt(b.getAttribute("data-i"), 10));
+  });
+
+  document.getElementById("resetQuiz").addEventListener("click", function () {
+    doneMap = {};
+    save(KEY_Q, {});
+    qs.forEach(function (art) {
+      art.classList.remove("done", "ok", "ng");
+      Array.prototype.forEach.call(art.querySelectorAll(".opt"), function (b) {
+        b.disabled = false;
+        b.classList.remove("right", "wrong", "dim", "pick");
+      });
+      var fb = art.querySelector(".fb");
+      fb.classList.remove("show", "ok", "ng");
+    });
+    paintProgress();
+    document.getElementById("quiz").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.getElementById("copyScore").addEventListener("click", function () {
+    var n = Object.keys(doneMap).filter(function (k) { return doneMap[k].ok; }).length;
+    var txt = "KoFIU 특강 실전 5문항 — " + n + "/5 정답" +
+      (Object.keys(doneMap).length === 5 ? " (완료)" : " (진행 중)") + "\n" +
+      "틀린 문항은 해설 링크에서 다시 확인: https://kofiu.archives.ai.kr/quiz/";
+    copy(txt, "copyScore");
+  });
+
+  /* ── 체크리스트 → 내일 아침 액션 ── */
+  var ACT = {
+    analyzer: { t: "우리 부서 엑셀 1개를 무전송 분석기에 넣기", d: "harness/#analyzer → 샘플 6종으로 1회 → 내 파일 끌어다 놓기 → 경보·위험도 확인", m: "1분" },
+    masker: { t: "성명·계좌 파일 하나를 가명 처리 + 매핑표 로컬 보관", d: "harness/#masker → 마스킹 실행 → 가명 데이터만 AI에 → 3단계 역복원. 매핑표는 반출 금지", m: "2분" },
+    prompts: { t: "프롬프트 12종 중 하나를 내 문서에 맞춰 저장", d: "prompts/ → 업무 선택 → 변수만 교체 → 원클릭 복사(가명 데이터 전용)", m: "1분" },
+    harness: { t: "내 PC에서 하네스 실행 + 362/362 확인", d: "Windows는 start.bat 더블클릭 · macOS/Linux는 bash start.sh → 검사 전부 통과 확인", m: "2분" },
+    share: { t: "동료 1명에게 3단계(마스킹→AI→역복원) 시연", d: "같은 화면을 두 사람이 알면 부서 밖으로 나가는 원본 경로가 하나 줄어듭니다", m: "2분" }
+  };
+  var clState = load(KEY_C);
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("#clList input[type=checkbox]"));
+
+  function clRender() {
+    var out = document.getElementById("clOut");
+    var picked = boxes.filter(function (b) { return b.checked; });
+    document.getElementById("clCount").textContent = picked.length + " / 5 선택";
+    document.getElementById("clEmpty").hidden = picked.length > 0;
+    out.hidden = picked.length === 0;
+    out.innerHTML = picked.map(function (b, i) {
+      var a = ACT[b.value];
+      return "<li><i>" + (i + 1) + "</i><div><b>" + a.t + "</b><em>" + a.d + " · " + a.m + "</em></div></li>";
+    }).join("");
+    document.getElementById("copyAct").disabled = picked.length === 0;
+    document.getElementById("clearCl").disabled = picked.length === 0;
+    document.getElementById("copyMsg").textContent = "";
+    clState = {};
+    picked.forEach(function (b) { clState[b.value] = 1; });
+    save(KEY_C, clState);
+  }
+
+  boxes.forEach(function (b) {
+    if (clState[b.value]) b.checked = true;
+    b.closest(".cli").classList.toggle("on", b.checked);
+    b.addEventListener("change", function () {
+      b.closest(".cli").classList.toggle("on", b.checked);
+      clRender();
+    });
+  });
+
+  document.getElementById("clearCl").addEventListener("click", function () {
+    boxes.forEach(function (b) { b.checked = false; b.closest(".cli").classList.remove("on"); });
+    clRender();
+  });
+
+  document.getElementById("copyAct").addEventListener("click", function () {
+    var picked = boxes.filter(function (b) { return b.checked; });
+    if (!picked.length) return;
+    var lines = ["내일 아침 1~2분 액션 — KoFIU 생성형 AI 특강", ""];
+    picked.forEach(function (b, i) {
+      var a = ACT[b.value];
+      lines.push((i + 1) + ". " + a.t + " (" + a.m + ")");
+      lines.push("   → " + a.d);
+    });
+    lines.push("", "자료: https://kofiu.archives.ai.kr/quiz/");
+    copy(lines.join("\n"), "copyAct");
+  });
+
+  function copy(text, btnId) {
+    var msg = document.getElementById("copyMsg");
+    function ok() { msg.textContent = "복사했습니다 — 메모·메신저에 붙여 두세요."; }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); ok(); } catch (e) { msg.textContent = "복사가 막혔습니다 — 직접 선택해 복사하세요."; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else fallback();
+  }
+
+  doneMap = load(KEY_Q);
+  applyState();
+  clRender();
+})();
+</script>
+</body>
+</html>

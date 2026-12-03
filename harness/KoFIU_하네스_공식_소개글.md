@@ -61,7 +61,7 @@ python3 scripts/kofiu_analyze.py --input ./practice --out out
 python3 scripts/draft_str_report.py --run out --out out/STR_draft.md
 ```
 
-웹 포털: **https://changgi.github.io/kofiu-ai-lecture-2026/harness/**
+웹 포털: **https://kofiu.archives.ai.kr/harness/**
 - 에이전트 4종·스킬 5종 상세, 법령 검색, 프롬프트 시뮬레이터, 3분 시연 영상, 카드뉴스
 
 ### ⑥ 오픈소스·자료
