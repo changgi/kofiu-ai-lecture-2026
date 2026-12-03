@@ -942,6 +942,90 @@
       `<li><b>${d.rule}</b><span>${d.count}건 · 가중 ${d.weight}</span><i>+${d.contribution}</i></li>`).join("");
   }
 
+  // ---------------------------------------------------------------- 인쇄용 리포트 (A4)
+  function p2(n) { return String(n).padStart(2, "0"); }
+  function reportHtml() {
+    const { tx, alerts, risk } = STATE;
+    const d = new Date();
+    const stamp = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+    const inst = byInstitution(alerts, tx);
+    const crit = alerts.filter((a) => a.severity === "CRITICAL").length;
+    const high = alerts.filter((a) => a.severity === "HIGH").length;
+    const hits = ruleSummary(alerts);
+    const maxN = Math.max(1, ...[...hits.values()].map((h) => h.count));
+    const ruleRows = Object.keys(RULE_LABELS).map((no) => {
+      const h = hits.get(no) || { count: 0, sev: "MEDIUM" };
+      return `<div class="rp-rrow ${h.count ? "sev-" + h.sev : "off"}">
+        <b>R${no}</b><span class="nm">${esc(RULE_LABELS[no])}</span>
+        <span class="tr"><i style="width:${h.count ? Math.max(6, Math.round(h.count / maxN * 100)) : 0}%"></i></span>
+        <em>${h.count || 0}</em></div>`;
+    }).join("");
+    const files = STATE.files.map((f) => `<span>${esc(f.name)} · ${f.error ? "오류" : esc(f.profile) + " " + f.rows + "행"}</span>`).join("");
+    const svg = document.querySelector("#anGraph svg");
+    const graph = svg ? `<div class="rp-graph">${svg.outerHTML}</div>` : "";
+    const L = tx.length ? lifecycle(tx, alerts) : null;
+    const flow = L ? `<table><thead><tr><th>단계</th><th>내용</th><th>금액</th><th>비고</th></tr></thead><tbody>
+      <tr><td>01 원천 유입</td><td>${esc(L.origin.bank)} · ${esc(L.origin.counterparty || "본인")}</td><td class="num">${won(L.origin.amount)}원</td><td>${dfmt(L.origin.dt)}</td></tr>
+      <tr><td>02 60분 내 분할</td><td>${L.splits.length}건 · ${esc([...new Set(L.splits.map((t) => t.bank))].join(", ") || "—")}</td><td class="num">${won(L.splits.reduce((s, t) => s + t.amount, 0))}원</td><td>${L.splits.map((t) => won(t.amount)).join(" · ") || "해당 없음"}</td></tr>
+      <tr><td>03 현금 인출</td><td>${L.atm.length}회 · 전체 기관</td><td class="num">${won(L.atmSum)}원</td><td>ATM·창구 출금 합계</td></tr>
+      <tr><td>04 종결 후보</td><td>현금·가상자산·해외송금</td><td class="num">${won(L.termSum)}원</td><td>추적 종료점</td></tr>
+      </tbody></table>` : '<p class="rp-note">거래내역이 없어 생애주기를 산출하지 않았습니다.</p>';
+    const bars = inst.length ? `<table><thead><tr><th>기관</th><th>위험도</th><th>경보</th><th>거래</th><th>입금</th><th>출금</th></tr></thead><tbody>
+      ${inst.map((i) => `<tr><td>${esc(i.bank)}</td><td class="num">${i.score}</td><td class="num">${i.alerts}</td>
+        <td class="num">${i.n}</td><td class="num">${won(i.inflow)}</td><td class="num">${won(i.outflow)}</td></tr>`).join("")}
+      </tbody></table>` : "";
+    const rows = alerts.map((a) => `<tr>
+      <td>${esc(a.alert_id)}</td>
+      <td><span class="rp-sev ${esc(a.severity)}">${esc(a.severity)}</span></td>
+      <td><b>${esc(a.rule)}</b></td><td>${esc(a.bank)}</td><td>${esc(a.subject)}</td>
+      <td class="num">${a.dt ? dfmt(a.dt) : "—"}</td>
+      <td class="num">${won(a.windowSum || a.amount)}</td>
+      <td>${esc(a.detail)}${a.legal_hook ? `<br><i style="font-style:normal;color:#6B7280">${esc(a.legal_hook)}</i>` : ""}</td></tr>`).join("");
+    return `
+      <div class="rp-head">
+        <p class="rp-k">금융정보분석원(KoFIU) · 의심거래 분석 리포트</p>
+        <h1>다중 기관 거래내역 통합 분석 결과</h1>
+        <p class="rp-meta">생성 ${stamp} · 브라우저 로컬 분석(서버 전송 0바이트) · R1~R13 임계값은 kofiu_core.py와 동일 · A4 인쇄용 요약</p>
+      </div>
+      <div class="rp-kpis">
+        <div class="rp-kpi"><span>분석 거래</span><b>${tx.length}</b><small>${new Set(tx.map((t) => t.bank)).size}개 기관 · ${STATE.files.length}개 파일</small></div>
+        <div class="rp-kpi"><span>탐지 경보</span><b>${alerts.length}</b><small>CRITICAL ${crit} · HIGH ${high} · MEDIUM ${alerts.length - crit - high}</small></div>
+        <div class="rp-kpi risk"><span>위험도</span><b>${risk ? risk.score : 0}<em>/100</em></b><small>${risk ? esc(risk.band) : "—"}</small></div>
+        <div class="rp-kpi"><span>처리 시간</span><b>${STATE.elapsed}<em>ms</em></b><small>네트워크 요청 0회</small></div>
+      </div>
+      <div class="rp-files">${files}</div>
+      <h2>R1~R13 규칙 히트 <em>막대 = 건수 비율 · 색 = 최고 심각도</em></h2>
+      <div class="rp-rules">${ruleRows}</div>
+      ${graph ? `<h2>자금 흐름 네트워크</h2>${graph}` : ""}
+      <h2>생애주기 4단계</h2>${flow}
+      ${bars ? `<h2>기관별 위험도</h2>${bars}` : ""}
+      <h2>탐지 경보 <em>${alerts.length}건 · 심각도순</em></h2>
+      <table class="rp-alerts"><thead><tr><th style="width:5%">ID</th><th style="width:8%">심각도</th><th style="width:13%">규칙</th>
+        <th style="width:10%">기관</th><th style="width:9%">대상</th><th style="width:8%">일시</th>
+        <th style="width:9%">금액</th><th>판단 근거 · 법적 근거</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="rp-foot">
+        <b>비밀유지(특정금융정보법 제12조)</b> 이 리포트는 분석 보조 자료이며, STR 제출 전 보고책임자 검토가 필요합니다.
+        파일과 거래 원장은 이 PC의 브라우저 메모리에서만 처리되었고 서버로 전송되지 않았습니다(0 byte) · kofiu-analyzer.js v9 · 무전송 분석기
+      </div>`;
+  }
+
+  function openPrintReport() {
+    if (!STATE.tx.length && !STATE.alerts.length) return false;
+    const old = document.getElementById("anReport"); if (old) old.remove();
+    const box = document.createElement("div");
+    box.id = "anReport";
+    box.innerHTML = reportHtml();
+    document.body.appendChild(box);
+    document.body.classList.add("printing-report");
+    return true;
+  }
+
+  function closePrintReport() {
+    document.body.classList.remove("printing-report");
+    const box = document.getElementById("anReport");
+    if (box) setTimeout(() => box.remove(), 400);
+  }
+
   async function analyzeFiles(fileList) {
     const t0 = performance.now();
     STATE.files = []; STATE.tx = []; STATE.auditAlerts = [];
@@ -980,6 +1064,7 @@
     renderFiles(); renderResult();
     const btn = $("#anStr"); if (btn) btn.disabled = !STATE.tx.length;
     const csv = $("#anCsv"); if (csv) csv.disabled = !STATE.alerts.length;
+    const pr = $("#anPrint"); if (pr) pr.disabled = !(STATE.tx.length || STATE.alerts.length);
   }
 
   async function loadSamples() {
@@ -1033,6 +1118,12 @@
       const nm = `KoFIU_탐지결과_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}.csv`;
       downloadCsv(nm, alertsCsv(STATE.alerts));
     });
+    const prn = $("#anPrint");
+    if (prn) prn.addEventListener("click", () => {
+      if (!openPrintReport()) return;
+      setTimeout(() => window.print(), 60);
+    });
+    window.addEventListener("afterprint", closePrintReport);
     const reset = $("#anReset");
     if (reset) reset.addEventListener("click", () => {
       STATE = { tx: [], alerts: [], risk: null, files: [], elapsed: 0 };
@@ -1040,6 +1131,7 @@
       $("#anKpis").innerHTML = ""; $("#anBars").innerHTML = ""; $("#anDrivers").innerHTML = "";
       $("#anStr").disabled = true;
       const c = $("#anCsv"); if (c) c.disabled = true;
+      const pp = $("#anPrint"); if (pp) pp.disabled = true;
       const rb = $("#anRuleBar"); if (rb) rb.innerHTML = '<div class="an-empty">R1~R13 히트 요약은 분석 후 표시됩니다.</div>';
       const g = $("#anGraph"); if (g) g.innerHTML = '<div class="an-empty">분석하면 의심 거래 경로를 그립니다.</div>';
       const fl = $("#anFlow"); if (fl) fl.innerHTML = '<div class="an-empty">—</div>';
@@ -1048,7 +1140,7 @@
 
   window.KOFIU_ANALYZER = { init, analyzeFiles, loadSamples, detect, riskScore, normalize,
     auditAlerts, auditSignature, sidebar: byInstitution, state: () => STATE, strDraft,
-    alertsCsv, ruleSummary };
+    alertsCsv, ruleSummary, reportHtml, openPrintReport, closePrintReport };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

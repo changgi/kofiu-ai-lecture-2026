@@ -44,12 +44,12 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
   font-weight:500;display:flex;align-items:center;gap:12px}
 .foot .mark{width:18px;height:3px;background:var(--blue);display:inline-block;border-radius:2px}
 .foot .pg{margin-left:auto;font-weight:700}
+.source{font-size:13.5px;color:var(--soft);margin-top:10px;line-height:1.4}
 .seedlink{display:inline-flex;align-items:center;gap:7px;margin-top:9px;font-size:16px;
   font-weight:700;color:#1D4ED8;text-decoration:none;border-bottom:1.5px solid #BFDBFE;padding-bottom:2px}
 .seedlink:hover{color:#1E40AF;border-bottom-color:#1D4ED8}
 .seedlink::before{content:"▸";font-size:14px}
 .slide.dark .seedlink{color:#E8B24A;border-bottom-color:#5B4A22}
-.source{font-size:13.5px;color:var(--soft);margin-top:10px;line-height:1.4}
 
 /* one-click copy + overview */
 .cbtn{appearance:none;-webkit-appearance:none;font:inherit;font-family:var(--sans);font-size:12px;
@@ -407,13 +407,17 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 .agent{border:1px solid var(--line);border-radius:10px;padding:14px 22px;font-size:20px;font-weight:700;flex:1;text-align:center}
 
 /* ana */
-.ana-grid{display:grid;grid-template-columns:580px 1fr;gap:30px}
-.ana-left .shot img{width:100%;height:372px;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid var(--line)}
-.ana-left .shot figcaption{font-size:13.5px;color:var(--soft);margin-top:10px}
-.ana-install{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;background:var(--surf);
-  padding:12px 20px 14px;margin-top:14px}
-.ana-install span{font-size:13px;font-weight:700;letter-spacing:.8px;color:var(--teal)}
-.ana-install p{font-size:14.5px;color:var(--body);margin-top:6px;line-height:1.45;font-weight:500}
+.ana-grid{display:grid;grid-template-columns:740px 1fr;gap:40px}
+.ana-left .shot img{width:100%;height:290px;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid var(--line)}
+.ana-left .shot figcaption{font-size:12.5px;color:var(--soft);margin-top:9px}
+.aguide{margin-top:12px}
+.glabel{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:12.5px;
+  font-weight:700;letter-spacing:.3px;color:var(--amber);line-height:1.4}
+.glabel em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--blue);white-space:nowrap}
+.gfig{display:block;margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.gfig img{width:100%;height:auto;object-fit:contain;border-radius:0}
+a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42,.6)}
+.gnote{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.5}
 .alabel{display:block;font-size:14px;font-weight:700;letter-spacing:.8px;color:var(--blue);margin-bottom:10px}
 .prins{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .prin{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:12px;padding:12px 18px 0;height:168px;position:relative}
@@ -434,7 +438,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 
 /* kofiu harness */
 .kh-grid{display:grid;grid-template-columns:740px 1fr;gap:40px}
-.kh-left .shot img{width:740px;height:412px;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid var(--line)}
+.kh-left .shot img{width:740px;height:300px;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid var(--line)}
 .kh-left figcaption{font-size:12.5px;color:var(--soft);margin-top:10px;line-height:1.35}
 .kh-bench-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
 .kh-bench{border:1px solid var(--line);border-radius:12px;background:var(--surf);padding:10px 16px;height:94px}
@@ -446,8 +450,8 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 .kh-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:8px}
 .kh-head span{font-size:14px;font-weight:700;letter-spacing:.8px;color:var(--blue);white-space:nowrap}
 .kh-head em{font-style:normal;font-size:13px;color:var(--soft);white-space:nowrap}
-.kh-agents{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}
-.kh-agent{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:12px;padding:8px 16px 10px;height:104px}
+.kh-agents{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.kh-agent{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:12px;padding:6px 16px 8px;height:98px}
 .kh-agent.a1{border-left-color:var(--violet)}
 .kh-agent.a2{border-left-color:var(--teal)}
 .kh-agent.a3{border-left-color:var(--amber)}
@@ -455,9 +459,9 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 .kh-agent b{display:block;font-size:18.5px;margin-top:1px}
 .kh-agent code{display:block;font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--blue-d);margin-top:1px}
 .kh-agent p{font-size:13px;color:var(--body);margin-top:3px;line-height:1.3}
-.kh-skills{display:flex;flex-direction:column;gap:6px}
-.kh-skill{display:grid;grid-template-columns:28px 300px 1fr 250px;align-items:center;height:44px;
-  border:1px solid var(--line);border-radius:8px;background:var(--surf);padding:0 14px}
+.kh-skills{display:flex;flex-direction:column;gap:5px}
+.kh-skill{display:grid;grid-template-columns:24px 250px 1fr 186px;align-items:center;height:40px;
+  border:1px solid var(--line);border-radius:8px;background:var(--surf);padding:0 12px}
 .kh-skill:nth-child(even){background:#fff}
 .kh-skill .sn{font-size:12px;font-weight:700;color:var(--soft)}
 .kh-skill code{font-family:var(--mono);font-size:13.5px;font-weight:700}
@@ -468,6 +472,8 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 .kh-cta span{font-size:11.5px;font-weight:700;letter-spacing:1.2px;color:#E8B24A}
 .kh-cta code{font-family:var(--mono);font-size:18.5px;font-weight:700;color:#F8FAFC}
 .kh-cta em{margin-left:auto;font-style:normal;font-size:13.5px;color:#94A3B8}
+.kh-guide{margin-top:2px}
+.kh-guide .gfig{width:826px;max-width:100%;margin:8px auto 0}
 
 /* banks */
 .flowwrap{display:grid;grid-template-columns:940px 1fr;gap:30px}
@@ -2025,15 +2031,14 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
         </div>
         <div class="code-row"><div class="codecell"><span>마켓 등록</span><b>/plugin marketplace add revfactory/harness</b><button class="cbtn ccb" type="button" data-copy="/plugin marketplace add revfactory/harness" aria-label="클립보드에 복사">복사</button></div><div class="codecell"><span>설치</span><b>/plugin install harness@harness-marketplace</b><button class="cbtn ccb" type="button" data-copy="/plugin install harness@harness-marketplace" aria-label="클립보드에 복사">복사</button></div><div class="codecell"><span>팀 생성</span><b>&quot;하네스 구성해줘&quot;</b><button class="cbtn ccb" type="button" data-copy="&quot;하네스 구성해줘&quot;" aria-label="클립보드에 복사">복사</button></div><div class="codecell"><span>반복 개선</span><b>/harness:evolve</b><button class="cbtn ccb" type="button" data-copy="/harness:evolve" aria-label="클립보드에 복사">복사</button></div></div>
         <div class="agents"><span class="k">FIU 팀 4명</span><span class="agent">데이터 정제</span><span class="agent">자금 흐름 추적</span><span class="agent">이상징후 탐지</span><span class="agent">교차검증 QA</span></div>
-        <p class="source">출처 · revfactory.github.io/harness · github.com/revfactory/harness-100</p>
-        <a class="seedlink" href="harness/visual-guide.html">시각적 아키텍처 가이드 — 하네스 6개 다이어그램 열기</a>
+        <p class="source">출처 · revfactory.github.io/harness · github.com/revfactory/harness-100</p><a class="seedlink" href="harness/visual-guide.html">시각적 아키텍처 가이드 — 하네스 6개 다이어그램 열기</a>
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
         <span class="pg">15 / 23</span></div>
     </section>
 
-    <section class="slide" data-notes="하네스가 &#x27;팀을 구성하는 일&#x27;이라면, ANA는 &#x27;앱을 쓰면서 고치는 일&#x27;입니다. anahub.io의 ANA(Agent-Native Agent)는 코딩 에이전트가 앱 안에 함께 사는 셀프 호스팅 앱입니다. 화면에서 데이터를 보고 같은 화면의 채팅으로 말하면, 에이전트가 데이터를 읽고 필요하면 앱의 코드까지 다시 씁니다. 요구사항 문서를 넘기고 몇 달 기다리던 일이, 쓰는 자리에서 바로 고쳐 가는 일로 바뀝니다. 세 가지 원리만 기억하면 됩니다 — 첫째 화면이 곧 맥락(Watch + Converse), 둘째 없는 기능은 그 자리에서 만들고 스킬·API로 승격, 셋째 에이전트는 변경안 카드를 먼저 올리고 사람이 승인해야 적용. 오른쪽 네 사례는 모두 하나의 ANA 베이스에서 자란 실제 앱입니다 — 가족용 ANA Home은 급식 API 수집기를 스스로 만들어 알레르기 코드까지 채웠고, AIF R&amp;D는 138쪽 제안서의 장비 표를 168건 자산 DB에서 조립합니다. AIWork는 착수회의 기록 한 번으로 연차보고서를 갱신하고, ANA Science는 CT 검사를 나란히 비교합니다. 아키텍처는 의존성 없는 channel-core.js 한 파일과 tmux 안의 코딩 에이전트 세션뿐이고, 소스는 AGPL-3.0으로 공개되어 있습니다. 마지막으로 공공 실무에 붙여 봅니다 — 개발 요청서를 내고 6개월을 기다리던 행정 시스템을, 실무자가 화면을 보며 말로 고쳐 쓰는 날이 이미 와 있다는 점입니다. 다만 에이전트가 코드를 고칠 수 있는 만큼, 승인 절차와 로그는 반드시 남겨야 한다고 짚어 줍니다.">
+    <section class="slide" data-notes="하네스가 &#x27;팀을 구성하는 일&#x27;이라면, ANA는 &#x27;앱을 쓰면서 고치는 일&#x27;입니다. anahub.io의 ANA(Agent-Native Agent)는 코딩 에이전트가 앱 안에 함께 사는 셀프 호스팅 앱입니다. 화면에서 데이터를 보고 같은 화면의 채팅으로 말하면, 에이전트가 데이터를 읽고 필요하면 앱의 코드까지 다시 씁니다. 요구사항 문서를 넘기고 몇 달 기다리던 일이, 쓰는 자리에서 바로 고쳐 가는 일로 바뀝니다. 세 가지 원리만 기억하면 됩니다 — 첫째 화면이 곧 맥락(Watch + Converse), 둘째 없는 기능은 그 자리에서 만들고 스킬·API로 승격, 셋째 에이전트는 변경안 카드를 먼저 올리고 사람이 승인해야 적용. 왼쪽 아래 도해가 ANA의 뼈대입니다 — 화면과 서버, 채널 코어, tmux 세션, 그 안의 코딩 에이전트가 분리돼 있어서 브라우저 탭을 닫아도 작업이 계속되고, 대화 원장(.ana)이 세션을 넘어 맥락을 이어 붙입니다. 이 그림의 전체 판은 강의 사이트의 &#x27;시각적 아키텍처 가이드&#x27;(harness/visual-guide.html) 04장에 있고, 그림마다 SVG·PNG로 바로 내려받아 보고서에 붙일 수 있습니다. 오른쪽 네 사례는 모두 하나의 ANA 베이스에서 자란 실제 앱입니다 — 가족용 ANA Home은 급식 API 수집기를 스스로 만들어 알레르기 코드까지 채웠고, AIF R&amp;D는 138쪽 제안서의 장비 표를 168건 자산 DB에서 조립합니다. AIWork는 착수회의 기록 한 번으로 연차보고서를 갱신하고, ANA Science는 CT 검사를 나란히 비교합니다. 아키텍처는 의존성 없는 channel-core.js 한 파일과 tmux 안의 코딩 에이전트 세션뿐이고, 소스는 AGPL-3.0으로 공개되어 있습니다. 마지막으로 공공 실무에 붙여 봅니다 — 개발 요청서를 내고 6개월을 기다리던 행정 시스템을, 실무자가 화면을 보며 말로 고쳐 쓰는 날이 이미 와 있다는 점입니다. 다만 에이전트가 코드를 고칠 수 있는 만큼, 승인 절차와 로그는 반드시 남겨야 한다고 짚어 줍니다.">
       
       <div class="kicker">MODULE 05 · AGENT-NATIVE APP<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
       <h1>ANA (Agent-Native Agent)</h1>
@@ -2042,9 +2047,17 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       <div class="content">
         <div class="ana-grid">
           <div class="ana-left">
-            <figure class="shot"><img src="assets/lecture/previews/ana.jpg" alt="ANA 대시보드">
+            <figure class="shot"><img src="assets/lecture/previews/ana.jpg" alt="ANA 대시보드"
+              style="object-position:top center">
               <figcaption>anahub.io — 대시보드 옆 채팅으로 앱을 고쳐 나간다</figcaption></figure>
-            <div class="ana-install"><span>2분 설치</span><p>Node 24 + tmux + 코딩 에이전트 CLI — 2분이면 첫 ANA가 뜬다</p></div>
+            
+            <div class="aguide">
+              <span class="glabel">도해 04 · 세션·프로세스 분리 — 브라우저가 닫혀도 루프는 계속된다<em>전체 도해 · SVG/PNG 저장 →</em></span>
+              <a class="gfig" href="harness/visual-guide.html#session" target="_blank" rel="noopener"
+                 title="시각적 아키텍처 가이드 04장 — 전체 도해와 SVG·PNG 저장">
+                <img src="assets/lecture/previews/guide-04-session.png" alt="시각 가이드 도해 04 — 세션과 프로세스의 분리"></a>
+              <p class="gnote">화면 → 서버 → 채널 코어 → tmux → 에이전트. 대화 원장(.ana)이 세션을 이어 붙여, 탭을 닫아도 앱은 살아 있다.</p>
+            </div>
           </div>
           <div class="ana-right">
             <span class="alabel">사용이 곧 제작이다 — 세 가지 작동 원리</span>
@@ -2061,7 +2074,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
           <span class="pno">03</span><b>사람 중심 통제권</b><em>검토와 승인</em>
           <p>에이전트는 변경안(Proposal) 카드를 먼저 올린다. 사람이 승인해야 적용되고, 판 번호가 올라가 모든 기기에 동기화된다.</p>
         </article></div>
-            <span class="alabel" style="margin-top:24px">같은 런타임, 서로 다른 ANA — 실제 네 가지</span>
+            <span class="alabel" style="margin-top:22px">같은 런타임, 서로 다른 ANA — 실제 네 가지</span>
             <div class="ana-cases">
         <article class="acase">
           <span class="atag">가족</span><b>ANA Home</b>
@@ -2079,19 +2092,18 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
           <span class="atag">영상의학</span><b>ANA Science</b>
           <p>TCIA CT 이전·현재 검사를 나란히 놓고 변화 후보와 불확실 항목을 함께 표시</p>
         </article></div>
+            <div class="strip" style="margin-top:14px"><span>아키텍처</span><p>channel-core.js 단일 파일(의존성 0) + tmux 안의 Claude Code · Codex — AGPL-3.0 셀프 호스팅, 데이터는 내 폴더의 파일</p></div>
+            <div class="ana-quote"><b>공공 실무 적용점</b><p>개발팀에 기능 요청서 내고 6개월 기다리던 행정 시스템을, 실무자가 대시보드를 보며 대화로 내 업무에 맞게 즉시 고쳐 쓰는 미래</p></div>
           </div>
         </div>
-        <div class="strip" style="margin-top:14px"><span>아키텍처</span><p>channel-core.js 단일 파일(의존성 0) + tmux 안의 Claude Code · Codex — AGPL-3.0 셀프 호스팅, 데이터는 내 폴더의 파일</p></div>
-        <div class="ana-quote"><b>공공 실무 적용점</b><p>개발팀에 기능 요청서 내고 6개월 기다리던 행정 시스템을, 실무자가 대시보드를 보며 대화로 내 업무에 맞게 즉시 고쳐 쓰는 미래</p></div>
-        <p class="source">출처 · anahub.io · github.com/tykimos/agent-native-agent (AGPL-3.0) · AI Factory 김태영</p>
-        <a class="seedlink" href="harness/visual-guide.html">시각적 아키텍처 가이드 — 세션 분리 구조 보기</a>
+        <p class="source">출처 · anahub.io · github.com/tykimos/agent-native-agent (AGPL-3.0) · AI Factory 김태영 · 도해: harness/visual-guide.html</p>
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
         <span class="pg">16 / 23</span></div>
     </section>
 
-    <section class="slide" data-notes="여기서부터는 도구 이야기가 아니라 &#x27;내 업무용으로 개조한 사례&#x27;입니다. 이 하네스는 금융정보분석원 공식 PDF 75건 — 연차보고서 6개 판본(2019~2024), 제재공시 31건, 보도자료 33건 — 을 내려받아 읽고, 스캔본은 페이지 이미지로 직접 판독해 수치를 페이지 단위로 확인한 뒤 코드로 옮긴 것입니다. 에이전트 4명이 역할을 나눕니다 — str-analyst가 여섯 기관(은행 4 + 가상자산거래소 + 핀테크 간편송금)의 엑셀을 표준 스키마로 합쳐 R1~R13으로 탐지하고, kofiu-legal-advisor가 7개 법령의 조문을 인용하며, cdd-sanction-checker가 고객확인과 CTR·CDD 자체감사를 검증하고, aml-report-writer가 시행령 제7조 6항목으로 공문 초안을 씁니다. R9~R13은 은행·핀테크 서비스 구조에서 나온 규칙입니다. 가상계좌·오픈뱅킹·간편송금 경유(R9), 비대면 신규계좌의 고액 유입 후 일괄출금(R10), 해외송금·환치기 분할(R11), 그리고 제재공시에서 반복된 CTR 지연·CDD 누락(R12·R13)입니다. 특히 이번 4차 버전의 핵심은 오른쪽 세 번째 카드입니다 — 포털의 &#x27;엑셀 분석기&#x27;는 파일을 서버로 보내지 않고 브라우저 안에서만 SheetJS로 읽어 R1~R13을 계산합니다. 망분리 PC에서도 그대로 돌아가고, 분석이 끝나면 STR 초안을 마크다운으로 바로 내려받습니다. 숫자는 실측입니다. 6개 기관 52건은 0.31초에 통합·탐지·추적이 끝나고(경보 23건, 위험도 100/100), 5만 건 합성 거래는 2.6초에 처리되며, 회귀 테스트 87개가 전부 통과합니다. 주소는 changgi.github.io/kofiu-ai-lecture-2026/harness — 3분 시연, kofiu-harness.zip, 샘플 6종을 바로 받을 수 있습니다.">
+    <section class="slide" data-notes="여기서부터는 도구 이야기가 아니라 &#x27;내 업무용으로 개조한 사례&#x27;입니다. 이 하네스는 금융정보분석원 공식 PDF 75건 — 연차보고서 6개 판본(2019~2024), 제재공시 31건, 보도자료 33건 — 을 내려받아 읽고, 스캔본은 페이지 이미지로 직접 판독해 수치를 페이지 단위로 확인한 뒤 코드로 옮긴 것입니다. 에이전트 4명이 역할을 나눕니다 — str-analyst가 여섯 기관(은행 4 + 가상자산거래소 + 핀테크 간편송금)의 엑셀을 표준 스키마로 합쳐 R1~R13으로 탐지하고, kofiu-legal-advisor가 7개 법령의 조문을 인용하며, cdd-sanction-checker가 고객확인과 CTR·CDD 자체감사를 검증하고, aml-report-writer가 시행령 제7조 6항목으로 공문 초안을 씁니다. R9~R13은 은행·핀테크 서비스 구조에서 나온 규칙입니다. 가상계좌·오픈뱅킹·간편송금 경유(R9), 비대면 신규계좌의 고액 유입 후 일괄출금(R10), 해외송금·환치기 분할(R11), 그리고 제재공시에서 반복된 CTR 지연·CDD 누락(R12·R13)입니다. 특히 이번 4차 버전의 핵심은 오른쪽 세 번째 카드입니다 — 포털의 &#x27;엑셀 분석기&#x27;는 파일을 서버로 보내지 않고 브라우저 안에서만 SheetJS로 읽어 R1~R13을 계산합니다. 망분리 PC에서도 그대로 돌아가고, 분석이 끝나면 STR 초안을 마크다운으로 바로 내려받습니다. 숫자는 실측입니다. 6개 기관 52건은 0.31초에 통합·탐지·추적이 끝나고(경보 23건, 위험도 100/100), 5만 건 합성 거래는 2.6초에 처리되며, 회귀 테스트 87개가 전부 통과합니다. 주소는 changgi.github.io/kofiu-ai-lecture-2026/harness — 3분 시연, kofiu-harness.zip, 샘플 6종을 바로 받을 수 있습니다. 오른쪽 아래 도해는 이 하네스의 실행 순서를 한 장으로 그린 것입니다 — 왼쪽 반원이 ReAct 루프(추론·행동·관찰), 오른쪽 9단계가 실측 파이프라인입니다. 이 도해와 세션·가드레일 도해는 강의 사이트의 &#x27;시각적 아키텍처 가이드&#x27;(harness/visual-guide.html)에 전체 판으로 있고, 그림마다 SVG·PNG로 내려받아 과제 보고서에 그대로 붙일 수 있습니다.">
       
       <div class="kicker">MODULE 05 · KOFIU DOMAIN HARNESS<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
       <h1>금융정보분석원 전용 업무 하네스 (kofiu-harness)</h1>
@@ -2100,12 +2112,25 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
       <div class="content">
         <div class="kh-grid">
           <div class="kh-left">
-            <figure class="shot"><img src="assets/lecture/previews/kofiu_harness.jpg" alt="KoFIU 하네스 라이브 화면">
+            <figure class="shot"><img src="assets/lecture/previews/kofiu_harness.jpg" alt="KoFIU 하네스 라이브 화면"
+              style="object-position:top center">
               <figcaption>changgi.github.io/kofiu-ai-lecture-2026/harness — 6개 기관 52건 · 경보 23건 · 위험도 100 · 0.31초</figcaption></figure>
             <div class="kh-bench-row">
         <div class="kh-bench b0"><b>0.31s</b><span>6개 기관 · 52건</span><em>통합 → 탐지 → 추적</em></div>
         <div class="kh-bench b1"><b>23건</b><span>경보 · 위험도 100</span><em>R1~R13 전 규칙 가동</em></div>
         <div class="kh-bench b2"><b>0 byte</b><span>브라우저 무전송 분석기</span><em>파일은 PC를 떠나지 않음</em></div></div>
+            <div class="kh-head" style="margin-top:16px"><span>5대 실행형 스킬</span><em>계산은 코드가, 판단은 에이전트가</em></div>
+            <div class="kh-skills">
+        <div class="kh-skill"><span class="sn">1</span><code>str-pattern-detection</code>
+          <em>R1~R13 탐지·군집</em><b>경보 23건 · 위험도 100</b></div>
+        <div class="kh-skill"><span class="sn">2</span><code>kofiu-regulations</code>
+          <em>조문·실무 포인트 조회</em><b>SFIA 제4조의2 즉시 인용</b></div>
+        <div class="kh-skill"><span class="sn">3</span><code>aml-lifecycle-tracer</code>
+          <em>유입→분할→종결 추적</em><b>4계좌 · 현금 789만</b></div>
+        <div class="kh-skill"><span class="sn">4</span><code>fiu-annual-report-insights</code>
+          <em>공식 통계·유형 대조</em><b>6개년 STR·VASP 시계열</b></div>
+        <div class="kh-skill"><span class="sn">5</span><code>harness-setup</code>
+          <em>설치·오케스트레이션·품질 게이트</em><b>1분 설치 · 87개 테스트</b></div></div>
           </div>
           <div class="kh-right">
             <div class="kh-head"><span>4대 전문 에이전트</span><em>역할이 곱 품질 — 서로의 결과를 검증</em></div>
@@ -2134,25 +2159,16 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
           <code>aml-report-writer</code>
           <p>시행령 제7조 6항목 공문 초안</p>
         </article></div>
-            <div class="kh-head"><span>5대 실행형 스킬</span><em>계산은 코드가, 판단은 에이전트가</em></div>
-            <div class="kh-skills">
-        <div class="kh-skill"><span class="sn">1</span><code>str-pattern-detection</code>
-          <em>R1~R13 탐지·군집</em><b>경보 23건 · 위험도 100</b></div>
-        <div class="kh-skill"><span class="sn">2</span><code>kofiu-regulations</code>
-          <em>조문·실무 포인트 조회</em><b>SFIA 제4조의2 즉시 인용</b></div>
-        <div class="kh-skill"><span class="sn">3</span><code>aml-lifecycle-tracer</code>
-          <em>유입→분할→종결 추적</em><b>4계좌 · 현금 789만</b></div>
-        <div class="kh-skill"><span class="sn">4</span><code>fiu-annual-report-insights</code>
-          <em>공식 통계·유형 대조</em><b>6개년 STR·VASP 시계열</b></div>
-        <div class="kh-skill"><span class="sn">5</span><code>harness-setup</code>
-          <em>설치·오케스트레이션·품질 게이트</em><b>1분 설치 · 87개 테스트</b></div></div>
-            <p class="kh-foot">* 87개 회귀 테스트 전부 통과 · 재현: python3 scripts/benchmark.py --rows 50000</p>
+            
+            <div class="kh-guide">
+              <span class="glabel">도해 03 · 도메인 코어 루프 — 판단은 에이전트가, 계산은 코드가<em>전체 도해 · SVG/PNG 저장 →</em></span>
+              <a class="gfig" href="harness/visual-guide.html#loop" target="_blank" rel="noopener"
+                 title="시각적 아키텍처 가이드 03장 — 전체 도해와 SVG·PNG 저장">
+                <img src="assets/lecture/previews/guide-03-loop.png" alt="시각 가이드 도해 03 — 도메인 코어 루프"></a>
+            </div>
           </div>
         </div>
-        <div class="strip"><span>한 줄</span><p>엑셀 6개 → 0.31초 → R1~R13 → STR 초안 — 브라우저에서 전송 없이 분석하고, 공문은 그 자리에서</p></div>
-        <div class="kh-cta"><span>LIVE DEMO</span><code>https://changgi.github.io/kofiu-ai-lecture-2026/harness/</code><em>3분 시연 · kofiu-harness.zip 바로 받기</em></div>
-        <p class="source">출처 · changgi.github.io/kofiu-ai-lecture-2026/harness · kofiu.go.kr 공식자료 75건(연차보고서·제재공시·보도자료) 분석</p>
-        <a class="seedlink" href="harness/visual-guide.html">시각적 아키텍처 가이드 — R1~R13 루프와 망분리 경계 · 스킬 ZIP</a>
+        <p class="source">출처 · changgi.github.io/kofiu-ai-lecture-2026/harness · kofiu.go.kr 공식자료 75건(연차보고서·제재공시·보도자료) 분석 · 도해: harness/visual-guide.html</p>
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화

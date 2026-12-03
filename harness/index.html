@@ -520,6 +520,68 @@ footer a{color:var(--muted)}
   .btn[disabled]{opacity:.4;cursor:not-allowed}
   .an-small{font-size:11.5px;color:var(--soft);margin-top:8px;line-height:1.6}
   .an-rulebar{overflow-x:auto;padding-bottom:2px;min-width:0;max-width:100%}
+  /* ── 인쇄용 분석 리포트 (A4) ── */
+  #anReport{display:none}
+  @media print{
+    @page{size:A4;margin:13mm 11mm 12mm}
+    html,body{background:#fff!important}
+    body.printing-report > *{display:none!important}
+    body.printing-report #anReport{display:block!important}
+    #anReport{color:#1C2430;font-family:'Pretendard Variable',Pretendard,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+      font-size:9.2pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #anReport .rp-head{border-bottom:1.5pt solid #1C2430;padding-bottom:2.4mm;margin-bottom:3.6mm}
+    #anReport .rp-k{font-size:7pt;letter-spacing:.16em;font-weight:800;color:#8A6A12;text-transform:uppercase}
+    #anReport h1{font-size:16pt;line-height:1.25;margin:1.6mm 0 1.4mm;color:#11161F;letter-spacing:-.02em}
+    #anReport .rp-meta{font-size:7.6pt;color:#5B6675}
+    #anReport h2{font-size:10pt;color:#11161F;margin:4.6mm 0 1.6mm;padding-bottom:1mm;
+      border-bottom:.6pt solid #C9C3B4;letter-spacing:-.01em;break-after:avoid;page-break-after:avoid}
+    #anReport h2 em{font-style:normal;font-weight:600;font-size:7.6pt;color:#6B7280;margin-left:2mm}
+    #anReport .rp-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2mm}
+    #anReport .rp-kpi{border:.6pt solid #C9C3B4;border-radius:1.6mm;padding:2mm 2.6mm;background:#FAF8F2}
+    #anReport .rp-kpi span{display:block;font-size:6.8pt;letter-spacing:.08em;color:#6B7280;font-weight:700;text-transform:uppercase}
+    #anReport .rp-kpi b{display:block;font-size:14pt;line-height:1.2;color:#11161F;margin-top:.8mm;font-variant-numeric:tabular-nums}
+    #anReport .rp-kpi b em{font-style:normal;font-size:7.4pt;color:#6B7280;margin-left:.6mm}
+    #anReport .rp-kpi small{display:block;font-size:7pt;color:#5B6675;margin-top:.4mm}
+    #anReport .rp-kpi.risk{background:#FDF1F2;border-color:#D9A6AB}#anReport .rp-kpi.risk b{color:#A01423}
+    #anReport .rp-files{display:flex;flex-wrap:wrap;gap:1.4mm;margin-top:2.4mm;font-size:7.2pt;color:#3C4653}
+    #anReport .rp-files span{border:.5pt solid #D5CFC0;border-radius:1mm;padding:.6mm 1.6mm;background:#FBF9F4}
+    #anReport .rp-rules{display:grid;grid-template-columns:1fr 1fr;gap:.8mm 6mm;margin-top:1mm}
+    #anReport .rp-rrow{display:grid;grid-template-columns:9mm 1fr 26mm 9mm;gap:1.4mm;align-items:center;
+      font-size:7.4pt;color:#3C4653;break-inside:avoid;page-break-inside:avoid}
+    #anReport .rp-rrow b{font-variant-numeric:tabular-nums;color:#8A6A12;font-weight:800}
+    #anReport .rp-rrow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #anReport .rp-rrow .tr{height:1.8mm;background:#EDE9DF;border-radius:.6mm;overflow:hidden}
+    #anReport .rp-rrow .tr i{display:block;height:100%;background:#B9AE8E;border-radius:.6mm}
+    #anReport .rp-rrow.sev-HIGH .tr i{background:#C08A1E}
+    #anReport .rp-rrow.sev-CRITICAL .tr i{background:#A01423}
+    #anReport .rp-rrow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:#11161F;font-weight:700}
+    #anReport .rp-rrow.off{opacity:.45}
+    #anReport table{width:100%;border-collapse:collapse;font-size:7.6pt}
+    #anReport table.rp-alerts{table-layout:fixed}
+    #anReport table.rp-alerts td{word-break:keep-all;overflow-wrap:break-word}
+    #anReport th{background:#F1EDE3;text-align:left;font-size:6.8pt;letter-spacing:.04em;color:#3C4653;
+      padding:1.2mm 1.4mm;border-bottom:.6pt solid #C9C3B4;font-weight:800}
+    #anReport td{padding:1.1mm 1.4mm;border-bottom:.4pt solid #E2DDD1;vertical-align:top;color:#26303D}
+    #anReport tr{break-inside:avoid;page-break-inside:avoid}
+    #anReport thead{display:table-header-group}
+    #anReport td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+    #anReport .rp-sev{font-size:6.4pt;font-weight:800;letter-spacing:.04em;padding:.3mm 1.2mm;border-radius:.8mm;white-space:nowrap}
+    #anReport .rp-sev.CRITICAL{color:#8E0F1D;background:#FBE3E5;border:.4pt solid #D9A6AB}
+    #anReport .rp-sev.HIGH{color:#7A4E06;background:#FCEFD4;border:.4pt solid #DCC08A}
+    #anReport .rp-sev.MEDIUM{color:#1F4E5A;background:#E4F1F3;border:.4pt solid #A8C9CE}
+    #anReport .rp-graph{margin-top:1.6mm;border:.6pt solid #C9C3B4;border-radius:1.6mm;padding:1.6mm;background:#fff;
+      break-inside:avoid;page-break-inside:avoid}
+    #anReport .rp-graph svg{display:block;width:100%;height:auto}
+    #anReport .rp-graph .gn rect{fill:#fff!important;stroke:#8A93A0!important;stroke-width:1}
+    #anReport .rp-graph .gn .gt{fill:#5B6675!important;font-size:8px}
+    #anReport .rp-graph .gn .gv{fill:#11161F!important;font-size:11px}
+    #anReport .rp-graph .gn .gs,#anReport .rp-graph .gn .gr,#anReport .rp-graph .gl{fill:#3C4653!important;font-size:8px}
+    #anReport .rp-graph .ge{stroke:#9AA3AF!important}
+    #anReport .rp-graph .ge.hot{stroke:#A01423!important;stroke-dasharray:4 3}
+    #anReport .rp-note{margin-top:3mm;font-size:7pt;color:#5B6675;border-top:.5pt solid #D5CFC0;padding-top:1.6mm}
+    #anReport .rp-foot{margin-top:3.4mm;border-top:1pt solid #1C2430;padding-top:2mm;font-size:7pt;color:#3C4653}
+    #anReport .rp-foot b{color:#11161F}
+  }
   .an-rb{display:grid;grid-template-columns:repeat(13,1fr);gap:5px;min-width:560px;align-items:end}
   .an-rcol{appearance:none;background:none;border:0;border-bottom:1px solid var(--line2);padding:0 0 4px;
     display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:0}
@@ -661,7 +723,8 @@ footer a{color:var(--muted)}
         <div class="an-card"><div class="hd"><h4>STR 초안</h4><span>시행령 제7조 6항목</span></div>
           <button class="btn primary w" id="anStr" type="button" disabled>심사분석서 초안 (.md) 내려받기</button>
           <button class="btn w" id="anCsv" type="button" disabled style="margin-top:8px">탐지 결과 CSV 내려받기</button>
-          <p class="an-small">비밀유지(제12조) 문구 포함 · 제출 전 보고책임자 검토 필수 · CSV는 엑셀에서 바로 열립니다</p></div>
+          <button class="btn w" id="anPrint" type="button" disabled style="margin-top:8px">분석 리포트 인쇄 / PDF</button>
+          <p class="an-small">비밀유지(제12조) 문구 포함 · 제출 전 보고책임자 검토 필수 · 리포트는 A4 2~3장(자금 흐름·KPI·R1~R13 히트·경보 표)으로 인쇄됩니다</p></div>
       </aside>
     </div>
     <div class="an-card" style="margin-top:12px">
@@ -1232,7 +1295,7 @@ v.addEventListener("error",()=>{
 </script>
 <script src="assets/vendor/xlsx.full.min.js?v=6"></script>
 <script src="assets/kofiu_search.js?v=6"></script>
-<script src="assets/analyzer.js?v=8"></script>
+<script src="assets/analyzer.js?v=9"></script>
 <script src="assets/search.js?v=6"></script>
 </body>
 </html>

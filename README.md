@@ -15,11 +15,12 @@
 | `index.html` | 특강 포털 — 개요, 5개 모듈 커리큘럼, 바로가기, 자료실(붙임 PDF 4종 미리보기) |
 | `lecture_deck.html` | **23장 웹 덱** (단일 HTML) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면, `G` 23장 전체 보기, 프롬프트·명령 원클릭 복사, 모바일 하단 고정 내비 |
 | `assets/lecture/` | 전체 강의안 **100% 네이티브 PPTX**(23장, MP4 2편 내장) + **23쪽 PDF**(16:9, 인쇄용) + 고화질 PNG 23장(1920×1080) |
-| `assets/lecture/previews/` | 장표에 삽입된 실제 사이트·앱 캡처 34종 |
+| `assets/lecture/previews/` | 장표에 삽입된 실제 사이트·앱 캡처 34종 + 시각 가이드 도해 3종(스펙트럼·루프·세션) |
 | `assets/plan/` | 공식 교육계획서 — PDF · HWPX · MD, 페이지 미리보기 |
 | `assets/docs/` | **ANA 스탠드얼론 실행 가이드 PDF(9쪽) · 실무 매뉴얼 PDF(8쪽)** + 1쪽 미리보기 |
 | `case-somungi/` | 1870년 소문기(疎文記) 사례 — 보고서 PDF·HWPX·MD, 발표 PPTX, 카드뉴스 5컷, 30초 영상 |
-| `harness/` | KoFIU 전용 하네스 — 무전송 분석기(R1~R13 히트 바·SVG 자금 흐름·CSV·STR 초안)·법령 탐색기, 에이전트 4·스킬 5, ZIP 배포 |
+| `harness/` | KoFIU 전용 하네스 — 무전송 분석기(R1~R13 히트 바·SVG 자금 흐름·CSV·STR 초안·**A4 분석 리포트 인쇄/PDF**)·법령 탐색기, 에이전트 4·스킬 5, ZIP 배포 |
+| `harness/visual-guide.html` | **시각적 아키텍처 가이드** — Maarten 6축 · 6개 SVG 도해 · 그림마다 `SVG 저장`/`PNG 저장 ×2` · 상단 `PDF 저장 / 인쇄`(A4 11쪽) |
 | `practice/` | 다중 기관 엑셀 실습 — 샘플 거래내역 6종(XLSX), 열 매핑표, 4단계 가이드, 프롬프트 |
 
 ## 붙임 PDF 4종
