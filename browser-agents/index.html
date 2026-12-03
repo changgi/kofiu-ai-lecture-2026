@@ -130,6 +130,7 @@
 
   /* tool cards */
   .tools{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .tools.chrome{grid-template-columns:repeat(3,1fr)}
   .tool{border:1px solid var(--line);border-radius:16px;background:#fff;padding:0;overflow:hidden;
     display:flex;flex-direction:column;transition:.2s}
   .tool:hover{border-color:var(--line2);box-shadow:0 20px 44px -30px rgba(15,23,42,.4)}
@@ -237,7 +238,7 @@
     .choose{grid-template-columns:1fr 1fr}
   }
   @media(max-width:900px){
-    .hero-grid,.layer-grid,.tools,.sec-grid,.cta-grid{grid-template-columns:1fr}
+    .hero-grid,.layer-grid,.tools,.tools.chrome,.sec-grid,.cta-grid{grid-template-columns:1fr}
     .hero-fig{order:-1}
     section.block{padding:60px 0}
     .axis svg{display:none}
