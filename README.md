@@ -18,8 +18,20 @@
 | 실무 프롬프트 | 12종 (4분류) | `prompts/` — 변수 치환 · 마스킹 슬롯 · 출력 형식 고정 · 원클릭 복사 |
 | 통합 검색 인덱스 | 152항목 | 장표 24 · 페이지 절 53 · 자료 10 · 도구·용어 65 (`assets/search-index.js`) |
 | 도구 추천 조합 | 18가지 (3×3×2) | 포털 `#tool-finder` |
-| 하네스 검사 | 311/311 | `kofiu-harness` — 브라우저↔CLI 교차검증 포함 |
+| 하네스 검사 | 362/362 | `kofiu-harness` — 브라우저↔CLI 교차검증 포함 |
 | 배포 PDF | 8종 | 계획서 · 소문기 · 실행 가이드 · 실무 매뉴얼 · Q&A · 큐시트 · 치트시트 · 전체 강의안 |
+
+## 실행 — OS별로 하나만
+
+| | 🪟 Windows 10/11 | 🍎🐧 macOS / Linux |
+|---|---|---|
+| 받을 파일 | `kofiu-ana-standalone-windows.zip` | `kofiu-ana-standalone-mac-linux.zip` |
+| 실행 | **`start.bat` 더블클릭** (WSL·tmux 불필요) | `bash start.sh` |
+| 주소 | http://localhost:8819 | http://localhost:8809 |
+| 하네스만 | `kofiu-harness-windows.zip` → `run_audit.bat` | `kofiu-harness-mac-linux.zip` → `run_audit.sh` |
+
+Windows는 Node.js가 있으면 네이티브 대화 모드, 없으면 Python 폴백 서버로 포털·분석기가 그대로 뜹니다.
+PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, 셸은 LF로 배포됩니다.
 
 ## 구성
 
@@ -32,7 +44,7 @@
 | `assets/lecture/previews/` | 장표에 삽입된 실제 사이트·앱 캡처 34종 + 시각 가이드 도해 3종 |
 | `assets/plan/` | 공식 교육계획서 — PDF · HWPX · MD, 페이지 미리보기 |
 | `assets/docs/` | ANA 스탠드얼론 실행 가이드(9쪽) · 실무 매뉴얼(8쪽) · **120분 실강연 큐시트**(A4 9쪽) · **수강생 1쪽 치트시트** · **현장 Q&A 예상답변집**(7쪽) + 1쪽 미리보기 |
-| `harness/` | **KoFIU 전용 하네스** — 무전송 분석기(R1~R13 · 탐지 민감도 3단 · 열 매핑 · 타 기관 1분 체험 · SVG 자금 흐름 · CSV · STR 초안 · A4 리포트 인쇄) · **0바이트 개인정보 마스킹·비식별화(`#masker`)** · 법령 탐색기 · 시각적 아키텍처 가이드, 에이전트 4 · 스킬 5 · **검사 311개**, ZIP 배포 |
+| `harness/` | **KoFIU 전용 하네스** — 무전송 분석기(R1~R13 · 탐지 민감도 3단 · 열 매핑 · 타 기관 1분 체험 · SVG 자금 흐름 · CSV · STR 초안 · A4 리포트 인쇄) · **0바이트 개인정보 마스킹·비식별화(`#masker`)** · 법령 탐색기 · 시각적 아키텍처 가이드, 에이전트 4 · 스킬 5 · **검사 362개**, ZIP 배포 |
 | `harness/visual-guide.html` | 시각적 아키텍처 가이드 — Maarten 6축 · 7개 SVG 도해 · 그림마다 `SVG 저장`/`PNG 저장 ×2` · `PDF 저장 / 인쇄`(A4 약 14쪽) |
 | `browser-agents/` | **AI 에이전트용 브라우저 도구 6종 비교** — 컴퓨터 유즈 vs 브라우저 유즈 3계층, 인라인 SVG 두 축, 6종 카드·비교표, **빅테크 크롬 에디션 3사**(Claude in Chrome · Gemini in Chrome · ChatGPT 확장), 상황별 선택, 보안 8체크, 용어 8개 (S18 상세판) |
 | `practice/` | 다중 기관 엑셀 실습 — 샘플 거래내역 6종(XLSX), 열 매핑표, 4단계 가이드, 프롬프트, 라이브 3클릭 |
@@ -168,7 +180,7 @@
 ## 검증
 
 ```bash
-# ① 하네스 통합 테스트 — 311/311
+# ① 하네스 통합 테스트 — 362/362
 cd repos/kofiu-harness && bash scripts/run_all_tests.sh
 
 # ② 포털 검색·추천기 브라우저 점검 — 42검사 (데스크톱 1920×1080 · 모바일 390×844)
@@ -183,7 +195,7 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 
 `check_rehearsal.py`가 보는 것:
 
-1. `run_all_tests.sh` — **311/311**
+1. `run_all_tests.sh` — **362/362**
 2. 라이브 GitHub Pages **9개 페이지 + 5개 PDF + 2개 ZIP** — HTTP 200 · 최신 문구 · **로컬 파일과 SHA 일치**
 3. `kofiu-ana-standalone.zip` — `testzip` 무결성 · 필수 구성원 12종 · 금지 항목(`__pycache__`·`.git`) 0
 4. 로컬 산출물 — 포털·검색 인덱스·웹 덱·PDF·ZIP·슬라이드 PNG 24장
@@ -195,7 +207,7 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 ## ANA 스탠드얼론 올인원 패키지
 
 구글 드라이브 배포 폴더: <https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK>
-`start.sh`·`start-wsl.ps1`, KoFIU 하네스(에이전트 4·스킬 5·검사 311개), revfactory harness + harness-100,
+`start.sh`·`start-wsl.ps1`, KoFIU 하네스(에이전트 4·스킬 5·검사 362개), revfactory harness + harness-100,
 6개 기관 실습 데이터, 실행 가이드·실무 매뉴얼·현장 Q&A, 타 기관 확장 가이드가 한 묶음입니다.
 
 ```bash

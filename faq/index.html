@@ -248,12 +248,13 @@
     <div class="meta">
       <span><b>12문항</b> · 4개 영역</span>
       <span>근거 법령 <b>7개 · 조문 63</b></span>
-      <span>실측 <b>2026-12-03</b> · 이 PC</span>
+      <span>실측 <b>2026-12-04</b> · 이 PC</span>
+      <span>실행 <b>🪟 start.bat</b> · WSL 불필요</span>
       <span>인쇄용 <b>A4</b></span>
     </div>
     <div class="brief">
       <div><b>먼저 이 세 문장</b><p>“파일은 PC를 떠나지 않습니다. 계산은 코드가, 판단은 사람이 합니다. 보고 의무와 책임은 기관과 보고책임자에게 그대로 있습니다.”</p></div>
-      <div><b>숫자는 이렇게</b><p>6개 기관 52건 → 경보 23건 · 위험도 100 · 검사 311개. 이 기준선이 나오면 설치가 정상입니다.</p></div>
+      <div><b>숫자는 이렇게</b><p>6개 기관 52건 → 경보 23건 · 위험도 100 · 검사 362개. 이 기준선이 나오면 설치가 정상입니다.</p></div>
       <div><b>모르면 이렇게</b><p>“그 부분은 오늘 자료에 없습니다. 확인해서 내일까지 회신드리겠습니다.” — 추측으로 답하지 않는 것이 보안·법령 질문의 원칙입니다.</p></div>
     </div>
   </div>
@@ -339,7 +340,8 @@
             <thead><tr><th>구성</th><th>내용</th><th>설치</th><th>외부 통신</th></tr></thead>
             <tbody>
               <tr><td><b>브라우저 분석기</b></td><td>HTML·CSS·JS + SheetJS 로컬 번들(<code>kofiu-harness.zip</code> 안)</td><td>압축 해제 후 열기</td><td>없음</td></tr>
-              <tr><td><b>CLI 엔진</b></td><td><code>kofiu_core.py</code>·<code>kofiu_analyze.py</code>·법령 DB·규칙·테스트 311</td><td><code>bash install.sh</code></td><td>없음</td></tr>
+              <tr><td><b>CLI 엔진 (macOS·Linux)</b></td><td><code>kofiu_core.py</code>·<code>kofiu_analyze.py</code>·법령 DB·규칙·테스트 362</td><td><code>bash install.sh</code> · <code>run_audit.sh</code></td><td>없음</td></tr>
+              <tr><td><b>CLI 엔진 (🪟 Windows)</b></td><td><code>run_audit.bat</code>·<code>mask_pii.bat</code>·<code>check_rehearsal.bat</code> — 같은 엔진, UTF-8(BOM/CRLF)</td><td><code>run_audit.bat</code> 더블클릭</td><td>없음</td></tr>
               <tr><td><b>에이전트(선택)</b></td><td>에이전트 4 · 스킬 5 (Markdown + Python)</td><td>Claude Code 등에서 폴더 열기</td><td>모델 호출 시에만</td></tr>
             </tbody></table></div>
           <h3>반입 심사에 내는 것</h3>
@@ -349,8 +351,8 @@
             <li><b>라이선스</b>: 패키지 AGPL-3.0, SheetJS Apache-2.0. 사내 배포·수정 조건은 두 라이선스를 따릅니다.</li>
           </ul>
           <h3>설치 확인 한 줄</h3>
-          <p><code>python3 scripts/run_full_audit.py --verify</code> → 6개 기관 52건·경보 23건·위험도 100·검사 122개 통과가 6.3초 안에 출력되면 정상입니다(엑셀 왕복·브라우저 교차검증까지 전체 311개는 <code>bash scripts/run_all_tests.sh</code>).</p>
-          <div class="ev"><span class="k">근거</span><span class="num">검사 122(--verify) · 전체 311 · 6.28초</span>
+          <p><code>python3 scripts/run_full_audit.py --verify</code> → 6개 기관 52건·경보 23건·위험도 100·검사 122개 통과가 6.3초 안에 출력되면 정상입니다(엑셀 왕복·브라우저 교차검증까지 전체 362개는 <code>bash scripts/run_all_tests.sh</code>).</p>
+          <div class="ev"><span class="k">근거</span><span class="num">검사 122(--verify) · 전체 362 · 6.28초</span>
             <span class="file">install.sh · kofiu-harness.zip</span><span class="file">LICENSE (AGPL-3.0)</span></div>
           <p class="say"><b>현장 멘트</b>“전산 담당께는 이 목록과 해시만 드리면 됩니다. 인터넷을 쓰는 프로그램이 아니라는 점이 심사에서 가장 중요합니다.”</p>
         </div>
@@ -413,7 +415,7 @@
             <li><b>규칙 조정</b>: 임계값은 <code>data/detection_rules.json</code>에서 바꾸고, 테스트 기대값을 함께 갱신합니다.</li>
           </ul>
           <h3>미탐 — 도구가 보장하지 않는 것</h3>
-          <p>규칙에 없는 패턴은 잡지 못합니다. 그래서 <b>과거 STR 사례 20~30건으로 정답셋</b>을 만들어 precision/recall을 재는 것을 권합니다(→ Q12). 이 하네스의 311개 검사는 “규칙이 정의대로 도는가”를 보장할 뿐, “실제 의심거래를 다 잡는다”를 보장하지 않습니다.</p>
+          <p>규칙에 없는 패턴은 잡지 못합니다. 그래서 <b>과거 STR 사례 20~30건으로 정답셋</b>을 만들어 precision/recall을 재는 것을 권합니다(→ Q12). 이 하네스의 362개 검사는 “규칙이 정의대로 도는가”를 보장할 뿐, “실제 의심거래를 다 잡는다”를 보장하지 않습니다.</p>
           <h3>책임의 선</h3>
           <ul>
             <li>보고 의무자: <b>금융회사등</b>과 그 <b>보고책임자</b>. 도구는 “의심되는 합당한 근거”를 정리한 초안까지입니다.</li>
@@ -576,13 +578,13 @@
           <p>그래서 이 하네스는 “모델에게 일을 시키는 프롬프트”가 아니라 <b>모델이 틀려도 숫자가 틀리지 않는 계산기</b>를 먼저 만들었습니다.</p>
           <h3>모델 교체 체크리스트 — 4개만 통과하면 됩니다</h3>
           <ol>
-            <li><code>bash scripts/run_all_tests.sh</code> → <b>311개 검사 통과</b></li>
+            <li><code>bash scripts/run_all_tests.sh</code> → <b>362개 검사 통과</b></li>
             <li>기준선 <b>52건 → 23건 · 위험도 100</b> 불변</li>
             <li>STR 초안이 <b>시행령 제7조 6항목</b> 형식을 유지</li>
             <li>금지선 유지 — <b>자동 제출 없음</b>, 비밀 문구 삽입</li>
           </ol>
           <p>스킬·에이전트는 Markdown과 Python이라 Claude Code·Codex·Gemini CLI 어디서든 읽힙니다. 모델만 갈아 끼우면 됩니다.</p>
-          <div class="ev"><span class="k">근거</span><span class="num">검사 311 · 기준선 23/100</span>
+          <div class="ev"><span class="k">근거</span><span class="num">검사 362 · 기준선 23/100</span>
             <span class="file">arXiv:2612.02442 (Freehand)</span><span class="file">EXTENDING_FOR_YOUR_AGENCY.md</span></div>
           <p class="say"><b>현장 멘트</b>“모델은 바뀝니다. 1년 뒤에 지금 모델이 없을 수도 있죠. 바뀌어도 숫자가 같으면 하네스는 살아 있는 겁니다.”</p>
         </div>
@@ -617,11 +619,11 @@
       <!-- Q12 -->
       <article class="qa" id="q12" data-cat="ops">
         <div class="qa-h"><span class="no">12</span><div><span class="cat">도입 · 운영</span>
-          <h2>결과를 어떻게 믿습니까? 테스트 311개는 무엇을 보장합니까?</h2></div>
+          <h2>결과를 어떻게 믿습니까? 테스트 362개는 무엇을 보장합니까?</h2></div>
           <button class="tg no-print" type="button" aria-expanded="true">접기</button></div>
         <div class="qa-b">
-          <p class="lead"><b>한 줄 답</b>311개는 <b>“규칙이 정의대로 도는가”</b>를 보장합니다. <b>“실제 의심거래를 다 잡는가”</b>는 보장하지 않으므로, 기관의 과거 사례로 정답셋을 만들어야 합니다.</p>
-          <h3>311개의 구성</h3>
+          <p class="lead"><b>한 줄 답</b>362개는 <b>“규칙이 정의대로 도는가”</b>를 보장합니다. <b>“실제 의심거래를 다 잡는가”</b>는 보장하지 않으므로, 기관의 과거 사례로 정답셋을 만들어야 합니다.</p>
+          <h3>362개의 구성</h3>
           <div class="tw"><table>
             <thead><tr><th>검사</th><th>개수</th><th>보는 것</th></tr></thead>
             <tbody>
@@ -640,7 +642,7 @@
             <li><b>보완</b>: 과거 STR 20~30건 정답셋으로 precision/recall 측정 → 임계값 조정 → 다시 테스트.</li>
           </ul>
           <div class="warnbox"><b>브라우저판도 같은 값</b> 기준선(52건→23건·위험도 100)과 개별 파일의 경보 건수가 CLI와 <b>1:1로 일치</b>합니다(교차검증 20검사). 브라우저판은 메모리에서만 돌고, CLI는 산출물·감사 로그를 남깁니다.</div>
-          <div class="ev"><span class="k">근거</span><span class="num">46+41+37+20+121+46 = 311</span>
+          <div class="ev"><span class="k">근거</span><span class="num">46+41+37+20+121+46+51 = 362</span>
             <span class="num">기준선 52건 → 23건(치명 2·높음 17·보통 4) · 100</span>
             <span class="file">tests/ · run_full_audit.py</span></div>
           <p class="say"><b>현장 멘트</b>“설치가 됐는지 확인하는 방법은 하나입니다. 52건 넣어서 23건, 위험도 100이 나오면 정상입니다.”</p>

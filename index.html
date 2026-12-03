@@ -403,6 +403,20 @@
     body.searching .sp-list{max-height:calc(100vh - 300px)}
     body.searching{overflow:hidden}
   }
+
+/* ── OS별 실행 카드 (Windows · macOS/Linux) ── */
+.os-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 8px}
+@media(max-width:760px){.os-grid{grid-template-columns:1fr}}
+.os-card{border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;background:linear-gradient(165deg,rgba(212,175,55,.06),rgba(13,21,36,.35))}
+.os-card h3{font-size:16px;color:var(--ink);margin:0 0 6px}
+.os-card .os-k{font-size:11px;letter-spacing:1.4px;color:var(--gold);font-weight:800}
+.os-card p{font-size:12.5px;color:var(--muted);line-height:1.7;margin:6px 0 10px}
+.os-card code{background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;font-size:11.5px;color:var(--cyan)}
+.os-card .os-actions{display:flex;flex-wrap:wrap;gap:8px}
+.os-card .os-actions a{font-size:12px;font-weight:700;color:var(--gold);border:1px solid rgba(212,175,55,.4);border-radius:999px;padding:6px 12px}
+.os-card .os-actions a.primary{background:var(--gold);color:#0A101C;border-color:var(--gold)}
+.os-card .os-meta{font-size:11px;color:var(--soft);margin-top:9px}
+
 </style>
 </head>
 <body>
@@ -585,7 +599,7 @@
           <p>강의 뒤에 혼자 복습할 수 있게 그림과 실행 파일을 챙겨 갑니다.</p>
           <ul class="clist">
             <li><b>도해</b>시각 가이드 그림 02~04의 ‘PNG 저장 ×2’</li>
-            <li><b>실행</b>ANA 압축 해제 → <code>bash start.sh</code> (Windows는 start-wsl.ps1)</li>
+            <li><b>실행</b>ANA 압축 해제 → <b>Windows는 <code>start.bat</code> 더블클릭</b>(WSL 불필요) · macOS/Linux는 <code>bash start.sh</code></li>
             <li><b>동일</b>같은 분석기가 로컬에서도 그대로</li>
             <li><b>대비</b>현장 질문 12문항 — 근거 법령과 실측 수치 <a href="faq/" style="color:var(--blue);font-weight:700">Q&amp;A</a></li>
           </ul>
@@ -814,14 +828,14 @@
         <a class="qcard" href="https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK" target="_blank" rel="noopener">
           <span class="tag">ANA PACKAGE</span>
           <h3>ANA 스탠드얼론 올인원 패키지</h3>
-          <p>start.sh · start-wsl.ps1, 하네스 4·5, revfactory harness + harness-100, 6개 기관 실습, 실행 가이드 9쪽 · 매뉴얼 8쪽.</p>
+          <p>🪟 <b>Windows 네이티브</b>(start.bat · WSL 불필요) · 🍎🐧 macOS/Linux(start.sh) — OS별 ZIP, 하네스 4·5, harness-100, 실습 6기관, 가이드 9쪽 · 매뉴얼 8쪽.</p>
           <span class="go">드라이브에서 받기 ↗</span>
         </a>
 
         <a class="qcard" href="#resources">
           <span class="tag">ATTACHED PDF</span>
           <h3>붙임 PDF 4종</h3>
-          <p>교육계획서 2쪽 · 소문기 분석 2쪽 · ANA 실행 가이드 9쪽 · 실무 매뉴얼 8쪽 — 1쪽 미리보기와 바로 열리는 PDF.</p>
+          <p>교육계획서 2쪽 · 소문기 분석 2쪽 · ANA 실행 가이드 10쪽 · 실무 매뉴얼 8쪽 — 1쪽 미리보기와 바로 열리는 PDF.</p>
           <span class="go">자료실로 →</span>
         </a>
       </div>
@@ -838,6 +852,31 @@
         <p>교육계획서 · 전체 강의안 · 슬라이드 이미지 · 실습 파일. 모두 이 페이지에서 바로 내려받습니다.</p>
       </div>
 
+
+      <div class="os-grid" id="os-start">
+        <div class="os-card">
+          <span class="os-k">🪟 WINDOWS 10 / 11</span>
+          <h3>Windows 네이티브 — WSL 불필요</h3>
+          <p>압축을 풀고 <code>start.bat</code> 을 <b>더블클릭</b>하면 끝입니다. tmux·WSL 없이 <code>node server.js</code>(없으면 Python 폴백)가 뜨고 브라우저가 자동으로 열립니다. 포트는 <code>8819</code>, 사용 중이면 빈 포트를 스스로 찾습니다.</p>
+          <div class="os-actions">
+            <a class="primary" href="https://drive.google.com/file/d/13dudtCeUdT1LUOGww5g7GoM626rsuaPB/view" target="_blank" rel="noopener">Windows ZIP 받기 ↗</a>
+            <a href="assets/docs/01_실행방법_가이드.pdf">실행 가이드 PDF</a>
+            <a href="harness/kofiu-harness-windows.zip" download>하네스 ZIP (Win)</a>
+          </div>
+          <div class="os-meta">UTF-8(BOM·CRLF) · <code>chcp 65001</code> · PowerShell 5.1 대응 · AI 대화는 <code>npm i -g @anthropic-ai/claude-code</code></div>
+        </div>
+        <div class="os-card">
+          <span class="os-k">🍎🐧 macOS / LINUX</span>
+          <h3>macOS·Linux — tmux 미러링</h3>
+          <p>터미널에서 <code>bash start.sh</code> 한 줄. tmux 안의 에이전트 화면을 브라우저로 그대로 비추고, 대화를 주입합니다. 포트는 <code>8809</code>.</p>
+          <div class="os-actions">
+            <a class="primary" href="https://drive.google.com/file/d/1FRQbnYSZPtWl0O1H8lX5oM4CliMwdNQu/view" target="_blank" rel="noopener">macOS·Linux ZIP 받기 ↗</a>
+            <a href="assets/docs/01_실행방법_가이드.pdf">실행 가이드 PDF</a>
+            <a href="harness/kofiu-harness-mac-linux.zip" download>하네스 ZIP (mac/Linux)</a>
+          </div>
+          <div class="os-meta">Node 18+ · tmux 3.0+ · Claude Code · Python 3.10+ · 한글 로케일 자동</div>
+        </div>
+      </div>
       <div class="res">
         <div class="res-row head"><span>자료</span><span>형식</span><span style="text-align:right">크기</span><span></span></div>
 
@@ -908,7 +947,7 @@
         </div>
 
         <div class="res-row">
-          <div class="name">ANA 스탠드얼론 01 실행방법 가이드<small>start.sh · start-wsl.ps1 · WSL2 설치 · 첫 한 번 로그인 — 9쪽</small></div>
+          <div class="name">ANA 스탠드얼론 01 실행방법 가이드<small>🪟 Windows 네이티브(start.bat · WSL 불필요) · 🍎🐧 macOS/Linux(start.sh) · WSL2 · 첫 로그인 — 10쪽</small></div>
           <div class="fmt">PDF</div><div class="size mono">259K</div>
           <a class="dl" href="assets/docs/01_실행방법_가이드.pdf">PDF 열기</a>
         </div>
@@ -938,7 +977,7 @@
         </div>
 
         <div class="res-row">
-          <div class="name">KoFIU 실무 하네스 패키지<small>에이전트 4 · 스킬 5 · R1~R13 · 법령 DB · 테스트 311개 · 가상 데이터 생성기 · run_full_audit.py</small></div>
+          <div class="name">KoFIU 실무 하네스 패키지<small>에이전트 4 · 스킬 5 · R1~R13 · 법령 DB · 테스트 362개 · 가상 데이터 생성기 · run_full_audit.py</small></div>
           <div class="fmt">ZIP</div><div class="size mono">1.1M</div>
           <a class="dl" href="harness/kofiu-harness.zip" download>내려받기</a>
         </div>
@@ -976,8 +1015,8 @@
           </a>
           <a class="pdf" href="assets/docs/01_실행방법_가이드.pdf">
             <img src="assets/docs/preview/01_실행방법_가이드_001.png" alt="ANA 실행방법 가이드 1쪽 미리보기" loading="lazy">
-            <span class="pb"><span class="pk2">PDF · 9쪽 · 실행</span><b>ANA 스탠드얼론 실행방법 가이드</b>
-              <p>압축 해제부터 start.sh·start-wsl.ps1 기동, 첫 로그인까지 명령 그대로.</p><span>PDF 열기 →</span></span>
+            <span class="pb"><span class="pk2">PDF · 10쪽 · 실행</span><b>ANA 스탠드얼론 실행방법 가이드</b>
+              <p>Windows는 start.bat 더블클릭(WSL 불필요), macOS/Linux는 bash start.sh — 압축 해제부터 첫 로그인까지.</p><span>PDF 열기 →</span></span>
           </a>
           <a class="pdf" href="assets/docs/02_실무_사용법_매뉴얼.pdf">
             <img src="assets/docs/preview/02_실무_사용법_매뉴얼_001.png" alt="ANA 실무 사용법 매뉴얼 1쪽 미리보기" loading="lazy">
@@ -1203,7 +1242,7 @@ document.getElementById('copyBtn').addEventListener('click', async (e) => {
       listEl.hidden = true;
       emptyEl.hidden = false;
       emptyEl.innerHTML = '‘' + esc(q) + '’에 맞는 항목이 없습니다.<br>' +
-        '한 단어로 줄이거나 영문 약어를 한글로 바꿔 보세요. 예) <b>마스킹</b> · <b>하네스</b> · <b>브라우저 유즈</b> · <b>311</b>';
+        '한 단어로 줄이거나 영문 약어를 한글로 바꿔 보세요. 예) <b>마스킹</b> · <b>하네스</b> · <b>브라우저 유즈</b> · <b>362</b>';
       return;
     }
     emptyEl.hidden = true;

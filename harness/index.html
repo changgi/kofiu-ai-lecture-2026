@@ -391,7 +391,7 @@ footer a{color:var(--muted)}
     <div><b>4</b><span>전문 에이전트</span></div>
     <div><b>5</b><span>실행형 스킬</span></div>
     <div><b>13</b><span>탐지 규칙(R1~R13)</span></div>
-    <div><b>311/311</b><span>회귀·교차검증 통과</span></div>
+    <div><b>362/362</b><span>회귀·교차검증 통과</span></div>
   </div>
 </div>
 
@@ -1407,7 +1407,7 @@ footer a{color:var(--muted)}
       <li><b>원문 판독·교차검증</b><span>스캔본은 페이지 이미지로 읽고, STR 1,084,143건·10개 기관 등 수치를 페이지 단위로 확인</span></li>
       <li><b>지식베이스 구조화</b><span>조문 원문·통계·유형·제재 사례를 JSON으로. 추측은 quote:false로 구분</span></li>
       <li><b>엔진 구현</b><span>pandas 벡터 연산으로 13개 규칙·생애주기·위험도. 5만건 2.6초</span></li>
-      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 311개 테스트(브라우저↔CLI 교차검증 20 · PII 마스킹 121 · 마스킹 교차검증 46 포함). 오차 0 확인</span></li>
+      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 362개 테스트(브라우저↔CLI 교차검증 20 · PII 마스킹 121 · 마스킹 교차검증 46 포함). 오차 0 확인</span></li>
       <li><b>문서·배포</b><span>STR 서식, 가이드, 웹 포털, 카드뉴스, 시연 영상</span></li>
     </ul>
   </div>
@@ -1460,19 +1460,31 @@ footer a{color:var(--muted)}
         <div class="fmt">ZIP</div><a href="visual-harness-guide-skill.zip" download>스킬·스크립트 ZIP 받기 ↓</a>
       </div>
       <div class="res-row">
-        <div><b>kofiu-harness.zip</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 311개 — 설치 후 <code>python3 scripts/run_full_audit.py --verify</code></small></div>
+        <div><b>kofiu-harness.zip (통합본)</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 362개 — Windows·macOS/Linux 실행기 모두 포함</small></div>
         <div class="fmt">ZIP</div><a href="kofiu-harness.zip" download>내려받기 ↓</a>
+      </div>
+      <div class="res-row">
+        <div><b>🪟 kofiu-harness-windows.zip</b><small>Windows 전용 — <code>run_audit.bat</code>(엑셀 끌어다 놓기 → audit_report.html) · <code>mask_pii.bat</code> · <code>check_rehearsal.bat</code> · UTF-8 BOM/CRLF</small></div>
+        <div class="fmt">ZIP</div><a href="kofiu-harness-windows.zip" download>Windows ZIP ↓</a>
+      </div>
+      <div class="res-row">
+        <div><b>🍎🐧 kofiu-harness-mac-linux.zip</b><small>macOS·Linux 전용 — <code>run_audit.sh</code> · <code>mask_pii.sh</code> · <code>check_rehearsal.sh</code>(LF·실행권한)</small></div>
+        <div class="fmt">ZIP</div><a href="kofiu-harness-mac-linux.zip" download>macOS·Linux ZIP ↓</a>
+      </div>
+      <div class="res-row">
+        <div><b>ANA 스탠드얼론 — Windows 네이티브 실행</b><small><code>start.bat</code> 더블클릭 · WSL·tmux 불필요 · 8819 포트 · Node 없으면 Python 폴백 · OS별 ZIP은 드라이브 05 폴더</small></div>
+        <div class="fmt">DRIVE</div><a href="https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK" target="_blank" rel="noopener">ZIP 받기 ↗</a>
       </div>
       <div class="res-row">
         <div><b>다른 기관에서 10분 만에 쓰기</b><small>EXTENDING_FOR_YOUR_AGENCY.md — 열 이름·임계값·법령·서식 교체 순서와 새 규칙 추가법</small></div>
         <div class="fmt">HTML</div><a href="docs-EXTENDING_FOR_YOUR_AGENCY.html">열기 ↗</a>
       </div>
       <div class="res-row">
-        <div><b>ANA 스탠드얼론 올인원 패키지</b><small>start.sh·start-wsl.ps1 · 하네스 4·5 · harness-100 · 6개 기관 실습 · 가이드 PDF</small></div>
+        <div><b>ANA 스탠드얼론 올인원 패키지</b><small>🪟 Windows는 start.bat(WSL 불필요) · 🍎🐧 macOS/Linux는 start.sh · OS별 ZIP · harness-100 · 실습 6기관 · 가이드 PDF</small></div>
         <div class="fmt">DRIVE</div><a href="https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK" target="_blank" rel="noopener">폴더 열기 ↗</a>
       </div>
       <div class="res-row">
-        <div><b>ANA 실행방법 가이드 (9쪽)</b><small>압축 해제 → start.sh·start-wsl.ps1 → 첫 로그인</small></div>
+        <div><b>ANA 실행방법 가이드 (10쪽)</b><small>Windows 네이티브(start.bat) · macOS/Linux(start.sh) · WSL2 · 첫 로그인</small></div>
         <div class="fmt">PDF</div><a href="../assets/docs/01_실행방법_가이드.pdf">열기</a>
       </div>
       <div class="res-row">
@@ -1563,7 +1575,7 @@ const SKILLS = [
   {name:"kofiu-regulations", cmd:'query_law.py --article "SFIA 제4조의2"', desc:"조문·실무 포인트 조회", out:"CTR 30일·1천만원·분할보고"},
   {name:"aml-lifecycle-tracer", cmd:"trace_lifecycle.py --input ./practice", desc:"유입→분할→종결 추적", out:"4계좌 · 현금 7.89M · VASP 6.25M"},
   {name:"fiu-annual-report-insights", cmd:"match_typology.py --input ./practice", desc:"공식 통계·유형 대조", out:"스머핑 65.7 · VASP 84.0"},
-  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 311개 테스트"}
+  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 362개 테스트"}
 ];
 
 const SCENARIOS = [
