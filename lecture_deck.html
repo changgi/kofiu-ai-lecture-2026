@@ -44,6 +44,11 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
   font-weight:500;display:flex;align-items:center;gap:12px}
 .foot .mark{width:18px;height:3px;background:var(--blue);display:inline-block;border-radius:2px}
 .foot .pg{margin-left:auto;font-weight:700}
+.seedlink{display:inline-flex;align-items:center;gap:7px;margin-top:9px;font-size:16px;
+  font-weight:700;color:#1D4ED8;text-decoration:none;border-bottom:1.5px solid #BFDBFE;padding-bottom:2px}
+.seedlink:hover{color:#1E40AF;border-bottom-color:#1D4ED8}
+.seedlink::before{content:"▸";font-size:14px}
+.slide.dark .seedlink{color:#E8B24A;border-bottom-color:#5B4A22}
 .source{font-size:13.5px;color:var(--soft);margin-top:10px;line-height:1.4}
 
 /* one-click copy + overview */
@@ -2021,6 +2026,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
         <div class="code-row"><div class="codecell"><span>마켓 등록</span><b>/plugin marketplace add revfactory/harness</b><button class="cbtn ccb" type="button" data-copy="/plugin marketplace add revfactory/harness" aria-label="클립보드에 복사">복사</button></div><div class="codecell"><span>설치</span><b>/plugin install harness@harness-marketplace</b><button class="cbtn ccb" type="button" data-copy="/plugin install harness@harness-marketplace" aria-label="클립보드에 복사">복사</button></div><div class="codecell"><span>팀 생성</span><b>&quot;하네스 구성해줘&quot;</b><button class="cbtn ccb" type="button" data-copy="&quot;하네스 구성해줘&quot;" aria-label="클립보드에 복사">복사</button></div><div class="codecell"><span>반복 개선</span><b>/harness:evolve</b><button class="cbtn ccb" type="button" data-copy="/harness:evolve" aria-label="클립보드에 복사">복사</button></div></div>
         <div class="agents"><span class="k">FIU 팀 4명</span><span class="agent">데이터 정제</span><span class="agent">자금 흐름 추적</span><span class="agent">이상징후 탐지</span><span class="agent">교차검증 QA</span></div>
         <p class="source">출처 · revfactory.github.io/harness · github.com/revfactory/harness-100</p>
+        <a class="seedlink" href="harness/visual-guide.html">시각적 아키텍처 가이드 — 하네스 6개 다이어그램 열기</a>
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
@@ -2078,6 +2084,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
         <div class="strip" style="margin-top:14px"><span>아키텍처</span><p>channel-core.js 단일 파일(의존성 0) + tmux 안의 Claude Code · Codex — AGPL-3.0 셀프 호스팅, 데이터는 내 폴더의 파일</p></div>
         <div class="ana-quote"><b>공공 실무 적용점</b><p>개발팀에 기능 요청서 내고 6개월 기다리던 행정 시스템을, 실무자가 대시보드를 보며 대화로 내 업무에 맞게 즉시 고쳐 쓰는 미래</p></div>
         <p class="source">출처 · anahub.io · github.com/tykimos/agent-native-agent (AGPL-3.0) · AI Factory 김태영</p>
+        <a class="seedlink" href="harness/visual-guide.html">시각적 아키텍처 가이드 — 세션 분리 구조 보기</a>
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
@@ -2145,6 +2152,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
         <div class="strip"><span>한 줄</span><p>엑셀 6개 → 0.31초 → R1~R13 → STR 초안 — 브라우저에서 전송 없이 분석하고, 공문은 그 자리에서</p></div>
         <div class="kh-cta"><span>LIVE DEMO</span><code>https://changgi.github.io/kofiu-ai-lecture-2026/harness/</code><em>3분 시연 · kofiu-harness.zip 바로 받기</em></div>
         <p class="source">출처 · changgi.github.io/kofiu-ai-lecture-2026/harness · kofiu.go.kr 공식자료 75건(연차보고서·제재공시·보도자료) 분석</p>
+        <a class="seedlink" href="harness/visual-guide.html">시각적 아키텍처 가이드 — R1~R13 루프와 망분리 경계 · 스킬 ZIP</a>
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화

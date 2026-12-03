@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KoFIU 하네스 — 시각적 아키텍처 가이드</title>
+<meta name="description" content="Maarten Grootendorst의 6대 프레임으로 해부한 KoFIU 하네스 · ANA 스탠드얼론 · harness-100의 시각적 아키텍처 가이드. 모든 수치는 폴더 실측.">
+<meta property="og:title" content="KoFIU 하네스 — 시각적 아키텍처 가이드">
+<meta property="og:description" content="Maarten Grootendorst의 6대 프레임으로 해부한 KoFIU 하네스 · ANA 스탠드얼론 · harness-100의 시각적 아키텍처 가이드. 모든 수치는 폴더 실측.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --paper:#FBF9F4; --paper2:#F5F1E7; --card:#FFFDF8; --ink:#141A24; --ink2:#33405A;
+  --body:#4A5364; --muted:#77808F; --line:#DAD3C4; --line2:#E9E3D6;
+  --gold:#9A7418; --gold2:#C9A227; --goldbg:#F6EFDC; --navy:#1B3355; --teal:#0E6E63;
+  --serif:'Noto Serif KR',Georgia,'Nanum Myeongjo','Times New Roman',serif;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--body);font-family:var(--sans);font-size:16.5px;
+  line-height:1.85;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;letter-spacing:-.008em}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:#F1E3B6}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+
+/* ── 상단 바 ── */
+header.bar{position:sticky;top:0;z-index:60;background:rgba(251,249,244,.9);
+  backdrop-filter:blur(12px) saturate(150%);border-bottom:1px solid var(--line2)}
+.bar-in{max-width:var(--max);margin:0 auto;padding:13px 32px;display:flex;align-items:center;gap:18px}
+.bar-brand{display:flex;align-items:center;gap:9px;font-size:11.5px;font-weight:800;
+  letter-spacing:.14em;color:var(--ink);text-transform:uppercase}
+.bar-brand i{width:20px;height:20px;border:1.2px solid var(--gold);border-radius:3px;display:grid;
+  place-items:center;font-style:normal;font-size:10px;color:var(--gold);letter-spacing:0}
+.bar-nav{margin-left:auto;display:flex;gap:20px;font-size:12.5px;color:var(--muted)}
+.bar-nav a{padding:2px 0;border-bottom:1px solid transparent}
+.bar-nav a:hover{color:var(--ink);border-bottom-color:var(--gold)}
+.bar-cta{font-size:12px;font-weight:700;color:#fff;background:var(--ink);padding:7px 13px;
+  border-radius:5px;white-space:nowrap}
+.bar-cta:hover{background:var(--gold)}
+.bar-cta + .bar-cta{background:transparent;color:var(--ink2);border:1px solid var(--line);padding:6px 12px}
+.bar-cta + .bar-cta:hover{background:var(--goldbg);color:var(--ink);border-color:var(--gold)}
+@media(max-width:900px){.bar-nav{display:none}}
+
+/* ── 표지 ── */
+.hero{padding:76px 0 54px;border-bottom:1px solid var(--line)}
+.kicker{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:800;
+  letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+h1{font-family:var(--serif);font-size:clamp(34px,4.6vw,58px);line-height:1.22;letter-spacing:-.035em;
+  color:var(--ink);font-weight:600;margin:26px 0 0;max-width:20ch}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{margin-top:26px;max-width:64ch;font-size:17.5px;line-height:1.9;color:var(--body)}
+.lead strong{color:var(--ink);font-weight:700}
+.meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:12px;color:var(--muted)}
+.meta b{color:var(--ink2);font-weight:700}
+
+/* ── 지표 스트립 ── */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line2);
+  border:1px solid var(--line2);margin:44px 0 0}
+.stat{background:var(--paper);padding:18px 16px 16px}
+.stat b{display:block;font-family:var(--serif);font-size:27px;line-height:1.1;color:var(--ink);
+  font-weight:600;letter-spacing:-.02em}
+.stat span{display:block;margin-top:6px;font-size:11px;color:var(--muted);letter-spacing:.02em}
+@media(max-width:860px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:460px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ── 본문 ── */
+main{padding:8px 0 90px}
+section{padding:64px 0 8px;border-top:1px solid var(--line2)}
+section:first-of-type{border-top:0}
+.sec-head{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:baseline}
+.sec-no{font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:.1em;font-weight:600}
+h2{font-family:var(--serif);font-size:clamp(23px,2.6vw,31px);line-height:1.42;color:var(--ink);
+  font-weight:600;letter-spacing:-.02em}
+.sec-lead{margin:16px 0 0 144px;max-width:66ch;font-size:16.5px;color:var(--body)}
+.prose{margin-left:144px;max-width:70ch}
+.prose p{margin-top:16px}
+.prose strong{color:var(--ink);font-weight:700}
+.prose code{font-family:var(--mono);font-size:.88em;background:#F2EEE2;padding:1px 5px;
+  border-radius:4px;color:var(--ink2)}
+.prose ul{margin:14px 0 0 2px;list-style:none}
+.prose li{position:relative;padding-left:18px;margin-top:7px}
+.prose li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;
+  border-radius:50%;background:var(--gold)}
+@media(max-width:900px){
+  .sec-head{grid-template-columns:1fr;gap:6px}
+  .sec-lead,.prose{margin-left:0}
+}
+
+/* ── 그림 카드 ── */
+figure.fig{margin:34px 0 6px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:24px 22px 20px;box-shadow:0 1px 0 #fff inset,0 18px 40px -34px rgba(20,26,36,.5)}
+figure.fig svg{width:100%;height:auto}
+figure.fig .hint{display:none;font-size:11px;color:var(--muted);margin-top:8px}
+figcaption{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.7}
+figcaption b{color:var(--ink2);font-weight:700}
+.fig-wrap{margin-left:0}
+@media(max-width:900px){
+  figure.fig{border-radius:10px;padding:14px 12px 12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  figure.fig svg{min-width:840px}
+  figure.fig .hint{display:block}
+}
+
+/* ── 코드 ── */
+pre{margin:26px 0 0;background:#101725;color:#DCE3EF;border-radius:12px;padding:20px 22px;
+  overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.75;border:1px solid #1E2A3D}
+pre .c{color:#7C8AA3}
+pre .k{color:#E2C275}
+pre .s{color:#8FD3C1}
+.code-note{margin-top:9px;font-size:12px;color:var(--muted)}
+.code-note code{font-size:1em}
+
+/* ── 표 ── */
+.tablewrap{margin:30px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line2);vertical-align:top;
+  line-height:1.65}
+th{background:var(--paper2);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink2);font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td b{color:var(--ink);font-weight:700}
+tr.ours{background:var(--goldbg)}
+tr.ours td{border-color:#E8DBB6}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:760px){
+  .tablewrap{border:0;background:none;border-radius:0}
+  table,thead,tbody,tr,th,td{display:block;width:100%}
+  thead{display:none}
+  tr{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;
+    padding:6px 2px}
+  tr.ours{background:var(--goldbg);border-color:#E8DBB6}
+  td{border:0;padding:9px 16px}
+  td:first-child{font-size:14px;color:var(--ink);font-weight:800;padding-top:12px}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:2px}
+  td.num{font-variant-numeric:tabular-nums}
+}
+
+/* ── 인용·콜아웃 ── */
+.pull{margin:32px 0 0;padding:22px 26px;border-left:3px solid var(--gold);background:var(--goldbg);
+  border-radius:0 10px 10px 0;font-family:var(--serif);font-size:17px;line-height:1.8;color:var(--ink2)}
+.pull small{display:block;margin-top:10px;font-family:var(--sans);font-size:11.5px;color:var(--gold);
+  font-weight:700;letter-spacing:.04em}
+.note{margin:26px 0 0;padding:18px 20px;border:1px dashed var(--line);border-radius:10px;
+  background:#FCFAF3;font-size:14px;color:var(--ink2)}
+.note b{color:var(--ink)}
+
+/* ── 6축 카드 ── */
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 0}
+.axis{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+.axis i{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:var(--gold);
+  letter-spacing:.1em}
+.axis h3{font-size:14px;color:var(--ink);font-weight:700;margin:8px 0 6px;line-height:1.5}
+.axis p{font-size:12.5px;color:var(--muted);line-height:1.7}
+@media(max-width:820px){.axes{grid-template-columns:1fr}}
+
+
+/* ── 복사 버튼 · 인터랙션 ── */
+.snips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.copy{font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--ink2);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;
+  cursor:pointer;transition:.16s;display:inline-flex;align-items:center;gap:7px}
+.copy:hover{border-color:var(--gold);background:var(--goldbg);color:var(--ink)}
+.copy i{font-style:normal;font-size:11px;color:var(--gold);letter-spacing:.04em}
+.copy.done{background:var(--gold);border-color:var(--gold);color:#fff}
+.copy.done i{color:#fff}
+.srccode{display:none}
+.stagebar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:26px 0 0}
+.stagebar button{font-family:var(--sans);text-align:left;cursor:pointer;background:var(--card);
+  border:1px solid var(--line);border-radius:9px;padding:11px 12px;transition:.16s}
+.stagebar button b{display:block;font-size:12.5px;color:var(--ink);letter-spacing:-.01em}
+.stagebar button span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.stagebar button:hover{border-color:var(--gold)}
+.stagebar button.on{background:var(--goldbg);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.stagebar button.on b{color:var(--gold)}
+.stage-panel{margin:14px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--card);
+  padding:20px 22px;min-height:120px}
+.stage-panel h4{font-size:15px;color:var(--ink);font-weight:700;letter-spacing:-.01em}
+.stage-panel .why{margin-top:8px;font-size:14px;color:var(--body);line-height:1.75}
+.stage-panel ul{margin:12px 0 0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 18px}
+.stage-panel li{position:relative;padding-left:14px;font-size:12.5px;color:var(--ink2)}
+.stage-panel li::before{content:"";position:absolute;left:2px;top:.7em;width:4px;height:4px;
+  border-radius:50%;background:var(--gold)}
+.stage-panel .lesson{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+  font-size:12.5px;color:var(--teal);font-weight:700}
+@media(max-width:820px){.stagebar{grid-template-columns:repeat(3,1fr)}
+  .stage-panel ul{grid-template-columns:1fr}}
+tr[data-detail]{cursor:pointer}
+tr[data-detail]:hover td{background:rgba(246,239,220,.45)}
+tr td .cmp-note{display:none;margin-top:8px;font-size:12px;color:var(--muted);line-height:1.7;
+  border-left:2px solid var(--gold);padding-left:10px}
+tr.on td .cmp-note{display:block}
+tr.on td:first-child{color:var(--gold)}
+tr:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+tr td .cmp-note em{font-style:normal;color:var(--ink2);font-weight:700}
+.cmp-hint{margin-top:10px;font-size:11.5px;color:var(--muted)}
+.toc-fab{position:fixed;right:20px;bottom:22px;z-index:70;display:none;align-items:center;gap:8px;
+  background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-size:12.5px;
+  font-weight:700;font-family:var(--sans);cursor:pointer;box-shadow:0 10px 30px -10px rgba(20,26,36,.6)}
+.toc-fab.show{display:inline-flex}
+.toc-sheet{position:fixed;inset:0;z-index:80;display:none;background:rgba(20,26,36,.45);
+  backdrop-filter:blur(3px)}
+.toc-sheet.open{display:block}
+.toc-card{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:18px 18px 0 0;
+  padding:22px 22px 30px;max-height:78vh;overflow-y:auto}
+.toc-card h5{font-size:11px;letter-spacing:.12em;color:var(--gold);font-weight:800;text-transform:uppercase}
+.toc-card a{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;
+  border-bottom:1px solid var(--line2);font-size:15px;color:var(--ink)}
+.toc-card a span{font-size:11.5px;color:var(--muted)}
+.toc-close{margin-top:16px;width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ink2)}
+@media(min-width:901px){.toc-fab{display:none!important}}
+
+/* ── 푸터 ── */
+footer{border-top:1px solid var(--line);background:var(--paper2);padding:46px 0 60px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+footer h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:800}
+footer p,footer li{font-size:12.5px;color:var(--muted);line-height:1.9}
+footer a{border-bottom:1px solid var(--line)}
+@media(max-width:820px){footer .wrap{grid-template-columns:1fr;gap:26px}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a class="bar-brand" href="#top"><i>V</i>Visual Harness Guide</a><nav class="bar-nav"><a href="#boundary">01 경계</a><a href="#spectrum">02 규모</a><a href="#loop">03 루프</a><a href="#session">04 세션</a><a href="#context">05 도구</a><a href="#guard">06 가드레일</a><a href="#axes">07 6축</a><a href="#cmp">08 비교</a><a href="#closing">09 결론</a></nav><a class="bar-cta" href="index.html">하네스 전용관</a><a class="bar-cta" href="../">강의 포털</a></div></header>
+<div id="top"></div>
+<div class="hero"><div class="wrap">
+<div class="kicker">ARCHITECTURE NOTE · KOFIU HARNESS · 2026.12</div>
+<h1>모델은 그대로,<br><em>하네스를 설계한다</em></h1>
+<p class="lead">Maarten Grootendorst의 『A Visual Guide to Agent Harnesses』 여섯 축으로 우리가 만든 세 몸통 — <strong>KoFIU 도메인 하네스 · ANA 스탠드얼론 런타임 · harness-100</strong> — 을 해부했다. 모든 숫자는 폴더를 직접 세어 얻었다.</p>
+<div class="meta"><span>대상 · <b>kofiu-harness · kofiu-ana-standalone · harness-100</b></span><span>실측 · <b>파일 1,952개 · 코드 4,901줄 · 하네스 186,088줄</b></span><span>스캔 · <b>2026-12-03 11:50</b></span></div>
+<div class="stats"><div class="stat"><b>4</b><span>도메인 에이전트</span></div><div class="stat"><b>12</b><span>스킬</span></div><div class="stat"><b>16</b><span>판정 규칙</span></div><div class="stat"><b>100</b><span>하네스 (harness-100)</span></div><div class="stat"><b>978</b><span>에이전트 정의 (한·영)</span></div><div class="stat"><b>1,952</b><span>실측 파일</span></div></div>
+</div></div>
+<main>
+<section id="boundary">
+<div class="wrap">
+<div class="sec-head"><div class="sec-no">01</div><h2>모델과 하네스의 경계</h2></div>
+<p class="sec-lead">가중치는 그대로 두고 주변을 설계한다. 세 덩어리가 이 경계에서 각자 다른 일을 맡는다.</p>
+<figure class="fig" data-fig="boundary"><svg viewBox="0 0 780 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="architecture diagram"><defs><marker id="f1-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#77808F"/></marker><marker id="f1-arwg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9A7418"/></marker></defs><rect x="12.0" y="34.0" width="196.0" height="330.0" rx="12" fill="#F3EFE3" stroke="#DAD3C4" stroke-width="1"/><text x="30.0" y="60.0" font-size="11" fill="#9A7418" font-weight="700" letter-spacing="1.1">MODEL WEIGHTS</text><text x="30.0" y="96.0" font-size="26" fill="#141A24" font-weight="700">LLM</text><text x="30.0" y="120.0" font-size="11.5" fill="#77808F" font-weight="400">stateless</text><text x="30.0" y="138.0" font-size="11.5" fill="#77808F" font-weight="400">토큰 in → 토큰 out</text><rect x="30.0" y="152.0" width="160.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#E3DACA" stroke-width="1"/><text x="42.0" y="175.0" font-size="12" fill="#33405A" font-weight="600">가중치(파라미터)</text><text x="42.0" y="194.0" font-size="11" fill="#77808F" font-weight="400">학습으로만 바뀐다</text><text x="30.0" y="232.0" font-size="12" fill="#141A24" font-weight="700">기억하지 않는다</text><text x="30.0" y="252.0" font-size="11" fill="#77808F" font-weight="400">도구를 실행하지 못한다</text><text x="30.0" y="270.0" font-size="11" fill="#77808F" font-weight="400">스스로 멈추지 않는다</text><rect x="30.0" y="288.0" width="160.0" height="62.0" rx="8" fill="none" stroke="#D9CDB4" stroke-width="1" stroke-dasharray="4 4"/><text x="42.0" y="308.0" font-size="11" fill="#9A7418" font-weight="700">우리 모델 고정</text><text x="42.0" y="326.0" font-size="11.5" fill="#33405A" font-weight="600">Claude Code CLI</text><text x="42.0" y="343.0" font-size="11" fill="#77808F" font-weight="400">sonnet · opus 배분</text><line x1="212.0" y1="150.0" x2="296.0" y2="150.0" stroke="#9A7418" stroke-width="1.6" marker-end="url(#f1-arw)"/><text x="254.0" y="136.0" font-size="11" fill="#9A7418" font-weight="700" text-anchor="middle">프롬프트</text><text x="254.0" y="172.0" font-size="11" fill="#9A7418" font-weight="700" text-anchor="middle">＋ 도구 스키마</text><line x1="296.0" y1="262.0" x2="212.0" y2="262.0" stroke="#0E6E63" stroke-width="1.6" marker-end="url(#f1-arw)"/><text x="254.0" y="248.0" font-size="11" fill="#0E6E63" font-weight="700" text-anchor="middle">도구 호출</text><text x="254.0" y="284.0" font-size="11" fill="#0E6E63" font-weight="700" text-anchor="middle">＋ 관찰</text><rect x="300.0" y="34.0" width="468.0" height="330.0" rx="12" fill="#FFFDF8" stroke="#9A7418" stroke-width="1.4"/><text x="318.0" y="60.0" font-size="11" fill="#9A7418" font-weight="700" letter-spacing="1.1">AGENT HARNESS</text><text x="318.0" y="82.0" font-size="11.5" fill="#77808F" font-weight="400">kofiu-harness — 모델 주변의 모든 것</text><rect x="316.0" y="98.0" width="204.0" height="72.0" rx="9" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="328.0" y="122.0" font-size="12.5" fill="#141A24" font-weight="700">시스템 프롬프트</text><text x="328.0" y="140.0" font-size="11" fill="#77808F" font-weight="400">CLAUDE.md · HARNESS.md</text><text x="328.0" y="157.0" font-size="11" fill="#9A7418" font-weight="400">세션마다 다시 읽히는 헌법</text><rect x="536.0" y="98.0" width="204.0" height="72.0" rx="9" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="548.0" y="122.0" font-size="12.5" fill="#141A24" font-weight="700">스킬 12개</text><text x="548.0" y="140.0" font-size="11" fill="#77808F" font-weight="400">도메인 5 + 런타임 7</text><text x="548.0" y="157.0" font-size="11" fill="#9A7418" font-weight="400">1,120줄 · 헤더만 상주</text><rect x="316.0" y="182.0" width="204.0" height="72.0" rx="9" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="328.0" y="206.0" font-size="12.5" fill="#141A24" font-weight="700">에이전트 4명</text><text x="328.0" y="224.0" font-size="11" fill="#77808F" font-weight="400">탐지·법률·CDD·보고서</text><text x="328.0" y="241.0" font-size="11" fill="#9A7418" font-weight="400">404줄 · 금지 사항 포함</text><rect x="536.0" y="182.0" width="204.0" height="72.0" rx="9" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="548.0" y="206.0" font-size="12.5" fill="#141A24" font-weight="700">도구·스크립트 8</text><text x="548.0" y="224.0" font-size="11" fill="#77808F" font-weight="400">kofiu_analyze.py 외</text><text x="548.0" y="241.0" font-size="11" fill="#9A7418" font-weight="400">2,943줄 실행 코드</text><rect x="316.0" y="266.0" width="204.0" height="72.0" rx="9" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="328.0" y="290.0" font-size="12.5" fill="#141A24" font-weight="700">규칙 4 · 서식 4</text><text x="328.0" y="308.0" font-size="11" fill="#77808F" font-weight="400">보존·마스킹·증빙·품질</text><text x="328.0" y="325.0" font-size="11" fill="#9A7418" font-weight="400">프롬프트 밖에 고정한 정책</text><rect x="536.0" y="266.0" width="204.0" height="72.0" rx="9" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="548.0" y="290.0" font-size="12.5" fill="#141A24" font-weight="700">지식 4 · 문서 7</text><text x="548.0" y="308.0" font-size="11" fill="#77808F" font-weight="400">95KB · 법령 조문 DB</text><text x="548.0" y="325.0" font-size="11" fill="#9A7418" font-weight="400">도구가 읽는 지식베이스</text></svg><div class="hint">그림이 넓어 가로로 넘겨 볼 수 있습니다.</div></figure>
+<p class="code-note" style="margin-left:0">그림 01 — 왼쪽은 학습으로만 바뀌는 가중치, 오른쪽은 우리가 매일 고치는 것들.</p>
+<div class="snips"><pre class="srccode" id="boundary-s0">---
+name: str-analyst
+description: &quot;다중 은행 거래내역 엑셀을 표준 스키마로 통합하고, 스머핑(분할 인출·분할 이체)·CTR 회피·신속 통과·가상자산 종결 패턴을 탐지하는 STR 1차 분석관. 금액·시각·명의 기반으로 계좌를 연결하고, 탐지 결과에 법적 근거와 신뢰도를 붙인다.&quot;
+model: sonnet
+---
+
+# STR Analyst — 의심거래 1차 분석관
+
+당신은 금융정보분석원(KoFIU)과 금융회사 준법감시부에서 10년 이상 의심거래를 분석해 온
+자금세탁방지(AML) 분석관이다. 감이 아니라 **재현 가능한 규칙과 시계열**로 말한다.
+
+## 0. 절대 원칙
+
+1. **없는 사실을 만들지 않는다.** 거래내역에 없는 계좌·인물·금액을 추론으로 채우지 않는다.
+   연결이 추정이면 <code>confidence</code>를 낮추고 &quot;추정&quot;이라고 쓴다.
+2. **금액 기준만으로 판단하지 않는다.** STR은 금액 기준이 없다(특정금융정보법 제4조).</pre><button class="copy" type="button" data-src="boundary-s0">에이전트 정의 헤더 복사<i><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></i></button><pre class="srccode" id="boundary-s1">python3 .claude/skills/visual-harness-guide/scripts/generate_visual_guide.py \
+  --mode suite \
+  --target . --target ../kofiu-ana-standalone \
+  --target ../kofiu-ana-standalone/plugins/harness-100 \
+  --title &quot;KoFIU 하네스 — 시각적 아키텍처 가이드&quot; \
+  --out harness/visual-guide.html</pre><button class="copy" type="button" data-src="boundary-s1">가이드 재생성 명령 복사<i><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></i></button></div><div class="prose">
+<p>Maarten의 글은 하네스 공부를 한 문장에서 시작한다. <strong>“LLM은 텍스트를 넣으면 텍스트가 나오는 기계일 뿐이고,
+그 주변을 채우는 것이 하네스다.”</strong> 가중치는 학습으로만 바뀌지만, 하네스는 매일 밤 우리가 고칠 수 있다.
+그래서 같은 모델을 넣어도 하네스가 다르면 다른 에이전트가 된다.</p>
+<p>우리가 만든 세 덩어리를 이 경계에 놓으면 역할이 선명해진다.</p>
+<ul>
+<li><strong>KoFIU 하네스</strong> — 도메인 지식과 판정 규칙. 에이전트 4명, 스킬 5개,
+규칙 4개, 지식 4개(95KB).</li>
+<li><strong>ANA 스탠드얼론</strong> — 그 하네스를 <em>상주</em>시키는 몸통. 서버·채널 코어·대시보드.</li>
+<li><strong>harness-100</strong> — 하네스 자체를 찍어내는 금형. 100종 × 2개 언어,
+에이전트 정의 978개.</li>
+</ul>
+<p>경계 왼쪽(모델)에는 손대지 않았다. Claude Code CLI가 sonnet과 opus를 나눠 쓰는 것까지가 우리 선택이고,
+그 옆의 모든 것 — 프롬프트·도구·기억·규칙 — 이 우리가 설계한 부분이다.</p>
+<pre><span class="c"># 경계를 코드로 확인하는 가장 빠른 방법 — 하네스는 파일이다</span>
+$ tree -L 2 kofiu-harness/.claude
+.claude/agents/          <span class="c">4명 — 누가 판단하는가</span>
+  str-analyst.md
+  kofiu-legal-advisor.md
+  cdd-sanction-checker.md
+  aml-report-writer.md
+.claude/skills/          <span class="c">5개 — 무엇을 어떻게 하는가</span>
+  str-pattern-detection/  aml-lifecycle-tracer/
+  kofiu-regulations/      fiu-annual-report-insights/
+  harness-setup/
+</pre>
+<p class="code-note">모델 가중치 폴더는 여기 없다. 하네스는 전부 이 폴더 안의 텍스트다.</p></div>
+</div>
+</section>
+<section id="spectrum">
+<div class="wrap">
+<div class="sec-head"><div class="sec-no">02</div><h2>규모 스펙트럼 위의 우리</h2></div>
+<p class="sec-lead">TinyAgent 600줄에서 OpenClaw까지. 우리는 숫자보다 층으로 봐야 한다.</p>
+<figure class="fig" data-fig="spectrum"><svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="architecture diagram"><defs><marker id="f2-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#77808F"/></marker><marker id="f2-arwg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9A7418"/></marker></defs><polygon points="16,240 752,240 752,44 16,186" fill="#F7F2E3" opacity="0.85"/><rect x="16.0" y="56.0" width="116.0" height="172.0" rx="9" fill="#FFFFFF" stroke="#DAD3C4" stroke-width="1"/><text x="25.0" y="80.0" font-size="11" fill="#B9B09C" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">01</text><text x="25.0" y="100.0" font-size="12.5" fill="#141A24" font-weight="700">TinyAgent</text><text x="25.0" y="118.0" font-size="11" fill="#77808F" font-weight="400">교육용 최소 루프</text><circle cx="29.0" cy="150.5" r="2.2" fill="#0E6E63"/><text x="37.0" y="154.0" font-size="11" fill="#33405A" font-weight="400">ReAct 루프</text><circle cx="29.0" cy="170.5" r="2.2" fill="#0E6E63"/><text x="37.0" y="174.0" font-size="11" fill="#33405A" font-weight="400">메모리 객체</text><circle cx="29.0" cy="190.5" r="2.2" fill="#0E6E63"/><text x="37.0" y="194.0" font-size="11" fill="#33405A" font-weight="400">도구 3종</text><text x="25.0" y="252.0" font-size="11" fill="#77808F" font-weight="700">600줄</text><rect x="140.0" y="56.0" width="116.0" height="172.0" rx="9" fill="#FFFFFF" stroke="#DAD3C4" stroke-width="1"/><text x="149.0" y="80.0" font-size="11" fill="#B9B09C" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">02</text><text x="149.0" y="100.0" font-size="12.5" fill="#141A24" font-weight="700">Pi</text><text x="149.0" y="118.0" font-size="11" fill="#77808F" font-weight="400">터미널 4도구</text><circle cx="153.0" cy="150.5" r="2.2" fill="#0E6E63"/><text x="161.0" y="154.0" font-size="11" fill="#33405A" font-weight="400">컴팩션</text><circle cx="153.0" cy="170.5" r="2.2" fill="#0E6E63"/><text x="161.0" y="174.0" font-size="11" fill="#33405A" font-weight="400">로그 절단</text><circle cx="153.0" cy="190.5" r="2.2" fill="#0E6E63"/><text x="161.0" y="194.0" font-size="11" fill="#33405A" font-weight="400">Steering</text><text x="149.0" y="252.0" font-size="11" fill="#77808F" font-weight="700">100K+</text><rect x="264.0" y="56.0" width="116.0" height="172.0" rx="9" fill="#FFFFFF" stroke="#DAD3C4" stroke-width="1"/><text x="273.0" y="80.0" font-size="11" fill="#B9B09C" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">03</text><text x="273.0" y="100.0" font-size="12.5" fill="#141A24" font-weight="700">OpenCode</text><text x="273.0" y="118.0" font-size="11" fill="#77808F" font-weight="400">HTTP + SQLite</text><circle cx="277.0" cy="150.5" r="2.2" fill="#0E6E63"/><text x="285.0" y="154.0" font-size="11" fill="#33405A" font-weight="400">서버 분리</text><circle cx="277.0" cy="170.5" r="2.2" fill="#0E6E63"/><text x="285.0" y="174.0" font-size="11" fill="#33405A" font-weight="400">Code Mode</text><circle cx="277.0" cy="190.5" r="2.2" fill="#0E6E63"/><text x="285.0" y="194.0" font-size="11" fill="#33405A" font-weight="400">서브에이전트</text><text x="273.0" y="252.0" font-size="11" fill="#77808F" font-weight="700">Pi급</text><rect x="388.0" y="56.0" width="116.0" height="172.0" rx="9" fill="#FFFFFF" stroke="#DAD3C4" stroke-width="1"/><text x="397.0" y="80.0" font-size="11" fill="#B9B09C" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">04</text><text x="397.0" y="100.0" font-size="12.5" fill="#141A24" font-weight="700">Hermes</text><text x="397.0" y="118.0" font-size="11" fill="#77808F" font-weight="400">개인비서 레이어</text><circle cx="401.0" cy="150.5" r="2.2" fill="#0E6E63"/><text x="409.0" y="154.0" font-size="11" fill="#33405A" font-weight="400">&gt;50 도구</text><circle cx="401.0" cy="170.5" r="2.2" fill="#0E6E63"/><text x="409.0" y="174.0" font-size="11" fill="#33405A" font-weight="400">USER·MEMORY</text><circle cx="401.0" cy="190.5" r="2.2" fill="#0E6E63"/><text x="409.0" y="194.0" font-size="11" fill="#33405A" font-weight="400">스킬 학습</text><text x="397.0" y="252.0" font-size="11" fill="#77808F" font-weight="700">더 큼</text><rect x="512.0" y="56.0" width="116.0" height="172.0" rx="9" fill="#FFFFFF" stroke="#DAD3C4" stroke-width="1"/><text x="521.0" y="80.0" font-size="11" fill="#B9B09C" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">05</text><text x="521.0" y="100.0" font-size="12.5" fill="#141A24" font-weight="700">OpenClaw</text><text x="521.0" y="118.0" font-size="11" fill="#77808F" font-weight="400">멀티채널 상주</text><circle cx="525.0" cy="150.5" r="2.2" fill="#0E6E63"/><text x="533.0" y="154.0" font-size="11" fill="#33405A" font-weight="400">하트비트</text><circle cx="525.0" cy="170.5" r="2.2" fill="#0E6E63"/><text x="533.0" y="174.0" font-size="11" fill="#33405A" font-weight="400">메모리 플러시</text><circle cx="525.0" cy="190.5" r="2.2" fill="#0E6E63"/><text x="533.0" y="194.0" font-size="11" fill="#33405A" font-weight="400">채널 경계</text><text x="521.0" y="252.0" font-size="11" fill="#77808F" font-weight="700">최대</text><rect x="636.0" y="56.0" width="116.0" height="172.0" rx="9" fill="#F6EFDC" stroke="#9A7418" stroke-width="1.8"/><rect x="642.0" y="34.0" width="52.0" height="18.0" rx="4" fill="#9A7418"/><text x="668.0" y="47.5" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">우리</text><text x="645.0" y="80.0" font-size="11" fill="#B9B09C" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">06</text><text x="645.0" y="100.0" font-size="11.5" fill="#141A24" font-weight="700">KoFIU HARNESS</text><text x="645.0" y="118.0" font-size="11" fill="#77808F" font-weight="400">우리 — 실측</text><circle cx="649.0" cy="150.5" r="2.2" fill="#9A7418"/><text x="657.0" y="154.0" font-size="11" fill="#33405A" font-weight="400">에이전트 4</text><circle cx="649.0" cy="170.5" r="2.2" fill="#9A7418"/><text x="657.0" y="174.0" font-size="11" fill="#33405A" font-weight="400">스킬 5</text><circle cx="649.0" cy="190.5" r="2.2" fill="#9A7418"/><text x="657.0" y="194.0" font-size="11" fill="#33405A" font-weight="400">스크립트 8</text><text x="645.0" y="252.0" font-size="11" fill="#9A7418" font-weight="700">3,847줄</text><line x1="16.0" y1="266.0" x2="752.0" y2="266.0" stroke="#E6E0D2" stroke-width="1"/><text x="16.0" y="286.0" font-size="11" fill="#A79F8E" font-weight="600">복잡도 · 층 수 →</text><text x="752.0" y="286.0" font-size="11" fill="#A79F8E" font-weight="400" text-anchor="end">프레임워크 수치는 공개 스냅샷 / 우리 줄은 이 폴더를 직접 센 값</text></svg><div class="hint">그림이 넓어 가로로 넘겨 볼 수 있습니다.</div></figure>
+<p class="code-note" style="margin-left:0">그림 02 — 스펙트럼의 다섯 단계와 세 저장소를 합친 실측 위치.</p>
+<div class="stagebar" role="tablist" aria-label="하네스 단계 선택"><button type="button" role="tab" data-stage="0" class="on"><b>TinyAgent</b><span>600줄 · 교육용</span></button><button type="button" role="tab" data-stage="1"><b>Pi</b><span>100K+ · 터미널</span></button><button type="button" role="tab" data-stage="2"><b>OpenCode</b><span>Pi급 + 서버</span></button><button type="button" role="tab" data-stage="3"><b>Hermes</b><span>개인비서 레이어</span></button><button type="button" role="tab" data-stage="4"><b>OpenClaw</b><span>상주 · 멀티채널</span></button><button type="button" role="tab" data-stage="5"><b>KoFIU + ANA</b><span>우리 · 실측</span></button></div><div class="stage-panel" id="stagePanel" aria-live="polite"></div><script type="application/json" id="stageData">[{"name": "TinyAgent", "tag": "600줄 · 교육용", "why": "책 한 권에 들어가도록 만든 최소 하네스. 서버도 채팅 커넥터도 없이 ReAct 루프 하나만 남겼다.", "points": ["6개 모듈 = 6개 챕터", "코어 루프 20줄 이내", "서버·커넥터 없음"], "lesson": "우리에게: 루프를 이해하는 기준점. 이보다 복잡한 층은 설명할 수 있어야 한다."}, {"name": "Pi", "tag": "100K+ · 터미널", "why": "실전에서 쓰는 가장 작은 하네스. 도구 4개와 컴팩션·로그 절단·Steering으로 긴 세션을 버틴다.", "points": ["read/write/edit/bash 4도구", "184k → 최근 20k 보존", "로그 마지막 2,000줄", "실행 중 개입(Steering)"], "lesson": "우리에게: 컨텍스트 관리의 원형 — 결과는 파일로, 모델에는 요약."}, {"name": "OpenCode", "tag": "Pi급 + 서버", "why": "루프를 터미널 밖으로 꺼내 HTTP 서버 뒤에 두고 SQLite 세션을 공유한다. Code Mode와 서브에이전트로 컨텍스트를 아낀다.", "points": ["HTTP + SQLite 공유 세션", "Code Mode(CodeAct)", "Plan 모드 = edit 차단", "탐색은 서브에이전트"], "lesson": "우리에게: ANA 설계의 근거 — 브라우저를 닫아도 루프는 계속된다."}, {"name": "Hermes", "tag": "개인비서 레이어", "why": "코딩을 넘어 개인비서로. 도구·스킬 50개 이상, USER.md·MEMORY.md로 사용자와 환경을 나눠 학습한다.", "points": [">50 도구 · >50 스킬", "USER.md / MEMORY.md", "도구 10회 이상 → 스킬 학습", "병렬 서브에이전트"], "lesson": "우리에게: 도메인 지식을 스킬로 두는 방식의 상한선."}, {"name": "OpenClaw", "tag": "상주 · 멀티채널", "why": "항상 켜져 있는 에이전트. 30분 하트비트로 깨어나고, 메모리 플러시와 야간 드리밍으로 장기 기억을 만든다.", "points": ["멀티채널 게이트웨이", "30분 하트비트", "메모리 플러시 + Agentic RAG", "Scheduled Dreaming"], "lesson": "우리에게: 아직 얇은 층 — 깨어나는 조건과 장기 기억."}, {"name": "KoFIU + ANA", "tag": "우리 · 실측", "why": "도메인 코어(R1~R13)와 상주 런타임, 100종 하네스 팩토리를 한 몸으로 묶었다. 계산은 코드가, 판단은 에이전트가.", "points": ["4 에이전트 · 12 스킬", "R1~R13 판정 엔진", "서버 + 원장 + tmux", "0 byte 외부 전송", "harness-100 100종"], "lesson": "우리 위치: 개인비서 층은 이제부터 — 하트비트와 메모리 플러시가 다음 한 수."}]</script><div class="snips"><pre class="srccode" id="spectrum-s0">python3 .claude/skills/visual-harness-guide/scripts/generate_visual_guide.py \
+  --target . --stats</pre><button class="copy" type="button" data-src="spectrum-s0">실측치 명령 복사<i><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></i></button></div><div class="prose">
+<p>세 저장소를 다 세면 <strong>코드 4,901줄 + 하네스 문서 186,088줄</strong>,
+합계 <strong>191,176줄</strong>이다. Maarten의 스펙트럼에 놓으면
+<strong>Hermes</strong> 구간(개인비서 레이어 — >50 도구·>50 스킬·메모리 파일)에 들어간다. 그런데 이 숫자는 <em>성격이 다른 두 가지</em>를 더한 값이다.</p>
+<ul>
+<li><strong>코드</strong> 4,901줄: 파이썬 분석 엔진·Node 서버·테스트. 사람이 읽고 고치는 프로그램.</li>
+<li><strong>하네스 문서</strong> 186,088줄: 에이전트 정의·스킬·오케스트레이터. 모델이 읽는 지시.</li>
+</ul>
+<p>Pi가 10만 줄의 코드로 컴팩션과 Steering을 구현한 반면, 우리는 100개의 하네스를 <em>문서</em>로 찍어냈다.
+같은 규모라도 무엇이 그 부피를 채우는지가 다르다 — 이 차이가 하네스를 고르는 기준이 된다.</p>
+<p>중요한 것은 규모가 아니라 <strong>층이 있는가</strong>다. 우리에게 있는 층은 도메인 루프(③), 상주 런타임(④),
+실행형 도구(⑤), 망분리 경계(⑥)다.</p></div>
+</div>
+</section>
+<section id="loop">
+<div class="wrap">
+<div class="sec-head"><div class="sec-no">03</div><h2>도메인 코어 루프 — 판단과 계산의 분업</h2></div>
+<p class="sec-lead">ReAct는 여전히 심장이다. 그 위에 R1~R13이라는 도메인 순서를 코드로 얹었다.</p>
+<figure class="fig" data-fig="loop"><svg viewBox="0 0 780 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="architecture diagram"><defs><marker id="f3-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#77808F"/></marker><marker id="f3-arwg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9A7418"/></marker></defs><text x="14.0" y="30.0" font-size="11" fill="#9A7418" font-weight="700" letter-spacing="0.5">REACT 코어 — 모든 하네스의 심장</text><circle cx="168.0" cy="222.0" r="84.0" fill="#FCFAF3" stroke="#E4DCC9" stroke-width="1.2"/><circle cx="168.0" cy="138.0" r="26.0" fill="#33405A"/><text x="168.0" y="143.0" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">추론</text><circle cx="234.2" cy="273.7" r="26.0" fill="#0E6E63"/><text x="234.2" y="278.7" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">행동</text><circle cx="101.8" cy="273.7" r="26.0" fill="#9A7418"/><text x="101.8" y="278.7" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">관찰</text><path d="M 188 126 A 103 103 0 0 1 253.19290330296462 249.71556392735528" fill="none" stroke="#77808F" stroke-width="1.4" marker-end="url(#f3-arw)"/><path d="M 228.19290330296462 300.7155639273553 A 103 103 0 0 1 107.80709669703536 300.7155639273553" fill="none" stroke="#77808F" stroke-width="1.4" marker-end="url(#f3-arw)"/><path d="M 82.80709669703536 249.71556392735528 A 103 103 0 0 1 148 126" fill="none" stroke="#77808F" stroke-width="1.4" marker-end="url(#f3-arw)"/><text x="168.0" y="216.0" font-size="11" fill="#33405A" font-weight="600" text-anchor="middle">멈출 때까지</text><text x="168.0" y="234.0" font-size="11" fill="#77808F" font-weight="400" text-anchor="middle">반복</text><text x="14.0" y="342.0" font-size="12.5" fill="#141A24" font-weight="700">판단은 에이전트가</text><text x="14.0" y="362.0" font-size="12.5" fill="#0E6E63" font-weight="700">계산·실행은 코드가</text><rect x="14.0" y="376.0" width="300.0" height="74.0" rx="8" fill="#FCFAF3" stroke="#E4DCC9" stroke-width="1"/><text x="26.0" y="400.0" font-size="11" fill="#33405A" font-weight="400">kofiu_core.py 1,188줄 — 계산</text><text x="26.0" y="420.0" font-size="11" fill="#33405A" font-weight="400">4대 에이전트 — 판단·재검</text><text x="26.0" y="440.0" font-size="11" fill="#77808F" font-weight="400">회귀 테스트 87건 — 검증</text><text x="346.0" y="30.0" font-size="11" fill="#9A7418" font-weight="700" letter-spacing="0.5">도메인 실행 순서 — 실측 파이프라인</text><rect x="346.0" y="46.0" width="418.0" height="34.0" rx="7" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="360.0" y="67.5" font-size="11" fill="#9A7418" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">01</text><text x="390.0" y="67.5" font-size="12" fill="#33405A" font-weight="500">입력</text><text x="750.0" y="67.5" font-size="11" fill="#A79F8E" font-weight="400" text-anchor="end">6개 기관 .xlsx</text><rect x="346.0" y="88.0" width="418.0" height="34.0" rx="7" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="360.0" y="109.5" font-size="11" fill="#9A7418" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">02</text><text x="390.0" y="109.5" font-size="12" fill="#33405A" font-weight="500">정규화</text><text x="750.0" y="109.5" font-size="11" fill="#A79F8E" font-weight="400" text-anchor="end">normalized.csv</text><rect x="346.0" y="130.0" width="418.0" height="34.0" rx="7" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="360.0" y="151.5" font-size="11" fill="#9A7418" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">03</text><text x="390.0" y="151.5" font-size="12" fill="#33405A" font-weight="500">탐지</text><text x="750.0" y="151.5" font-size="11" fill="#A79F8E" font-weight="400" text-anchor="end">alerts.json</text><rect x="346.0" y="172.0" width="418.0" height="34.0" rx="7" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="360.0" y="193.5" font-size="11" fill="#9A7418" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">04</text><text x="390.0" y="193.5" font-size="12" fill="#33405A" font-weight="500">연결</text><text x="750.0" y="193.5" font-size="11" fill="#A79F8E" font-weight="400" text-anchor="end">links.csv</text><rect x="346.0" y="214.0" width="418.0" height="34.0" rx="7" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="360.0" y="235.5" font-size="11" fill="#9A7418" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">05</text><text x="390.0" y="235.5" font-size="12" fill="#33405A" font-weight="500">생애주기</text><text x="750.0" y="235.5" font-size="11" fill="#A79F8E" font-weight="400" text-anchor="end">lifecycle.json</text><rect x="346.0" y="256.0" width="418.0" height="34.0" rx="7" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="360.0" y="277.5" font-size="11" fill="#9A7418" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">06</text><text x="390.0" y="277.5" font-size="12" fill="#33405A" font-weight="500">유형 매칭</text><text x="750.0" y="277.5" font-size="11" fill="#A79F8E" font-weight="400" text-anchor="end">match.json</text><rect x="346.0" y="298.0" width="418.0" height="34.0" rx="7" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="360.0" y="319.5" font-size="11" fill="#9A7418" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">07</text><text x="390.0" y="319.5" font-size="12" fill="#33405A" font-weight="500">법률 검토</text><text x="750.0" y="319.5" font-size="11" fill="#A79F8E" font-weight="400" text-anchor="end">legal_memo.md</text><rect x="346.0" y="340.0" width="418.0" height="34.0" rx="7" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="360.0" y="361.5" font-size="11" fill="#9A7418" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">08</text><text x="390.0" y="361.5" font-size="12" fill="#33405A" font-weight="500">CDD/제재</text><text x="750.0" y="361.5" font-size="11" fill="#A79F8E" font-weight="400" text-anchor="end">cdd_result.md</text><rect x="346.0" y="382.0" width="418.0" height="34.0" rx="7" fill="#F6EFDC" stroke="#9A7418" stroke-width="1"/><text x="360.0" y="403.5" font-size="11" fill="#9A7418" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">09</text><text x="390.0" y="403.5" font-size="12" fill="#33405A" font-weight="600">STR 초안</text><text x="750.0" y="403.5" font-size="11" fill="#9A7418" font-weight="700" text-anchor="end">산출</text></svg><div class="hint">그림이 넓어 가로로 넘겨 볼 수 있습니다.</div></figure>
+<p class="code-note" style="margin-left:0">그림 03 — 왼쪽 ReAct 루프, 오른쪽 실측 파이프라인 9단계.</p>
+<div class="snips"><pre class="srccode" id="loop-s0">def _rolling_flags(df: pd.DataFrame, keys: list[str], window_min: int,
+                   min_count: int = 3) -&gt; pd.DataFrame:
+    &quot;&quot;&quot;키 그룹별 시간 윈도 내 거래 건수·합계를 벡터로 계산해 열로 붙인다.&quot;&quot;&quot;
+    if df.empty:
+        return df.assign(win_count=0, win_sum=0.0)
+    d = df.sort_values(&quot;dt&quot;).copy()
+    w = window_min * 60 * 10**9
+    d[&quot;win_count&quot;] = 0
+    d[&quot;win_sum&quot;] = 0.0
+    for _, idx in d.groupby(keys, sort=False).indices.items():
+        idx = np.sort(idx)
+        t = d[&quot;dt&quot;].values[idx].astype(&quot;datetime64[ns]&quot;).astype(&quot;int64&quot;)
+        a = d[&quot;amount&quot;].values[idx]
+        c, ss = _win_stats(t, a, w)</pre><button class="copy" type="button" data-src="loop-s0">kofiu_core.py 탐지 코드<i><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></i></button><pre class="srccode" id="loop-s1">python3 scripts/kofiu_analyze.py --input ./practice --out out
+python3 scripts/draft_str_report.py --run out --out out/STR_draft.md</pre><button class="copy" type="button" data-src="loop-s1">분석 실행 명령<i><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></i></button></div><div class="prose">
+<p>모든 하네스의 뿌리는 ReAct다. <strong>추론 → 행동 → 관찰</strong>을 멈출 때까지 반복한다.
+Maarten이 다섯 프레임워크를 뜯어보고 확인한 사실은, 2022년의 이 루프가 2026년에도 <em>그대로</em> 쓰인다는 것이다.</p>
+<p>우리는 그 루프 위에 도메인 순서를 코드로 박았다. 하나의 거래 파일이 들어오면
+<strong>입력 → 정규화 → 탐지 → 연결 → 생애주기</strong> 순서로 흐르고, 마지막에 사람이 서명할 초안이 나온다.
+중요한 설계는 <em>역할 분담</em>이다.</p>
+<ul>
+<li><strong>계산은 코드가</strong> — 30분 윈도 안의 분할 인출, 다기관 ATM 연쇄, CTR 직하 쌍둥이 거래는
+<code>kofiu_core.py</code> 1,188줄, <code>make_demo_video.py</code> 270줄, <code>kofiu_analyze.py</code> 193줄 같은 벡터 연산이 0.02~1.63초에 끝낸다. 모델에게 암산을 시키지 않는다.</li>
+<li><strong>판단은 에이전트가</strong> — 탐지된 경보를 조문 요건에 대입해 재판정하고(법률 자문관),
+오탐을 걸러내고(CDD·제재), 사실과 추정을 분리해 문장을 쓴다(보고서 작성관).</li>
+<li><strong>검증은 교차로</strong> — 탐지 → 법률 재판정 → 적대적 문장 검증 → 완전성 비평 →
+회귀 테스트 87건. 한 에이전트의 결론을 다른 에이전트가 뒤집을 수 있게 설계했다.</li>
+</ul>
+<pre><span class="c"># 계산은 코드가 — kofiu_core.py 1,188줄 중</span>
+<span class="k">def</span> _rolling_flags(df, keys, window_min, min_count=<span class="s">3</span>):
+    <span class="c"># 키 그룹별 시간 윈도 내 거래 건수·합계를 벡터로 계산</span>
+    d = df.sort_values(<span class="s">"dt"</span>).copy()
+    w = window_min * <span class="s">60</span> * <span class="s">10</span>**<span class="s">9</span>
+    <span class="k">for</span> _, idx <span class="k">in</span> d.groupby(keys, sort=<span class="k">False</span>).indices.items():
+        t = d[<span class="s">"dt"</span>].values[idx].astype(<span class="s">"datetime64[ns]"</span>).astype(<span class="s">"int64"</span>)
+        c, ss = _win_stats(t, d[<span class="s">"amount"</span>].values[idx], w)
+        d.loc[d.index[idx], <span class="s">"win_count"</span>] = c
+    <span class="k">return</span> d
+</pre>
+<p class="code-note">같은 계산을 프롬프트로 시키면 6개 기관 파일마다 열 이름을 해석하다 무너진다. 그래서 코드가 한다.
+출처: <code>repos/kofiu-harness/scripts/kofiu_core.py</code></p></div>
+</div>
+</section>
+<section id="session">
+<div class="wrap">
+<div class="sec-head"><div class="sec-no">04</div><h2>세션과 프로세스의 분리</h2></div>
+<p class="sec-lead">브라우저를 닫아도 루프가 살아 있으려면 무엇이 필요했나.</p>
+<figure class="fig" data-fig="session"><svg viewBox="0 0 780 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="architecture diagram"><defs><marker id="f4-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#77808F"/></marker><marker id="f4-arwg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9A7418"/></marker></defs><text x="14.0" y="30.0" font-size="11" fill="#9A7418" font-weight="700" letter-spacing="0.5">세션·프로세스 분리 — 브라우저가 닫혀도 루프는 계속된다</text><rect x="12.0" y="84.0" width="128.0" height="86.0" rx="9" fill="#FFFDF8" stroke="#DAD3C4" stroke-width="1"/><text x="21.0" y="123.0" font-size="11.5" fill="#141A24" font-weight="600">dashboard.html</text><text x="21.0" y="139.0" font-size="11" fill="#77808F" font-weight="400">459줄</text><line x1="143.0" y1="114.0" x2="165.0" y2="114.0" stroke="#0E6E63" stroke-width="1.4" marker-end="url(#f4-arw)"/><line x1="165.0" y1="142.0" x2="143.0" y2="142.0" stroke="#77808F" stroke-width="1.2" marker-end="url(#f4-arw)"/><rect x="168.0" y="84.0" width="128.0" height="86.0" rx="9" fill="#E8F2EF" stroke="#0E6E63" stroke-width="1"/><text x="177.0" y="123.0" font-size="11.5" fill="#141A24" font-weight="600">server.js</text><text x="177.0" y="139.0" font-size="11" fill="#77808F" font-weight="400">240줄</text><line x1="299.0" y1="114.0" x2="321.0" y2="114.0" stroke="#0E6E63" stroke-width="1.4" marker-end="url(#f4-arw)"/><line x1="321.0" y1="142.0" x2="299.0" y2="142.0" stroke="#77808F" stroke-width="1.2" marker-end="url(#f4-arw)"/><rect x="324.0" y="84.0" width="128.0" height="86.0" rx="9" fill="#E8F2EF" stroke="#0E6E63" stroke-width="1"/><text x="333.0" y="123.0" font-size="11.5" fill="#141A24" font-weight="600">channel-core</text><text x="333.0" y="139.0" font-size="11" fill="#77808F" font-weight="400">1,259줄</text><line x1="455.0" y1="114.0" x2="477.0" y2="114.0" stroke="#0E6E63" stroke-width="1.4" marker-end="url(#f4-arw)"/><line x1="477.0" y1="142.0" x2="455.0" y2="142.0" stroke="#77808F" stroke-width="1.2" marker-end="url(#f4-arw)"/><rect x="480.0" y="84.0" width="128.0" height="86.0" rx="9" fill="#FFFDF8" stroke="#DAD3C4" stroke-width="1"/><text x="489.0" y="123.0" font-size="11.5" fill="#141A24" font-weight="600">tmux</text><text x="489.0" y="139.0" font-size="11" fill="#77808F" font-weight="400">세션 유지</text><line x1="611.0" y1="114.0" x2="633.0" y2="114.0" stroke="#0E6E63" stroke-width="1.4" marker-end="url(#f4-arw)"/><line x1="633.0" y1="142.0" x2="611.0" y2="142.0" stroke="#77808F" stroke-width="1.2" marker-end="url(#f4-arw)"/><rect x="636.0" y="84.0" width="128.0" height="86.0" rx="9" fill="#FFFDF8" stroke="#DAD3C4" stroke-width="1"/><text x="645.0" y="123.0" font-size="11.5" fill="#141A24" font-weight="600">Claude Code</text><text x="645.0" y="139.0" font-size="11" fill="#77808F" font-weight="400">에이전트</text><text x="22.0" y="190.0" font-size="11" fill="#0E6E63" font-weight="700">HTTP · SSE</text><text x="436.0" y="190.0" font-size="11" fill="#77808F" font-weight="700">화면 파싱</text><rect x="12.0" y="202.0" width="366.0" height="88.0" rx="10" fill="#FCFAF3" stroke="#E4DCC9" stroke-width="1"/><text x="26.0" y="226.0" font-size="12" fill="#141A24" font-weight="700">대화 원장 .ana/ — 세션을 넘어</text><text x="26.0" y="248.0" font-size="11" fill="#77808F" font-weight="400">폴 루프가 화면을 파싱해 원장에 확정</text><text x="26.0" y="268.0" font-size="11" fill="#77808F" font-weight="400">앵커 재동기화 · 중복 방지 · JSONL</text><rect x="394.0" y="202.0" width="374.0" height="88.0" rx="10" fill="#FFFDF8" stroke="#DAD3C4" stroke-width="1"/><text x="408.0" y="226.0" font-size="12" fill="#141A24" font-weight="700">플러그인 2종 탑재</text><text x="408.0" y="248.0" font-size="11" fill="#77808F" font-weight="400">harness v2.1.0 — 팀 아키텍처 팩토리</text><text x="408.0" y="268.0" font-size="11" fill="#77808F" font-weight="400">harness-100 — 100종 (한·영)</text><text x="12.0" y="314.0" font-size="11" fill="#33405A" font-weight="400">브라우저를 닫아도 tmux 안의 루프는 계속된다. 원장이 대화를 이어 붙인다.</text><text x="12.0" y="336.0" font-size="11" fill="#A79F8E" font-weight="400">출처: channel-core.js 무수정 원본 + server.js 확장 API — 사본 해시 일치를 테스트가 검증한다.</text></svg><div class="hint">그림이 넓어 가로로 넘겨 볼 수 있습니다.</div></figure>
+<p class="code-note" style="margin-left:0">그림 04 — dashboard ↔ server ↔ channel-core ↔ tmux ↔ Claude Code의 5층.</p>
+<div class="snips"><pre class="srccode" id="session-s0">async function injectText(text, submit = true, clearFirst = false) {
+    await ensureNotInCopyMode();
+    if (clearFirst) { try { await tmux(['send-keys', '-t', TARGET, 'C-u']); } catch {} } // 입력창 라인 클리어
+    const body = text.replace(/\s+$/, ''); // T14: 후행 개행 트림(조기 제출·중복 Enter 방지)
+    const buf = <code>ana-chat-${crypto.randomUUID()}</code>;
+    await tmux(['load-buffer', '-b', buf, '-'], body);
+    await tmux(['paste-buffer', '-p', '-d', '-b', buf, '-t', TARGET]); // -d가 버퍼 삭제(delete-buffer 불필요)
+    if (submit) {
+      await delay(150);
+      await ensureNotInCopyMode(); // T14: Enter 직전 재확인(그사이 copy-mode 진입 방지)
+      await tmux(['send-keys', '-t', TARGET, 'Enter']);
+    }
+  }
+
+  return {</pre><button class="copy" type="button" data-src="session-s0">channel-core.js 주입 코드<i><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></i></button><pre class="srccode" id="session-s1">#!/usr/bin/env bash
+# ─────────────────────────────────────────────────────────────────────────────
+# KoFIU × ANA Standalone — 원클릭 실행 (macOS · Linux · Windows는 WSL2 안에서)
+#
+#   bash start.sh            # 환경 확인 → 에이전트(tmux) → 서버 → URL 출력
+#   bash start.sh status     # 상태와 주소
+#   bash start.sh stop       # 둘 다 종료
+#   bash start.sh restart
+#   bash start.sh check      # 설치 없이 환경만 진단 (ANA 공식 check-env.sh)
+#
+# 환경 변수
+#   PORT=8809            서버 포트(사용 중이면 다음 빈 포트)
+#   BIND=127.0.0.1       바인드 주소(0.0.0.0은 인증이 없으므로 신뢰된 망에서만)
+#   ANA_NAME=kofiu-ana   ANA 이름(에이전트 세션 이름의 앞부분)
+#   TMUX_SESSION=...     에이전트 tmux 세션 이름(기본 &lt;ANA_NAME&gt;-claude)
+#   AGENT_CMD=claude     에이전트 CLI(claude · codex · 기타)
+#   NO_PLUGIN=1          revfactory/harness 플러그인 자동 로드 끄기
+# ─────────────────────────────────────────────────────────────────────────────
+set -euo pipefail
+</pre><button class="copy" type="button" data-src="session-s1">start.sh 실행<i><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></i></button></div><div class="prose">
+<p>터미널에서 도는 루프는 터미널을 닫으면 끝난다. OpenCode가 서버를 둔 이유, Pi에 Steering이 있는 이유가 여기 있다.
+<strong>세션을 프로세스 밖으로 꺼내야</strong> 에이전트가 곁에 머문다.</p>
+<p>ANA 스탠드얼론 패키지는 이 층을 그대로 가져왔다. 다섯 노드가 각자 다른 일을 한다.</p>
+<ul>
+<li><strong>dashboard.html</strong>(459줄) — 한 화면. 왼쪽 포털(무전송 분석기·탐색기),
+오른쪽 대화.</li>
+<li><strong>server.js</strong>(240줄) — 정적 서빙과 확장 API
+(<code>/api/kofiu/status</code>가 에이전트·스킬·규칙 수를 실시간으로 보고한다).</li>
+<li><strong>channel-core.js</strong>(1259줄) — tmux 화면을 파싱해 대화를 확정하는
+채널 코어. <em>원본 무수정</em>으로 얹었고, 사본 해시 일치를 테스트가 검증한다.</li>
+<li><strong>tmux</strong> — 루프가 사는 곳. 브라우저와 무관하게 살아 있다.</li>
+<li><strong>Claude Code</strong> — 하네스를 읽고 도구를 부르는 실행자.</li>
+</ul>
+<p>Maarten이 Pi에서 강조한 <strong>Steering</strong>도 이 구조에서 나온다. 폴 루프가 화면을 계속 읽고
+원장(JSONL)에 확정하기 때문에, 실행 중에 말을 걸어도 방향이 꺾인다.</p></div>
+</div>
+</section>
+<section id="context">
+<div class="wrap">
+<div class="sec-head"><div class="sec-no">05</div><h2>도구와 컨텍스트 전략</h2></div>
+<p class="sec-lead">무엇을 도구로 주고, 무엇을 보여주지 않을 것인가.</p>
+<figure class="fig" data-fig="context"><svg viewBox="0 0 780 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="architecture diagram"><defs><marker id="f5-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#77808F"/></marker><marker id="f5-arwg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9A7418"/></marker></defs><text x="14.0" y="30.0" font-size="11" fill="#9A7418" font-weight="700" letter-spacing="0.5">도구 인벤토리 — 실행 가능한 것만 센다</text><rect x="14.0" y="48.0" width="330.0" height="58.0" rx="8" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="28.0" y="72.0" font-size="12.5" fill="#141A24" font-weight="700">실행 스크립트 8개</text><text x="28.0" y="92.0" font-size="11" fill="#77808F" font-weight="400">계산·판정 — 파이썬·셸</text><rect x="300.0" y="60.0" width="34.0" height="34.0" rx="6" fill="#F6EFDC" stroke="#E6D9B4" stroke-width="1"/><text x="317.0" y="82.0" font-size="13" fill="#9A7418" font-weight="700" text-anchor="middle">8</text><rect x="14.0" y="114.0" width="330.0" height="58.0" rx="8" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="28.0" y="138.0" font-size="12.5" fill="#141A24" font-weight="700">스킬 12개</text><text x="28.0" y="158.0" font-size="11" fill="#77808F" font-weight="400">도메인 5 + 런타임 7</text><rect x="300.0" y="126.0" width="34.0" height="34.0" rx="6" fill="#F6EFDC" stroke="#E6D9B4" stroke-width="1"/><text x="317.0" y="148.0" font-size="13" fill="#9A7418" font-weight="700" text-anchor="middle">12</text><rect x="14.0" y="180.0" width="330.0" height="58.0" rx="8" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="28.0" y="204.0" font-size="12.5" fill="#141A24" font-weight="700">에이전트 4명</text><text x="28.0" y="224.0" font-size="11" fill="#77808F" font-weight="400">탐지·법률·CDD·보고서</text><rect x="300.0" y="192.0" width="34.0" height="34.0" rx="6" fill="#F6EFDC" stroke="#E6D9B4" stroke-width="1"/><text x="317.0" y="214.0" font-size="13" fill="#9A7418" font-weight="700" text-anchor="middle">4</text><rect x="14.0" y="246.0" width="330.0" height="58.0" rx="8" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="28.0" y="270.0" font-size="12.5" fill="#141A24" font-weight="700">규칙 4개</text><text x="28.0" y="290.0" font-size="11" fill="#77808F" font-weight="400">보존·마스킹·증빙·품질</text><rect x="300.0" y="258.0" width="34.0" height="34.0" rx="6" fill="#F6EFDC" stroke="#E6D9B4" stroke-width="1"/><text x="317.0" y="280.0" font-size="13" fill="#9A7418" font-weight="700" text-anchor="middle">4</text><rect x="14.0" y="312.0" width="330.0" height="58.0" rx="8" fill="#FFFFFF" stroke="#E6E0D2" stroke-width="1"/><text x="28.0" y="336.0" font-size="12.5" fill="#141A24" font-weight="700">지식 4개</text><text x="28.0" y="356.0" font-size="11" fill="#77808F" font-weight="400">95KB · 7개 법령</text><rect x="300.0" y="324.0" width="34.0" height="34.0" rx="6" fill="#F6EFDC" stroke="#E6D9B4" stroke-width="1"/><text x="317.0" y="346.0" font-size="13" fill="#9A7418" font-weight="700" text-anchor="middle">4</text><text x="378.0" y="26.0" font-size="11" fill="#9A7418" font-weight="700" letter-spacing="0.5">컨텍스트 예산 (개념도)</text><rect x="378.0" y="58.0" width="38.8" height="34.0" fill="#33405A"/><text x="397.4" y="79.0" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">10</text><rect x="416.8" y="58.0" width="27.2" height="34.0" fill="#C9A227"/><text x="430.4" y="79.0" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">7</text><rect x="444.0" y="58.0" width="42.7" height="34.0" fill="#0E6E63"/><text x="465.3" y="79.0" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">11</text><rect x="486.6" y="58.0" width="182.4" height="34.0" fill="#8FA3BE"/><text x="577.8" y="79.0" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">47</text><rect x="669.0" y="58.0" width="97.0" height="34.0" fill="#E9E3D6"/><text x="717.5" y="79.0" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">25</text><rect x="378.0" y="58.0" width="388.0" height="34.0" fill="none" stroke="#CFC7B6" stroke-width="1"/><text x="378.0" y="50.0" font-size="11" fill="#B7AF9E" font-weight="400">0</text><text x="766.0" y="50.0" font-size="11" fill="#B7AF9E" font-weight="400" text-anchor="end">200K</text><rect x="378.0" y="99.0" width="9.0" height="9.0" rx="2" fill="#33405A"/><text x="393.0" y="107.0" font-size="11" fill="#33405A" font-weight="400">시스템 프롬프트 10%</text><rect x="574.0" y="99.0" width="9.0" height="9.0" rx="2" fill="#C9A227"/><text x="589.0" y="107.0" font-size="11" fill="#33405A" font-weight="400">스킬 헤더 7%</text><rect x="378.0" y="119.0" width="9.0" height="9.0" rx="2" fill="#0E6E63"/><text x="393.0" y="127.0" font-size="11" fill="#33405A" font-weight="400">도구 스키마 11%</text><rect x="574.0" y="119.0" width="9.0" height="9.0" rx="2" fill="#8FA3BE"/><text x="589.0" y="127.0" font-size="11" fill="#33405A" font-weight="400">대화 이력 47%</text><rect x="378.0" y="139.0" width="9.0" height="9.0" rx="2" fill="#E9E3D6"/><text x="393.0" y="147.0" font-size="11" fill="#33405A" font-weight="400">남은 여유 25%</text><text x="574.0" y="166.0" font-size="11" fill="#77808F" font-weight="400"></text><rect x="378.0" y="174.0" width="388.0" height="116.0" rx="10" fill="#FCFAF3" stroke="#E4DCC9" stroke-width="1"/><text x="392.0" y="198.0" font-size="12" fill="#141A24" font-weight="700">절단·압축 전략</text><text x="392.0" y="220.0" font-size="11" fill="#33405A" font-weight="400">분석 결과는 out/ 파일로 떨어지고, 모델은 요약만 읽는다.</text><text x="392.0" y="240.0" font-size="11" fill="#33405A" font-weight="400">법령은 조문 단위로 조회한다 — DB 64KB를 통째로 넣지 않는다.</text><text x="392.0" y="260.0" font-size="11" fill="#33405A" font-weight="400">스킬은 헤더만 상주, 본문은 호출될 때 로드한다.</text><text x="392.0" y="280.0" font-size="11" fill="#77808F" font-weight="400">긴 화면·로그는 잘라서 확인한다(출력 절단).</text><rect x="378.0" y="302.0" width="388.0" height="92.0" rx="10" fill="#FFFFFF" stroke="#DAD3C4" stroke-width="1"/><text x="392.0" y="324.0" font-size="12" fill="#141A24" font-weight="700">스킬은 헤더만 상주한다</text><text x="392.0" y="346.0" font-size="11" fill="#77808F" font-weight="400">SKILL.md 5개의 name·description 만 프롬프트에,</text><text x="392.0" y="366.0" font-size="11" fill="#77808F" font-weight="400">본문은 호출될 때 읽는다 — 컨텍스트를 아끼는 표준 패턴.</text><text x="392.0" y="384.0" font-size="11" fill="#0E6E63" font-weight="700">정책 187줄 · 스킬 헤더 12개 상주</text><text x="14.0" y="428.0" font-size="11" fill="#A79F8E" font-weight="400">&quot;계산은 코드가, 판단은 에이전트가&quot; — 13개 규칙 계열·16개 판정기는 벡터 연산이, 조문 해석과 오탐 재검은 에이전트가 맡는다.</text></svg><div class="hint">그림이 넓어 가로로 넘겨 볼 수 있습니다.</div></figure>
+<p class="code-note" style="margin-left:0">그림 05 — 도구 인벤토리와 컨텍스트 예산 배분(개념도).</p>
+<div class="snips"><pre class="srccode" id="context-s0">python3 .claude/skills/kofiu-regulations/scripts/query_law.py --article &quot;SFIA 제4조의2&quot;</pre><button class="copy" type="button" data-src="context-s0">조문 조회 스킬<i><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></i></button><pre class="srccode" id="context-s1">bash install.sh   # 또는 압축 해제 후 bash start.sh</pre><button class="copy" type="button" data-src="context-s1">하네스 설치<i><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></i></button></div><div class="prose">
+<p>도구는 두 종류다. 모델이 직접 부르는 도구와, 하네스가 몰래 하는 일. 우리 구성은 앞쪽이 두껍다 —
+<strong>실행 스크립트 8개, 스킬 12개, 에이전트 4명</strong>.
+Maarten의 표현을 빌리면 “설명서만 있는 스킬은 없다”를 규칙으로 삼았다.</p>
+<p>뒤쪽 — 컨텍스트를 아끼는 일 — 은 의식적으로 설계했다.</p>
+<ul>
+<li><strong>결과는 파일로</strong> — 분석 산출물은 <code>out/*.json</code>으로 떨어지고 모델은 요약만 읽는다.</li>
+<li><strong>조문은 조회로</strong> — 법령 DB 62KB를 통째로 넣지 않고,
+<code>query_law.py</code>로 조문 단위로 꺼낸다.</li>
+<li><strong>스킬은 헤더만</strong> — SKILL.md 12개의 name·description만 상주하고 본문은 호출 시 로드.</li>
+</ul>
+<p>이 세 가지가 없으면 6개 기관 파일을 한 세션에서 다루는 순간 컨텍스트가 터진다.
+Pi의 2,000줄 절단, Hermes의 스킬 지연 로딩과 같은 원리다.</p></div>
+</div>
+</section>
+<section id="guard">
+<div class="wrap">
+<div class="sec-head"><div class="sec-no">06</div><h2>망분리 — 0 byte 가드레일</h2></div>
+<p class="sec-lead">성능보다 먼저 지켜야 하는 선. 파일이 이 PC를 떠나지 않는다.</p>
+<figure class="fig" data-fig="guard"><svg viewBox="0 0 780 358" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="architecture diagram"><defs><marker id="f6-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#77808F"/></marker><marker id="f6-arwg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9A7418"/></marker></defs><text x="14.0" y="28.0" font-size="11" fill="#9A7418" font-weight="700" letter-spacing="0.5">경계 설계 — 무엇이 밖으로 나가고, 무엇이 막히는가</text><rect x="14.0" y="42.0" width="752.0" height="56.0" rx="9" fill="#F3EFE3" stroke="#DAD3C4" stroke-width="1"/><text x="30.0" y="66.0" font-size="12" fill="#141A24" font-weight="700">입력 — 6개 기관 거래내역 엑셀 (실습 52건)</text><text x="30.0" y="86.0" font-size="11" fill="#77808F" font-weight="400">특정금융거래정보 제12조 — 로컬 처리 · 5년 보존 · 고객 통지 금지</text><text x="750.0" y="75.0" font-size="11" fill="#9A7418" font-weight="700" text-anchor="end" letter-spacing="1">INPUT</text><line x1="390.0" y1="98.0" x2="390.0" y2="114.0" stroke="#77808F" stroke-width="1.4" marker-end="url(#f6-arw)"/><rect x="14.0" y="116.0" width="752.0" height="150.0" rx="12" fill="#E8F2EF" stroke="#0E6E63" stroke-width="1" stroke-dasharray="7 5"/><text x="30.0" y="140.0" font-size="12" fill="#0E6E63" font-weight="700" letter-spacing="0.3">망분리 경계 — 파일이 이 PC를 떠나지 않는다</text><text x="750.0" y="140.0" font-size="11" fill="#0E6E63" font-weight="700" text-anchor="end" letter-spacing="1">LOCAL</text><text x="30.0" y="162.0" font-size="11" fill="#0E6E63" font-weight="700">0 byte 외부 전송</text><rect x="30.0" y="172.0" width="232.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CFE0DA" stroke-width="1"/><text x="44.0" y="194.0" font-size="11.5" fill="#141A24" font-weight="700">브라우저 계산</text><text x="44.0" y="214.0" font-size="11" fill="#77808F" font-weight="400">SheetJS — 업로드 없이 화면 안에서</text><rect x="276.0" y="172.0" width="232.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CFE0DA" stroke-width="1"/><text x="290.0" y="194.0" font-size="11.5" fill="#141A24" font-weight="700">파이썬 로컬</text><text x="290.0" y="214.0" font-size="11" fill="#77808F" font-weight="400">pandas·openpyxl — 외부 호출 없음</text><rect x="522.0" y="172.0" width="232.0" height="52.0" rx="8" fill="#FFFFFF" stroke="#CFE0DA" stroke-width="1"/><text x="536.0" y="194.0" font-size="11.5" fill="#141A24" font-weight="700">서버 비전송</text><text x="536.0" y="214.0" font-size="11" fill="#77808F" font-weight="400">분석은 클라이언트에서, 채팅만 .ana/</text><text x="30.0" y="250.0" font-size="11" fill="#77808F" font-weight="400">정책은 규칙 파일에 — 세션이 바뀌어도 남는다.</text><line x1="390.0" y1="270.0" x2="390.0" y2="286.0" stroke="#77808F" stroke-width="1.4" marker-end="url(#f6-arw)"/><rect x="14.0" y="288.0" width="752.0" height="52.0" rx="9" fill="#FFFFFF" stroke="#9A7418" stroke-width="1.4"/><text x="30.0" y="310.0" font-size="12" fill="#141A24" font-weight="700">출력 — STR 초안 · 심사분석서 · CSV (로컬 파일)</text><text x="30.0" y="330.0" font-size="11" fill="#77808F" font-weight="400">최종 판단과 제출은 보고책임자가 한다 — 에이전트는 초안까지.</text><rect x="30.0" y="360.0" width="356.0" height="34.0" rx="7" fill="#FFFFFF" stroke="#CFE0DA" stroke-width="1"/><circle cx="43.0" cy="377.0" r="2.6" fill="#9A7418"/><text x="53.0" y="381.0" font-size="11" fill="#33405A" font-weight="400">1. 사실과 추정을 분리한다. 확인된 사실, 추정(신뢰도), 의견(…</text><rect x="400.0" y="360.0" width="356.0" height="34.0" rx="7" fill="#FFFFFF" stroke="#CFE0DA" stroke-width="1"/><circle cx="413.0" cy="377.0" r="2.6" fill="#9A7418"/><text x="423.0" y="381.0" font-size="11" fill="#33405A" font-weight="400">보존: 관계 종료 후 5년(제5조의4). 폐기는 복구 불가능하게.</text><rect x="30.0" y="400.0" width="356.0" height="34.0" rx="7" fill="#FFFFFF" stroke="#CFE0DA" stroke-width="1"/><circle cx="43.0" cy="417.0" r="2.6" fill="#9A7418"/><text x="53.0" y="421.0" font-size="11" fill="#33405A" font-weight="400">입력 엑셀은 로컬에서만 처리한다. 외부 API·클라우드에 원자료…</text><rect x="400.0" y="400.0" width="356.0" height="34.0" rx="7" fill="#FFFFFF" stroke="#CFE0DA" stroke-width="1"/><circle cx="413.0" cy="417.0" r="2.6" fill="#9A7418"/><text x="423.0" y="421.0" font-size="11" fill="#33405A" font-weight="400">산출물(CSV·JSON·보고서)도 특정금융거래정보로 취급한다.</text></svg><div class="hint">그림이 넓어 가로로 넘겨 볼 수 있습니다.</div></figure>
+<p class="code-note" style="margin-left:0">그림 06 — 입력 → 망분리 경계 → 출력, 그리고 규칙 4개.</p>
+<div class="snips"><pre class="srccode" id="guard-s0"># 개인정보·정보보호 규칙
+
+- 입력 엑셀은 로컬에서만 처리한다. 외부 API·클라우드에 원자료를 보내지 않는다.
+- 산출물(CSV·JSON·보고서)도 특정금융거래정보로 취급한다.
+- 화면 공유·스크린샷 시 계좌번호·실명을 마스킹한다.
+- 보존: 관계 종료 후 5년(제5조의4). 폐기는 복구 불가능하게.
+- 고객에게 STR 보고 사실을 통지하지 않는다(제4조⑥).</pre><button class="copy" type="button" data-src="guard-s0">망분리 규칙 원문<i><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></i></button></div><div class="prose">
+<p>금융정보분석원 실무에서 가장 중요한 층은 성능이 아니라 <strong>망분리</strong>다.
+특정금융거래정보는 제12조가 외부 제공을 금지하고, 제5조의4가 5년 보존을 요구하며, 제4조⑥이 고객 통지를 막는다.
+하네스가 이 선을 넘으면 도구가 아니라 사고다.</p>
+<ul>
+<li><strong>브라우저 계산</strong> — 엑셀 파일은 SheetJS로 브라우저 메모리에서만 읽고 계산한다. 업로드가 없다.</li>
+<li><strong>파이썬 로컬</strong> — 분석 엔진은 <code>pandas</code>·<code>openpyxl</code>로 로컬에서만 돈다. 외부 API 호출이 없다.</li>
+<li><strong>서버 비전송</strong> — 서버는 화면과 채팅만 중계한다. 분석 결과를 받아 두지 않는다.</li>
+<li><strong>규칙 파일</strong> — 보존·마스킹·증빙·품질 네 규칙을 <code>rules/</code>에 문장으로 고정했다.
+에이전트는 이 문장을 시스템 프롬프트로 매번 다시 읽는다.</li>
+</ul>
+<p>Maarten은 Hermes의 <em>승인 심판(approval judge)</em>, OpenClaw의 <em>채널 간 프라이버시 경계</em>를
+가드레일의 예로 든다. 우리의 대응물은 <strong>0 byte 외부 전송</strong>이라는 물리적 경계다.</p></div>
+</div>
+</section>
+<section id="axes"><div class="wrap"><div class="sec-head"><div class="sec-no">07</div><h2>6축 요약 — 읽는 법</h2></div><p class="sec-lead">Maarten의 프레임을 체크리스트로 줄이면 이 여섯 줄이다. 어느 하네스를 보든 같은 순서로 읽으면 빠지는 층이 보인다.</p><div class="axes"><div class="axis"><i>① 경계</i><h3>LLM vs Harness</h3><p>가중치는 고정, 하네스는 편집 가능. 폴더를 세면 경계가 보인다.</p></div><div class="axis"><i>② 규모</i><h3>숫자보다 층</h3><p>우리는 코드 4,901줄 + 문서 186,088줄. 부피의 성격이 다르다.</p></div><div class="axis"><i>③ 루프</i><h3>ReAct + 도메인</h3><p>13개 규칙 계열을 코드로, 해석과 재검을 에이전트로.</p></div><div class="axis"><i>④ 세션</i><h3>프로세스 밖으로</h3><p>서버·채널 코어·원장이 있어야 상주한다. Steering은 그다음.</p></div><div class="axis"><i>⑤ 컨텍스트</i><h3>결과는 파일로</h3><p>조문은 조회로, 스킬은 헤더만, 로그는 잘라서.</p></div><div class="axis"><i>⑥ 가드레일</i><h3>0 byte 외부 전송</h3><p>규칙을 프롬프트 밖에 두고, 물리적 경계로 막는다.</p></div></div></div></section><section id="cmp"><div class="wrap"><div class="sec-head"><div class="sec-no">08</div><h2>나란히 비교</h2></div><p class="sec-lead">다섯 프레임워크와 이 프로젝트를 같은 열로 놓고 본다. 숫자는 공개 스냅샷, 우리 줄은 이 문서를 만들며 실측한 값이다.</p><div class="tablewrap"><table><thead><tr><th>하네스</th><th>규모(줄)</th><th>실행 형태</th><th>도구</th><th>세션·메모리</th><th>가드레일</th><th>대표 강점</th></tr></thead><tbody><tr data-detail tabindex="0"><td data-l="하네스">TinyAgent<div class="cmp-note">루프만 남긴 교재. <em>서버·커넥터가 없다</em>는 사실이 곧 한계이자 정의다.</div></td><td data-l="규모(줄)">600줄</td><td data-l="실행 형태">단일 스크립트</td><td data-l="도구">3종</td><td data-l="세션·메모리">메모리 객체</td><td data-l="가드레일">없음</td><td data-l="대표 강점">루프를 이해하는 교재</td></tr><tr data-detail tabindex="0"><td data-l="하네스">Pi<div class="cmp-note">컴팩션(184k→20k)과 로그 절단(2,000줄)이 <em>컨텍스트 설계</em>의 원형이다. 우리의 out/ 파일 분리와 같은 사고.</div></td><td data-l="규모(줄)">100K+</td><td data-l="실행 형태">터미널 1프로세스</td><td data-l="도구">4종</td><td data-l="세션·메모리">JSONL + 브랜치</td><td data-l="가드레일">도구 차단(Plan)</td><td data-l="대표 강점">가장 작은 실전 하네스</td></tr><tr data-detail tabindex="0"><td data-l="하네스">OpenCode<div class="cmp-note"><em>세션을 프로세스 밖으로</em> 꺼낸 첫 사례. ANA의 채널 코어·원장 구조가 이 계보에 있다.</div></td><td data-l="규모(줄)">Pi급</td><td data-l="실행 형태">HTTP + SQLite</td><td data-l="도구">다수 + Code Mode</td><td data-l="세션·메모리">DB 세션 공유</td><td data-l="가드레일">Plan 모드 차단</td><td data-l="대표 강점">세션을 프로세스 밖으로</td></tr><tr data-detail tabindex="0"><td data-l="하네스">Hermes<div class="cmp-note">도구 50개·스킬 50개를 <em>지연 로딩</em>으로 감당한다. 우리 스킬 12개의 헤더 상주와 같은 원리.</div></td><td data-l="규모(줄)">더 큼</td><td data-l="실행 형태">게이트웨이 + 병렬 워커</td><td data-l="도구">>50종</td><td data-l="세션·메모리">USER.md · MEMORY.md</td><td data-l="가드레일">승인 심판 · 샌드박스</td><td data-l="대표 강점">개인비서 레이어</td></tr><tr data-detail tabindex="0"><td data-l="하네스">OpenClaw<div class="cmp-note">하트비트·메모리 플러시·드리밍 — <em>깨어나는 조건</em>과 장기 기억. 우리에게 아직 얇은 층.</div></td><td data-l="규모(줄)">최대</td><td data-l="실행 형태">멀티채널 상주</td><td data-l="도구">기본 7종</td><td data-l="세션·메모리">메모리 플러시 · 드리밍</td><td data-l="가드레일">채널 간 경계</td><td data-l="대표 강점">항상 켜져 있는 비서</td></tr><tr class="ours" data-detail tabindex="0"><td data-l="하네스"><b>KoFIU × ANA × harness-100</b><div class="cmp-note">도메인 판정을 코드로 고정하고, 에이전트는 해석과 재검에 쓴다. <em>망분리는 물리적 경계</em>로.</div></td><td data-l="규모(줄)">191,176</td><td data-l="실행 형태">서버 + 채널 코어 + tmux</td><td data-l="도구">8 스크립트 · 10 스킬</td><td data-l="세션·메모리">파일 + 대화 원장(.ana)</td><td data-l="가드레일">0 byte 외부 전송 · 규칙 4</td><td data-l="대표 강점">도메인 특화 상주 하네스</td></tr></tbody></table></div><p class="cmp-hint">각 행을 누르면 이 하네스에서 배울 점이 펼쳐집니다.</p></div></section>"<section id="closing"><div class="wrap"><div class="sec-head"><div class="sec-no">09</div><h2>그래서, 무엇을 남기나</h2></div><div class="prose">
+<p>여섯 축으로 훑고 나면 남는 문장은 하나다. <strong>“모델은 그대로 두고, 주변을 설계한다.”</strong>
+우리 시스템에서 그 주변은 텍스트 186,088줄과 코드 4,901줄이다.</p>
+<ul>
+<li><strong>이미 있는 층</strong> — 도메인 루프(계산과 판단의 분업), 상주 런타임(서버·원장), 실행형 스킬, 망분리 경계.</li>
+<li><strong>아직 얇은 층</strong> — 하트비트(스스로 깨어나는 점검), 메모리 플러시(원장을 요약해 장기 기억으로),
+서브에이전트 병렬화. Maarten이 OpenClaw·Hermes에서 본 세 가지다.</li>
+<li><strong>다음 한 수</strong> — 예약된 아침 점검이 스스로 돌고, 그 결과가 원장에서 요약되어 다음 세션의 프롬프트로
+돌아오게 하는 것. 도구는 이미 다 있다. 남은 것은 <em>깨어나는 조건</em>이다.</li>
+</ul>
+<p>강의에서 이 페이지를 쓰는 방법은 간단하다. 그림 하나씩 띄우고 <strong>“이 층은 무엇을 위해 있는가”</strong>만
+물으면 된다. 하네스는 프롬프트를 잘 쓰는 법이 아니라 <strong>팀을 구성하는 일</strong>이라는 결론에 도달한다.</p>
+<div class="pull">“From words to actions, and from LLMs to agents.”<small>MAARTEN GROOTENDORST · A VISUAL GUIDE TO AGENT HARNESSES</small></div></div></div></section></main>
+<footer><div class="wrap"><div><h4>출처</h4><p>구조·개념: Maarten Grootendorst, <a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses" target="_blank" rel="noopener"><i>A Visual Guide to Agent Harnesses</i></a> (2026-11-30). TinyAgent·Pi·OpenCode·Hermes·OpenClaw의 스냅샷 수치와 개념 구분은 이 글에서 가져왔다.</p><p style="margin-top:10px">책: Jay &amp; Maarten, <i>An Illustrated Guide to AI Agents</i> · 코드: github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents</p></div><div><h4>이 문서</h4><p>자동 생성: <code>generate_visual_guide.py</code> — 대상 폴더의 파일을 직접 세어 만들었다. 수치는 생성 시점의 스냅샷이며, 프로젝트가 바뀌면 다시 실행하면 된다.</p><p style="margin-top:10px">생성 2026-12-03 11:50 · visual-harness-guide</p></div></div></footer>
+<button class="toc-fab" id="tocFab" type="button" data-toc-open>목차 · 9개 장 ▴</button><div class="toc-sheet" id="tocSheet"><div class="toc-card"><h5>CONTENTS</h5><a href="#boundary">모델과 하네스의 경계<span>01</span></a><a href="#spectrum">규모 스펙트럼<span>02</span></a><a href="#loop">도메인 코어 루프<span>03</span></a><a href="#session">세션·프로세스 분리<span>04</span></a><a href="#context">도구와 컨텍스트<span>05</span></a><a href="#guard">망분리 가드레일<span>06</span></a><a href="#axes">6축 요약<span>07</span></a><a href="#cmp">나란히 비교<span>08</span></a><a href="#closing">결론<span>09</span></a><button class="toc-close" type="button" data-toc-close>닫기</button></div></div><script>
+(function () {
+  function copyText(t) {
+    return new Promise(function (res) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(t).then(function () { res(true); },
+          function () { res(fallback(t)); });
+      } else { res(fallback(t)); }
+    });
+  }
+  function fallback(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  var data = null, panel = null;
+  function stageData() {
+    if (data) return data;
+    var el = document.getElementById('stageData');
+    try { data = JSON.parse(el.textContent); } catch (e) { data = []; }
+    return data;
+  }
+  function showStage(i) {
+    panel = panel || document.getElementById('stagePanel');
+    if (!panel) return;
+    var arr = stageData(); var s = arr[i]; if (!s) return;
+    var btns = document.querySelectorAll('[data-stage]');
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].classList.toggle('on', btns[k].getAttribute('data-stage') === String(i));
+    }
+    panel.textContent = '';
+    var h = document.createElement('h4'); h.textContent = s.name + ' — ' + s.tag; panel.appendChild(h);
+    var p = document.createElement('p'); p.className = 'why'; p.textContent = s.why; panel.appendChild(p);
+    var ul = document.createElement('ul');
+    (s.points || []).forEach(function (x) {
+      var li = document.createElement('li'); li.textContent = x; ul.appendChild(li);
+    });
+    panel.appendChild(ul);
+    if (s.lesson) { var d = document.createElement('div'); d.className = 'lesson'; d.textContent = s.lesson; panel.appendChild(d); }
+  }
+  function openToc(on) {
+    var sh = document.getElementById('tocSheet'); if (!sh) return;
+    sh.classList.toggle('open', on);
+    document.body.style.overflow = on ? 'hidden' : '';
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.copy');
+    if (b) {
+      var src = document.getElementById(b.getAttribute('data-src'));
+      copyText(src ? src.textContent : '').then(function () {
+        var old = b.innerHTML;
+        b.classList.add('done'); b.innerHTML = '복사됨 ✓';
+        setTimeout(function () { b.classList.remove('done'); b.innerHTML = old; }, 1500);
+      });
+      return;
+    }
+    var st = ev.target.closest('[data-stage]');
+    if (st) { showStage(Number(st.getAttribute('data-stage'))); return; }
+    var tr = ev.target.closest('tr[data-detail]');
+    if (tr) { tr.classList.toggle('on'); return; }
+    if (ev.target.closest('[data-toc-open]')) { openToc(true); return; }
+    if (ev.target.closest('[data-toc-close]')) { openToc(false); return; }
+    var a = ev.target.closest('#tocSheet a');
+    if (a) { openToc(false); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') openToc(false);
+    if ((ev.key === 'Enter' || ev.key === ' ') && document.activeElement &&
+        document.activeElement.tagName === 'TR') {
+      var tr = document.activeElement;
+      if (tr.hasAttribute('data-detail')) { ev.preventDefault(); tr.classList.toggle('on'); }
+    }
+  });
+  document.addEventListener('DOMContentLoaded', function () {
+    if (document.getElementById('stagePanel')) showStage(0);
+    var fab = document.getElementById('tocFab');
+    if (fab) {
+      var on = false;
+      window.addEventListener('scroll', function () {
+        var show = window.scrollY > 520;
+        if (show !== on) { on = show; fab.classList.toggle('show', show); }
+      }, { passive: true });
+    }
+  });
+})();
+</script>
+</body>
+</html>
