@@ -737,13 +737,25 @@
     }
 
     // R2 단기 분할 이체
+    // CLI(kofiu_core)와 같은 방식 — 임계(건수·합계)를 넘은 행들만 모아, 그 행들 사이 간격이 창을 넘을 때
+    // 새 군집으로 나누고 군집마다 1건. 전 거래로 군집을 나누면 거래가 촘촘한 자료에서 한 군집이 하루 종일
+    // 이어져 경보가 크게 적게 나온다(2만 건에서 브라우저 34 vs CLI 55 로 드러났다 — v13 교정).
     const outs = tx.filter((t) => t.direction === "출금" && !t.isCash);
     groupBy(outs, key).forEach((rows) => {
       const st = windowStats(rows, th.r2[0], (t) => t.amount);
-      clusters(rows, th.r2[0]).forEach((cl) => {
-        let bi = -1, best = 0;
-        cl.forEach((i) => { if (st[i].n >= th.r2[1] && st[i].sum >= th.r2[2] && st[i].n > best) { best = st[i].n; bi = i; } });
-        if (bi < 0) return;
+      const cand = [];
+      rows.forEach((t, i) => { if (st[i].n >= th.r2[1] && st[i].sum >= th.r2[2]) cand.push(i); });
+      if (!cand.length) return;
+      const groups = [];
+      let cur = [];
+      cand.forEach((i) => {
+        if (cur.length && rows[i].dt - rows[cur[cur.length - 1]].dt > th.r2[0] * MIN) { groups.push(cur); cur = []; }
+        cur.push(i);
+      });
+      if (cur.length) groups.push(cur);
+      groups.forEach((cl) => {
+        let bi = cl[0];
+        cl.forEach((i) => { if (st[i].n > st[bi].n) bi = i; });   // 군집 대표 = 첫 최대(CLI idxmax)
         const r = rows[bi], s = st[bi];
         const cps = new Set();
         for (let j = bi; j >= 0 && r.dt - rows[j].dt <= th.r2[0] * MIN; j--) {
