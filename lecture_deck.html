@@ -1369,6 +1369,31 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
   .dx .open{font-size:12.5px;padding-top:6px}
 }
 
+/* ── QR — 외부 요청 0건 인라인 SVG(tools/make_qr.py). 인쇄·PDF에서도 벡터로 살아 있다 ── */
+.qr-card{display:flex;align-items:center;gap:13px;border:1px solid var(--line);border-radius:12px;
+  background:#fff;padding:9px 15px 9px 9px;box-shadow:0 12px 26px -22px rgba(15,23,42,.5)}
+.qr-card .qr{display:block;flex:none;border-radius:5px}
+.qr-card .ql b{display:block;font-size:15px;font-weight:700;color:var(--ink);line-height:1.3}
+.qr-card .ql span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.qr-card .ql code{font-family:var(--mono);font-size:12px;color:var(--blue-d);letter-spacing:0}
+.qr-card .ql em{display:inline-block;font-style:normal;margin-top:5px;font-size:11.5px;font-weight:700;
+  color:var(--teal-d);background:var(--teal-t);border:1px solid var(--teal-t2);border-radius:20px;padding:1px 8px}
+.ag-qr{display:flex;align-items:center;gap:14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.ag-qr .ql{min-width:0}
+.ag-qr .ql b{display:block;font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.32}
+.ag-qr .ql span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.ag-qr .ql code{font-family:var(--mono);font-size:12.5px;color:var(--blue-d)}
+.ag-qr .ql em{display:inline-block;font-style:normal;margin-top:6px;font-size:11.5px;font-weight:700;
+  color:var(--teal-d);background:var(--teal-t);border:1px solid var(--teal-t2);border-radius:20px;padding:1px 8px}
+.quiz-cta{display:flex;align-items:center;justify-content:flex-start;gap:18px;margin-top:14px;width:100%;flex-wrap:wrap}
+.quiz-cta .qlink{margin-top:0}
+@media (max-width:900px){
+  .ag-qr{gap:10px}
+  .ag-qr .qr{width:96px;height:96px}
+  .quiz-cta{justify-content:flex-start;gap:12px}
+  .quiz-cta .qr-card .ql{display:none}
+}
+
 @media print{
   @page{size:1920px 1080px;margin:0}
   html,body{width:1920px;height:auto;background:#fff;overflow:visible}
@@ -1404,7 +1429,15 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
           <span class="ag-k">CONTENTS</span>
           <b class="ag-t">오늘의 다섯 모듈</b>
           <ul><li><span class="no">01</span><div><b>AI 지형 읽기</b><em>성능 리더보드 · 4대 Agent Tool</em></div></li><li><span class="no">02</span><div><b>환경 · 로컬 LLM</b><em>실행 환경 · 로컬/클라우드 GPU · 비서 7종</em></div></li><li><span class="no">03</span><div><b>특화 · 영상</b><em>특화 6종 · 영상 7종 · 테크트리</em></div></li><li><span class="no">04</span><div><b>기록에서 금융으로</b><em>1870년 소문기 스포트라이트 · 해제</em></div></li><li><span class="no">05</span><div><b>실전</b><em>연결 5층 · 추천 스택 · 직접 만들기 · 하네스 · ANA · KoFIU 하네스 · 에이전트 브라우저 · 6개 기관 추적</em></div></li></ul>
-          <span class="ag-f">24 slides · 120 min · Q&amp;A</span>
+          <!-- QR:S01 — 포털 안내 영역 · https://kofiu.archives.ai.kr/ (인라인 SVG, 외부 요청 0건) -->
+          <div class="ag-qr" role="group" aria-label="포털 QR코드">
+            <svg class="qr" viewBox="0 0 37 37" width="118" height="118" role="img" aria-label="kofiu.archives.ai.kr QR코드" shape-rendering="crispEdges" data-qr="https://kofiu.archives.ai.kr/" data-qr-version="3" data-qr-mask="2"><rect width="37" height="37" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM13 4h1v1h-1zM15 4h1v1h-1zM19 4h5v1h-5zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM16 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h2v1h-2zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h2v1h-2zM20 7h2v1h-2zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h2v1h-2zM17 8h3v1h-3zM22 8h3v1h-3zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM16 9h5v1h-5zM22 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h3v1h-3zM16 11h2v1h-2zM19 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h1v1h-1zM18 12h2v1h-2zM21 12h1v1h-1zM26 12h5v1h-5zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h2v1h-2zM14 13h3v1h-3zM19 13h6v1h-6zM26 13h3v1h-3zM32 13h1v1h-1zM6 14h2v1h-2zM10 14h1v1h-1zM12 14h4v1h-4zM22 14h1v1h-1zM27 14h2v1h-2zM4 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h2v1h-2zM14 15h2v1h-2zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h2v1h-2zM29 15h1v1h-1zM31 15h1v1h-1zM5 16h3v1h-3zM10 16h2v1h-2zM13 16h4v1h-4zM20 16h3v1h-3zM24 16h2v1h-2zM29 16h2v1h-2zM4 17h2v1h-2zM8 17h2v1h-2zM11 17h2v1h-2zM14 17h1v1h-1zM17 17h3v1h-3zM21 17h8v1h-8zM32 17h1v1h-1zM5 18h3v1h-3zM9 18h2v1h-2zM12 18h2v1h-2zM16 18h6v1h-6zM24 18h1v1h-1zM26 18h1v1h-1zM29 18h2v1h-2zM4 19h2v1h-2zM7 19h2v1h-2zM12 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM25 19h4v1h-4zM31 19h1v1h-1zM5 20h2v1h-2zM9 20h2v1h-2zM13 20h2v1h-2zM16 20h1v1h-1zM18 20h2v1h-2zM21 20h1v1h-1zM23 20h1v1h-1zM29 20h2v1h-2zM4 21h2v1h-2zM7 21h2v1h-2zM12 21h5v1h-5zM19 21h10v1h-10zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h2v1h-2zM9 22h2v1h-2zM15 22h1v1h-1zM21 22h2v1h-2zM25 22h1v1h-1zM27 22h1v1h-1zM30 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM27 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM7 24h4v1h-4zM15 24h1v1h-1zM20 24h2v1h-2zM23 24h6v1h-6zM30 24h3v1h-3zM12 25h1v1h-1zM16 25h4v1h-4zM24 25h1v1h-1zM28 25h5v1h-5zM4 26h7v1h-7zM13 26h12v1h-12zM26 26h1v1h-1zM28 26h3v1h-3zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h4v1h-4zM19 27h1v1h-1zM22 27h3v1h-3zM28 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h2v1h-2zM15 28h1v1h-1zM18 28h2v1h-2zM21 28h2v1h-2zM24 28h5v1h-5zM30 28h1v1h-1zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h2v1h-2zM19 29h6v1h-6zM29 29h2v1h-2zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h2v1h-2zM18 30h1v1h-1zM21 30h1v1h-1zM26 30h6v1h-6zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM15 31h1v1h-1zM17 31h2v1h-2zM20 31h1v1h-1zM24 31h2v1h-2zM27 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h2v1h-2zM15 32h1v1h-1zM18 32h1v1h-1zM22 32h2v1h-2zM25 32h2v1h-2zM30 32h1v1h-1z"/></svg>
+            <div class="ql"><b>오늘 자료 전부,<br>폰으로 바로</b>
+              <span>24 slides · 120 min · Q&amp;A</span>
+              <code>kofiu.archives.ai.kr</code>
+              <em>카메라로 스캔</em></div>
+          </div>
+          <!-- /QR:S01 -->
         </aside>
       </div>
       
@@ -2706,7 +2739,17 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
           </div>
         </article>
             <div class="prize">정답자 2명 · 스타벅스 충전식 카드 2만원권</div>
-            <a class="qlink" href="quiz/">📱 폰으로 실전 5문항 퀴즈 · 내 업무 체크리스트 →</a>
+            <!-- QR:S24 — 정리와 퀴즈 · https://kofiu.archives.ai.kr/quiz/ (인라인 SVG, 외부 요청 0건) -->
+            <div class="quiz-cta">
+              <a class="qlink" href="quiz/">📱 폰으로 실전 5문항 퀴즈 · 내 업무 체크리스트 →</a>
+              <div class="qr-card" role="group" aria-label="실전 퀴즈 QR코드">
+                <svg class="qr" viewBox="0 0 37 37" width="112" height="112" role="img" aria-label="kofiu.archives.ai.kr/quiz/ QR코드" shape-rendering="crispEdges" data-qr="https://kofiu.archives.ai.kr/quiz/" data-qr-version="3" data-qr-mask="2"><rect width="37" height="37" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM13 4h7v1h-7zM21 4h3v1h-3zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h2v1h-2zM17 5h5v1h-5zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM15 6h3v1h-3zM19 6h1v1h-1zM22 6h2v1h-2zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM18 7h2v1h-2zM21 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM19 8h2v1h-2zM22 8h3v1h-3zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h3v1h-3zM18 11h1v1h-1zM20 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM14 12h3v1h-3zM21 12h1v1h-1zM26 12h5v1h-5zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM16 13h4v1h-4zM21 13h4v1h-4zM26 13h3v1h-3zM32 13h1v1h-1zM4 14h1v1h-1zM6 14h2v1h-2zM10 14h1v1h-1zM12 14h2v1h-2zM15 14h1v1h-1zM17 14h4v1h-4zM22 14h1v1h-1zM27 14h2v1h-2zM5 15h2v1h-2zM11 15h1v1h-1zM15 15h3v1h-3zM20 15h1v1h-1zM23 15h2v1h-2zM29 15h1v1h-1zM31 15h1v1h-1zM4 16h1v1h-1zM10 16h6v1h-6zM18 16h1v1h-1zM21 16h2v1h-2zM24 16h2v1h-2zM29 16h2v1h-2zM5 17h2v1h-2zM8 17h2v1h-2zM13 17h2v1h-2zM16 17h1v1h-1zM21 17h8v1h-8zM32 17h1v1h-1zM6 18h1v1h-1zM10 18h4v1h-4zM16 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM29 18h2v1h-2zM5 19h2v1h-2zM9 19h1v1h-1zM11 19h1v1h-1zM14 19h1v1h-1zM18 19h1v1h-1zM22 19h1v1h-1zM25 19h4v1h-4zM31 19h1v1h-1zM4 20h1v1h-1zM9 20h2v1h-2zM12 20h1v1h-1zM20 20h2v1h-2zM23 20h1v1h-1zM29 20h2v1h-2zM4 21h2v1h-2zM8 21h1v1h-1zM11 21h2v1h-2zM16 21h3v1h-3zM20 21h9v1h-9zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM7 22h2v1h-2zM10 22h3v1h-3zM14 22h1v1h-1zM17 22h6v1h-6zM25 22h1v1h-1zM27 22h1v1h-1zM30 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM12 23h2v1h-2zM16 23h2v1h-2zM19 23h1v1h-1zM27 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h2v1h-2zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM23 24h6v1h-6zM30 24h3v1h-3zM12 25h2v1h-2zM15 25h2v1h-2zM20 25h1v1h-1zM24 25h1v1h-1zM28 25h5v1h-5zM4 26h7v1h-7zM13 26h2v1h-2zM19 26h6v1h-6zM26 26h1v1h-1zM28 26h3v1h-3zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h3v1h-3zM18 27h3v1h-3zM22 27h3v1h-3zM28 27h1v1h-1zM31 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h2v1h-2zM19 28h4v1h-4zM24 28h5v1h-5zM30 28h2v1h-2zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h2v1h-2zM18 29h1v1h-1zM20 29h5v1h-5zM29 29h4v1h-4zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h2v1h-2zM17 30h5v1h-5zM26 30h6v1h-6zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM16 31h4v1h-4zM24 31h2v1h-2zM27 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h2v1h-2zM16 32h6v1h-6zM23 32h1v1h-1zM25 32h2v1h-2zM30 32h1v1h-1z"/></svg>
+                <div class="ql"><b>폰 카메라로<br>퀴즈 열기</b>
+                  <code>kofiu.archives.ai.kr/quiz/</code>
+                  <em>지금 바로 5문항</em></div>
+              </div>
+            </div>
+            <!-- /QR:S24 -->
             <div class="qa"><b>Q &amp; A</b><p>질문은 편하게 — 우리 부서 데이터로 바로 해보는 시간입니다.</p>
               <i class="qatip">퀴즈 카드를 누르거나 <kbd>A</kbd> 키로 정답을 띄웁니다</i></div>
           </div>

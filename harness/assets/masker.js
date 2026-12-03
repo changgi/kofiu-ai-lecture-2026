@@ -516,6 +516,49 @@
     return PD.build(id, PD.defaults(t), maskedDataBlock(), t.format);
   }
 
+  /* ── 마스킹 결과 → /prompts/ 슬롯 ③ 자동 입력(로컬 저장소만 · 네트워크 0건) ── */
+  var PREFILL_KEY = "kofiu.masker.prefill.v1";
+  function srcName() {
+    var i = state.input;
+    if (!i) return "브라우저 마스킹";
+    return i.name || i.fileName || (i.sheetName ? i.sheetName + ".xlsx" : "브라우저 마스킹");
+  }
+  function savePrefill(id) {
+    var PD = window.KOFIU_PROMPTS;
+    var t = (PD && PD.byId) ? PD.byId(id) : null;
+    var r = state.result || {};
+    var payload = {
+      v: 1, id: id, at: Date.now(), title: t ? t.title : id,
+      slot: maskedDataBlock(),
+      rows: r.kind === "table" ? (r.rows || []).length : (r.lines || []).length,
+      counts: r.counts || {}, total: r.total || 0, src: srcName(),
+    };
+    var json = JSON.stringify(payload);
+    try { localStorage.setItem(PREFILL_KEY, json); return "local"; } catch (e) {}
+    try { sessionStorage.setItem(PREFILL_KEY, json); return "session"; } catch (e2) {}
+    return "";
+  }
+  /* 이 페이지 기준 prompts/ 위치 — 라이브(/harness/)는 ../prompts/, 스탠드얼론(/portal/)은 prompts/.
+   * 화면의 ‘12종 전체 보기’ 링크를 그대로 기준으로 삼아, 사본 배포에서도 링크가 어긋나지 않게 한다. */
+  function promptsUrl(id) {
+    var a = document.querySelector('#mkTplBox a.all[href]');
+    var base = a ? a.getAttribute("href") : "../prompts/";
+    base = base.split("#")[0].replace(/\/?$/, "/");
+    return base + "#" + encodeURIComponent(id);
+  }
+
+  function syncJump() {
+    var box = q("mkJump"), btn = q("mkToPrompts");
+    if (!box) return;
+    var show = !!(state.result && state.tplId);
+    box.hidden = !show;
+    if (show && btn) {
+      var PD = window.KOFIU_PROMPTS;
+      var t = PD && PD.byId ? PD.byId(state.tplId) : null;
+      btn.innerHTML = "‘" + esc(t ? t.title : "이 틀") + "’ 프롬프트 빌더에서 열기 <b>자료 자동 입력</b>";
+    }
+  }
+
   function applyTemplate(id) {
     state.tplId = id || "";
     if (!state.result) return;
@@ -525,6 +568,7 @@
     Array.prototype.forEach.call(chips, function (b) {
       b.classList.toggle("on", (b.getAttribute("data-tpl") || "") === state.tplId);
     });
+    syncJump();
     var note = q("mkTplNote");
     if (note) {
       var PD = window.KOFIU_PROMPTS;
@@ -838,6 +882,7 @@
       b.classList.toggle("on", (b.getAttribute("data-tpl") || "") === "");
     });
     if (q("mkTplNote")) q("mkTplNote").textContent = "마스킹을 실행한 뒤 업무 틀을 고르면, 마스킹된 자료가 그 프롬프트의 자료 칸에 그대로 붙습니다.";
+    syncJump();
     ["mkDlCsv", "mkDlMap", "mkCopy", "mkDlXlsx", "mkToAnalyzer"].forEach(function (id) { var el = q(id); if (el) el.disabled = true; });
   }
 
@@ -1277,6 +1322,17 @@
         applyTemplate(b.getAttribute("data-tpl"));
       });
     })();
+    var toPrompts = q("mkToPrompts");
+    if (toPrompts) toPrompts.addEventListener("click", function () {
+      if (!state.result || !state.tplId) return;
+      var where = savePrefill(state.tplId);
+      if (!where) {
+        setStatus("자료가 커서 브라우저 저장소에 넣지 못했습니다 — 위 완성 프롬프트를 그대로 복사해 쓰세요.", "warn");
+        return;
+      }
+      setStatus("프롬프트 빌더로 넘깁니다 — 슬롯 ③에 마스킹 자료가 자동으로 들어갑니다(네트워크 0건).", "ok");
+      location.href = promptsUrl(state.tplId);
+    });
     document.querySelectorAll("#mkRules input").forEach(function (el) {
       el.addEventListener("change", function () {
         el.closest("label").classList.toggle("on", el.checked);

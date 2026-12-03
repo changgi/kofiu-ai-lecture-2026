@@ -149,6 +149,18 @@
   .tlist .td{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
   .tlist li[hidden]{display:none}
   .bnote{font-size:11.5px;color:var(--soft);line-height:1.65;padding:11px 13px;border-top:1px solid var(--line);background:var(--surf)}
+  /* #masker에서 넘어온 마스킹 자료 안내 띠 */
+  .pfill{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:11px 15px;
+    border:1px solid var(--teal-t2);border-left:4px solid var(--teal);border-radius:10px;background:var(--teal-t)}
+  .pfill[hidden]{display:none}
+  .pfill b{font-size:12.5px;color:var(--teal-d)}
+  .pfill span{font-size:11.5px;color:var(--body);line-height:1.5}
+  .pfill .num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--teal-d)}
+  .pfill a,.pfill button{font:inherit;font-size:11.5px;font-weight:700;border-radius:7px;padding:4px 10px;cursor:pointer;
+    border:1px solid var(--teal-t2);background:#fff;color:var(--teal-d);text-decoration:none;line-height:1.5}
+  .pfill a{margin-left:auto}
+  .pfill button:hover,.pfill a:hover{border-color:var(--teal)}
+  .slot.filled{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.1)}
 
   /* detail */
   .bmain{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
@@ -348,6 +360,8 @@
           복사 버튼 하나로 완성본을 가져갑니다 — 입력값은 어디에도 저장·전송되지 않습니다.</p>
       </div>
 
+      <div class="pfill" id="prefillBar" role="status" hidden></div>
+
       <div class="bgrid">
         <aside class="blist" aria-label="프롬프트 12종 목록">
           <div class="bfilter">
@@ -431,6 +445,59 @@
 
   var state = { cat: "all", q: "", id: PD.templates[0].id, vars: {}, slot: "", fmt: "" };
 
+  /* ── #masker 2단계에서 넘어온 마스킹 자료(로컬 저장소 · 네트워크 0건) ──────────
+   * masker가 kofiu.masker.prefill.v1 에 {id, slot, counts, at} 를 넣고 이 페이지로 보낸다.
+   * 2시간이 지난 자료는 무시한다(민감 자료가 브라우저에 오래 남지 않게). */
+  var PREFILL_KEY = "kofiu.masker.prefill.v1";
+  function readPrefill() {
+    try {
+      var raw = localStorage.getItem(PREFILL_KEY) || sessionStorage.getItem(PREFILL_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.id || !o.slot) return null;
+      if (o.at && (Date.now() - o.at) > 2 * 60 * 60 * 1000) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+  function clearPrefill() {
+    try { localStorage.removeItem(PREFILL_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(PREFILL_KEY); } catch (e) {}
+    prefill = null;
+    renderPrefill();
+    if (state.id) open(state.id);
+  }
+  var TYPE_LABELS = { name: "성명", acct: "계좌번호", rrn: "주민등록번호", phone: "전화번호", email: "이메일", card: "카드번호" };
+  function typeSummary(counts) {
+    var L = TYPE_LABELS;
+    return Object.keys(counts || {}).filter(function (k) { return counts[k]; })
+      .map(function (k) { return (L[k] || k) + " " + counts[k]; }).join(" · ");
+  }
+  var prefill = readPrefill();
+
+  function renderPrefill() {
+    var bar = document.getElementById("prefillBar");
+    if (!bar) return;
+    if (!prefill) { bar.hidden = true; bar.innerHTML = ""; return; }
+    var t = PD.byId(prefill.id);
+    var title = (t && t.title) || prefill.title || prefill.id;
+    var chars = (prefill.slot || "").length;
+    var types = typeSummary(prefill.counts);
+    var meta = (types ? types + " · " : "") + "<span class=\"num\">" + chars.toLocaleString("ko-KR") +
+      "</span>자 · 원문 0건" + (prefill.src ? " · " + esc(prefill.src) : "");
+    if (prefill.id === state.id) {
+      bar.innerHTML = "<b>마스킹 자료가 슬롯 ③에 들어갔습니다</b><span>" + meta +
+        " — 변수를 고치면 아래 완성 프롬프트까지 바로 다시 조립됩니다.</span>" +
+        "<button type=\"button\" id=\"prefillClear\">비우기</button>";
+    } else {
+      bar.innerHTML = "<b>#masker에서 가져온 마스킹 자료가 대기 중</b><span>" + meta + " · " + esc(title) + "</span>" +
+        "<a href=\"#" + prefill.id + "\">그 틀 열기 →</a>" +
+        "<button type=\"button\" id=\"prefillClear\">비우기</button>";
+    }
+    bar.hidden = false;
+    var c = document.getElementById("prefillClear");
+    if (c) c.addEventListener("click", clearPrefill);
+  }
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -485,7 +552,7 @@
     var t = tpl(id);
     state.id = t.id;
     state.vars = PD.defaults(t);
-    state.slot = "";
+    state.slot = (prefill && prefill.id === t.id) ? prefill.slot : "";
     state.fmt = t.format;
     [].slice.call(document.querySelectorAll("#tlist button")).forEach(function (b) {
       b.classList.toggle("on", b.dataset.id === t.id);
@@ -553,7 +620,9 @@
     });
     var slot = document.getElementById("dSlot");
     slot.value = state.slot;
+    if (state.slot && prefill && prefill.id === t.id) slot.classList.add("filled");
     slot.addEventListener("input", function () { state.slot = slot.value; render(); });
+    renderPrefill();
     document.getElementById("dSample").addEventListener("click", function () {
       slot.value = t.slot.sample || ""; state.slot = slot.value; render();
       document.getElementById("dMsg").textContent = "예시는 구조를 보여 주는 가상 데이터입니다 — 실제 자료로 바꿔 쓰세요.";
