@@ -405,6 +405,14 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 .agents{display:flex;align-items:center;gap:16px;margin-top:16px}
 .agents .k{font-size:14px;font-weight:700;letter-spacing:.8px;color:var(--teal);width:130px}
 .agent{border:1px solid var(--line);border-radius:10px;padding:14px 22px;font-size:20px;font-weight:700;flex:1;text-align:center}
+.fh-band{display:flex;align-items:center;gap:18px;margin-top:14px;border:1px solid #E8DBB6;border-left:4px solid var(--gold);
+  border-radius:10px;background:var(--goldbg);padding:11px 18px}
+.fh-tag{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.4px;color:var(--gold);white-space:nowrap;flex:0 0 auto}
+.fh-body{font-size:12.5px;color:#5A4A1E;line-height:1.45}
+.fh-body b{color:var(--ink);font-weight:700}
+.fh-body em{display:block;font-style:normal;color:#7A6420;margin-top:2px}
+@media(max-width:900px){.fh-band{flex-direction:column;align-items:flex-start;gap:4px;padding:9px 12px}}
+@media(max-width:900px){.fh-body{font-size:11px}}
 
 /* ana */
 .ana-grid{display:grid;grid-template-columns:740px 1fr;gap:40px}
@@ -638,6 +646,11 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
 .pl-inst code{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--teal-d);
   background:var(--teal-t);border:1px solid var(--teal-t2);border-radius:6px;padding:2px 7px;white-space:nowrap}
 .pl-bench-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.pl-link{display:flex;align-items:center;gap:10px;border:1px dashed var(--teal-t2);border-radius:8px;
+  background:var(--teal-t);padding:6px 14px;margin-top:10px}
+.pl-link b{font-size:11.5px;font-weight:700;letter-spacing:.6px;color:var(--teal-d);white-space:nowrap}
+.pl-link p{font-size:12px;color:#134E4A;flex:1;min-width:0}
+.pl-link code{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--teal-d);white-space:nowrap}
 .pl-verify{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .pl-vrow{display:flex;justify-content:space-between;align-items:center;gap:20px;
   border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:10px;padding:10px 18px;background:var(--teal-t)}
@@ -2018,7 +2031,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
         <span class="pg">14 / 23</span></div>
     </section>
 
-    <section class="slide" data-notes="하네스는 &#x27;프롬프트 잘 쓰기&#x27;가 아니라 &#x27;팀을 구성하는 일&#x27;입니다. 마켓플레이스에서 설치하고, 대화로 역할을 나누고, evolve로 다듬습니다. harness-100에는 10개 도메인 100종의 실제 구성이 있고, 각 하네스는 전문가 에이전트 4~5명과 오케스트레이터 스킬로 이루어집니다. 그대로 가져와 FIU용으로 바꾸면 됩니다. 에이전트는 정제-추적-탐지-QA 네 명으로 나눕니다. 구조는 .claude/agents/(누가)와 .claude/skills/(언제 무엇을 부를지)로 나뉩니다.">
+    <section class="slide" data-notes="하네스는 &#x27;프롬프트 잘 쓰기&#x27;가 아니라 &#x27;팀을 구성하는 일&#x27;입니다. 마켓플레이스에서 설치하고, 대화로 역할을 나누고, evolve로 다듬습니다. harness-100에는 10개 도메인 100종의 실제 구성이 있고, 각 하네스는 전문가 에이전트 4~5명과 오케스트레이터 스킬로 이루어집니다. 그대로 가져와 FIU용으로 바꾸면 됩니다. 에이전트는 정제-추적-탐지-QA 네 명으로 나눕니다. 구조는 .claude/agents/(누가)와 .claude/skills/(언제 무엇을 부를지)로 나뉩니다. 마지막 띠 하나만 더 붙입니다 — 2026년 12월 MSRA의 Freehand 실험입니다. 고정된 프롬프트·도구·타임아웃이 약한 모델에는 목발이지만(+5.1~6.7점), 프론티어 모델에는 감옥이 됩니다. 프론티어 3모델군·5영역 11개 설정 전부에서 1차 하네스를 이겼고, 비용은 49% 낮았습니다. 그래서 우리는 판단은 모델에 열어 두고, 금융 법령·계산·망분리만 코드로 고정했습니다.">
       
       <div class="kicker">MODULE 05 · HARNESS<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
       <h1>30분 만에 만드는 나의 AI 팀</h1>
@@ -2031,7 +2044,15 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
         </div>
         <div class="code-row"><div class="codecell"><span>마켓 등록</span><b>/plugin marketplace add revfactory/harness</b><button class="cbtn ccb" type="button" data-copy="/plugin marketplace add revfactory/harness" aria-label="클립보드에 복사">복사</button></div><div class="codecell"><span>설치</span><b>/plugin install harness@harness-marketplace</b><button class="cbtn ccb" type="button" data-copy="/plugin install harness@harness-marketplace" aria-label="클립보드에 복사">복사</button></div><div class="codecell"><span>팀 생성</span><b>&quot;하네스 구성해줘&quot;</b><button class="cbtn ccb" type="button" data-copy="&quot;하네스 구성해줘&quot;" aria-label="클립보드에 복사">복사</button></div><div class="codecell"><span>반복 개선</span><b>/harness:evolve</b><button class="cbtn ccb" type="button" data-copy="/harness:evolve" aria-label="클립보드에 복사">복사</button></div></div>
         <div class="agents"><span class="k">FIU 팀 4명</span><span class="agent">데이터 정제</span><span class="agent">자금 흐름 추적</span><span class="agent">이상징후 탐지</span><span class="agent">교차검증 QA</span></div>
-        <p class="source">출처 · revfactory.github.io/harness · github.com/revfactory/harness-100</p><a class="seedlink" href="harness/visual-guide.html">시각적 아키텍처 가이드 — 하네스 6개 다이어그램 열기</a>
+        
+        <div class="fh-band">
+          <span class="fh-tag">FREEHAND · MSRA 2026.12</span>
+          <div class="fh-body">
+            <b>목발에서 감옥으로</b> — 약한 모델엔 고정 프롬프트·도구·타임아웃이 목발(+5.1~6.7점), 프론티어 모델엔 감옥 — 11/11 최고점 · +5.1점 · 비용 −49%
+            <em>우리 선택: 판단은 모델에 열어 두고, 금융 법령·계산·망분리만 코드로 고정 — ~200단어 프롬프트 · 단일 Bash · 자가 컨텍스트</em>
+          </div>
+        </div>
+        <p class="source">출처 · revfactory.github.io/harness · github.com/revfactory/harness-100 · Freehand(MSRA, 2026.12 · arXiv:2612.02442)</p><a class="seedlink" href="harness/visual-guide.html">시각적 아키텍처 가이드 — 하네스 6개 다이어그램 열기</a>
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
@@ -2271,7 +2292,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
         <span class="pg">19 / 23</span></div>
     </section>
 
-    <section class="slide" data-notes="지난 장이 ‘무엇을 만들었나’였다면, 이 장은 ‘어떻게 쓰나’입니다. 포털의 엑셀 분석기는 파일을 서버로 보내지 않습니다. 브라우저 안에서 SheetJS로 엑셀을 읽고 자바스크립트로 R1~R13을 계산하기 때문에, 망분리 PC에서도 그대로 돌아갑니다. 3단계입니다. 첫째, 파일을 끌어다 놓거나 ‘샘플 6종’ 버튼을 누릅니다. 둘째, 자동으로 통합·탐지·추적이 끝나고 경보 23건과 위험도 100이 뜹니다. 경보마다 규칙 코드와 근거 조문이 붙습니다. 셋째, STR 초안을 마크다운으로 내려받습니다. 오른쪽 여섯 카드는 실제 샘플에서 무엇이 걸리는지입니다 — 국민은행은 1,200만 입금이 50분 안에 네 건 1,173만으로 쪼개지고, 신한은행은 300만·288만을 받아 ATM에서 네 번 359만을 인출합니다. 농협은 95만 원씩 세 번, 한도 직하로 반복합니다. 신협은 소액 현금과 가상자산 매입 280만으로 조용히 빠져나가고, 가상자산거래소는 네 명이 22분 만에 1,060만을 집금한 뒤 38분 만에 1,010만을 오픈뱅킹으로 네 계좌에 분산합니다. 핀테크는 신규 계좌에 900만을 충전한 뒤 26분 만에 740만, 82%를 네 명에게 송금합니다. 숫자는 모두 실습 파일의 실제 값이고, 결과는 0.31초에 나옵니다. 결과가 애매하면 ‘왜 그렇게 묶었는지 근거를 표로 보여줘’로 되묻고, 근거 없는 묶음은 버립니다. 이 되묻기가 하네스의 교차검증 QA입니다.">
+    <section class="slide" data-notes="지난 장이 ‘무엇을 만들었나’였다면, 이 장은 ‘어떻게 쓰나’입니다. 포털의 엑셀 분석기는 파일을 서버로 보내지 않습니다. 브라우저 안에서 SheetJS로 엑셀을 읽고 자바스크립트로 R1~R13을 계산하기 때문에, 망분리 PC에서도 그대로 돌아갑니다. 3단계입니다. 첫째, 파일을 끌어다 놓거나 ‘샘플 6종’ 버튼을 누릅니다. 둘째, 자동으로 통합·탐지·추적이 끝나고 경보 23건과 위험도 100이 뜹니다. 경보마다 규칙 코드와 근거 조문이 붙습니다. 셋째, STR 초안을 마크다운으로 내려받습니다. 오른쪽 여섯 카드는 실제 샘플에서 무엇이 걸리는지입니다 — 국민은행은 1,200만 입금이 50분 안에 네 건 1,173만으로 쪼개지고, 신한은행은 300만·288만을 받아 ATM에서 네 번 359만을 인출합니다. 농협은 95만 원씩 세 번, 한도 직하로 반복합니다. 신협은 소액 현금과 가상자산 매입 280만으로 조용히 빠져나가고, 가상자산거래소는 네 명이 22분 만에 1,060만을 집금한 뒤 38분 만에 1,010만을 오픈뱅킹으로 네 계좌에 분산합니다. 핀테크는 신규 계좌에 900만을 충전한 뒤 26분 만에 740만, 82%를 네 명에게 송금합니다. 숫자는 모두 실습 파일의 실제 값이고, 결과는 0.31초에 나옵니다. 결과가 애매하면 ‘왜 그렇게 묶었는지 근거를 표로 보여줘’로 되묻고, 근거 없는 묶음은 버립니다. 이 되묻기가 하네스의 교차검증 QA입니다. 오른쪽 카드의 규칙 표기는 분석기 23건 출력과 맞췄습니다 — 신협은 출금이 2건이라 통과형(R8) 임계 3건에 미달해 R6 1건만 걸리고, 신한은 R1·R6·R8, 농협은 R1·R8입니다. R1b(30분 내 7회 644만)는 한 기관이 아니라 신한과 농협을 합쳐야 잡히는 복수기관 연계 경보입니다.">
       
       <div class="kicker">MODULE 05 · HANDS-ON LAB<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
       <h1>6개 기관 실습 — 무전송 분석기 3단계</h1>
@@ -2294,11 +2315,12 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
             <div class="ev-head"><span>6개 기관 — 무엇이 걸리나</span><em>practice/ 샘플 실제 값</em></div>
             <div class="pl-insts">
         <div class="pl-inst"><div><b>국민은행</b><p>1,200만 입금 → 50분 내 4건 1,173만</p></div><code>R2 · R3</code></div>
-        <div class="pl-inst"><div><b>신한은행</b><p>300·288만 수취 → ATM 4회 359만</p></div><code>R1b · R2</code></div>
-        <div class="pl-inst"><div><b>농협은행</b><p>ATM 3회 285만 — 한도 직하 반복</p></div><code>R1b</code></div>
-        <div class="pl-inst"><div><b>신협</b><p>소액 현금 + 가상자산 매입 280만</p></div><code>R8 · R6</code></div>
+        <div class="pl-inst"><div><b>신한은행</b><p>300·288만 수취 → ATM 4회 359만</p></div><code>R1 · R6 · R8</code></div>
+        <div class="pl-inst"><div><b>농협은행</b><p>ATM 3회 285만 — 한도 직하 반복</p></div><code>R1 · R8</code></div>
+        <div class="pl-inst"><div><b>신협</b><p>소액 현금 + 가상자산 매입 280만</p></div><code>R6</code></div>
         <div class="pl-inst"><div><b>가상자산</b><p>4명 1,060만 집금 → 1,010만 분산</p></div><code>R9 · R11</code></div>
         <div class="pl-inst"><div><b>핀테크</b><p>신규 900만 → 26분 내 740만(82%)</p></div><code>R10 · R9</code></div></div>
+            <div class="pl-link"><b>복수기관 연계</b><p>신한 ATM 4회 + 농협 ATM 3회 → 30분 내 7회 644만원</p><code>R1b CRITICAL</code></div>
             <div class="pl-bench-row">
         <div class="pl-bench b0"><b>0 byte</b><span>서버 전송</span><em>파일은 PC 안에서만</em></div>
         <div class="pl-bench b1"><b>0.31s</b><span>6개 기관 52건</span><em>통합 → 탐지 → 추적</em></div>
