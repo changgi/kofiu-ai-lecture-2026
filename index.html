@@ -296,7 +296,9 @@
     overflow:hidden;z-index:70;display:none}
   .sp.open{display:block}
   .sp-head{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);
-    font-size:11.5px;color:var(--muted);background:var(--surf)}
+    font-size:11.5px;color:var(--muted);background:var(--surf);white-space:nowrap}
+  #spCount{overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .sp-more{color:var(--soft)}
   .sp-head b{color:var(--blue-d);font-variant-numeric:tabular-nums}
   .sp-list{list-style:none;max-height:min(60vh,398px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0}
   .sp-list li a{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;padding:9px 14px;
@@ -384,6 +386,7 @@
     body.searching .search{display:flex;position:fixed;top:10px;left:12px;right:12px;width:auto;z-index:90;
       padding:10px 12px;box-shadow:0 18px 40px -18px rgba(15,23,42,.5)}
     body.searching .search kbd{display:none}
+    .sp-more{display:none}
     body.searching .sp{position:fixed;top:66px;left:12px;right:12px;width:auto;max-height:calc(100vh - 84px);z-index:90}
     body.searching .sp-list{max-height:calc(100vh - 300px)}
     body.searching{overflow:hidden}
@@ -1128,7 +1131,10 @@ document.getElementById('copyBtn').addEventListener('click', async (e) => {
     listEl.hidden = true;
     emptyEl.hidden = true;
     chipsEl.hidden = false;
-    cntEl.textContent = '통합 검색 · 장표 24 · 페이지 · PDF · 용어 ' + IDX.length + '개';
+    const c = IDX.reduce((a, it) => (a[it.c] = (a[it.c] || 0) + 1, a), {});
+    cntEl.innerHTML = '통합 검색 · 인덱스 ' + IDX.length + '항목' +
+      '<span class="sp-more"> (장표 ' + (c.slide || 0) + ' · 페이지 ' + (c.page || 0) +
+      ' · 자료 ' + (c.doc || 0) + ' · 용어 ' + (c.term || 0) + ')</span>';
     rows = []; active = -1;
   }
 
