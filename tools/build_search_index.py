@@ -1,0 +1,380 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""포털 통합 검색 정적 인덱스 생성기 — assets/search-index.js
+
+브라우저는 이 파일 하나만 읽고(네트워크 요청 0건) 제자리에서 필터링한다.
+항목을 고치면 이 파일을 고치고 다시 실행한다.
+
+    python3 tools/build_search_index.py           # 생성
+    python3 tools/build_search_index.py --check    # 저장본과 같은지 확인(다르면 exit 1)
+
+항목 형식
+    c  분류  slide(웹 덱 장표) · page(포털 페이지 절) · doc(PDF·ZIP 자료) · term(도구·용어)
+    n  장표 번호(장표만)
+    t  제목        d  한 줄 설명        u  이동 주소        k  검색 키워드
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+OUT = os.path.join(ROOT, "assets", "search-index.js")
+UPDATED = "2026-12-03"
+
+# ── 1. 웹 덱 24장 ────────────────────────────────────────────────────────────
+SLIDES = [
+    (1, "생성형 인공지능(AI) 활용 역량 강화 — 표지", "2026.12.21 14:00–16:00 · 온나라 PC 영상회의 · 강사 송창기 · 오늘의 다섯 모듈",
+     "표지 개요 일정 강사 상시학습 120분 커리큘럼"),
+    (2, "실시간 AI 성능 리더보드", "Arena Elo · Artificial Analysis · SWE-bench 세 지표로 읽는 상위권 평준화와 작업당 비용",
+     "리더보드 Arena Elo Artificial Analysis SWE-bench 벤치마크 모델 순위 비용"),
+    (3, "4대 Agent Tool — 무엇을 맡길까", "Claude 100만 토큰 문맥 · ChatGPT 파이썬 샌드박스 · Gemini 200만 토큰 조사 · Manus 샌드박스 실행",
+     "Claude ChatGPT Gemini Manus 역할 분담 정제 판단 조사 실행 도구 선택"),
+    (4, "같은 AI, 어디서 돌리느냐", "브라우저·데스크톱·터미널 — 성능이 아니라 권한(접근 범위·자동화 범위)이 다르다",
+     "실행 환경 브라우저 데스크톱 터미널 CLI 권한 망분리 로컬"),
+    (5, "로컬 LLM 구축과 GPU 임대", "Ollama · LM Studio · vLLM로 사내 구축, 70B급 VRAM 48~80GB와 GPU 임대 비용",
+     "로컬 LLM Ollama LM Studio vLLM GPU VRAM 양자화 llama Qwen 사내 구축 망분리"),
+    (6, "에이전트형 AI 비서 7종", "닷츠·메타 뮤즈·그록봇·피클·큐·부이 — 예약·주문·전화 대행까지 맡기는 상시 실행 비서",
+     "AI 비서 에이전트 닷츠 Dots 메타 뮤즈 그록봇 피클 큐 부이 예약 주문 전화 대행"),
+    (7, "특화 AI 6종 — 기록에서 배포까지", "클로바노트·젠스파크·감마 + GitHub·Vercel·Supabase — 조사·발표·배포 인프라",
+     "특화 AI 클로바노트 젠스파크 Genspark 감마 Gamma GitHub Vercel Supabase 배포 인프라"),
+    (8, "AI 영상 7종 — 엔진 4 + 스튜디오 3", "Runway·Kling·Veo·Wan과 빠나나 AI 등 스튜디오 — 제약을 먼저 푸는 기준으로 고른다",
+     "AI 영상 Runway Kling Veo Wan 빠나나 스튜디오 Sora Pika 캐릭터 유지"),
+    (9, "도구가 아니라 구조를 만든다", "카르파티·윌리슨이 공통으로 쌓는 L1 도구 고정 → L4 시스템 — 네 단계 계단",
+     "파워유저 L1 L2 L3 L4 구조 문맥 설계 자동화 카르파티 윌리슨 프롬프트 인젝션"),
+    (10, "1870년 소문기 한 장", "차용증서 원문 탈초·국역 — 원금 50냥, 연 35%, 법정 상한 30%를 넘긴 약정",
+     "소문기 疎文記 조선 고문서 차용증 1870 탈초 국역 금리 경국대전 사례"),
+    (11, "한자, 뜻까지 알아야 읽힌다", "소문기·임시자용·삼분오리·의외성가·필집·수결 여섯 어휘와 오늘의 계약서 언어",
+     "한자 어휘 소문기 임시자용 삼분오리 의외성가 필집 수결 수결 계약서 용어"),
+    (12, "API · 플러그인 · 커넥터 · 스킬 · MCP", "다섯 연결 계층 — 배관·부품·보안 파이프·판단 지침·표준 포트를 구분한다",
+     "API 플러그인 커넥터 스킬 MCP 연결 계층 OAuth 표준 프로토콜"),
+    (13, "실무에서 바로 쓰는 추천 라인업", "공문 요약·엑셀 이상거래·개인정보 마스킹 스킬 3 + 커넥터·플러그인·MCP 조합",
+     "추천 라인업 스킬 공문 요약 엑셀 이상거래 개인정보 마스킹 커넥터 플러그인 MCP 조합"),
+    (14, "코딩 몰라도, 말 한마디로 만든다", "다섯 문장 프롬프트로 app.py·manifest.json·SKILL.md·server.py 초안 — 복사해서 쓰는 5종",
+     "프롬프트 코드 생성 app.py SKILL.md server.py FastAPI 노코드 자동화 도구 제작"),
+    (15, "30분 만에 만드는 나의 AI 팀", "harness 마켓 설치 → 역할 분담 → evolve — harness-100 10개 도메인 100종 · MSRA Freehand",
+     "하네스 harness harness-100 에이전트 팀 오케스트레이터 evolve Freehand 설치"),
+    (16, "ANA (Agent-Native Agent)", "쓰는 자리에서 고치는 셀프 호스팅 앱 — 화면이 곧 맥락, 변경안 카드 승인",
+     "ANA Agent-Native anahub 셀프호스팅 앱 에이전트 승인 변경안 카드"),
+    (17, "금융정보분석원 전용 업무 하네스 (kofiu-harness)", "공식 PDF 75건 → 에이전트 4·스킬 5·R1~R13 · 6개 기관 0.31초 · 공문 초안",
+     "kofiu-harness 하네스 75건 에이전트 4 스킬 5 R1 R13 스머핑 0.31초 공문 STR"),
+    (18, "에이전트에 브라우저를 붙이는 6가지 방법", "컴퓨터 유즈 vs 브라우저 유즈 3계층 · 6종 카드 · 빅테크 크롬 에디션 3사 · 보안 8체크",
+     "브라우저 유즈 컴퓨터 유즈 Playwright Claude in Chrome Gemini in Chrome Atlas Comet 6종 크롬 에디션 로그인 세션 프롬프트 인젝션"),
+    (19, "여섯 기관 엑셀, 하나의 자금 생애주기", "09:12 입금 1,200만 → 50분 내 4건 분할 → ATM 7회 644만 → 거래소 625만",
+     "자금 생애주기 6개 기관 엑셀 분할 ATM 인출 VASP 오픈뱅킹 사례 실습"),
+    (20, "공식 PDF 75건이 말하는 세 개의 숫자", "2024 STR 1,084,143건 · CTR 약 2,059만 · 상세분석 98.4% 제공 — 선별이 병목",
+     "공식 PDF 75건 통계 STR 100만건 CTR 상세분석 법집행기관 가상자산 VASP 연차보고서"),
+    (21, "6개 기관 실습 — 무전송 분석기 3단계", "끌어다 놓기 → 자동 통합·탐지·추적(경보 23건·위험도 100) → STR 초안 내려받기",
+     "무전송 분석기 실습 3단계 SheetJS 경보 23건 위험도 100 STR 초안 망분리 0바이트"),
+    (22, "ANA 스탠드얼론 올인원 패키지", "start.sh·start-wsl.ps1 한 줄 — 하네스·harness-100·실습 6종·가이드 9쪽+8쪽",
+     "ANA 스탠드얼론 패키지 start.sh start-wsl.ps1 WSL2 오프라인 설치 zip"),
+    (23, "붙임 PDF 4종 — 1쪽부터 그대로", "교육계획서 2쪽 · 소문기 분석 2쪽 · ANA 실행 가이드 9쪽 · 실무 매뉴얼 8쪽",
+     "붙임 PDF 4종 교육계획서 소문기 실행 가이드 실무 매뉴얼 인쇄 배포"),
+    (24, "정리와 퀴즈", "퀴즈 3문항 · 6줄 요약 · 오늘 가져갈 세 도구(무전송 분석기·컬럼 매퍼·마스킹)",
+     "정리 퀴즈 요약 마무리 세 도구 무전송 분석기 컬럼 매퍼 마스킹"),
+]
+
+# ── 2. 포털 페이지 절 ────────────────────────────────────────────────────────
+PAGES = [
+    ("#course", "12·21 특강 3단계 체험 코스 (1분 → 3분 → 5분)", "설치·로그인 없이 순서대로 누르는 체험 코스 · 진행 표시는 이 브라우저에만 저장",
+     "#course", "3단계 코스 체험 진행 표시 1분 3분 5분 따라하기"),
+    ("#harness", "KoFIU 실무 하네스 전용관 (포털 배너)", "에이전트 4·스킬 5·공식 PDF 75건 · 6개 기관 0.31초 · ZIP 내려받기",
+     "#harness", "하네스 전용관 배너 kofiu-harness zip 내려받기 에이전트 4 스킬 5 75건"),
+    ("#tool-finder", "우리 부서 AI 도구 1분 추천기", "보안 등급·주 업무·환경 세 가지를 고르면 추천 조합과 주의사항이 바로 나온다",
+     "#tool-finder", "도구 추천기 위젯 1분 추천 우리 부서 조합 보안 등급 업무 환경 선택"),
+    ("#program", "다섯 모듈, 스물네 장 (커리큘럼)", "모듈 01~05 — AI 지형·환경·파워유저·기록에서 금융으로·실전",
+     "#program", "커리큘럼 다섯 모듈 24장 강의 구성 모듈"),
+    ("#quick", "바로 쓰는 여덟 가지", "웹 덱·PPTX·하네스 설치·소문기·전용관·브라우저 6종·엑셀 실습·ANA 패키지·PDF",
+     "#quick", "바로가기 바로 쓰는 여덟 가지 링크 모음"),
+    ("#resources", "자료실 — 내려받기 전체 목록", "마스킹기·Q&A·시각 가이드·PPTX·PDF·PNG·계획서·하네스 ZIP·샘플 6종",
+     "#resources", "자료실 다운로드 내려받기 PDF PPTX ZIP 목록 크기"),
+
+    ("harness/#what", "하네스란 — WHAT 금융정보분석원 전용 AML 하네스", "에이전트 4·스킬 5·법령 DB·R1~R13 · 무엇이고 어떻게 쓰고 언제 쓰는가",
+     "harness/#what", "하네스 소개 무엇 WHAT 구조 에이전트 AML"),
+    ("harness/#analyzer", "무전송 엑셀 분석기 (6개 기관 통합·R1~R13·STR 초안)", "파일이 서버를 떠나지 않고 브라우저에서 계산 · 경보 23건·위험도 100 · 열 매핑 · 민감도 3단",
+     "harness/#analyzer", "무전송 분석기 엑셀 분석 R1 R13 스머핑 열 매핑 민감도 STR 초안 0바이트 0.31초 경보"),
+    ("harness/#masker", "0바이트 개인정보 마스킹·비식별화 전처리기", "성명·계좌·주민번호·전화·이메일·카드를 가명으로 · .xlsx 다중 시트 · AI 답변 원클릭 복호화(역복원)",
+     "harness/#masker", "마스킹 비식별화 개인정보 가명처리 복호화 역복원 unmask 엑셀 xlsx 매핑표 0바이트"),
+    ("harness/#explorer", "법령 탐색기 — 조문·제재·통계·규칙", "특정금융정보법·시행령 조문과 제재공시·연차보고서 통계를 한 화면에서 찾는다",
+     "harness/#explorer", "법령 탐색기 조문 특정금융정보법 시행령 제재공시 통계 검색"),
+    ("harness/#agents", "전문 에이전트 4명", "str-analyst · kofiu-legal-advisor · cdd-sanction-checker · aml-report-writer",
+     "harness/#agents", "에이전트 str-analyst kofiu-legal-advisor cdd-sanction-checker aml-report-writer 교차 검증"),
+    ("harness/#skills", "실행형 스킬 5종", "str-pattern-detection · kofiu-regulations · aml-lifecycle-tracer · fiu-annual-report-insights · harness-setup",
+     "harness/#skills", "스킬 detect_smurfing query_law trace_lifecycle match_typology harness-setup 설치"),
+    ("harness/#demo", "3분 시연 영상", "여섯 기관에서 공문까지 — 하네스가 도는 장면을 그대로",
+     "harness/#demo", "시연 영상 데모 demo mp4 3분"),
+    ("harness/visual-guide.html#spectrum", "시각적 아키텍처 가이드 — 7개 SVG 도해", "LLM 경계·규모 스펙트럼·도메인 루프·세션 분리·도구/컨텍스트·망분리·Freehand · PNG 저장 ×2",
+     "harness/visual-guide.html#spectrum", "시각 가이드 도해 SVG PNG 저장 아키텍처 스펙트럼 루프 세션 망분리 freehand 인쇄"),
+    ("harness/docs-EXTENDING_FOR_YOUR_AGENCY.html", "다른 기관에서 10분 만에 쓰기", "열 이름 → 임계값 → 법령 → 서식 교체 순서 · 새 규칙 추가 예시",
+     "harness/docs-EXTENDING_FOR_YOUR_AGENCY.html", "확장 가이드 다른 기관 적용 임계값 법령 서식 교체 커스터마이즈"),
+
+    ("browser-agents/#axes", "컴퓨터 유즈 vs 브라우저 유즈 — 두 축", "화면 좌표로 누르는 컴퓨터 유즈, 접근성 트리·CDP로 다루는 브라우저 유즈",
+     "browser-agents/#axes", "컴퓨터 유즈 브라우저 유즈 computer use browser use 두 축 접근성 트리 CDP 헤드리스"),
+    ("browser-agents/#tools", "브라우저 도구 6종 카드", "Playwright CLI · agent-browser · BrowserSkill · ego lite · Aside · Browser Use 1.0 — 강점과 위험",
+     "browser-agents/#tools", "6종 Playwright agent-browser BrowserSkill ego lite Aside Browser Use 비교 카드"),
+    ("browser-agents/#chrome", "빅테크 크롬 에디션 3사", "Claude in Chrome · Gemini in Chrome · ChatGPT Chrome Extension — 내 브라우저 안의 에이전틱 크롬",
+     "browser-agents/#chrome", "크롬 에디션 Claude in Chrome Gemini in Chrome ChatGPT 확장 Atlas Comet 브라우저 에이전트 빅테크"),
+    ("browser-agents/#table", "한눈에 보는 비교표", "6종 × 브라우저·조작 방식·로그인·비용·한계를 한 표로",
+     "browser-agents/#table", "비교표 한눈에 표 로그인 비용 한계 정리"),
+    ("browser-agents/#choose", "상황별 선택 가이드", "로그인이 필요 없다 / 필요하다 / 제품·대량 실행 — 세 갈래로 고른다",
+     "browser-agents/#choose", "상황별 선택 가이드 로그인 필요 대량 실행 어떤 도구 고르기"),
+    ("browser-agents/#security", "보안·비용·한계 — 여기서 사고가 난다", "로그인 세션 = 넘겨주는 권한 · 프롬프트 인젝션 · 가드레일은 샌드박스가 아니다 · 8가지 체크리스트",
+     "browser-agents/#security", "보안 체크리스트 로그인 세션 권한 프롬프트 인젝션 가드레일 샌드박스 벤치마크 주의"),
+    ("browser-agents/#glossary", "브라우저 에이전트 용어 8개", "컴퓨터 유즈·브라우저 유즈·헤드리스·CDP·접근성 트리·SKILL.md 등",
+     "browser-agents/#glossary", "용어 용어집 glossary 헤드리스 CDP 접근성 트리 SKILL.md"),
+    ("browser-agents/#sources", "출처와 더 읽을거리 (2026-11-11 확인)", "공식 문서·README 링크 — 설치 전 최신 값 재확인 안내",
+     "browser-agents/#sources", "출처 참고문헌 공식 문서 링크 확인일"),
+
+    ("practice/#files", "실습 파일 6종 — 기관마다 다른 여섯 개의 표", "국민·신한·농협·신협·VASP·핀테크 XLSX 내려받기",
+     "practice/#files", "실습 파일 샘플 엑셀 xlsx 6종 국민 신한 농협 신협 VASP 핀테크 내려받기"),
+    ("practice/#steps", "열 이름부터 통일하기 · 차례로 실행하기", "컬럼 매핑 → 통합 → 탐지 → 추적 4단계와 라이브 3클릭",
+     "practice/#steps", "열 이름 통일 컬럼 매핑 4단계 가이드 라이브 3클릭 실행"),
+    ("practice/#answer", "실습 정답 — 이 데이터에서 보이는 것", "1,200만 입금 → 4건 분할 → ATM 7회 → 거래소 이전의 실제 값",
+     "practice/#answer", "정답 해설 결과 보이는 것 분할 ATM 거래소 실제 값"),
+
+    ("case-somungi/#documentary", "1870년 소문기 — 원문·독음·뜻·오늘의 계약서", "네 구절만 환하게: 은량 오십량 · 삼분오리 · 의외성가 · 차주·증인·필집",
+     "case-somungi/#documentary", "소문기 사례 원문 독음 국역 도판 문서 1870 조선"),
+    ("case-somungi/#why", "왜 이 문서를 특강에 넣었나", "같은 질문 다른 매체 · 규제와 시장의 간극 · 보증과 교차검증 · 기록을 읽는 훈련",
+     "case-somungi/#why", "사례 의의 왜 넣었나 규제 시장 간극 보증 교차검증 기록 읽기"),
+    ("case-somungi/#resources", "소문기 자료 — PDF·HWPX·PPTX·카드뉴스 5컷·30초 영상", "보고서 2쪽과 발표 자료, 카드뉴스·모션까지 한 묶음",
+     "case-somungi/#resources", "소문기 자료 PDF HWPX PPTX 카드뉴스 영상 내려받기"),
+
+    ("faq/#q1", "Q1. 정말 서버로 안 보낸다면서요? 0바이트를 어떻게 증명합니까?", "FileReader·네트워크 탭·소스 3단 증명 — 보안·망분리",
+     "faq/#q1", "0바이트 증명 네트워크 탭 FileReader 보안 망분리 Q1"),
+    ("faq/#q3", "Q3. 로컬 LLM을 써야 합니까, 마스킹해서 보내도 됩니까?", "기준은 모델이 아니라 데이터 등급 — 등급별 3갈래 답",
+     "faq/#q3", "로컬 LLM 마스킹 데이터 등급 판단 기준 클라우드 Q3"),
+    ("faq/#q4", "Q4. 오탐·미탐이 나면 책임은 누구에게 있습니까?", "규칙 기반 도구의 성격과 최종 판단 책임 — 법령·책임",
+     "faq/#q4", "오탐 미탐 책임 규칙 기반 판단 Q4"),
+    ("faq/#q5", "Q5. 시행령 제7조 보고서 초안은 어디까지 써도 됩니까?", "①~⑥항목 1:1 초안 · 제출 전 보고책임자 검토 필수",
+     "faq/#q5", "시행령 제7조 보고서 초안 항목 검토 제출 Q5"),
+    ("faq/#q7", "Q7. 한 달 수만 건을 이걸로 감당할 수 있습니까?", "브라우저·CLI·로컬 중 어디서 돌리느냐에 따라 다르다 — 대용량",
+     "faq/#q7", "대용량 수만 건 성능 처리 속도 Q7 벤치마크"),
+    ("faq/#q8", "Q8. 우리 부서 엑셀은 열 이름이 완전히 다릅니다. 코드를 고쳐야 합니까?", "코드 수정 없이 열 매핑 드롭다운으로 — 타 부서 엑셀·매핑표 저장",
+     "faq/#q8", "열 이름 다름 컬럼 매핑 코드 수정 타 부서 엑셀 Q8"),
+    ("faq/#q10", "Q10. 모델을 바꾸면 하네스가 무너지지 않습니까?", "고정한 것은 실행 구조 — 모델 교체·로컬 LLM 전환",
+     "faq/#q10", "모델 교체 클로드 로컬 LLM 전환 호환 Q10"),
+    ("faq/#q12", "Q12. 테스트 311개는 무엇을 보장합니까?", "규칙이 정의대로 도는가 — 브라우저↔CLI 1:1 교차검증 포함",
+     "faq/#q12", "테스트 311개 검사 보장 신뢰 회귀 Q12"),
+
+    ("doc1", "PDF · 고문서 한 장으로 보는 조선시대 금융대차 분석 (2쪽)",
+     "원문 탈초·국역 · 계약 6대 조건 · 오늘의 STR 시사점", "case-somungi/고문서_한_장으로_보는_조선시대_금융대차_분석.pdf",
+     "PDF 소문기 고문서 분석 보고서 2쪽 탈초 국역 STR 시사점"),
+    ("doc2", "PDF · 2026 FIU 기록물관리 AI 교육계획서 (2쪽)",
+     "공문 주제·일시·세부 내용 1:1 매칭 정규 계획서 v9", "assets/plan/2026_FIU_기록물관리_AI교육계획서_송창기.pdf",
+     "PDF 교육계획서 공문 계획서 2쪽 일시 대상 방식 세부 내용"),
+    ("doc3", "PDF · ANA 스탠드얼론 실행방법 가이드 (9쪽)",
+     "압축 해제 → start.sh · start-wsl.ps1 → 첫 로그인까지 명령 그대로", "assets/docs/01_실행방법_가이드.pdf",
+     "PDF ANA 실행 가이드 설치 압축 해제 start.sh start-wsl.ps1 WSL2 로그인 9쪽"),
+    ("doc4", "PDF · ANA 스탠드얼론 실무 사용법 매뉴얼 (8쪽)",
+     "무전송 분석기 · 법령 탐색기 · 실무 프롬프트 10선", "assets/docs/02_실무_사용법_매뉴얼.pdf",
+     "PDF ANA 실무 매뉴얼 사용법 분석기 탐색기 프롬프트 10선 8쪽"),
+    ("doc5", "PDF · 현장 Q&A 예상답변집 (7쪽, 12문항)",
+     "보안·법령·기술·운영 12문항 — 근거 법령과 실측 수치", "assets/docs/KoFIU_현장_QnA_예상답변집.pdf",
+     "PDF Q&A 질문 답변 현장 12문항 보안 법령 기술 운영"),
+    ("doc6", "PDF · 수강생 1쪽 실무 치트시트",
+     "상황별 도구 선택표 · 공직자 프롬프트 4선 · 망분리 3원칙", "assets/docs/KoFIU_AI_실무_치트시트_1쪽.pdf",
+     "PDF 치트시트 1쪽 요약 도구 선택 프롬프트 망분리 인쇄"),
+    ("doc7", "PDF · 120분 실강연 큐시트 (A4 9쪽)",
+     "준비·브라우저 탭·장별 멘트·라이브 클릭 순서·비상 플랜·리허설 기록표", "assets/docs/120분_강연_큐시트.pdf",
+     "PDF 큐시트 강연 운영 진행 리허설 비상 플랜 멘트"),
+    ("doc8", "PDF · 전체 강의안 24쪽 (16:9)",
+     "한 페이지에 한 장 — 인쇄·배포·이메일 첨부용", "assets/lecture/생성형AI_활용_역량_강화_전체강의안_24장.pdf",
+     "PDF 전체 강의안 24쪽 인쇄 배포 이메일 첨부"),
+    ("zip1", "ZIP · KoFIU 실무 하네스 패키지",
+     "에이전트 4·스킬 5·R1~R13·법령 DB·테스트 311개·가상 데이터 생성기", "harness/kofiu-harness.zip",
+     "ZIP 하네스 패키지 내려받기 에이전트 스킬 법령 테스트 311개"),
+    ("zip2", "ZIP · visual-harness-guide 스킬·스크립트",
+     "어떤 프로젝트든 같은 시각 가이드를 생성하는 Claude 스킬 + Python", "harness/visual-harness-guide-skill.zip",
+     "ZIP 시각 가이드 스킬 스크립트 visual-harness-guide 생성기"),
+]
+
+# ── 3. 도구·용어 ─────────────────────────────────────────────────────────────
+# (제목, 설명, 이동 주소, 키워드)
+TERMS = [
+    # 범용 모델·도구
+    ("Claude", "100만 토큰 문맥과 Artifacts — 긴 공문·법령·계약서를 통째로 읽고 보고서 완성도가 높다 (판단)", "lecture_deck.html#p3",
+     "클로드 Claude Anthropic 긴 문맥 장문 요약 보고서 판단 artifacts"),
+    ("ChatGPT", "파이썬 샌드박스로 10만 행 엑셀·CSV를 직접 정제·집계, 차트까지 재현 (정제)", "lecture_deck.html#p3",
+     "챗지피티 ChatGPT OpenAI 샌드박스 Advanced Data Analysis 엑셀 정제 집계 차트"),
+    ("Gemini", "200만 토큰으로 1시간 영상·음성·PDF를 한 번에 넣는 조사형 (조사)", "lecture_deck.html#p3",
+     "제미나이 Gemini 구글 조사 멀티모달 200만 토큰 영상 음성 PDF"),
+    ("Manus", "독립 클라우드 가상 컴퓨터에서 목표만 주면 계획-실행-산출물까지 (실행) · 공유 시 민감 데이터 주의", "lecture_deck.html#p3",
+     "마누스 Manus 에이전트 샌드박스 가상 컴퓨터 실행 원스톱 크레딧"),
+    ("Copilot", "GitHub 코드·문서 버전관리와 자동완성, Actions 자동화·Pages 배포까지 붙는 개발 인프라", "lecture_deck.html#p7",
+     "코파일럿 Copilot GitHub 코드 자동완성 Actions Pages"),
+    ("Cursor", "코딩 에이전트형 편집기 — 여러 파일을 한 번에 고치고 실행까지 확인한다", "browser-agents/#tools",
+     "커서 Cursor 코딩 에이전트 IDE 코드 편집"),
+    ("Claude Code", "터미널에서 도는 코딩 에이전트 — 하네스(.claude/agents·skills)를 그대로 읽고 실행한다", "harness/#what",
+     "클로드 코드 Claude Code CLI 터미널 코딩 에이전트 하네스 스킬"),
+    ("Codex CLI", "OpenAI의 터미널 코딩 에이전트 — 저장소를 읽고 패치를 만든다", "browser-agents/#tools",
+     "코덱스 Codex CLI OpenAI 터미널 에이전트"),
+    ("Gemini CLI", "구글의 터미널 에이전트 — 로컬 파일과 셸 명령을 함께 다룬다", "browser-agents/#tools",
+     "제미나이 CLI Gemini CLI 터미널 에이전트"),
+    ("Perplexity", "출처를 붙여 답하는 검색형 AI — 규정·통계의 근거 확인에 쓴다", "lecture_deck.html#p2",
+     "퍼플렉시티 Perplexity 검색 출처 인용 근거"),
+    ("NotebookLM", "내 문서 묶음을 근거로만 답하는 노트 — 회의록·보고서 교차 질의", "lecture_deck.html#p7",
+     "노트북LM NotebookLM 문서 근거 노트 소스"),
+    ("Gamma", "개요만 넣으면 30초 만에 발표자료를 조판 — 공직 보고용 슬라이드 초안", "lecture_deck.html#p7",
+     "감마 Gamma 발표자료 PPT 슬라이드 자동 조판"),
+    ("Genspark", "하위 과제로 쪼개 병렬 조사하고 교차 팩트체크해 보고서로 묶는다", "lecture_deck.html#p7",
+     "젠스파크 Genspark 조사 리서치 팩트체크 보고서 병렬"),
+    ("CLOVA Note", "회의·면담 녹음을 받아쓰고 화자를 분리해 요약 — 회의록 자동화", "lecture_deck.html#p7",
+     "클로바노트 CLOVA Note 회의록 받아쓰기 화자 분리 요약 녹음"),
+    ("Vercel", "AI가 짜준 웹 앱·대시보드·MCP 서버를 Git push 한 번으로 배포", "lecture_deck.html#p7",
+     "버셀 Vercel 배포 웹앱 대시보드 Git push 호스팅"),
+    ("Supabase", "PostgreSQL 기반 DB·인증·스토리지 — 부서용 조회·관리 앱을 바로 만든다", "lecture_deck.html#p7",
+     "수파베이스 Supabase DB PostgreSQL 인증 스토리지 앱"),
+    ("GitHub", "코드·문서 버전관리와 협업, Actions 자동화, Pages 정적 배포", "lecture_deck.html#p7",
+     "깃허브 GitHub 버전관리 저장소 Actions Pages 배포"),
+    ("Ollama", "터미널 한 줄로 로컬 모델을 받아 로컬 API 서버까지 띄운다", "lecture_deck.html#p5",
+     "올라마 Ollama 로컬 LLM 터미널 ollama run llama"),
+    ("LM Studio", "GUI에서 클릭 몇 번으로 로컬 모델을 돌린다 — 설치형 데스크톱 앱", "lecture_deck.html#p5",
+     "LM스튜디오 LM Studio 로컬 LLM GUI 데스크톱"),
+    ("vLLM", "PagedAttention으로 동시 사용자 수십 명에도 처리량을 유지 — 사내 서비스 표준", "lecture_deck.html#p5",
+     "vLLM PagedAttention 처리량 서버 사내 서비스 GPU"),
+    ("Runway", "Gen-4.5 — 2~10초 클립과 컷 편집·카메라 제어로 이어 붙이는 워크플로", "lecture_deck.html#p8",
+     "런웨이 Runway 영상 클립 컷 편집 카메라 제어"),
+    ("Veo", "3.1·Flow — 네이티브 대사·효과음을 만들고 구글 생태계와 붙는다", "lecture_deck.html#p8",
+     "베오 Veo 구글 영상 대사 효과음 Flow"),
+    ("Kling", "4.0 — 단일 컷 최장 30초, 스테레오 오디오, Omni로 캐릭터 유지", "lecture_deck.html#p8",
+     "클링 Kling 영상 30초 오디오 캐릭터 Omni"),
+    ("Sora", "장면 전환과 물리 표현이 강한 영상 생성 모델 — 컷 단위로 나눠 쓰는 편", "lecture_deck.html#p8",
+     "소라 Sora 영상 생성 OpenAI"),
+    ("ElevenLabs", "음성 합성·복제 — 안내 음성과 다국어 더빙", "lecture_deck.html#p8",
+     "일레븐랩스 ElevenLabs TTS 음성 합성 더빙"),
+    ("Playwright", "브라우저를 코드로 조작하는 표준 — 결정적 재생·검증 자동화에 강하다", "browser-agents/#tools",
+     "플레이라웨이트 Playwright 브라우저 자동화 CLI 테스트 코드"),
+    ("agent-browser", "에이전트가 쓰기 좋게 만든 브라우저 CLI — 접근성 트리 스냅샷과 ref로 요소를 지정", "browser-agents/#tools",
+     "agent-browser 브라우저 CLI 에이전트 ref 스냅샷"),
+    ("Browser Use", "오픈소스 브라우저 유즈 에이전트 — LLM이 페이지를 읽고 클릭한다", "browser-agents/#tools",
+     "Browser Use 브라우저 유즈 오픈소스 에이전트 클릭"),
+    ("Browserbase", "헤드리스 브라우저를 클라우드에서 세션 단위로 빌려 쓰는 인프라", "browser-agents/#table",
+     "브라우저베이스 Browserbase 헤드리스 클라우드 세션"),
+    ("ChatGPT Atlas", "OpenAI의 에이전트형 브라우저 — 새 브라우저에서 로그인 세션을 그대로 쓴다", "browser-agents/#chrome",
+     "아틀라스 Atlas ChatGPT 브라우저 에이전트 컴퓨터 유즈 Operator"),
+    ("Claude in Chrome", "내 Chrome에 확장으로 붙는 에이전트 — 탭을 읽고 누른다 (GA)", "browser-agents/#chrome",
+     "클로드 인 크롬 Claude in Chrome 확장 탭 에이전트"),
+    ("Gemini in Chrome", "크롬에 내장된 에이전트형 탐색(auto browse) — 구글 계정 맥락", "browser-agents/#chrome",
+     "제미나이 인 크롬 Gemini in Chrome auto browse 내장"),
+    ("Comet", "Perplexity의 에이전트형 브라우저 — 검색과 실행을 한 창에서", "browser-agents/#chrome",
+     "코멧 Comet Perplexity 브라우저 에이전트"),
+    # 개념·용어
+    ("MCP", "Model Context Protocol — 도구·데이터를 하나의 표준 포트로 노출하는 개방형 규격", "lecture_deck.html#p12",
+     "MCP Model Context Protocol 표준 프로토콜 서버 도구 연결"),
+    ("API", "가장 아래층의 배관 — 서버와 클라이언트가 데이터를 주고받는 규격", "lecture_deck.html#p12",
+     "API REST 규격 배관 연동 계좌조회"),
+    ("플러그인", "특정 앱 전용 부품 — 그 플랫폼 안에서만 작동한다", "lecture_deck.html#p12",
+     "플러그인 plugin 앱 전용 부품 확장"),
+    ("커넥터", "저장소와 도구 사이를 OAuth로 인증해 잇는 보안 파이프", "lecture_deck.html#p12",
+     "커넥터 connector OAuth 인증 구글 워크스페이스 MS365 RDBMS"),
+    ("스킬 (SKILL.md)", "도구가 아니라 판단 지침 — 언제 무엇을 어떤 순서로 쓸지 적은 매뉴얼", "lecture_deck.html#p12",
+     "스킬 SKILL.md 지침 매뉴얼 절차 판단 .claude/skills"),
+    ("하네스", "에이전트 팀과 오케스트레이터 스킬을 묶은 실행 구조 — 프롬프트가 아니라 팀 구성", "lecture_deck.html#p15",
+     "하네스 harness 에이전트 팀 오케스트레이터 harness-100 설치 evolve"),
+    ("프롬프트 인젝션", "웹페이지·문서에 심은 문장으로 에이전트를 조종하는 공격 — 브라우저 에이전트의 최대 위험", "browser-agents/#security",
+     "프롬프트 인젝션 prompt injection 공격 웹페이지 문서 에이전트 보안"),
+    ("로그인 세션", "브라우저 에이전트에 넘기면 그 계정의 권한을 통째로 주는 것 — 범위를 좁혀 위임한다", "browser-agents/#security",
+     "로그인 세션 권한 위임 계정 보안 쿠키 토큰"),
+    ("헤드리스 브라우저", "화면 없이 도는 브라우저 — 서버·CLI 자동화의 기본형", "browser-agents/#axes",
+     "헤드리스 headless 브라우저 자동화 서버 CLI"),
+    ("CDP (Chrome DevTools Protocol)", "브라우저 내부를 직접 제어하는 프로토콜 — 요소 지정과 네트워크 관찰", "browser-agents/#axes",
+     "CDP Chrome DevTools Protocol 브라우저 제어 요소 네트워크"),
+    ("접근성 트리 스냅샷", "화면을 픽셀이 아니라 요소 구조로 읽는 방식 — 좌표 오차에 강하다", "browser-agents/#axes",
+     "접근성 트리 accessibility tree 스냅샷 ref 요소 구조"),
+    ("컴퓨터 유즈", "화면 스크린샷을 보고 마우스 좌표로 누른다 — 엑셀·한글·사내 GUI까지 닿는 유일한 방법", "browser-agents/#axes",
+     "컴퓨터 유즈 computer use 스크린샷 좌표 마우스 GUI 엑셀 한글"),
+    ("컨텍스트 윈도", "모델이 한 번에 기억하는 분량 — 100만·200만 토큰이 긴 공문 통째 읽기를 가능하게 한다", "lecture_deck.html#p3",
+     "컨텍스트 윈도 context window 토큰 문맥 분량"),
+    ("환각", "그럴듯하지만 틀린 답 — 근거 문서와 수치 대조로 반드시 검수한다", "lecture_deck.html#p9",
+     "환각 hallucination 오답 검수 근거 대조"),
+    ("Freehand (MSRA)", "고정 프롬프트·도구·타임아웃의 효과를 실험 — 약한 모델엔 목발, 프론티어 모델엔 감옥", "lecture_deck.html#p15",
+     "프리핸드 Freehand MSRA 프롬프트 고정 실험 하네스"),
+    ("SWE-bench", "실제 코드 수정 능력을 재는 벤치마크 — 세 지표 중 하나", "lecture_deck.html#p2",
+     "SWE-bench 벤치마크 코드 수정 성능 지표"),
+    ("Arena Elo", "사람이 블라인드로 고른 선호도 점수 — 체감 순위에 가깝다", "lecture_deck.html#p2",
+     "Arena Elo 아레나 선호도 블라인드 순위 LMSYS"),
+    ("Artificial Analysis", "지능·속도·비용을 한 축에 놓은 지표 — 같은 성능이면 비용·시간으로 고른다", "lecture_deck.html#p2",
+     "Artificial Analysis 인공지능 분석 지능 속도 비용 지표"),
+    ("소문기 (疎文記)", "사정을 밝혀 쓴 글 — 민간 사금융의 차용증서. 1870년 문서 한 장이 오늘의 대출계약서와 같은 구조", "lecture_deck.html#p10",
+     "소문기 疎文記 차용증 대출계약서 고문서 조선 1870"),
+    ("탈초 · 국역", "흘림·이두로 쓴 원문을 또박또박 옮기고 오늘말로 풀어 읽는 일 — 기록 분석의 첫 단계", "case-somungi/#documentary",
+     "탈초 국역 원문 판독 번역 고문서 기록"),
+    ("필집 · 수결", "대필자(공증 역할)와 자필 서명 — 위변조를 막던 3인 연서의 장치", "lecture_deck.html#p11",
+     "필집 수결 수결 자필 서명 증인 연서 위변조"),
+    ("STR (의심거래보고)", "2024년 1,084,143건 — 사상 처음 100만 건을 넘고 전년 대비 19.6% 늘었다", "lecture_deck.html#p20",
+     "STR 의심거래보고 suspicious transaction report 100만건 통계"),
+    ("CTR (고액현금거래보고)", "약 2,059만 건으로 STR의 약 19배 — 자동·객관 보고라 건수 자체가 업무량", "lecture_deck.html#p20",
+     "CTR 고액현금거래보고 2천만건 통계 보고"),
+    ("CDD · EDD", "고객확인과 강화된 고객확인 — PEP·고위험 고객에 적용", "harness/#agents",
+     "CDD EDD 고객확인 강화 고객확인 PEP 고위험"),
+    ("스머핑", "자금을 1천만 원 직하로 쪼개 반복 입출금 — CTR은 0건이어도 보고 대상", "harness/#analyzer",
+     "스머핑 smurfing 분할 쪼개기 1천만원 CTR 회피 탐지 R1"),
+    ("Travel Rule", "가상자산 이전 시 송수신인 정보를 함께 보내는 규칙 — VASP 제재 확인", "harness/#analyzer",
+     "트래블룰 Travel Rule 가상자산 VASP 제재 제한대상자"),
+    ("특정금융정보법", "STR·CTR·CDD의 근거 법 — 제4조의2, 시행령 제7조 보고 항목", "harness/#explorer",
+     "특정금융정보법 특금법 SFIA 제4조의2 시행령 제7조 조문"),
+    ("망분리", "업무망과 인터넷망을 나누는 환경 — 원본이 나가지 않는 무전송 도구가 필요하다", "faq/#q1",
+     "망분리 업무망 인터넷망 폐쇄망 반입 0바이트"),
+    ("0바이트", "파일이 서버로 가지 않는다는 뜻 — FileReader·네트워크 탭·소스로 3단 증명", "faq/#q1",
+     "0바이트 무전송 네트워크 요청 없음 증명 FileReader"),
+    ("가명처리 · 비식별화", "성명·계좌·주민번호를 가명 코드로 바꾸고, 답변은 내 PC에서 원문으로 되돌린다", "harness/#masker",
+     "가명처리 비식별화 마스킹 익명화 개인정보 복호화 역복원"),
+]
+
+
+def build():
+    items = []
+    for n, t, d, k in SLIDES:
+        items.append({"c": "slide", "n": n, "t": t, "d": d, "u": f"lecture_deck.html#p{n}", "k": k})
+    for _anchor, t, d, u, k in PAGES:
+        items.append({"c": "doc" if u.lower().endswith((".pdf", ".zip")) else "page", "t": t, "d": d, "u": u, "k": k})
+    for t, d, u, k in TERMS:
+        items.append({"c": "term", "t": t, "d": d, "u": u, "k": k})
+    return items
+
+
+def render(items):
+    counts = {}
+    for it in items:
+        counts[it["c"]] = counts.get(it["c"], 0) + 1
+    head = (
+        "/* KoFIU 2026 포털 통합 검색 인덱스 — 정적 파일, 네트워크 요청 0건.\n"
+        "   생성: python3 tools/build_search_index.py (직접 고치지 말고 생성기를 고친다)\n"
+        f"   갱신 {UPDATED} · 항목 {len(items)}개 — 장표 {counts.get('slide', 0)} · 페이지 절 {counts.get('page', 0)}"
+        f" · 자료 {counts.get('doc', 0)} · 도구·용어 {counts.get('term', 0)}\n"
+        "   항목: c 분류 · n 장표번호 · t 제목 · d 설명 · u 이동 주소 · k 키워드 */\n"
+    )
+    lines = [head, "window.KOFIU_SEARCH_INDEX = {\n",
+             f'  updated: "{UPDATED}",\n', f"  count: {len(items)},\n", "  items: [\n"]
+    for it in items:
+        lines.append("    " + json.dumps(it, ensure_ascii=False) + ",\n")
+    lines.append("  ]\n};\n")
+    return "".join(lines), counts
+
+
+def main():
+    items = build()
+    js, counts = render(items)
+    if "--check" in sys.argv:
+        try:
+            old = open(OUT, encoding="utf-8").read()
+        except FileNotFoundError:
+            print("· 인덱스 파일이 없습니다:", OUT)
+            return 1
+        if old != js:
+            print("· 인덱스가 생성기와 다릅니다 — python3 tools/build_search_index.py 로 다시 만드세요")
+            return 1
+        print(f"✓ 검색 인덱스 최신 (항목 {len(items)}개)")
+        return 0
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(js)
+    print(f"✓ {os.path.relpath(OUT, ROOT)} — 항목 {len(items)}개 "
+          f"(장표 {counts.get('slide', 0)} · 페이지 절 {counts.get('page', 0)} · "
+          f"자료 {counts.get('doc', 0)} · 도구·용어 {counts.get('term', 0)})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

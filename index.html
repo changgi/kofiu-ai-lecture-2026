@@ -36,12 +36,12 @@
   /* top */
   header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);
     backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
-  .top-in{max-width:var(--max);margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:28px}
+  .top-in{max-width:var(--max);margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:18px}
   .brand{display:flex;flex-direction:column;line-height:1.3}
   .brand b{font-size:14px;letter-spacing:.02em}
-  .brand span{font-size:11.5px;color:var(--soft)}
-  nav.main{margin-left:auto;display:flex;gap:26px;font-size:13.5px;color:var(--body)}
-  nav.main a{padding:4px 0;border-bottom:1px solid transparent;transition:.18s}
+  .brand span{font-size:11.5px;color:var(--soft);white-space:nowrap}
+  nav.main{margin-left:auto;display:flex;gap:16px;font-size:13px;color:var(--body)}
+  nav.main a{padding:4px 0;border-bottom:1px solid transparent;transition:.18s;white-space:nowrap}
   nav.main a:hover{color:var(--blue);border-bottom-color:var(--blue)}
   .top-cta{font-size:13px;font-weight:700;color:#fff;background:var(--blue);border-radius:8px;padding:9px 16px;
     transition:.18s;white-space:nowrap}
@@ -277,6 +277,117 @@
     .stats span{font-size:11.5px}
     .hb-stats b{font-size:22px}
   }
+
+  /* ---------- 통합 검색 (Ctrl K / /) ---------- */
+  .search{position:relative;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);
+    background:#fff;border-radius:10px;padding:8px 9px 8px 11px;width:186px;flex:none;transition:.16s}
+  .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.13)}
+  .search svg{flex:none;color:var(--soft)}
+  .search input{border:0;outline:0;background:transparent;font:inherit;font-size:13px;width:100%;min-width:0;color:var(--ink)}
+  .search input::placeholder{color:var(--soft)}
+  .search input::-webkit-search-cancel-button{display:none}
+  .search kbd{font:inherit;font-size:11px;font-weight:700;color:var(--muted);background:var(--surf2);
+    border:1px solid var(--line);border-radius:5px;padding:2px 5px;white-space:nowrap;flex:none}
+  .search-btn{display:none;width:36px;height:36px;flex:none;align-items:center;justify-content:center;
+    border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--body);cursor:pointer}
+  .search-btn:hover{border-color:var(--blue);color:var(--blue-d)}
+  .sp{position:absolute;top:calc(100% + 10px);right:0;left:auto;width:min(540px,calc(100vw - 60px));background:#fff;
+    border:1px solid var(--line2);border-radius:14px;box-shadow:0 30px 60px -24px rgba(15,23,42,.38);
+    overflow:hidden;z-index:70;display:none}
+  .sp.open{display:block}
+  .sp-head{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);
+    font-size:11.5px;color:var(--muted);background:var(--surf)}
+  .sp-head b{color:var(--blue-d);font-variant-numeric:tabular-nums}
+  .sp-list{list-style:none;max-height:min(60vh,398px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0}
+  .sp-list li a{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;padding:9px 14px;
+    border-bottom:1px solid var(--line);align-items:start}
+  .sp-list li:last-child a{border-bottom:0}
+  .sp-list li a:hover,.sp-list li a.on{background:var(--blue-t)}
+  .sp-badge{font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--blue-d);background:var(--blue-t2);
+    border-radius:5px;padding:3px 0;text-align:center;font-variant-numeric:tabular-nums;margin-top:1px}
+  .sp-badge.doc{color:var(--teal-d);background:var(--teal-t2)}
+  .sp-badge.term{color:#92400E;background:#FEF3C7}
+  .sp-t{font-size:13.5px;font-weight:700;letter-spacing:-.015em;line-height:1.45;color:var(--ink)}
+  .sp-t mark{background:#FDE68A;color:inherit;border-radius:2px;padding:0 1px}
+  .sp-d{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.55;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .sp-empty{padding:20px 16px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.7}
+  .sp-chips{display:flex;gap:6px;flex-wrap:wrap;padding:12px 14px 14px}
+  .sp-chips[hidden]{display:none}
+  .sp-chips button{font:inherit;font-size:11.5px;color:var(--body);background:#fff;border:1px solid var(--line2);
+    border-radius:20px;padding:5px 10px;cursor:pointer;transition:.15s}
+  .sp-chips button:hover{border-color:var(--blue);color:var(--blue-d);background:var(--blue-t)}
+  .sp-foot{padding:7px 14px;border-top:1px solid var(--line);font-size:11px;color:var(--soft);
+    display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--surf)}
+  .scrim{position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:40;display:none}
+  @media(max-width:1180px){nav.main{gap:12px;font-size:12.5px}.search{width:168px}}
+
+  /* ---------- 1분 도구 추천기 ---------- */
+  .finder{background:linear-gradient(180deg,#F8FAFC 0%,#FFFFFF 100%);border-bottom:1px solid var(--line)}
+  .f-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:22px;align-items:start}
+  .f-q{border:1px solid var(--line);border-radius:16px;background:#fff;padding:20px 22px 6px}
+  .f-q fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+  .f-q legend{font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--muted);margin-bottom:9px;padding:0}
+  .f-q legend i{display:inline-flex;width:17px;height:17px;align-items:center;justify-content:center;border-radius:50%;
+    background:var(--blue);color:#fff;font-size:11px;font-style:normal;margin-right:6px;vertical-align:1px}
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{position:relative;display:block;border:1px solid var(--line2);border-radius:10px;background:#fff;
+    padding:8px 12px;cursor:pointer;transition:.15s;line-height:1.35;flex:0 1 auto}
+  .chip:hover{border-color:var(--blue)}
+  .chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+  .chip span{display:block;font-size:12.5px;font-weight:600;color:var(--body);letter-spacing:-.01em}
+  .chip small{display:block;font-size:11px;font-weight:500;color:var(--soft);margin-top:1px}
+  .chip:has(input:checked){border-color:var(--blue);background:var(--blue-t);box-shadow:0 0 0 1px var(--blue) inset}
+  .chip:has(input:checked) span{color:var(--blue-d)}
+  .chip:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+  .f-note{font-size:11.5px;color:var(--soft);line-height:1.65;padding:0 0 14px}
+  .f-out{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;
+    box-shadow:0 24px 50px -38px rgba(15,23,42,.4)}
+  .f-head{padding:18px 22px 16px;border-bottom:1px solid var(--line);
+    background:linear-gradient(135deg,#EFF6FF 0%,#F0FDFA 100%)}
+  .f-k{font-size:11px;font-weight:700;letter-spacing:1.1px;color:var(--blue-d)}
+  .f-head h3{font-size:19px;letter-spacing:-.03em;margin-top:6px;line-height:1.4}
+  .f-head p{font-size:12.5px;color:var(--body);margin-top:6px;line-height:1.65}
+  .f-body{padding:14px 22px 18px}
+  .f-step{display:grid;grid-template-columns:22px minmax(0,1fr);gap:9px;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .f-step:last-of-type{border-bottom:0}
+  .f-num{width:22px;height:22px;border-radius:50%;background:var(--blue-t);color:var(--blue-d);font-size:11px;
+    font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+  .f-step b{font-size:13px;letter-spacing:-.01em}
+  .f-step p{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:1px}
+  .f-warn{background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:11px 13px;margin-top:12px}
+  .f-warn b{font-size:11px;letter-spacing:.4px;color:#92400E}
+  .f-warn ul{margin:5px 0 0 15px}
+  .f-warn li{font-size:11.5px;color:#78350F;line-height:1.6}
+  .f-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+  .f-links a{font-size:11.5px;font-weight:700;border:1px solid var(--line2);border-radius:8px;padding:7px 11px;
+    background:#fff;color:var(--ink);transition:.15s;line-height:1.4}
+  .f-links a:hover{border-color:var(--ink)}
+  .f-links a.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .f-links a.primary:hover{background:var(--blue-d);border-color:var(--blue-d)}
+  .f-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:11px;color:var(--soft);line-height:1.6}
+  .f-meta button{font:inherit;font-size:11px;font-weight:700;color:var(--blue-d);background:var(--blue-t);
+    border:1px solid var(--blue-t2);border-radius:7px;padding:5px 9px;cursor:pointer;white-space:nowrap}
+  .f-meta button:hover{background:var(--blue-t2)}
+  @media(max-width:900px){
+    .f-grid{grid-template-columns:1fr;gap:16px}
+    .f-q{padding:18px 18px 4px}
+    .f-head{padding:16px 18px 14px}.f-body{padding:12px 18px 16px}
+    .f-head h3{font-size:18px}
+    .chip{padding:8px 10px}.chip span{font-size:12px}.chip small{font-size:11px}
+    .chips{display:grid;grid-template-columns:1fr 1fr}
+    .chip:last-child:nth-child(odd){grid-column:1/-1}
+    .search{display:none}
+    .search-btn{display:flex}
+    body.searching .scrim{display:block}
+    body.searching .search{display:flex;position:fixed;top:10px;left:12px;right:12px;width:auto;z-index:90;
+      padding:10px 12px;box-shadow:0 18px 40px -18px rgba(15,23,42,.5)}
+    body.searching .search kbd{display:none}
+    body.searching .sp{position:fixed;top:66px;left:12px;right:12px;width:auto;max-height:calc(100vh - 84px);z-index:90}
+    body.searching .sp-list{max-height:calc(100vh - 300px)}
+    body.searching{overflow:hidden}
+  }
 </style>
 </head>
 <body>
@@ -295,11 +406,39 @@
       <a href="faq/">현장 Q&amp;A</a>
       <a href="case-somungi/">소문기 사례</a>
       <a href="practice/">실습</a>
+      <a href="#tool-finder">도구 추천</a>
       <a href="browser-agents/">브라우저 도구</a>
     </nav>
+    <div class="search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="siteSearch" type="search" placeholder="통합 검색 — 장표·하네스·PDF·용어"
+             aria-label="포털 통합 검색" autocomplete="off" spellcheck="false"
+             role="combobox" aria-expanded="false" aria-controls="searchPanel" aria-autocomplete="list">
+      <kbd>Ctrl K</kbd>
+  <div class="sp" id="searchPanel" role="dialog" aria-label="포털 통합 검색 결과">
+    <div class="sp-head"><span id="spCount">통합 검색 · Ctrl K 또는 /</span><span>Esc 닫기</span></div>
+    <div class="sp-chips" id="spChips" aria-label="자주 찾는 검색어">
+      <button type="button" data-q="마스킹">마스킹</button>
+      <button type="button" data-q="0바이트">0바이트</button>
+      <button type="button" data-q="하네스">하네스</button>
+      <button type="button" data-q="브라우저 유즈">브라우저 유즈</button>
+      <button type="button" data-q="소문기">소문기</button>
+      <button type="button" data-q="시행령 제7조">시행령 제7조</button>
+      <button type="button" data-q="STR">STR</button>
+      <button type="button" data-q="로컬 LLM">로컬 LLM</button>
+    </div>
+    <ul class="sp-list" id="spList" role="listbox" aria-label="검색 결과" hidden></ul>
+    <div class="sp-empty" id="spEmpty" hidden></div>
+    <div class="sp-foot"><span>↑↓ 이동 · Enter 열기 · Esc 닫기</span><span>정적 인덱스 · 서버 요청 0건</span></div>
+  </div>
+    </div>
+    <button class="search-btn" id="searchBtn" type="button" aria-label="통합 검색 열기">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+    </button>
     <a class="top-cta" href="lecture_deck.html">웹 덱 열기 →</a>
   </div>
 </header>
+<div class="scrim" id="searchScrim" hidden></div>
 
 <main>
   <section class="hero">
@@ -436,6 +575,54 @@
 
       <p class="course-note">※ 진행 표시는 이 브라우저에만 저장됩니다(서버 전송 없음). 같은 자리에서 다시 열면 이어서 볼 수 있습니다.
         발표 중에는 STEP 2의 <b>‘샘플 6종 바로 분석’</b>을 누르면 분석이 끝난 화면이 바로 열립니다.</p>
+    </div>
+  </section>
+
+  <section class="block finder" id="tool-finder">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">TOOL FINDER · 1분</p>
+          <h2>우리 부서 AI 도구 1분 추천기</h2>
+        </div>
+        <p>세 가지만 고르면 오늘 바로 쓸 조합과 주의사항이 나옵니다.
+          판단 기준은 데이터 등급이고, 계산은 이 브라우저 안에서만 합니다 — 서버 요청 0건.</p>
+      </div>
+
+      <div class="f-grid">
+        <div class="f-q">
+          <fieldset>
+            <legend><i>1</i>데이터 보안 등급</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="fsec" value="public" checked><span>공개·일반<small>보도자료·공개 통계</small></span></label>
+              <label class="chip"><input type="radio" name="fsec" value="internal"><span>사내 비공개<small>내부 보고·심사자료</small></span></label>
+              <label class="chip"><input type="radio" name="fsec" value="isolated"><span>개인정보·망분리<small>원본 반출 불가</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><i>2</i>주 업무</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="fjob" value="doc" checked><span>공문·법령·보고서<small>요약·조문·초안</small></span></label>
+              <label class="chip"><input type="radio" name="fjob" value="xls"><span>엑셀·이상거래<small>통합·탐지·STR</small></span></label>
+              <label class="chip"><input type="radio" name="fjob" value="web"><span>웹 포털 반복작업<small>조회·입력·다운로드</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><i>3</i>환경</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="fenv" value="nocode" checked><span>노코드 웹<small>설치 없이 브라우저로</small></span></label>
+              <label class="chip"><input type="radio" name="fenv" value="cli"><span>터미널·CLI 가능<small>설치·스크립트 허용</small></span></label>
+            </div>
+          </fieldset>
+
+          <p class="f-note">선택값은 이 브라우저에 저장하지도, 어디로 보내지도 않습니다.
+            등급 판단이 애매하면 <a href="faq/#q3" style="color:var(--blue);font-weight:700">현장 Q&amp;A Q3</a>의 세 갈래 기준을 먼저 보세요.</p>
+        </div>
+
+        <div class="f-out" id="fOut" aria-live="polite" aria-atomic="true"></div>
+      </div>
     </div>
   </section>
 
@@ -878,6 +1065,350 @@ document.getElementById('copyBtn').addEventListener('click', async (e) => {
   }
   setTimeout(() => { e.target.textContent = '명령어 복사'; }, 2400);
 });
+</script>
+<script src="assets/search-index.js?v=2026-12-03"></script>
+<script>
+/* ── 포털 통합 검색 (Ctrl K / /) ─────────────────────────────────────────── */
+(function () {
+  const IDX = (window.KOFIU_SEARCH_INDEX && window.KOFIU_SEARCH_INDEX.items) || [];
+  const input = document.getElementById('siteSearch');
+  const panel = document.getElementById('searchPanel');
+  const listEl = document.getElementById('spList');
+  const cntEl = document.getElementById('spCount');
+  const emptyEl = document.getElementById('spEmpty');
+  const chipsEl = document.getElementById('spChips');
+  const scrim = document.getElementById('searchScrim');
+  const btn = document.getElementById('searchBtn');
+  if (!input || !panel || !listEl) return;
+
+  const CAT = { slide: '장표', page: '페이지', doc: '자료', term: '용어' };
+  const MAX = 8;
+  let rows = [];
+  let active = -1;
+
+  const isMobile = () => window.matchMedia('(max-width:900px)').matches;
+  const norm = (s) => (s || '').toLowerCase().replace(/[\s\u00b7·.,\-–—_\/()"'’\[\]{}:;!?~`]+/g, '');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function badge(it) {
+    if (it.c === 'slide') return 'S' + String(it.n).padStart(2, '0');
+    if (it.c === 'doc') return /\.zip$/i.test(it.u) ? 'ZIP' : 'PDF';
+    return it.c === 'term' ? '용어' : '페이지';
+  }
+  function hl(text, toks) {
+    let out = esc(text);
+    toks.forEach((q) => {
+      if (!q || q.length < 2) return;
+      try {
+        out = out.replace(new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>');
+      } catch (e) { /* 무시 */ }
+    });
+    return out;
+  }
+
+  function openPanel() {
+    if (isMobile()) { document.body.classList.add('searching'); scrim.hidden = false; }
+    panel.classList.add('open');
+    input.setAttribute('aria-expanded', 'true');
+  }
+  function closePanel() {
+    panel.classList.remove('open');
+    document.body.classList.remove('searching');
+    scrim.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    active = -1;
+  }
+  function paintActive() {
+    const links = listEl.querySelectorAll('a');
+    links.forEach((a, i) => a.classList.toggle('on', i === active));
+    if (links[active]) links[active].scrollIntoView({ block: 'nearest' });
+  }
+
+  function idle() {
+    listEl.hidden = true;
+    emptyEl.hidden = true;
+    chipsEl.hidden = false;
+    cntEl.textContent = '통합 검색 · 장표 24 · 페이지 · PDF · 용어 ' + IDX.length + '개';
+    rows = []; active = -1;
+  }
+
+  function run() {
+    const q = input.value.trim();
+    const toks = q.split(/\s+/).filter(Boolean).map(norm).filter(Boolean);
+    if (!toks.length) { idle(); return; }
+    chipsEl.hidden = true;
+
+    const found = [];
+    for (let i = 0; i < IDX.length; i++) {
+      const it = IDX[i];
+      const nt = norm(it.t), nk = norm(it.k), nd = norm(it.d), nc = norm(CAT[it.c] || '');
+      let score = 0, ok = true;
+      for (let j = 0; j < toks.length; j++) {
+        const t = toks[j];
+        let h = 0;
+        if (nt.indexOf(t) === 0) h += 10;
+        else if (nt.indexOf(t) > -1) h += 6;
+        if (nk.indexOf(t) > -1) h += 3;
+        if (nd.indexOf(t) > -1) h += 1;
+        if (nc.indexOf(t) > -1) h += 1;
+        if (!h) { ok = false; break; }
+        score += h;
+      }
+      if (ok) found.push({ it: it, s: score + (it.c === 'slide' ? 2 : it.c === 'page' ? 1 : 0) });
+    }
+    found.sort((a, b) => b.s - a.s || a.it.u.localeCompare(b.it.u));
+    rows = found.slice(0, MAX).map((x) => x.it);
+    active = rows.length ? 0 : -1;
+
+    cntEl.textContent = found.length
+      ? '‘' + q + '’ 결과 ' + found.length + '개' + (found.length > MAX ? ' · 상위 ' + MAX + '개 표시' : '')
+      : '‘' + q + '’ 결과 없음';
+
+    if (!rows.length) {
+      listEl.hidden = true;
+      emptyEl.hidden = false;
+      emptyEl.innerHTML = '‘' + esc(q) + '’에 맞는 항목이 없습니다.<br>' +
+        '한 단어로 줄이거나 영문 약어를 한글로 바꿔 보세요. 예) <b>마스킹</b> · <b>하네스</b> · <b>브라우저 유즈</b> · <b>311</b>';
+      return;
+    }
+    emptyEl.hidden = true;
+    listEl.hidden = false;
+    listEl.innerHTML = rows.map((it, i) =>
+      '<li role="option" aria-selected="' + (i === 0 ? 'true' : 'false') + '">' +
+        '<a href="' + esc(it.u) + '" data-i="' + i + '">' +
+          '<span class="sp-badge ' + it.c + '">' + badge(it) + '</span>' +
+          '<span><span class="sp-t">' + hl(it.t, toks) + '</span>' +
+          '<span class="sp-d">' + esc(it.d) + '</span></span>' +
+        '</a></li>').join('');
+    paintActive();
+  }
+
+  function go(i) {
+    if (i < 0 || i >= rows.length) return;
+    window.location.href = rows[i].u;
+  }
+
+  input.addEventListener('focus', () => { openPanel(); if (!input.value.trim()) run(); });
+  input.addEventListener('input', () => { openPanel(); run(); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (!rows.length) run(); if (rows.length) { active = (active + 1) % rows.length; paintActive(); } }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (rows.length) { active = (active - 1 + rows.length) % rows.length; paintActive(); } }
+    else if (e.key === 'Enter') { e.preventDefault(); go(active < 0 ? 0 : active); }
+    else if (e.key === 'Escape') { e.preventDefault(); closePanel(); input.blur(); }
+  });
+
+  chipsEl.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-q]');
+    if (!b) return;
+    input.value = b.dataset.q;
+    input.focus();
+    run();
+  });
+
+  if (btn) btn.addEventListener('click', () => {
+    document.body.classList.add('searching'); scrim.hidden = false;
+    panel.classList.add('open');
+    input.focus(); input.value = ''; run();
+  });
+  if (scrim) scrim.addEventListener('click', closePanel);
+
+  document.addEventListener('pointerdown', (e) => {
+    if (!panel.classList.contains('open')) return;
+    if (panel.contains(e.target) || (btn && btn.contains(e.target))) return;
+    if (e.target.closest && e.target.closest('.search')) return;
+    closePanel();
+  });
+  document.addEventListener('keydown', (e) => {
+    const isK = (e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey);
+    if (isK) { e.preventDefault(); openPanel(); input.focus(); input.select(); if (!input.value.trim()) run(); return; }
+    if (e.key === '/' ) {
+      const el = document.activeElement;
+      const typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+      if (!typing) { e.preventDefault(); openPanel(); input.focus(); input.select(); if (!input.value.trim()) run(); }
+      return;
+    }
+    if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+  });
+  window.addEventListener('resize', () => {
+    if (!isMobile()) { document.body.classList.remove('searching'); scrim.hidden = true; }
+  });
+  idle();
+  window.KOFIU_SEARCH = { run: run, items: IDX.length };
+})();
+
+/* ── 우리 부서 AI 도구 1분 추천기 ─────────────────────────────────────────── */
+(function () {
+  const out = document.getElementById('fOut');
+  const form = document.querySelector('.f-q');
+  if (!out || !form) return;
+
+  const SEC = {
+    public: { label: '공개·일반', why: '공개·일반 등급은 클라우드 AI를 그대로 써도 됩니다.', tag: '공개 자료' },
+    internal: { label: '사내 비공개', why: '사내 비공개 등급은 원본이 아니라 가명 처리본을 넣는 것이 원칙입니다.', tag: '가명 처리본' },
+    isolated: { label: '개인정보·망분리', why: '개인정보·망분리 등급은 원본이 PC를 떠나지 않는 구성이 먼저입니다.', tag: '로컬 구성' }
+  };
+  const JOB = {
+    doc: { label: '공문·법령·보고서', short: 'Claude',
+      why: '긴 공문·법령은 통째로 읽히고 조문을 인용하게 하는 쪽이 빠릅니다.' },
+    xls: { label: '엑셀·이상거래', short: '무전송 분석기',
+      why: '엑셀은 업로드 없는 규칙 엔진으로 먼저 훑고, 사람이 볼 초안만 AI로 다듬습니다.' },
+    web: { label: '웹 포털 반복작업', short: '브라우저 에이전트',
+      why: '반복 클릭은 브라우저 에이전트에 범위를 좁혀 맡기는 편이 안전합니다.' }
+  };
+  const ENV = {
+    nocode: { label: '노코드 웹', why: '설치 없이 브라우저 페이지만으로 오늘 바로 시작할 수 있습니다.' },
+    cli: { label: '터미널·CLI 가능', why: '터미널이 열린다면 같은 일을 스크립트로 고정해 재현 가능하게 만듭니다.' }
+  };
+
+  function pick() {
+    const g = (n) => (form.querySelector('input[name="' + n + '"]:checked') || {}).value;
+    return { sec: g('fsec') || 'public', job: g('fjob') || 'doc', env: g('fenv') || 'nocode' };
+  }
+
+  const TOOL = {
+    doc: {
+      'nocode|public': 'Claude · Gemini (긴 문맥)',
+      'nocode|internal': 'Claude — 가명 처리본 투입',
+      'nocode|isolated': '로컬 LLM (Ollama · Qwen2.5 / Llama 3.3)',
+      'cli|public': 'Claude Code + 하네스 스킬',
+      'cli|internal': 'Claude Code — 마스킹 경유',
+      'cli|isolated': '로컬 LLM + 하네스 규칙(오프라인)'
+    },
+    xls: {
+      'nocode|public': '무전송 분석기 (브라우저)',
+      'nocode|internal': '무전송 분석기 + #masker',
+      'nocode|isolated': '무전송 분석기 — 로컬 전용',
+      'cli|public': 'kofiu_analyze.py · run_full_audit.py',
+      'cli|internal': 'mask_pii.py → 분석 → 초안',
+      'cli|isolated': '오프라인 CLI 파이프라인'
+    },
+    web: {
+      'nocode|public': 'Claude in Chrome · ChatGPT 확장',
+      'nocode|internal': 'Claude in Chrome (전용 프로필)',
+      'nocode|isolated': 'Playwright 로컬 스크립트',
+      'cli|public': 'Playwright CLI 스크립트',
+      'cli|internal': 'Playwright + 전용 계정',
+      'cli|isolated': 'Playwright 오프라인 재생'
+    }
+  };
+  function toolName(sec, job, env) {
+    return (TOOL[job] && TOOL[job][env + '|' + sec]) || JOB[job].short;
+  }
+
+  function plan(sec, job, env) {
+    const s = [];
+    if (job === 'doc') {
+      s.push(['도구', sec === 'isolated'
+        ? 'Ollama·LM Studio에 Qwen2.5나 Llama 3.3을 올려 사내 PC 안에서만 읽힙니다(외부 전송 0바이트).'
+        : sec === 'internal'
+          ? 'Claude 또는 ChatGPT를 쓰되, 원문이 아니라 #masker로 성명·계좌·기관명을 가명 처리한 본문만 넣습니다.'
+          : 'Claude·Gemini에 공문·법령을 통째로 넣고, 조문 단위로 인용을 받습니다.']);
+      s.push(['근거 고정', '/harness/#explorer에서 조문을 먼저 확인하고, “아래 조문만 근거로”라고 못 박아 환각을 줄입니다.']);
+      s.push(['산출물', 'kofiu-regulations로 조문을 인용하고 aml-report-writer 형식(시행령 제7조 ①~⑥)으로 초안을 받은 뒤, 보고책임자 검토를 거칩니다.']);
+    } else if (job === 'xls') {
+      s.push(['도구', env === 'cli'
+        ? 'python3 scripts/kofiu_analyze.py --input practice --out out — 같은 R1~R13 규칙을 CLI에서 돌려 재현 가능한 산출물로 남깁니다.'
+        : '무전송 분석기 — 파일을 올리는 것이 아니라 브라우저 메모리에서 읽고 계산합니다(경보 23건 · 위험도 100).']);
+      s.push(['통합', '열 이름이 다르면 열 매핑에서 7필드를 드롭다운으로 고칩니다. 코드는 고치지 않습니다.']);
+      s.push(['산출물', sec === 'isolated'
+        ? 'STR 초안은 로컬에서만 열고, 인쇄·반출은 승인 절차를 거칩니다.'
+        : 'STR 초안을 내려받아 ' + (sec === 'internal' ? '#masker로 가명 처리한 뒤 AI에 검토를 맡깁니다.' : 'AI로 문장만 다듬고 수치는 원문과 대조합니다.')]);
+    } else {
+      s.push(['도구', sec === 'isolated'
+        ? '망분리 PC에서는 외부 브라우저 에이전트 로그인을 쓰지 않고, 로컬에서 도는 Playwright 스크립트로 사내 화면만 조작합니다.'
+        : env === 'cli'
+          ? 'Playwright CLI로 클릭 순서를 스크립트에 고정해, 매번 같은 순서로 재생하고 실패 지점을 남깁니다.'
+          : (sec === 'internal' ? 'Claude in Chrome을 전용 프로필·최소 권한 계정에 붙여 쓰고, 로그인 세션 범위를 좁힙니다.'
+            : 'Claude in Chrome이나 ChatGPT 확장으로, 내 브라우저에서 클릭과 입력만 위임합니다.')]);
+      s.push(['범위', '업무 하나(한 화면·한 절차)만 골라 맡깁니다. 여러 탭·여러 계정을 한 번에 넘기지 않습니다.']);
+      s.push(['확인', '실행 전에 로그인 세션과 권한을 확인하고, 결과는 스크린샷과 실행 로그로 남겨 사람이 검수합니다.']);
+    }
+    if (env === 'cli') {
+      s.push(['설치', 'kofiu-harness.zip을 풀고 bash install.sh → python3 scripts/run_full_audit.py --verify 한 줄로 같은 화면을 로컬에서 재현합니다.']);
+    }
+    return s;
+  }
+
+  function warns(sec, job) {
+    const w = [];
+    if (sec === 'public') {
+      w.push('공개 자료라도 개인정보가 섞여 있으면 지운 뒤 넣습니다.');
+      w.push('수치·인용은 원문과 다시 대조합니다 — 그럴듯한 오답(환각)은 검수로만 걸립니다.');
+    } else if (sec === 'internal') {
+      w.push('원본이 아니라 마스킹본만 AI에 넣습니다 — 지우고, 넣고, 답은 내 PC에서 되돌립니다.');
+      w.push('매핑표는 로컬 전용입니다. 메일·메신저 첨부와 화면 공유를 피합니다.');
+    } else {
+      w.push('마스킹은 반출 허가가 아닙니다 — 등급 판단은 데이터 기준(FAQ Q3)을 따릅니다.');
+      w.push('외부 SaaS 로그인·동기화·자동 업로드를 쓰지 않습니다.');
+      w.push(job === 'doc' ? '로컬 LLM이라도 결과 반출은 승인 절차를 거칩니다.'
+        : '결과 파일도 등급에 맞게 보관하고, 반출은 승인 절차를 거칩니다.');
+    }
+    if (job === 'web') {
+      w.push(sec === 'isolated'
+        ? '브라우저 확장은 로그인 세션을 통째로 넘깁니다 — 망분리 PC에서는 설치·로그인하지 않습니다.'
+        : '로그인 세션을 넘기면 그 계정 권한 전체를 위임하는 것과 같습니다. 전용 계정·최소 권한으로 좁힙니다.');
+      w.push('웹페이지에 심은 문장으로 에이전트를 조종하는 프롬프트 인젝션을 전제로, 결제·발송은 사람이 누릅니다.');
+    }
+    if (job === 'xls') w.push('이 도구는 규칙 기반입니다 — 최종 판단과 보고 책임은 담당자에게 있습니다.');
+    return w;
+  }
+
+  function links(sec, job, env) {
+    const L = [];
+    if (job === 'doc') L.push(['harness/#explorer', '법령 탐색기'], ['harness/#skills', '스킬 5종'], ['faq/#q5', '제7조 초안 범위']);
+    else if (job === 'xls') L.push(['harness/#analyzer', '무전송 분석기'], ['practice/', '실습 6종'], ['faq/#q8', '타 부서 엑셀']);
+    else L.push(['browser-agents/#choose', '상황별 선택'], ['browser-agents/#security', '보안 체크리스트'], ['lecture_deck.html#p18', 'S18 장표']);
+    if (sec !== 'public') L.unshift(['harness/#masker', '0바이트 마스킹']);
+    if (env === 'cli') L.push(['harness/kofiu-harness.zip', '하네스 ZIP']);
+    else L.push(['assets/docs/KoFIU_AI_실무_치트시트_1쪽.pdf', '1쪽 치트시트']);
+    return L;
+  }
+
+  function render() {
+    const { sec, job, env } = pick();
+    const tool = toolName(sec, job, env);
+    const steps = plan(sec, job, env);
+    const ws = warns(sec, job);
+    const ls = links(sec, job, env);
+    const title = JOB[job].label + ' · ' + SEC[sec].label + ' → ' + tool;
+
+    out.innerHTML =
+      '<div class="f-head">' +
+        '<p class="f-k">추천 조합 · ' + SEC[sec].tag + '</p>' +
+        '<h3>' + title + '</h3>' +
+        '<p>' + SEC[sec].why + ' ' + JOB[job].why + ' ' + ENV[env].why + '</p>' +
+      '</div>' +
+      '<div class="f-body">' +
+        steps.map((x, i) => '<div class="f-step"><span class="f-num">' + (i + 1) + '</span><div><b>' + x[0] + '</b><p>' + x[1] + '</p></div></div>').join('') +
+        '<div class="f-warn"><b>주의 — 이 순서를 지켜야 합니다</b><ul>' + ws.map((x) => '<li>' + x + '</li>').join('') + '</ul></div>' +
+        '<div class="f-links">' + ls.map((x, i) => '<a class="' + (i === 0 ? 'primary' : '') + '" href="' + x[0] + '">' + x[1] + ' →</a>').join('') + '</div>' +
+        '<div class="f-meta"><span>선택: ' + SEC[sec].label + ' × ' + JOB[job].label + ' × ' + ENV[env].label + ' · 근거: FAQ Q3·Q5·Q8</span>' +
+          '<button type="button" id="fCopy">조합 복사</button></div>' +
+      '</div>';
+
+    const btn = document.getElementById('fCopy');
+    if (btn) btn.addEventListener('click', async () => {
+      const url = (u) => new URL(u, location.href).href;
+      const txt = '[KoFIU 1분 도구 추천]\n' +
+        '· 데이터 등급: ' + SEC[sec].label + '\n· 주 업무: ' + JOB[job].label + '\n· 환경: ' + ENV[env].label + '\n' +
+        '→ 추천: ' + title + '\n' +
+        steps.map((x, i) => (i + 1) + ') ' + x[0] + ' — ' + x[1]).join('\n') + '\n' +
+        '주의: ' + ws.join(' / ') + '\n' +
+        '바로가기: ' + url(ls[0][0]);
+      try {
+        await navigator.clipboard.writeText(txt);
+        btn.textContent = '복사됨 ✓';
+      } catch (e) {
+        btn.textContent = '복사 실패 — 직접 선택';
+      }
+      setTimeout(() => { btn.textContent = '조합 복사'; }, 2200);
+    });
+  }
+
+  form.addEventListener('change', render);
+  render();
+  window.KOFIU_FINDER = { render: render, tool: toolName };
+})();
 </script>
 </body>
 </html>
