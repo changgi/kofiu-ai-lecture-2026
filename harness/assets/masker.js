@@ -354,33 +354,52 @@
   }
 
   /* table = {header: [...], rows: [[...]]} → 마스킹 결과 */
-  function maskTable(table, opts) {
+  function maskSheets(sheets, opts) {
     opts = opts || {};
     var rules = opts.rules && opts.rules.length ? opts.rules : TYPE_ORDER;
     var mk = new Masker({ rules: rules, consistent: opts.consistent !== false });
-    var header = table.header.slice();
-    var rows = table.rows.map(function (r) { return r.map(toText); });
-    var kinds = header.map(colKind);
-
+    var prepared = sheets.map(function (s) {
+      var header = s.header.slice();
+      var rows = s.rows.map(function (r) { return r.map(toText); });
+      return { name: s.name, header: header, rows: rows, kinds: header.map(colKind) };
+    });
+    // 성명 사전 학습은 모든 시트를 넘어서 — 시트가 달라도 같은 사람은 같은 코드
     if (mk.has("name")) {
-      rows.forEach(function (r) {
-        kinds.forEach(function (k, j) { if (k === "name") mk.learn(r[j]); });
+      prepared.forEach(function (s) {
+        s.rows.forEach(function (r) {
+          s.kinds.forEach(function (k, j) { if (k === "name") mk.learn(r[j]); });
+        });
       });
     }
-    var masked = rows.map(function (r, i) {
-      return header.map(function (h, j) {
-        return mk.maskCell(r[j], kinds[j], "행 " + (i + 2) + "·" + h);
+    var out = prepared.map(function (s) {
+      var masked = s.rows.map(function (r, i) {
+        return s.header.map(function (h, j) {
+          return mk.maskCell(r[j], s.kinds[j], "행 " + (i + 2) + "·" + h);
+        });
       });
+      return { name: s.name, header: s.header, rows: masked, sourceRows: s.rows, kinds: s.kinds };
     });
-    return { header: header, rows: masked, sourceRows: rows, kinds: kinds, counts: mk.hits,
-             total: Object.keys(mk.hits).reduce(function (s, k) { return s + mk.hits[k]; }, 0),
+    return { sheets: out, counts: mk.hits,
+             total: Object.keys(mk.hits).reduce(function (sum, k) { return sum + mk.hits[k]; }, 0),
              mapping: mk.mapping(), masker: mk };
+  }
+
+  function maskTable(table, opts) {
+    var res = maskSheets([{ name: table.name || "Sheet1", header: table.header, rows: table.rows }], opts);
+    var s = res.sheets[0];
+    return { header: s.header, rows: s.rows, sourceRows: s.sourceRows, kinds: s.kinds,
+             counts: res.counts, total: res.total, mapping: res.mapping, masker: res.masker };
   }
 
   function maskLines(text, opts) {
     opts = opts || {};
     var mk = new Masker({ rules: opts.rules, consistent: opts.consistent !== false });
     var lines = String(text == null ? "" : text).split(/\r?\n/);
+    // 분석기가 넘긴 실제 상대방 이름 — 표지어 없이 나오는 이름까지 정확히 잡는다
+    (opts.names || []).forEach(function (n) {
+      var v = String(n == null ? "" : n).trim();
+      if (v && personLike(v)) mk.learn(v);
+    });
     // 표지어에서 성명 학습 → 본문 전체에 적용
     lines.forEach(function (ln) {
       var m, rx = new RegExp(LABELED_NAME_RE.source, "g");
@@ -475,6 +494,48 @@
     a.href = url; a.download = name;
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 400);
+  }
+
+  function downloadBinary(name, data, mime) {
+    var blob = new Blob([data], { type: mime || "application/octet-stream" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 400);
+  }
+
+  /* 시트 목록 → .xlsx 바이너리 (SheetJS, 전부 브라우저 메모리) */
+  function workbookBytes(sheets) {
+    var wb = XLSX.utils.book_new();
+    var used = {};
+    sheets.forEach(function (s, i) {
+      var aoa = [s.header].concat(s.rows);
+      var ws = XLSX.utils.aoa_to_sheet(aoa);
+      // 셀 서식 · 머리글 굵게 · 고정행 · 열 너비 (실무에서 바로 쓰게)
+      var range = XLSX.utils.decode_range(ws["!ref"] || "A1");
+      for (var C = range.s.c; C <= range.e.c; C++) {
+        var cell = ws[XLSX.utils.encode_cell({ r: 0, c: C })];
+        if (!cell) continue;
+        cell.s = { font: { bold: true }, fill: { fgColor: { rgb: "EFF6FF" } } };
+      }
+      ws["!freeze"] = { xSplit: 0, ySplit: 1 };
+      ws["!cols"] = s.header.map(function (h, j) {
+        var w = String(h == null ? "" : h).length * 2;
+        s.rows.slice(0, 300).forEach(function (r) {
+          var v = r[j] == null ? "" : String(r[j]);
+          var n = 0; for (var k = 0; k < v.length; k++) n += v.charCodeAt(k) > 127 ? 2 : 1;
+          w = Math.max(w, n);
+        });
+        return { wch: Math.min(40, Math.max(9, w + 2)) };
+      });
+      var base = String(s.name || ("Sheet" + (i + 1))).replace(/[\[\]:*?\/\\]/g, "_").slice(0, 31) || "Sheet";
+      var name = base, n = 1;
+      while (used[name]) { n++; name = base.slice(0, 28) + "_" + n; }
+      used[name] = 1;
+      XLSX.utils.book_append_sheet(wb, ws, name);
+    });
+    return XLSX.write(wb, { bookType: "xlsx", type: "array" });
   }
 
   /* ── 가상 민감정보 샘플 (실제 개인정보 0건 · 시연용) ────────────────── */
@@ -659,7 +720,6 @@
 
   function readFile(file) {
     return new Promise(function (resolve, reject) {
-      var isText = /\.(txt|csv)$/i.test(file.name);
       var reader = new FileReader();
       reader.onerror = function () { reject(new Error("파일을 읽지 못했습니다.")); };
       if (/\.txt$/i.test(file.name)) {
@@ -674,16 +734,18 @@
         try {
           var data = new Uint8Array(reader.result);
           var wb = XLSX.read(data, { type: "array", cellDates: true });
-          var sheetName = wb.SheetNames.find(function (n) {
-            var aoa = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: "" });
-            return aoa.length > 1;
-          }) || wb.SheetNames[0];
-          var aoa = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, raw: true, defval: "" });
-          var table = loadTableFromRows(aoa, file.name);
-          table.sheetName = sheetName;
-          table.sheetCount = wb.SheetNames.length;
-          table.size = file.size;
-          resolve({ kind: "table", name: file.name, table: table, size: file.size });
+          var sheets = [];
+          wb.SheetNames.forEach(function (sn) {
+            var aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: true, defval: "" });
+            try {
+              var t = loadTableFromRows(aoa, sn);
+              t.sheetName = sn;
+              sheets.push(t);
+            } catch (e) { /* 머리글 없는 빈 시트·안내 시트는 건너뛰다 */ }
+          });
+          if (!sheets.length) throw new Error("읽을 수 있는 표가 없습니다(머리글 + 데이터 행 필요).");
+          resolve({ kind: "table", name: file.name, table: sheets[0], sheets: sheets,
+                    size: file.size });
         } catch (err) { reject(err); }
       };
       reader.readAsArrayBuffer(file);
@@ -695,9 +757,12 @@
     state.result = null;
     var meta = q("mkFileMeta");
     if (input.kind === "table") {
-      meta.innerHTML = "<b>" + esc(input.name) + "</b> <span>" + input.table.rows.length + "행 × " +
+      var sheets = input.sheets || [input.table];
+      var rows = sheets.reduce(function (s, t) { return s + t.rows.length; }, 0);
+      meta.innerHTML = "<b>" + esc(input.name) + "</b> <span>" + rows + "행 × " +
         input.table.header.length + "열 · " + (input.size ? (input.size / 1024).toFixed(0) + "KB" : "") +
-        (input.table.sheetCount > 1 ? " · 시트 " + esc(input.table.sheetName) + "만 처리" : "") + " · 이 브라우저 안에서만</span>";
+        (sheets.length > 1 ? " · 시트 " + sheets.length + "개(전부 마스킹)" : "") +
+        " · 이 브라우저 안에서만</span>";
     } else {
       meta.innerHTML = "<b>" + esc(input.name) + "</b> <span>" + input.text.split(/\r?\n/).length + "줄 · 자유 텍스트</span>";
     }
@@ -711,7 +776,7 @@
     q("mkKpis").innerHTML = '<div class="mk-kpi ghost"><b>—</b><span>마스킹 건수</span></div>';
     q("mkPreview").innerHTML = '<div class="mk-empty">파일을 넣고 <b>마스킹 실행</b>을 누르면 원문 → 마스킹 비교가 여기에 나옵니다.</div>';
     q("mkPrompt").textContent = "마스킹을 실행하면 클라우드 AI에 붙여넣을 안전한 프롬프트가 만들어집니다.";
-    ["mkDlCsv", "mkDlMap", "mkCopy"].forEach(function (id) { var el = q(id); if (el) el.disabled = true; });
+    ["mkDlCsv", "mkDlMap", "mkCopy", "mkDlXlsx", "mkToAnalyzer"].forEach(function (id) { var el = q(id); if (el) el.disabled = true; });
   }
 
   function runMasking() {
@@ -723,14 +788,24 @@
     var t0 = performance.now();
     try {
       if (state.input.kind === "table") {
-        var res = maskTable(state.input.table, { rules: rules, consistent: consistent });
-        state.result = { kind: "table", name: state.input.name, header: res.header, rows: res.rows,
-                         sourceRows: res.sourceRows, counts: res.counts, total: res.total,
-                         mapping: res.mapping, changed: diffCells(res.header, res.sourceRows, res.rows) };
-        state.result.prompt = buildPrompt(state.input.name.replace(/\.[^.]+$/, ""), res.header, res.rows, res.counts, 200);
-        state.result.csv = "\ufeff" + toCSV(res.header, res.rows);
+        var sheetsIn = state.input.sheets || [state.input.table];
+        var res = maskSheets(sheetsIn, { rules: rules, consistent: consistent });
+        var first = res.sheets[0];
+        var changed = 0;
+        res.sheets.forEach(function (s) { changed += diffCells(s.header, s.sourceRows, s.rows); });
+        state.result = { kind: "table", name: state.input.name, sheets: res.sheets,
+                         sheetCount: res.sheets.length,
+                         header: first.header, rows: first.rows, sourceRows: first.sourceRows,
+                         counts: res.counts, total: res.total, mapping: res.mapping, changed: changed };
+        var note = res.sheets.length > 1
+          ? "\n\n> 이 파일은 시트 " + res.sheets.length + "개입니다 — 위 표는 첫 시트(`" + first.name +
+            "`)만 실었습니다. 전체 시트는 《비식별화 XLSX 내려받기》에 모두 들어 있습니다."
+          : "";
+        state.result.prompt = buildPrompt(state.input.name.replace(/\.[^.]+$/, ""), first.header, first.rows,
+                                           res.counts, 200) + note;
+        state.result.csv = "\ufeff" + toCSV(first.header, first.rows);
       } else {
-        var r2 = maskLines(state.input.text, { rules: rules, consistent: consistent });
+        var r2 = maskLines(state.input.text, { rules: rules, consistent: consistent, names: state.input.names });
         var changed = [];
         state.input.text.split(/\r?\n/).forEach(function (ln, i) { if (r2.lines[i] !== ln) changed.push({ r: i, before: ln, after: r2.lines[i] }); });
         state.result = { kind: "text", name: state.input.name, lines: r2.lines, counts: r2.counts,
@@ -794,10 +869,17 @@
       });
       h.push("</tbody></table></div>");
       h.push('<div class="mk-tnote">' + res.rows.length + "행 중 " + rows.length + "행 · " +
-        res.header.length + "열 중 " + head.length + "열 표시 · <b>굵은 글씨</b>=마스킹 후, <s>취소선</s>=원문(이 PC 안에서만)</div>");
+        res.header.length + "열 중 " + head.length + "열 표시 · <b>굵은 글씨</b>=마스킹 후, <s>취소선</s>=원문(이 PC 안에서만)" +
+        (res.sheetCount > 1 ? " · 시트 " + res.sheetCount + "개 전부 마스킹(미리보기–첫 시트)" : "") + "</div>");
       q("mkPreview").innerHTML = h.join("");
       q("mkDlCsv").disabled = false;
       q("mkDlCsv").textContent = "마스킹된 CSV 내려받기 (" + res.rows.length + "행)";
+      if (q("mkDlXlsx")) {
+        q("mkDlXlsx").disabled = false;
+        q("mkDlXlsx").textContent = "비식별화 XLSX 내려받기 (" + res.rows.length + "행" +
+          (res.sheetCount > 1 ? " · 시트 " + res.sheetCount + "개" : "") + ")";
+      }
+      if (q("mkToAnalyzer")) q("mkToAnalyzer").disabled = false;
     } else {
       var lines = [];
       res.lines.slice(0, 30).forEach(function (ln, i) {
@@ -808,6 +890,8 @@
       q("mkPreview").innerHTML = '<div class="mk-lines">' + lines.join("") + "</div>";
       q("mkDlCsv").disabled = false;
       q("mkDlCsv").textContent = "마스킹된 텍스트 내려받기 (.txt)";
+      if (q("mkDlXlsx")) { q("mkDlXlsx").disabled = true; q("mkDlXlsx").textContent = "비식별화 XLSX 내려받기"; }
+      if (q("mkToAnalyzer")) q("mkToAnalyzer").disabled = true;
     }
     q("mkPrompt").textContent = res.prompt;
     q("mkCopy").disabled = false;
@@ -817,6 +901,20 @@
       if (res.kind === "table") download(res.name.replace(/\.[^.]+$/, "") + "_masked.csv", res.csv, "text/csv;charset=utf-8");
       else download(res.name.replace(/\.[^.]+$/, "") + "_masked.txt", res.txt);
     };
+    if (q("mkDlXlsx")) {
+      q("mkDlXlsx").onclick = function () {
+        if (res.kind !== "table") return;
+        var before = performance.getEntriesByType("resource").length;
+        var bytes = workbookBytes(res.sheets || [{ name: "Sheet1", header: res.header, rows: res.rows }]);
+        var net = Math.max(0, performance.getEntriesByType("resource").length - before);
+        downloadBinary(res.name.replace(/\.[^.]+$/, "") + "_비식별화.xlsx", bytes,
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        setStatus("비식별화 XLSX를 내려받았습니다 (시트 " + (res.sheets ? res.sheets.length : 1) + "개) · 실행 중 네트워크 요청 " + net + "건 · 서버 전송 0바이트", "ok");
+      };
+    }
+    if (q("mkToAnalyzer")) {
+      q("mkToAnalyzer").onclick = function () { sendToAnalyzer(res); };
+    }
     q("mkDlMap").onclick = function () {
       download("매핑표_LOCAL_ONLY.csv", buildMappingCSV(res.mapping), "text/csv;charset=utf-8");
     };
@@ -827,6 +925,62 @@
           function () { fallbackCopy(txt); });
       } else fallbackCopy(txt);
     };
+  }
+
+  /* ── 무전송 직결: #masker → #analyzer ─────────────────────────────── */
+  function transferChoice() {
+    var el = document.querySelector('#mkToAnalyzerBox input[name="mkToWhich"]:checked');
+    return el ? el.value : "masked";
+  }
+
+  function sendToAnalyzer(res) {
+    var api = window.KOFIU_ANALYZER;
+    if (!api || !api.analyzeAoa) {
+      setStatus("분석기 모듈을 찾지 못했습니다 — /harness/#analyzer 에서 다시 시도하세요.", "warn");
+      return;
+    }
+    var which = transferChoice();
+    var sheets = res.sheets || [{ name: "Sheet1", header: res.header, rows: res.rows, sourceRows: res.sourceRows }];
+    var base = res.name.replace(/\.[^.]+$/, "");
+    var payload = sheets.map(function (s, i) {
+      var body = which === "raw" ? (s.sourceRows || res.sourceRows) : s.rows;
+      return {
+        name: sheets.length > 1 ? base + "·" + s.name : res.name,
+        rows: [s.header].concat(body)
+      };
+    });
+    var before = performance.getEntriesByType("resource").length;
+    var t0 = performance.now();
+    var out = api.analyzeAoa(payload, { source: "masker", which: which });
+    var net = Math.max(0, performance.getEntriesByType("resource").length - before);
+    var ms = Math.round(performance.now() - t0);
+    setStatus("분석기로 넘겼습니다 · " + out.tx + "건 · 경보 " + out.alerts + "건 · " + ms +
+      "ms · 실행 중 네트워크 요청 " + net + "건 · 서버 전송 0바이트", "ok");
+    var sec = document.getElementById("analyzer");
+    if (sec) {
+      if (location.hash !== "#analyzer") {
+        try { history.replaceState(null, "", "#analyzer"); } catch (e) { /* 무시 */ }
+      }
+      sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  /* ── 무전송 직결: #analyzer(STR 초안) → #masker ────────────────────── */
+  function loadTextForMasking(text, name, names) {
+    if (!text || !String(text).trim()) return false;
+    var label = name || "STR초안.md";
+    q("mkPaste").value = text;
+    acceptInput({ kind: "text", name: label, text: text, names: names || [] });
+    runMasking();
+    if (state.result) {
+      setStatus(state.result.total
+        ? "분석기 STR 초안을 0바이트로 마스킹했습니다 · " + state.result.total + "건 · " +
+          (state.result.ms || 0) + "ms · 서버 전송 0바이트 — 이 초안을 그대로 클라우드 AI에 보내도 됩니다."
+        : "이 초안에는 원문 개인정보(성명·계좌 등)가 없습니다 — 그대로 클라우드 AI에 보내도 됩니다.", "ok");
+    }
+    var sec = document.getElementById("masker");
+    if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    return true;
   }
 
   function fallbackCopy(txt) {
@@ -1053,12 +1207,14 @@
   }
 
   window.KOFIU_MASKER = {
-    Masker: Masker, maskTable: maskTable, maskLines: maskLines, SAMPLE: SAMPLE,
+    Masker: Masker, maskTable: maskTable, maskSheets: maskSheets, maskLines: maskLines, SAMPLE: SAMPLE,
     TYPE_LABELS: TYPE_LABELS, TYPE_ORDER: TYPE_ORDER, buildPrompt: buildPrompt,
     toCSV: toCSV, buildMappingCSV: buildMappingCSV, colKind: colKind, shapeName: shapeName,
     shapeAcct: shapeAcct, shapeEmail: shapeEmail, personLike: personLike,
     buildUnmasker: buildUnmasker, unmaskText: unmaskText, parseMappingFile: parseMappingFile,
-    exampleAnswer: exampleAnswer
+    exampleAnswer: exampleAnswer, workbookBytes: workbookBytes,
+    loadTextForMasking: loadTextForMasking, sendToAnalyzer: sendToAnalyzer,
+    state: function () { return state; }
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

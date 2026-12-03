@@ -367,7 +367,7 @@ footer a{color:var(--muted)}
     <div><b>4</b><span>전문 에이전트</span></div>
     <div><b>5</b><span>실행형 스킬</span></div>
     <div><b>13</b><span>탐지 규칙(R1~R13)</span></div>
-    <div><b>267/267</b><span>회귀·교차검증 통과</span></div>
+    <div><b>311/311</b><span>회귀·교차검증 통과</span></div>
   </div>
 </div>
 
@@ -927,9 +927,10 @@ footer a{color:var(--muted)}
         <div class="an-card"><div class="hd"><h4>위험도 기여</h4><span>상위 규칙</span></div><ul id="anDrivers" class="an-drv"></ul></div>
         <div class="an-card"><div class="hd"><h4>STR 초안</h4><span>시행령 제7조 6항목</span></div>
           <button class="btn primary w" id="anStr" type="button" disabled>심사분석서 초안 (.md) 내려받기</button>
+          <button class="btn w" id="anToMasker" type="button" disabled style="margin-top:8px">STR 초안 0바이트 마스킹(#masker)으로 보내기</button>
           <button class="btn w" id="anCsv" type="button" disabled style="margin-top:8px">탐지 결과 CSV 내려받기</button>
           <button class="btn w" id="anPrint" type="button" disabled style="margin-top:8px">분석 리포트 인쇄 / PDF</button>
-          <p class="an-small">비밀유지(제12조) 문구 포함 · 제출 전 보고책임자 검토 필수 · 리포트는 A4 2~3장(자금 흐름·KPI·R1~R13 히트·경보 표)으로 인쇄됩니다</p></div>
+          <p class="an-small">초안 버튼 아래 <b>#masker로 보내기</b>를 누르면 이 초안이 마스킹 화면에 자동으로 채워져, 원문 없이 AI에 붙여넣을 수 있습니다 · 비밀유지(제12조) 문구 포함 · 제출 전 보고책임자 검토 필수 · 리포트는 A4 2~3장(자금 흐름·KPI·R1~R13 히트·경보 표)으로 인쇄됩니다</p></div>
       </aside>
     </div>
     <div class="an-card" style="margin-top:12px">
@@ -1001,6 +1002,14 @@ footer a{color:var(--muted)}
   .mk-acts{display:flex;flex-direction:column;gap:7px;margin-top:14px}
   .mk-acts .btn{width:100%;justify-content:center;font-size:12.5px;padding:9px 12px}
   .mk-acts .btn[disabled]{opacity:.4;cursor:not-allowed}
+  .mk-link{margin-top:13px;border:1px solid rgba(94,234,212,.3);border-radius:9px;background:rgba(94,234,212,.055);padding:11px 12px}
+  .mk-link .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:9px}
+  .mk-link .row>b{color:var(--cyan);font-size:11px;letter-spacing:.7px}
+  .mk-link label{display:inline-flex;align-items:center;gap:4px;cursor:pointer;color:var(--body);font-size:11.5px}
+  .mk-link input{accent-color:#5EEAD4;width:13px;height:13px;margin:0}
+  .mk-link .btn{width:100%;justify-content:center;font-size:12.5px;padding:9px 12px}
+  .mk-link .btn[disabled]{opacity:.4;cursor:not-allowed}
+  .mk-link small{display:block;font-size:11px;color:var(--soft);line-height:1.55;margin-top:7px}
   .mk-warn{font-size:11px;color:var(--soft);line-height:1.6;margin-top:10px;border-left:2px solid rgba(212,175,55,.45);padding-left:9px}
   .mk-hint{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:12px;border-top:1px solid var(--line2);padding-top:10px}
   .mk-hint b{color:var(--cyan);font-size:11px}
@@ -1048,7 +1057,9 @@ footer a{color:var(--muted)}
     <div class="sec-head">
       <div><p class="sec-k">PII MASKER · ZERO BYTE · LOCAL ONLY</p><h2>지우고 나서,<br>클라우드 AI에 넣습니다</h2></div>
       <p>성명·계좌·주민번호·전화·이메일·카드를 한 번에 가리고, <b>같은 사람은 같은 가명</b>으로 남깁니다.
-        클라우드 AI가 돌려준 답변은 매핑표로 <b>다시 원문으로</b> 되돌립니다 — 마스킹 → AI 활용 → 복원까지 파일은 이 브라우저를 떠나지 않습니다(서버 전송 0바이트). 강의 중 시연용 가상 샘플도 1클릭입니다.</p>
+        클라우드 AI가 돌려준 답변은 매핑표로 <b>다시 원문으로</b> 되돌립니다 — 마스킹 → AI 활용 → 복원까지 파일은 이 브라우저를 떠나지 않습니다(서버 전송 0바이트).
+        <b>실무 표준 엑셀</b>을 그대로 넣으면 <b>모든 시트</b>를 마스킹해 <code>&lt;원본명&gt;_비식별화.xlsx</code>로 바로 내려받고,
+        결과 표는 클릭 한 번에 <b>무전송 분석기(#analyzer)</b>로 넘겨 R1~R13까지 바로 계산합니다. 강의 중 시연용 가상 샘플도 1클릭입니다.</p>
     </div>
     <div class="mk-priv"><b>● 0바이트</b> 업로드 없음 · 마스킹·복원 중 네트워크 요청 0건 · SheetJS 로컬 번들 · 탭을 닫으면 메모리에서 사라집니다</div>
     <span class="mk-fontwarm" aria-hidden="true">○ #A01 #R01 #P01 #E01 #C01 010-****-5678 110-***-****** ho***@example.com</span>
@@ -1098,8 +1109,17 @@ footer a{color:var(--muted)}
         <div class="mk-sub" style="margin-top:0">마스킹 건수 요약</div>
         <div class="mk-kpis" id="mkKpis"><div class="mk-kpi ghost"><b>—</b><span>마스킹 건수</span></div></div>
         <div class="mk-acts">
-          <button class="btn primary" id="mkDlCsv" type="button" disabled>마스킹된 CSV 내려받기</button>
+          <button class="btn primary" id="mkDlXlsx" type="button" disabled>비식별화 XLSX 내려받기</button>
+          <button class="btn" id="mkDlCsv" type="button" disabled>마스킹된 CSV 내려받기</button>
           <button class="btn" id="mkDlMap" type="button" disabled>복호화 매핑표 내려받기 (로컬 전용)</button>
+        </div>
+        <div class="mk-link" id="mkToAnalyzerBox">
+          <div class="row"><b>무전송 직결</b><span>넘길 표</span>
+            <label><input type="radio" name="mkToWhich" value="masked" checked> 마스킹본</label>
+            <label><input type="radio" name="mkToWhich" value="raw"> 원표</label>
+          </div>
+          <button class="btn primary" id="mkToAnalyzer" type="button" disabled>이 표를 무전송 분석기(#analyzer)로 바로 분석하기</button>
+          <small>같은 페이지의 분석기로 메모리에서 바로 넘깁니다 — 파일을 다시 고르지 않고 R1~R13·경보·STR 초안까지 한 번에, 네트워크 요청 0건.</small>
         </div>
         <p class="mk-warn">⚠️ 매핑표에는 원문이 들어 있습니다. <b>로컬 전용</b> — 클라우드 AI·메일·메신저로 보내지 마세요. 업무 종료 후 안전하게 파기합니다.</p>
         <p class="mk-hint"><b>연결성 유지</b> — 가명 코드는 성명 #1, 계좌 #A01, 주민번호 #R01, 연락처 #P01, 이메일 #E01, 카드 #C01 순서로 붙습니다.
@@ -1156,9 +1176,10 @@ footer a{color:var(--muted)}
       <pre class="mk-prompt" id="mkUmOut">AI 답변을 넣고 ‘0바이트로 원문 복원’을 누르면, 원문으로 되돌린 보고서가 여기에 나옵니다.</pre>
     </div>
 
-    <p class="an-note">같은 규칙이 CLI에도 있습니다 — <code>python3 scripts/mask_pii.py --input practice --out out/masked</code>,
-      그리고 복원은 <code>python3 scripts/mask_pii.py --unmask out/masked/매핑표_LOCAL_ONLY.csv --input AI답변.md --out out/restored</code>.
-      브라우저와 CLI는 같은 정규식·같은 가명 코드·같은 복원 경계 규칙을 쓰므로, 화면에서 미리 보고 받은 CSV와 로컬 실행 결과가 같습니다.
+    <p class="an-note">같은 규칙이 CLI에도 있습니다 — <code>python3 scripts/mask_pii.py --input practice --out out/masked</code> (엑셀이면 <code>&lt;원본명&gt;_비식별화.xlsx</code>),
+      그리고 복원은 <code>python3 scripts/mask_pii.py --unmask out/masked/매핑표_LOCAL_ONLY.csv --input AI답변.md --out out/restored</code> —
+      마스킹된 <b>엑셀도 그대로</b> 넣으면 <code>&lt;원본명&gt;_복원.xlsx</code>로 모든 시트를 되돌립니다.
+      브라우저와 CLI는 같은 정규식·같은 가명 코드·같은 복원 경계 규칙을 쓰므로, 화면에서 미리 보고 받은 파일과 로컬 실행 결과가 같습니다.
       자유 텍스트의 성명은 ‘성명·예금주·고객명’ 표지어 뒤에서만 잡습니다(정밀도 우선).</p>
   </div>
 </section>
@@ -1344,7 +1365,7 @@ footer a{color:var(--muted)}
       <li><b>원문 판독·교차검증</b><span>스캔본은 페이지 이미지로 읽고, STR 1,084,143건·10개 기관 등 수치를 페이지 단위로 확인</span></li>
       <li><b>지식베이스 구조화</b><span>조문 원문·통계·유형·제재 사례를 JSON으로. 추측은 quote:false로 구분</span></li>
       <li><b>엔진 구현</b><span>pandas 벡터 연산으로 13개 규칙·생애주기·위험도. 5만건 2.6초</span></li>
-      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 267개 테스트(브라우저↔CLI 교차검증 20 · PII 마스킹 97 · 마스킹 교차검증 26 포함). 오차 0 확인</span></li>
+      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 311개 테스트(브라우저↔CLI 교차검증 20 · PII 마스킹 121 · 마스킹 교차검증 46 포함). 오차 0 확인</span></li>
       <li><b>문서·배포</b><span>STR 서식, 가이드, 웹 포털, 카드뉴스, 시연 영상</span></li>
     </ul>
   </div>
@@ -1397,7 +1418,7 @@ footer a{color:var(--muted)}
         <div class="fmt">ZIP</div><a href="visual-harness-guide-skill.zip" download>스킬·스크립트 ZIP 받기 ↓</a>
       </div>
       <div class="res-row">
-        <div><b>kofiu-harness.zip</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 267개 — 설치 후 <code>python3 scripts/run_full_audit.py --verify</code></small></div>
+        <div><b>kofiu-harness.zip</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 311개 — 설치 후 <code>python3 scripts/run_full_audit.py --verify</code></small></div>
         <div class="fmt">ZIP</div><a href="kofiu-harness.zip" download>내려받기 ↓</a>
       </div>
       <div class="res-row">
@@ -1500,7 +1521,7 @@ const SKILLS = [
   {name:"kofiu-regulations", cmd:'query_law.py --article "SFIA 제4조의2"', desc:"조문·실무 포인트 조회", out:"CTR 30일·1천만원·분할보고"},
   {name:"aml-lifecycle-tracer", cmd:"trace_lifecycle.py --input ./practice", desc:"유입→분할→종결 추적", out:"4계좌 · 현금 7.89M · VASP 6.25M"},
   {name:"fiu-annual-report-insights", cmd:"match_typology.py --input ./practice", desc:"공식 통계·유형 대조", out:"스머핑 65.7 · VASP 84.0"},
-  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 267개 테스트"}
+  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 311개 테스트"}
 ];
 
 const SCENARIOS = [
@@ -1729,9 +1750,9 @@ v.addEventListener("error",()=>{
 <script src="assets/vendor/xlsx.full.min.js?v=6"></script>
 <script src="assets/legal-notes.js?v=1"></script>
 <script src="assets/kofiu_search.js?v=6"></script>
-<script src="assets/analyzer.js?v=13"></script>
+<script src="assets/analyzer.js?v=14"></script>
 <script src="assets/agency-lenses.js?v=1"></script>
-<script src="assets/masker.js?v=2"></script>
+<script src="assets/masker.js?v=3"></script>
 <script src="assets/search.js?v=6"></script>
 </body>
 </html>

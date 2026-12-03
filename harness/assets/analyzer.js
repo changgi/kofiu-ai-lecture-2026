@@ -1791,6 +1791,42 @@
     if (box) setTimeout(() => box.remove(), 400);
   }
 
+  /* #masker → #analyzer 무전송 직결: File 없이 이미 메모리에 있는 표(AOA)를 바로 분석한다.
+   * payload = [{name, rows: [[헤더],[...],...]}], 네트워크 요청 0건. */
+  function analyzeAoa(payload, opts) {
+    opts = opts || {};
+    const t0 = performance.now();
+    STATE.raw = []; STATE.maps = {}; STATE.auditAlerts = []; STATE.files = []; STATE.activeFile = null;
+    (payload || []).forEach((item) => {
+      try {
+        const rows = item.rows || [];
+        const h = findHeader(rows);
+        const cols = (rows[h] || []).map((x) => String(x == null ? "" : x).trim());
+        const sig = auditSignature(cols);
+        if (sig) {
+          const found = auditAlerts(sig, rows);
+          STATE.auditAlerts = STATE.auditAlerts.concat(found);
+          STATE.files.push({ name: item.name, profile: sig === "ctr" ? "CTR 보고대장" : "CDD 고객확인대장",
+            rows: rows.length - h - 1, inflow: 0, outflow: 0, size: opts.sizeLabel || "", audit: found.length });
+          return;
+        }
+        const map = guessMapping(cols, rows, h, item.name);
+        STATE.raw.push({ name: item.name, rows, cols, h });
+        STATE.maps[item.name] = map;
+        STATE.files.push({ name: item.name, profile: map.name, rows: rows.length - h - 1,
+          inflow: 0, outflow: 0, size: opts.sizeLabel || "" });
+      } catch (e) {
+        STATE.files.push({ name: item.name, error: e.message || "파싱 실패", size: opts.sizeLabel || "" });
+      }
+    });
+    if (!STATE.activeFile || !STATE.raw.some((r) => r.name === STATE.activeFile)) {
+      STATE.activeFile = STATE.raw.length ? STATE.raw[0].name : null;
+    }
+    runAnalysis(t0);
+    return { tx: STATE.tx.length, alerts: STATE.alerts.length, files: STATE.files.length,
+             ms: Math.round(performance.now() - t0) };
+  }
+
   async function analyzeFiles(fileList) {
     const t0 = performance.now();
     STATE.raw = []; STATE.maps = {}; STATE.auditAlerts = []; STATE.files = [];
@@ -1851,6 +1887,7 @@
     STATE.counts = presetCounts();
     renderFiles(); renderResult(); renderPresets(); renderMapper();
     const btn = $("#anStr"); if (btn) btn.disabled = !STATE.tx.length;
+    const mk = $("#anToMasker"); if (mk) mk.disabled = !STATE.tx.length;
     const csv = $("#anCsv"); if (csv) csv.disabled = !STATE.alerts.length;
     const pr = $("#anPrint"); if (pr) pr.disabled = !(STATE.tx.length || STATE.alerts.length);
   }
@@ -1901,6 +1938,16 @@
       const nm = `STR_심사분석서_초안_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}.md`;
       download(nm, strDraft(STATE.tx, STATE.alerts, STATE.risk));
     });
+    const toMasker = $("#anToMasker");
+    if (toMasker) toMasker.addEventListener("click", () => {
+      if (!STATE.tx.length) return;
+      const api = window.KOFIU_MASKER;
+      if (!api || !api.loadTextForMasking) return;
+      const d = new Date();
+      const nm = `STR초안_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}.md`;
+      const names = [...new Set(STATE.tx.map((t) => t.counterparty).filter(Boolean))];
+      api.loadTextForMasking(strDraft(STATE.tx, STATE.alerts, STATE.risk), nm, names);
+    });
     const csv = $("#anCsv");
     if (csv) csv.addEventListener("click", () => {
       if (!STATE.alerts.length) return;
@@ -1926,6 +1973,7 @@
       input.value = ""; renderFiles(); renderResult(); renderPresets(); renderMapper();
       $("#anKpis").innerHTML = ""; $("#anBars").innerHTML = ""; $("#anDrivers").innerHTML = "";
       $("#anStr").disabled = true;
+      const am = $("#anToMasker"); if (am) am.disabled = true;
       const c = $("#anCsv"); if (c) c.disabled = true;
       const pp = $("#anPrint"); if (pp) pp.disabled = true;
       const rb = $("#anRuleBar"); if (rb) rb.innerHTML = '<div class="an-empty">R1~R13 히트 요약은 분석 후 표시됩니다.</div>';
@@ -1934,7 +1982,7 @@
     });
   }
 
-  window.KOFIU_ANALYZER = { init, analyzeFiles, loadSamples, detect, riskScore, normalize,
+  window.KOFIU_ANALYZER = { init, analyzeFiles, analyzeAoa, loadSamples, detect, riskScore, normalize,
     auditAlerts, auditSignature, sidebar: byInstitution, state: () => STATE, strDraft,
     alertsCsv, ruleSummary, reportHtml, openPrintReport, closePrintReport,
     guessMapping, profileFromMap, profileJson, runAnalysis, renderMapper, refreshPreview,
