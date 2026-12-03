@@ -64,7 +64,7 @@ bash install.sh
 python3 scripts/run_full_audit.py --verify
 </code></pre>
 <p>사내 저장소에 포크해 두었다면 <code>git clone &lt;사내 저장소 URL&gt;</code> 로 받아도 결과는 같습니다.</p>
-<p>이 세 줄이 끝나면 <strong>실습 6개 기관 52건 → 경보 23건 · 위험도 100 · 검사 124개 통과</strong>가 화면에 뜹니다.
+<p>이 세 줄이 끝나면 <strong>실습 6개 기관 52건 → 경보 23건 · 위험도 100 · 검사 267개 통과</strong>가 화면에 뜹니다.
 그 숫자가 그대로 나오면 설치가 정상입니다. 이제 10분 동안 자기 기관 것으로 바꿉니다.</p>
 <hr>
 <h2>0. 원칙 — 무엇을 고정하고 무엇을 열어 두는가</h2>
@@ -124,7 +124,7 @@ python3 scripts/run_full_audit.py --verify
 <td>0:00–1:30</td>
 <td>설치·기준선 확인</td>
 <td><code>bash install.sh</code> → <code>python3 scripts/run_full_audit.py --verify</code></td>
-<td><code>124 통과 / 0 실패</code>, <code>52건 · 23건 · 위험도 100</code></td>
+<td><code>122 통과 / 0 실패</code>, <code>52건 · 23건 · 위험도 100</code></td>
 </tr>
 <tr>
 <td>1:30–3:30</td>
@@ -160,6 +160,14 @@ python3 scripts/run_full_audit.py --verify
 </table></div>
 <h3>1:30–3:30 — 열 이름 등록 (코드 수정 없음)</h3>
 <p>기관마다 엑셀 열 이름이 다릅니다. <code>data/agency_profile.json</code> 하나로 흡수합니다.</p>
+<p>먼저 <strong>우리 기관 모양의 가상 파일</strong>로 눈을 맞춰 두면 10분이 짧아집니다.
+<code>python3 scripts/generate_synthetic_xlsx.py --rows 500 --scheme other --out out/synth</code> 는
+스머핑·팬아웃·신속통과·VASP 종결·해외송금 분할·가상계좌 경유·신규계좌 급증 패턴이 섞인
+<code>가상거래내역_500건_타부서열.xlsx</code> 와 <code>agency_profile.json</code> 을 만듭니다(개인정보 0건).
+브라우저 분석기(<code>harness/#analyzer</code>)의 <strong>🧪 가상 엑셀 생성</strong> 버튼도 같은 일을 화면에서 합니다.</p>
+<blockquote>
+<p>입력은 <code>.xlsx</code>/<code>.xls</code> 뿐 아니라 <strong><code>.csv</code>(UTF-8 BOM·CP949)</strong> 도 같은 방식으로 읽습니다.</p>
+</blockquote>
 <pre><code class="language-json">{
   &quot;name&quot;: &quot;국세청&quot;,
   &quot;base&quot;: &quot;KB국민은행&quot;,
@@ -274,7 +282,7 @@ python3 scripts/run_full_audit.py --audit-ctr 보고대장.xlsx --audit-cdd 점�
 check(&quot;분할 발주 경보 3건&quot;, sby[&quot;R2_FAN_OUT&quot;] == 3)
 check(&quot;위험도 82&quot;, s[&quot;risk&quot;][&quot;score&quot;] == 82)
 </code></pre>
-<p>그리고 <code>python3 scripts/run_full_audit.py --verify</code> 로 124개 + 우리 검사가 함께 통과하는지 봅니다.
+<p>그리고 <code>python3 scripts/run_full_audit.py --verify</code> 로 122개 + 우리 검사가 함께 통과하는지 봅니다.
 이것이 <strong>다음 사람이 실수로 규칙을 망가뜨렸을 때 바로 알게 하는 장치</strong>입니다.</p>
 <hr>
 <h2>2. 바꾸는 파일 / 그대로 두는 파일</h2>
@@ -403,7 +411,7 @@ if not outs.empty:
 <hr>
 <h2>5. 실데이터 투입 전 체크리스트</h2>
 <ul>
-<li class="task"><span class="cb"></span> 샘플은 <strong>가상 데이터</strong>로 먼저 끝까지 돌려 보았다 (<code>practice/</code>)</li>
+<li class="task"><span class="cb"></span> 샘플은 <strong>가상 데이터</strong>로 먼저 끝까지 돌려 보았다 (<code>practice/</code>, <code>scripts/generate_synthetic_xlsx.py</code>)</li>
 <li class="task"><span class="cb"></span> 개인정보(주민번호·계좌번호) 마스킹 규칙을 정했다 — 원본은 망분리 저장소에만</li>
 <li class="task"><span class="cb"></span> 분석 결과의 <strong>보존 기간·접근 권한</strong>을 소관 규정으로 확인했다</li>
 <li class="task"><span class="cb"></span> 임계값 변경 근거를 <code>meta.basis</code> 에 적었다</li>
@@ -435,7 +443,7 @@ MIT 입니다. 데이터·서식은 공공 자료 기반, 실습 데이터는 �
 <p><strong>고정은 책임에만, 판단은 모델에게.</strong> 이 한 줄이 이 하네스를 다른 기관으로 옮길 때도 지켜야 할
 유일한 규칙입니다.</p>
 <hr>
-<p><em>작성 2026-12-03 · kofiu-harness v1.1 · 검사 124개(6개 기관 46 + R9~R13 41 + CLI 37)</em>
+<p><em>작성 2026-12-03 · kofiu-harness v1.4 · 검사 267개(6개 기관 46 + R9~R13 41 + 원커맨드 CLI 37 + 브라우저↔CLI 20 + PII 마스킹 97 + 마스킹 교차검증 26)</em>
 <em>Freehand: Zeng·Zhao 외, 「Freehand: The Bitter Lesson Comes to Agent Harnesses」, MSRA·Xi'an Jiaotong·Zhejiang·Fudan, 2026-12, arXiv:2612.02442</em>
 <em>구조 프레임: Maarten Grootendorst, 「A Visual Guide to Agent Harnesses」, 2026-11-30</em></p></main>
 </div></body></html>
