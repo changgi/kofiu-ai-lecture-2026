@@ -757,7 +757,7 @@
         <span class="an-rbar"><i style="height:${h.count ? Math.max(12, Math.round(h.count / maxN * 100)) : 4}%"></i></span>
         <em>R${no}</em></button>`;
     }).join("") + `</div>
-      <div class="an-rleg"><span>R1~R13 히트 수 · 막대를 누르면 그 규칙만 필터</span>
+      <div class="an-rleg"><span>R1~R13 히트 · 막대=필터 · 옆으로 넘기면 R13</span>
       ${rf ? `<button class="an-rreset" type="button" data-rule="">${rf} 필터 해제 ✕</button>` : ""}</div>`;
     el.querySelectorAll("[data-rule]").forEach((b) => b.addEventListener("click", () => {
       const v = b.dataset.rule || null;
