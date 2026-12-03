@@ -5,40 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1870년 소문기(疎文記) — 고문서 한 장으로 보는 금융 대차 | KoFIU 2026</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
 <style>
-  :root{--ink:#0F172A;--body:#334155;--muted:#64748B;--soft:#94A3B8;--line:#E2E8F0;
+  :root{--ink:#0F172A;--body:#334155;--muted:#64748B;--soft:#94A3B8;--line:#E2E8F0;--line2:#CBD5E1;
     --blue:#2563EB;--blue-d:#1D4ED8;--blue-t:#EFF6FF;--blue-t2:#DBEAFE;
     --teal:#0D9488;--teal-d:#0F766E;--teal-t:#F0FDFA;--teal-t2:#CCFBF1;--surf:#F8FAFC;
+    --gold:#E8B24A;--gold-d:#B9822A;--gold-t:#FDF3DC;
     --sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
     --serif:'Noto Serif KR',serif}
   *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{font-family:var(--sans);color:var(--ink);line-height:1.75;word-break:keep-all;letter-spacing:-.01em;
     -webkit-font-smoothing:antialiased;background:#fff}
   a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
-  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.9);
-    backdrop-filter:blur(10px);z-index:5}
-  .top{display:flex;align-items:center;gap:20px;padding:16px 32px;max-width:1080px;margin:0 auto}
-  .back{font-size:13px;color:var(--muted)}
-  .back:hover{color:var(--blue)}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);z-index:30}
+  .top{display:flex;align-items:center;gap:16px;padding:14px 32px;max-width:1080px;margin:0 auto}
+  .back{font-size:13px;color:var(--muted)}.back:hover{color:var(--blue)}
   .top b{margin-left:auto;font-size:13px}
-  .hero{padding:64px 0 40px}
+  .printbtn{font-family:inherit;font-size:12px;font-weight:700;color:var(--teal-d);background:var(--teal-t);
+    border:1px solid var(--teal-t2);border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+  .printbtn:hover{background:#D9F7F1}
+  .hero{padding:58px 0 40px}
   .k{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--teal)}
   h1{font-size:clamp(30px,4vw,46px);line-height:1.25;letter-spacing:-.04em;margin-top:14px}
-  .lead{font-size:16px;color:var(--muted);margin-top:16px;max-width:760px;line-height:1.8}
-  .doc{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:34px 40px;margin-top:36px;position:relative}
-  .doc::before{content:"";position:absolute;left:28px;right:28px;top:20px;height:3px;background:var(--teal);border-radius:2px}
-  .hanmun{font-family:var(--serif);font-size:22px;line-height:2;color:#134E4A;margin-top:20px}
-  .ko{font-size:15.5px;color:var(--body);margin-top:20px;border-top:1px solid #CBD5E1;padding-top:18px;line-height:2}
-  .sig{font-size:13px;color:var(--muted);margin-top:14px}
+  h1 small{display:block;font-size:.42em;letter-spacing:0;color:var(--muted);font-weight:400;margin-top:8px}
+  .lead{font-size:16px;color:var(--muted);margin-top:16px;max-width:780px;line-height:1.8}
+  .lead b{color:var(--ink)}
+
+  /* ---------- 4단 읽기 레이어 ---------- */
+  .reader{margin-top:32px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+  .rbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 20px;background:var(--surf);
+    border-bottom:1px solid var(--line)}
+  .rk{font-size:11.5px;font-weight:700;letter-spacing:1.2px;color:var(--soft)}
+  .rtabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+  .rtab{font-family:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:transparent;border:1px solid transparent;
+    border-radius:8px;padding:6px 12px;cursor:pointer}
+  .rtab:hover{background:#fff;border-color:var(--line)}
+  .rtab[aria-selected="true"]{color:#0F4C45;background:#fff;border-color:var(--teal-t2);
+    box-shadow:0 1px 2px rgba(15,23,42,.06)}
+  .rpanel{display:none;padding:30px 34px 10px}
+  .rpanel.on{display:block}
+  .rline{font-family:var(--serif);font-size:23px;line-height:2.15;color:#123B36;letter-spacing:.01em}
+  .rline + .rline{margin-top:4px}
+  .rnote{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.8}
+  .vocab{background:linear-gradient(transparent 58%,#FBE7B5 58%);border-radius:2px;cursor:pointer;
+    transition:background .2s;padding:0 1px}
+  .vocab:hover,.vocab.hot{background:#F7D488}
+  .rv{font-family:var(--serif);font-size:21px;line-height:2.9;color:#123B36}
+  .rv ruby{ruby-position:over}
+  .rv rt{font-size:11.5px;color:var(--teal);font-family:var(--sans);font-weight:600;letter-spacing:0}
+  .rtrans{font-size:16.5px;line-height:2;color:#1F3B37}
+  .rtrans b{color:#0F766E}
+  .rtable{width:100%;border-collapse:collapse;font-size:13.5px}
+  .rtable th,.rtable td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .rtable th{font-size:11.5px;letter-spacing:.5px;color:var(--soft);background:var(--surf);font-weight:700}
+  .rtable td:first-child{font-weight:700;color:var(--body);white-space:nowrap}
+  .rtable td:last-child{color:#0F4C45}
+  .sig{font-size:12.5px;color:var(--muted);padding:16px 34px 24px;border-top:1px dashed var(--line);margin-top:18px}
+  .sig b{color:var(--body)}
+
   .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;margin-top:22px;overflow:hidden}
-  .stats div{padding:20px 24px;border-left:1px solid var(--line)}
+  .stats div{padding:18px 22px;border-left:1px solid var(--line)}
   .stats div:first-child{border-left:0}
-  .stats span{font-size:11.5px;font-weight:700;letter-spacing:1.2px;color:var(--soft)}
-  .stats b{display:block;font-size:24px;margin-top:4px;letter-spacing:-.03em}
+  .stats span{font-size:11.5px;font-weight:700;letter-spacing:1.1px;color:var(--soft)}
+  .stats b{display:block;font-size:22px;margin-top:3px;letter-spacing:-.03em}
   .stats b.t{color:var(--teal)}
-  section{padding:56px 0;border-top:1px solid var(--line)}
+  section{padding:54px 0;border-top:1px solid var(--line)}
   h2{font-size:24px;letter-spacing:-.03em}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
   .card{border:1px solid var(--line);border-radius:14px;padding:24px}
@@ -48,7 +82,7 @@
   .files li{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
   .files .nm{font-size:15px;font-weight:600}
   .files .nm small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
-  .files .fmt{font-size:11.5px;color:var(--soft);width:80px}
+  .files .fmt{font-size:11.5px;color:var(--soft);width:60px}
   .files a{margin-left:auto;font-size:13px;font-weight:700;color:var(--blue)}
   .files a:hover{text-decoration:underline}
   .shots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
@@ -56,59 +90,138 @@
   video{width:100%;border-radius:12px;border:1px solid var(--line);margin-top:20px;background:#000}
   .note{background:var(--teal-t);border:1px solid var(--teal-t2);border-radius:12px;padding:18px 22px;margin-top:24px;
     font-size:14.5px;color:#134E4A}
+  .note b{color:#0F766E}
   footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:12.5px;color:var(--soft)}
 
-  /* documentary spotlight */
-  .plate{position:relative;margin-top:24px;border-radius:14px;overflow:hidden;border:1px solid #1E293B;background:#0B1220}
-  .plate>img{width:100%;display:block;filter:brightness(.42) saturate(.9)}
-  .spot{position:absolute;overflow:hidden;border:2px solid #E8B24A;border-radius:4px}
-  .spot img{position:absolute;max-width:none;height:auto;filter:none}
-  .spot i{position:absolute;right:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:#E8B24A;
-    color:#0B1220;font-size:12px;font-weight:700;font-style:normal;display:grid;place-items:center}
-  .dcards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-  .dcard{border:1px solid var(--line);border-radius:14px;padding:18px 22px;background:#fff;position:relative}
-  .dcard .n{position:absolute;left:18px;top:18px;width:26px;height:26px;border-radius:50%;background:#FDF3DC;
-    color:#B9822A;font-size:12.5px;font-weight:700;display:grid;place-items:center}
-  .dcard ruby{font-size:26px;font-weight:700;margin-left:38px;ruby-position:over}
-  .dcard rt{font-size:11.5px;color:var(--muted);font-weight:500}
-  .dcard p{font-size:15px;color:var(--body);margin-top:8px}
-  .dcard .bg{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;border-radius:14px;padding:3px 12px 3px 24px;position:relative}
-  .dcard .bg::before{content:"";position:absolute;left:11px;top:9px;width:7px;height:7px;border-radius:50%;background:currentColor}
-  .bg.blue{color:#1D4ED8;background:#EFF6FF}.bg.rose{color:#BE123C;background:#FFF1F2}
-  .bg.amber{color:#B45309;background:#FFFBEB}.bg.teal{color:#0F766E;background:#F0FDFA}
+  /* ---------- 다큐멘터리 스포트라이트 ---------- */
+  .kick{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:1.8px;color:var(--gold-d)}
+  .kick::before{content:"";width:22px;height:2px;background:var(--gold);border-radius:2px}
+  .doc-lead{font-size:15px;color:var(--muted);margin-top:12px;max-width:820px;line-height:1.8}
+  .phrases{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+  .phr{font-family:inherit;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;
+    padding:11px 13px;cursor:pointer;transition:.18s;position:relative;overflow:hidden}
+  .phr:hover{border-color:var(--gold);background:#FFFCF4}
+  .phr[aria-selected="true"]{border-color:var(--gold);background:#FFF8E8;box-shadow:inset 0 0 0 1px var(--gold)}
+  .phr .no{font-size:11px;font-weight:700;color:var(--gold-d);letter-spacing:.5px}
+  .phr b{display:block;font-family:var(--serif);font-size:17px;margin-top:2px;letter-spacing:.02em;color:#1F2A37}
+  .phr small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+  .phr .m{display:block;font-size:11px;color:var(--teal-d);margin-top:5px;font-weight:700}
+  .phrbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .allbtn{font-family:inherit;font-size:12px;font-weight:700;color:var(--body);background:#fff;border:1px solid var(--line2);
+    border-radius:999px;padding:6px 13px;cursor:pointer}
+  .allbtn:hover{background:var(--surf)}
+  .allbtn[aria-pressed="true"]{background:#1F2937;border-color:#1F2937;color:#fff}
+  .play{font-family:inherit;font-size:12px;font-weight:700;color:var(--gold-d);background:var(--gold-t);
+    border:1px solid #F0D9A8;border-radius:999px;padding:6px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .play:hover{background:#FBEBC8}
+  .play .dot{width:7px;height:7px;border-radius:50%;background:var(--gold-d)}
+  .play[aria-pressed="true"] .dot{background:#DC2626;animation:blip 1.1s infinite}
+  @keyframes blip{50%{opacity:.25}}
+  .pbar{position:relative;flex:1 1 120px;height:3px;background:var(--line);border-radius:2px;overflow:hidden;min-width:80px}
+  .pbar i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--gold);border-radius:2px}
+  .pbar i.run{animation:fill 7s linear forwards}
+  @keyframes fill{from{width:0}to{width:100%}}
+  .hintline{font-size:12px;color:var(--soft);margin-top:8px}
 
-  .spot{transition:box-shadow .25s}
+  .plate{position:relative;margin-top:18px;border-radius:14px;overflow:hidden;border:1px solid #1E293B;background:#0B1220}
+  .plate>img{width:100%;display:block;filter:brightness(.40) saturate(.85)}
+  .spot{position:absolute;overflow:hidden;border:2px solid var(--gold);border-radius:4px;
+    left:calc(var(--x) * 100%);top:calc(var(--y) * 100%);width:calc(var(--w) * 100%);height:calc(var(--h) * 100%);
+    transition:box-shadow .25s,opacity .25s}
+  .spot img{position:absolute;left:0;top:0;max-width:none;height:auto;filter:brightness(1.02) saturate(1.05);
+    width:calc(100% * var(--iw));transform:translate(calc(var(--x) * -100%),calc(var(--y) * -100%))}
+  .spot i{position:absolute;right:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--gold);
+    color:#0B1220;font-size:12px;font-weight:700;font-style:normal;display:grid;place-items:center;z-index:4}
   .spot.lit{animation:spotPulse 1.6s ease-in-out infinite;z-index:3}
   @keyframes spotPulse{
-    0%,100%{box-shadow:0 0 0 2px rgba(232,178,74,.35),0 0 16px 4px rgba(232,178,74,.3)}
-    50%{box-shadow:0 0 0 6px rgba(232,178,74,.9),0 0 38px 14px rgba(232,178,74,.55)}}
-  .dcard{cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
-  .dcard:hover{border-color:#E8B24A}
-  .dcard.on{border-color:#E8B24A;box-shadow:0 0 0 1px #E8B24A,0 12px 28px -16px rgba(232,178,74,.6);transform:translateY(-2px)}
-  .dcard .hint{display:block;font-size:11.5px;color:var(--soft);margin-top:8px}
+    0%,100%{box-shadow:0 0 0 2px rgba(232,178,74,.35),0 0 16px 4px rgba(232,178,74,.30)}
+    50%{box-shadow:0 0 0 6px rgba(232,178,74,.92),0 0 38px 14px rgba(232,178,74,.55)}}
+  .plate-meta{position:absolute;left:14px;top:12px;z-index:4;font-size:11px;letter-spacing:1.4px;color:#E8D9B4;
+    background:rgba(11,18,32,.62);border:1px solid rgba(232,178,74,.35);border-radius:6px;padding:4px 9px}
+  .plate-zoom{position:absolute;right:12px;top:12px;z-index:4;font-size:11.5px;font-weight:700;color:#F5E6C4;
+    background:rgba(11,18,32,.66);border:1px solid rgba(232,178,74,.4);border-radius:7px;padding:5px 10px}
+  .plate-zoom:hover{background:rgba(232,178,74,.2)}
+  /* 로어서드 */
+  .lt{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:14px;
+    padding:14px 18px;background:linear-gradient(to top,rgba(6,10,18,.95),rgba(6,10,18,.62));
+    border-top:1px solid rgba(232,178,74,.55);color:#F4EAD3}
+  .lt .n{font-family:var(--serif);font-size:13px;color:var(--gold);min-width:26px}
+  .lt .hj{font-family:var(--serif);font-size:21px;color:#FFF6DF;white-space:nowrap}
+  .lt .rd{font-size:12px;color:#D9C79C;border-left:1px solid rgba(232,178,74,.35);padding-left:12px;white-space:nowrap}
+  .lt p{font-size:12.5px;color:#E7DCC2;margin-left:auto;text-align:right;line-height:1.5}
+  .lt b{color:#FFE9B8;font-weight:700}
 
-  /* ruby verse */
-  .verse{font-family:var(--serif);font-size:26px;line-height:2.6;color:#134E4A;margin-top:22px}
-  .verse ruby{ruby-position:over}
-  .verse rt{font-size:12px;color:#0D9488;font-family:var(--sans);font-weight:600}
-  /* glossary */
+  /* 스포트라이트 상세 패널 */
+  .panels{margin-top:18px}
+  .panel{display:none;border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:#fff;
+    animation:fade .28s ease}
+  .panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .panel.all{display:none}
+  .panels.showall .panel{display:block;margin-bottom:14px}
+  @media(min-width:900px){.panels.showall{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .panels.showall .panel{margin-bottom:0}}
+  .ph{display:flex;align-items:flex-start;gap:12px}
+  .ph .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold-t);color:var(--gold-d);
+    display:grid;place-items:center;font-size:12.5px;font-weight:700;margin-top:2px}
+  .ph h3{font-family:var(--serif);font-size:21px;letter-spacing:.02em}
+  .ph .read{font-size:12.5px;font-weight:700;color:var(--gold-d);margin-top:2px}
+  .pbody{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+  .pbody dt{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--soft)}
+  .pbody dd{font-size:14px;color:var(--body);line-height:1.75;margin-top:2px}
+  .pbody .wide{grid-column:1 / -1}
+  .pbody .q{font-family:var(--serif);font-size:16.5px;color:#123B36;line-height:1.85;background:var(--surf);
+    border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:9px 14px}
+  .vlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .vlinks a{font-size:11.5px;font-weight:700;color:#0F766E;background:var(--teal-t);border:1px solid var(--teal-t2);
+    border-radius:999px;padding:2px 10px}
+  .vlinks a:hover{background:#D9F7F1}
+  .decklink{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:10px;
+    font-size:12px;font-weight:700;color:var(--blue)}
+  .decklink a:hover{text-decoration:underline}
+
+  /* ---------- 어휘 사전 ---------- */
   table.gloss{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
-  table.gloss th{background:var(--surf);text-align:left;font-size:12.5px;letter-spacing:.6px;color:var(--muted);
-    padding:12px 16px;border-bottom:1px solid var(--line)}
-  table.gloss td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
-  table.gloss td.h{font-size:21px;font-weight:700;white-space:nowrap}
+  table.gloss th{background:var(--surf);text-align:left;font-size:12px;letter-spacing:.5px;color:var(--muted);
+    padding:12px 14px;border-bottom:1px solid var(--line)}
+  table.gloss td{padding:14px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.gloss tbody tr{transition:background .18s}
+  table.gloss tbody tr.hot{background:#FFFCF2}
+  table.gloss td.h{font-size:21px;font-weight:700;white-space:nowrap;font-family:var(--serif)}
   table.gloss td.r{font-weight:700;color:var(--blue-d);white-space:nowrap}
   table.gloss td.m{font-weight:700;color:var(--teal-d)}
+  table.gloss td.s{white-space:nowrap}
+  .sbtn{font-family:inherit;font-size:11px;font-weight:700;color:var(--gold-d);background:var(--gold-t);
+    border:1px solid #F0D9A8;border-radius:999px;padding:3px 9px;cursor:pointer}
+  .sbtn:hover{background:#FBEBC8}
   .verdict{background:var(--blue-t);border:1px solid var(--blue-t2);border-radius:14px;padding:20px 24px;margin-top:22px}
   .verdict span{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--blue-d)}
   .verdict p{font-size:15.5px;line-height:1.8;margin-top:8px}
   .matches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
   .matches div{border:1px solid var(--line);border-radius:12px;padding:16px 20px}
   .matches b{font-size:15px}.matches p{font-size:13.5px;color:var(--muted);margin-top:6px}
-  @media(max-width:820px){.grid,.stats,.dcards,.matches{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}
-    .doc{padding:26px 22px}
-    .hanmun{font-size:18px;line-height:1.95}
-    .verse{font-size:21px}
+
+  .print-head{display:none}
+  .videofallback{display:none;font-size:13px;color:var(--muted);margin-top:12px}
+
+  @media(max-width:900px){
+    .phrases{grid-template-columns:1fr 1fr}
+    .pbody{grid-template-columns:1fr}
+  }
+  @media(max-width:820px){
+    .wrap{padding:0 20px}
+    .top{padding:12px 20px;gap:10px;flex-wrap:wrap}
+    .grid,.stats,.matches{grid-template-columns:1fr}
+    .shots{grid-template-columns:repeat(2,1fr)}
+    .rpanel{padding:22px 18px 6px}
+    .sig{padding:14px 18px 20px}
+    .rline{font-size:18px;line-height:2.05}
+    .rv{font-size:17px;line-height:2.7}
+    .rtrans{font-size:15px}
+    .rtable{font-size:12.5px}
+    .rtable th,.rtable td{padding:8px 9px}
+    .lt{position:static;background:#101826;flex-wrap:wrap;gap:8px}
+    .lt p{margin-left:0;text-align:left}
     table.gloss{display:block;margin-top:18px}
     table.gloss thead{display:none}
     table.gloss tbody{display:block}
@@ -118,34 +231,161 @@
     table.gloss td.r{display:inline-block;font-size:12.5px;color:var(--blue-d);white-space:normal}
     table.gloss td.m{margin-top:4px;color:#0F4C45}
     table.gloss td.m::before{content:"오늘의 계약서 · ";font-size:11px;font-weight:700;color:var(--soft);letter-spacing:.4px}
-    table.gloss td:not(.h):not(.r):not(.m){margin-top:4px;color:var(--body)}
+    table.gloss td.s{margin-top:6px}
+    .rtab{padding:6px 9px;font-size:12px}
+  }
+
+  /* ---------- 인쇄 / PDF ---------- */
+  @media print{
+    @page{size:A4;margin:14mm 12mm 16mm}
+    html{scroll-behavior:auto}
+    body{font-size:10.2pt;color:#000;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .noprint,.rtabs,.phrases,.phrbar,.hintline,.plate-zoom,.lt,video,.videofallback,.printbtn{display:none!important}
+    header{display:none!important}
+    .wrap{max-width:none;padding:0}
+    .print-head{display:block;border-bottom:2px solid #0F766E;padding-bottom:6mm;margin-bottom:6mm}
+    .print-head .pk{font-size:8.5pt;letter-spacing:1.4pt;color:#0F766E;font-weight:700}
+    .print-head h1{font-size:19pt;margin-top:2mm;letter-spacing:-.02em}
+    .print-head p{font-size:9pt;color:#475569;margin-top:2mm}
+    .print-head .meta{font-size:8pt;color:#64748B;margin-top:2mm}
+    .hero{padding:0 0 4mm}
+    .hero .k{display:none!important}
+    .hero h1{display:none!important}
+    .hero .lead{display:none!important}
+    h1{font-size:17pt}
+    h1 small{font-size:9pt}
+    .lead{font-size:9.5pt;margin-top:2mm}
+    section{padding:5mm 0;border-top:1px solid #CBD5E1}
+    section + section{break-before:page}
+    #documentary{break-before:page}
+    #documentary .kick{break-after:avoid}
+    #documentary h2{break-after:avoid}
+    #documentary .doc-lead{break-after:avoid}
+    h2{font-size:13pt}
+    .reader{border:1px solid #CBD5E1;break-inside:auto}
+    .rbar{display:none!important}
+    .rpanel{display:block!important;padding:4mm 5mm 0;break-inside:avoid}
+    .rpanel::before{content:attr(data-label);display:block;font-size:8pt;font-weight:700;letter-spacing:1pt;
+      color:#0F766E;margin-bottom:2mm}
+    .rpanel + .rpanel{border-top:1px dashed #CBD5E1;margin-top:2mm}
+    .rline{font-size:13pt;line-height:1.95}
+    .rv{font-size:12pt;line-height:2.3}
+    .rtrans{font-size:9.5pt;line-height:1.85}
+    .rtable{font-size:8.8pt}
+    .rtable th,.rtable td{padding:2mm 2.5mm}
+    .stats{border:1px solid #CBD5E1;break-inside:avoid;grid-template-columns:repeat(4,1fr)!important}
+    .stats div{padding:2.5mm 3mm;border-left:1px solid #CBD5E1}
+    .stats div:first-child{border-left:0}
+    .stats b{font-size:11pt}
+    .spot{animation:none!important;border-width:1.5px}
+    .plate{break-inside:avoid;border:1px solid #334155}
+    .plate>img{filter:brightness(.55) saturate(.9)}
+    .panels{display:block!important;margin-top:3mm}
+    .panel{display:block!important;break-inside:avoid;page-break-inside:avoid;margin-top:3mm;padding:4mm 4.5mm}
+    .pbody{grid-template-columns:1fr 1fr;gap:2mm 4mm}
+    .pbody dt{font-size:7.5pt}.pbody dd{font-size:8.8pt}
+    .pbody .q{font-size:9.5pt;padding:2mm 3mm}
+    .decklink{display:none!important}
+    table.gloss{display:table!important;width:100%;font-size:9pt;break-inside:auto}
+    table.gloss thead{display:table-header-group!important}
+    table.gloss tbody{display:table-row-group!important}
+    table.gloss tr{display:table-row!important;padding:0;border:0;break-inside:avoid}
+    table.gloss th,table.gloss td{display:table-cell!important;padding:2mm 2.5mm!important;border-bottom:1px solid #CBD5E1!important;
+      font-size:9pt!important;line-height:1.5!important;color:#111!important}
+    table.gloss td.h{font-size:11pt!important}
+    table.gloss td.m::before{content:none!important}
+    table.gloss td.s{display:none!important}
+    table.gloss th:nth-child(5){display:none!important}
+    table.gloss th:nth-child(1){width:16%}
+    table.gloss th:nth-child(2){width:12%}
+    table.gloss th:nth-child(3){width:38%}
+    table.gloss th:nth-child(4){width:34%}
+    .verdict,.note,.matches div{break-inside:avoid}
+    .matches{grid-template-columns:repeat(3,1fr)}
+    .shots{grid-template-columns:repeat(5,1fr)}
+    .shots img{break-inside:avoid}
+    .grid{grid-template-columns:1fr 1fr}
+    footer{break-before:auto;border-top:1px solid #CBD5E1;padding-top:3mm;font-size:7.5pt}
+    a[href]::after{content:""}
   }
 </style>
 </head>
 <body>
-<header><div class="top">
+<header><div class="top noprint">
   <a class="back" href="../">← 특강 포털</a>
   <b>MODULE 04 · BRIDGE CASE</b>
+  <button class="printbtn" type="button" onclick="window.print()">인쇄 / PDF 저장</button>
 </div></header>
 
 <main class="wrap">
-  <div class="hero">
-    <p class="k">고문서 한 장으로 보는 조선시대 금융 대차</p>
+  <div class="print-head">
+    <p class="pk">MODULE 04 · BRIDGE CASE — 고문서 한 장으로 보는 조선시대 금융 대차</p>
     <h1>1870년 소문기(疎文記)</h1>
-    <p class="lead">동치 9년(고종 7년) 경오 2월 초하루. 유학 박치원이 김응제 댁에서 은화 50냥을 빌리며 쓴 차용증서 한 장에
-      당사자·원금·금리·만기·연체·보증이 모두 들어 있습니다. 오늘의 계좌 이체 내역과 놀랍도록 같은 항목입니다.</p>
+    <p>원문 · 독음 · 국역 · 오늘의 계약서 4단 읽기와 네 구절 스포트라이트 해제</p>
+    <p class="meta">금융정보분석원(KoFIU) 전직원 특강 · 2026. 12. 21. · 송창기 · changgi.github.io/kofiu-ai-lecture-2026/case-somungi/</p>
+  </div>
 
-    <div class="doc">
-      <div class="hanmun">
-        右疏文爲臨時資用而向幼學金應濟<br>
-        銀兩五十兩以同治十年二月初一日<br>
-        約定年利三分五厘計一年後依數成還…<br>
-        爾期而不還則年利依外成加
+  <div class="hero">
+    <p class="k noprint">고문서 한 장으로 보는 조선시대 금융 대차</p>
+    <h1>1870년 소문기(疎文記)<small>동치 9년(고종 7년) 경오 2월 초하루 · 차주 박치원 · 은화 50냥</small></h1>
+    <p class="lead">유학 박치원이 김응제 댁에서 은화 50냥을 빌리며 쓴 차용증서 한 장에
+      당사자·원금·금리·만기·연체·보증이 모두 들어 있습니다. 오늘의 계좌 이체 내역과 놀랍도록 같은 항목입니다.
+      아래에서 <b>원문 → 독음 → 국역 → 오늘의 계약서</b> 순서로 같은 한 장을 네 번 읽습니다.</p>
+
+    <div class="reader">
+      <div class="rbar noprint">
+        <span class="rk">한 장, 네 번 읽기</span>
+        <div class="rtabs" role="tablist" aria-label="문서 읽기 단계">
+          <button class="rtab" type="button" role="tab" aria-selected="true" data-layer="0">① 원문</button>
+          <button class="rtab" type="button" role="tab" aria-selected="false" data-layer="1">② 독음</button>
+          <button class="rtab" type="button" role="tab" aria-selected="false" data-layer="2">③ 국역</button>
+          <button class="rtab" type="button" role="tab" aria-selected="false" data-layer="3">④ 오늘의 계약서</button>
+        </div>
       </div>
-      <p class="ko">위 문서는 일시적인 긴급 자금 융통을 위하여 유학 김응제 댁을 향하여 은화 50냥을 빌리며,
-        동치 10년 2월 1일을 기한으로, 연리 3푼 5리로 계산하여 1년 후 원리금을 상환하기로 한다.
-        기한에 갚지 못하면 약정 연리 외에 연체이자를 가산한다.</p>
-      <p class="sig">同治九年庚午二月初一日 · 借主 幼學 朴致遠 · 證人 大山 申泰佐 · 筆執 幼學 李源濟</p>
+
+      <div class="rpanel on" data-layer="0" data-label="① 원문 — 1870년 종이 위의 글자">
+        <p class="rline"><span class="vocab" data-v="소문기" data-ph="1">右疎文</span>爲<span class="vocab" data-v="임시자용" data-ph="1">臨時資用</span>而向幼學金應濟</p>
+        <p class="rline"><span class="vocab" data-v="원금" data-ph="1">銀兩五十兩</span>以同治十年二月初一日</p>
+        <p class="rline">約定年利<span class="vocab" data-v="삼분오리" data-ph="2">三分五厘</span>計一年後依數成還</p>
+        <p class="rline">爾期而不還則年利<span class="vocab" data-v="의외성가" data-ph="3">依外成加</span></p>
+        <p class="rnote">금색으로 표시된 어휘를 누르면 아래 스포트라이트의 해당 구절로 이동합니다. 疎文(소문)은 ‘사정을 밝혀 쓴 글’, 곧 민간 사금융의 차용증서를 뜻합니다.</p>
+      </div>
+
+      <div class="rpanel" data-layer="1" data-label="② 독음 — 한자 위에 한글음을 얹어">
+        <p class="rv"><ruby>右<rt>우</rt></ruby> <ruby>疎文<rt>소문</rt></ruby> <ruby>爲<rt>위</rt></ruby> <ruby>臨時資用<rt>임시자용</rt></ruby> <ruby>而<rt>이</rt></ruby> <ruby>向<rt>향</rt></ruby> <ruby>幼學<rt>유학</rt></ruby> <ruby>金應濟<rt>김응제</rt></ruby></p>
+        <p class="rv"><ruby>銀兩<rt>은량</rt></ruby> <ruby>五十兩<rt>오십량</rt></ruby> <ruby>以<rt>이</rt></ruby> <ruby>同治十年<rt>동치십년</rt></ruby> <ruby>二月<rt>이월</rt></ruby> <ruby>初一日<rt>초일</rt></ruby></p>
+        <p class="rv"><ruby>約定<rt>약정</rt></ruby> <ruby>年利<rt>연리</rt></ruby> <ruby>三分五厘<rt>삼분오리</rt></ruby> <ruby>計<rt>계</rt></ruby> <ruby>一年<rt>일년</rt></ruby> <ruby>後<rt>후</rt></ruby> <ruby>依數<rt>의수</rt></ruby> <ruby>成還<rt>성환</rt></ruby></p>
+        <p class="rv"><ruby>爾<rt>이</rt></ruby> <ruby>期<rt>기</rt></ruby> <ruby>而<rt>이</rt></ruby> <ruby>不還<rt>불환</rt></ruby> <ruby>則<rt>즉</rt></ruby> <ruby>年利<rt>연리</rt></ruby> <ruby>依<rt>의</rt></ruby> <ruby>外<rt>외</rt></ruby> <ruby>成加<rt>성가</rt></ruby></p>
+        <p class="rnote">독음만으로는 뜻이 잡히지 않습니다. 4단계를 지나며 <b>疎文記·臨時資用·三分五厘·依外成加·筆執·手</b> 여섯 어휘의 뜻을 함께 확인하세요.</p>
+      </div>
+
+      <div class="rpanel" data-layer="2" data-label="③ 국역 — 오늘의 말로 옮긴 계약 내용">
+        <p class="rtrans">위 문서는 <b>일시적인 긴급 자금 융통</b>을 위하여 유학 김응제 댁을 향하여 <b>은화 50냥</b>을 빌리며,
+          동치 10년 2월 1일을 기한으로, <b>연리 3푼 5리</b>로 계산하여 1년 후 원리금을 상환하기로 한다.
+          기한에 갚지 못하면 약정 연리 외에 <b>연체이자를 가산</b>한다.</p>
+        <p class="rnote">원리금은 50냥 + 17.5냥 = <b>67.5냥</b>. 조선 『경국대전』 호전의 사채 이자 상한은 월 3푼(연 30%)이므로,
+          이 문서의 연 35%는 법정 상한을 5%포인트 넘긴 약정입니다.</p>
+      </div>
+
+      <div class="rpanel" data-layer="3" data-label="④ 오늘의 계약서 — 항목별 1:1 대응">
+        <table class="rtable">
+          <thead><tr><th>항목</th><th>1870년 소문기</th><th>오늘의 계약서 · 거래내역</th></tr></thead>
+          <tbody>
+            <tr><td>문서명</td><td>疎文記(소문기)</td><td>차용증 · 대출계약서</td></tr>
+            <tr><td>당사자</td><td>차주 幼學 朴致遠 / 대주 金應濟</td><td>채무자 / 채권자(금융회사)</td></tr>
+            <tr><td>목적</td><td>臨時資用 — 임시 긴급 자금</td><td>대출 목적 · 자금 용도</td></tr>
+            <tr><td>원금</td><td>銀兩五十兩 — 은화 50냥</td><td>대출금액</td></tr>
+            <tr><td>이자</td><td>年利三分五厘 — 연 35%</td><td>연이율 35% (법정 상한 초과)</td></tr>
+            <tr><td>만기</td><td>同治十年二月初一日 — 1년</td><td>만기일 · 상환기일</td></tr>
+            <tr><td>연체</td><td>依外成加 — 약정 외 가산</td><td>연체이자율 · 지연배상금</td></tr>
+            <tr><td>보증</td><td>證人 申泰佐</td><td>보증인 · 연대보증</td></tr>
+            <tr><td>작성</td><td>筆執 李源濟 — 대필자</td><td>작성대리인 · 공증</td></tr>
+            <tr><td>서명</td><td>3인 手 — 수결</td><td>자필서명 · 인감</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="sig">同治九年庚午二月初一日 · <b>借主</b> 幼學 朴致遠 · <b>證人</b> 大山 申泰佐 · <b>筆執</b> 幼學 李源濟</p>
     </div>
 
     <div class="stats">
@@ -156,31 +396,118 @@
     </div>
   </div>
 
-
   <section id="documentary">
-    <h2>다큐멘터리 스포트라이트 — 네 구절만 환하게</h2>
-    <p class="lead">도판 전체는 어둡게 깔고, 분석해야 할 네 구절만 황금빛 테두리로 비췄습니다.
-      한자를 모르는 세대도 원문·독음·뜻·오늘의 계약서 언어를 나란히 읽으면 한 장이 그대로 해제됩니다.</p>
+    <p class="kick noprint">TV 역사 다큐멘터리 · 4대 구절 스포트라이트</p>
+    <h2>네 구절만 환하게 — 원문·독음·뜻·오늘의 계약서</h2>
+    <p class="doc-lead">도판 전체는 어둡게 깔고, 분석해야 할 네 구절만 황금빛 테두리로 비췄습니다.
+      구절을 고르면 도판의 해당 자리가 맥동하고, 아래에 그 구절의 <b>독음 · 직역 · 오늘의 계약서 언어 · 연결 어휘 · 판단 포인트</b>가
+      함께 펼쳐집니다. 강연 중에는 <b>자동 재생</b>으로 네 구절을 7초 간격으로 넘길 수 있습니다.</p>
+
+    <div class="phrases noprint" role="tablist" aria-label="네 구절 선택">
+      <button class="phr" type="button" role="tab" aria-selected="true" data-ph="1">
+        <span class="no">01 · 원금</span><b>銀兩五十兩</b><small>은량 오십량</small><span class="m">대출금액 50냥</span></button>
+      <button class="phr" type="button" role="tab" aria-selected="false" data-ph="2">
+        <span class="no">02 · 금리</span><b>三分五厘</b><small>삼분오리</small><span class="m">연 35% · 법정 30% 초과</span></button>
+      <button class="phr" type="button" role="tab" aria-selected="false" data-ph="3">
+        <span class="no">03 · 연체</span><b>依外成加</b><small>의외성가</small><span class="m">연체이자 가산</span></button>
+      <button class="phr" type="button" role="tab" aria-selected="false" data-ph="4">
+        <span class="no">04 · 보증</span><b>借主·證人·筆執 手</b><small>차주·증인·필집 수결</small><span class="m">3자 연대보증</span></button>
+    </div>
+    <div class="phrbar noprint">
+      <button class="allbtn" type="button" id="showAll" aria-pressed="false">네 구절 모두 펼치기</button>
+      <button class="play" type="button" id="playBtn" aria-pressed="false"><span class="dot"></span><span id="playLabel">자동 재생</span></button>
+      <span class="pbar"><i id="pbar"></i></span>
+    </div>
+    <p class="hintline noprint">카드를 누르면 해당 구절이 맥동합니다 · 키보드 ← → 로 이동</p>
 
     <div class="plate">
-      <img src="joseon_loan_contract_somungi.png" alt="1870년 소문기 원문">
-      <div class="spot" data-n="1" data-x="0.668" data-y="0.111" style="left:66.80%;top:11.10%;width:4.90%;height:33.40%"><img src="joseon_loan_contract_somungi.png" alt="" style="width:2040.8%;left:-1363.3%;top:-33.2%"><i>1</i></div><div class="spot" data-n="2" data-x="0.591" data-y="0.326" style="left:59.10%;top:32.60%;width:6.20%;height:31.00%"><img src="joseon_loan_contract_somungi.png" alt="" style="width:1612.9%;left:-953.2%;top:-105.2%"><i>2</i></div><div class="spot" data-n="3" data-x="0.513" data-y="0.77" style="left:51.30%;top:77.00%;width:6.20%;height:20.80%"><img src="joseon_loan_contract_somungi.png" alt="" style="width:1612.9%;left:-827.4%;top:-370.2%"><i>3</i></div><div class="spot" data-n="4" data-x="0.09" data-y="0.744" style="left:9.00%;top:74.40%;width:22.80%;height:11.80%"><img src="joseon_loan_contract_somungi.png" alt="" style="width:438.6%;left:-39.5%;top:-630.5%"><i>4</i></div>
+      <span class="plate-meta">1870 · 경오년 2월 초하루 · 疎文記</span>
+      <a class="plate-zoom noprint" href="joseon_loan_contract_somungi.png" target="_blank" rel="noopener">원본 크게 보기 ↗</a>
+      <img src="joseon_loan_contract_somungi.png" alt="1870년 소문기 원문 도판">
+      <div class="spot lit" data-n="1" style="--x:0.668;--y:0.111;--w:0.049;--h:0.334;--iw:20.4082"><img src="joseon_loan_contract_somungi.png" alt=""><i>1</i></div>
+      <div class="spot" data-n="2" style="--x:0.591;--y:0.326;--w:0.062;--h:0.310;--iw:16.1290"><img src="joseon_loan_contract_somungi.png" alt=""><i>2</i></div>
+      <div class="spot" data-n="3" style="--x:0.513;--y:0.770;--w:0.062;--h:0.208;--iw:16.1290"><img src="joseon_loan_contract_somungi.png" alt=""><i>3</i></div>
+      <div class="spot" data-n="4" style="--x:0.090;--y:0.744;--w:0.228;--h:0.118;--iw:4.3860"><img src="joseon_loan_contract_somungi.png" alt=""><i>4</i></div>
+      <div class="lt" id="lowerthird">
+        <span class="n">01</span>
+        <span class="hj">銀兩五十兩</span>
+        <span class="rd">은량 오십량</span>
+        <p><b>원금 50냥</b> — 오늘의 계약서로는 ‘대출금액’, 1년 만기</p>
+      </div>
     </div>
-    <div class="dcards"><div class="dcard" data-n="1" tabindex="0"><span class="n">1</span><ruby>銀兩五十兩<rt>은량 오십량</rt></ruby><p>은화 50냥을 빌렸다 — 긴급 가계 비상금</p><span class="bg blue">원금 50냥 · 1년 만기</span></div><div class="dcard" data-n="2" tabindex="0"><span class="n">2</span><ruby>利三分五厘<rt>이 삼분오리</rt></ruby><p>1년 이자를 35푼, 연 35%로 계산한다</p><span class="bg rose">법정 최고금리 30% 초과</span></div><div class="dcard" data-n="3" tabindex="0"><span class="n">3</span><ruby>依外成加<rt>의외성가</rt></ruby><p>기한을 넘기면 연체이자를 더 붙인다</p><span class="bg amber">연체이자 가산 약정</span></div><div class="dcard" data-n="4" tabindex="0"><span class="n">4</span><ruby>借主·證人·筆執 手<rt>차주·증인·필집 수결</rt></ruby><p>3인이 손도장을 찍어 서로를 보증했다</p><span class="bg teal">3자 연대보증 구조</span></div></div>
 
-    <h3 style="font-size:17px;margin-top:34px">원문 독음 — 한자 위에 한글음을 얹어 읽기</h3>
-    <p class="verse"><ruby>右<rt>우</rt></ruby> <ruby>疏文<rt>소문</rt></ruby> <ruby>爲<rt>위</rt></ruby> <ruby>臨時資用<rt>임시자용</rt></ruby> <ruby>而<rt>이</rt></ruby> <ruby>向<rt>향</rt></ruby> <ruby>幼學<rt>유학</rt></ruby> <ruby>金應濟<rt>김응제</rt></ruby> <ruby>銀兩<rt>은량</rt></ruby> <ruby>五十兩<rt>오십량</rt></ruby> <ruby>以<rt>이</rt></ruby> <ruby>同治十年<rt>동치십년</rt></ruby> <ruby>二月<rt>이월</rt></ruby> <ruby>初一日<rt>초일</rt></ruby> <ruby>約定<rt>약정</rt></ruby> <ruby>年利<rt>연리</rt></ruby> <ruby>三分五厘<rt>삼분오리</rt></ruby> <ruby>計<rt>계</rt></ruby> <ruby>一年<rt>일년</rt></ruby> <ruby>後<rt>후</rt></ruby> <ruby>依數<rt>의수</rt></ruby> <ruby>成還<rt>성환</rt></ruby></p>
+    <div class="panels" id="panels">
+      <article class="panel on" data-ph="1">
+        <div class="ph"><span class="n">1</span><div><h3>銀兩五十兩</h3><div class="read">은량 오십량 · 원금</div></div></div>
+        <dl class="pbody">
+          <div class="wide"><dt>원문 구절</dt><dd><span class="q">銀兩五十兩 以同治十年二月初一日</span></dd></div>
+          <div><dt>직역</dt><dd>은(銀) 두(兩) 오십 냥(五十兩) — 은화 50냥을, 동치 10년 2월 초하루를 기한으로.</dd></div>
+          <div><dt>낱말 뜻</dt><dd>긴급한 가계 비상금으로 빌린 <b>원금</b>. 두(兩)는 은화의 무게 단위입니다.</dd></div>
+          <div><dt>오늘의 계약서</dt><dd>대출금액 50냥 · 만기 1년 · 상환기일 1871-02-01</dd></div>
+          <div><dt>연결 어휘</dt><dd><div class="vlinks"><a href="#gloss" data-jump="임시자용">임시자용 — 대출 목적</a><a href="#gloss" data-jump="소문기">소문기 — 차용증서</a></div></dd></div>
+          <div class="wide"><dt>판단 포인트</dt><dd>자금 생애주기의 <b>시작점</b>. 오늘의 거래내역에서는 ‘최초 유입’(급여·사업소득·대출 실행)에 해당하며,
+            이후 분할·이동을 추적하는 기준 좌표가 됩니다.</dd></div>
+        </dl>
+        <div class="decklink noprint"><a href="../lecture_deck.html#p10">웹 덱 10장에서 이 장면 보기 ↗</a><a href="../lecture_deck.html#p11">11장 어휘 사전 ↗</a></div>
+      </article>
 
-    <h3 style="font-size:17px;margin-top:34px">고문서 어휘 6 — 독음만으로는 부족합니다</h3>
+      <article class="panel" data-ph="2">
+        <div class="ph"><span class="n">2</span><div><h3>三分五厘</h3><div class="read">삼분오리 · 금리</div></div></div>
+        <dl class="pbody">
+          <div class="wide"><dt>원문 구절</dt><dd><span class="q">約定年利三分五厘計</span></dd></div>
+          <div><dt>직역</dt><dd>연리(年利) 3푼 5리(三分五厘)로 계산하기로 약정한다.</dd></div>
+          <div><dt>낱말 뜻</dt><dd>원금 100냥당 1년 이자 35냥 — <b>연 35%</b>. 분(分)은 1/100, 리(厘)는 1/1,000 단위입니다.</dd></div>
+          <div><dt>오늘의 계약서</dt><dd>연이율 35% — 당시 법정 상한 연 30%를 <b>5%포인트 초과</b></dd></div>
+          <div><dt>연결 어휘</dt><dd><div class="vlinks"><a href="#gloss" data-jump="삼분오리">삼분오리 — 연 35%</a><a href="#gloss" data-jump="소문기">소문기 — 사금융</a></div></dd></div>
+          <div class="wide"><dt>판단 포인트</dt><dd>규제와 시장의 간극. 『경국대전』 호전의 상한을 넘긴 약정은 오늘의 <b>이자제한법 위반 징후</b>와 같은 자리에 있습니다.
+            이상거래 탐지(STR)가 보는 것은 숫자 자체보다 <b>상한을 넘겼다는 사실과 그 반복</b>입니다.</dd></div>
+        </dl>
+        <div class="decklink noprint"><a href="../lecture_deck.html#p10">웹 덱 10장에서 이 장면 보기 ↗</a><a href="../lecture_deck.html#p11">11장 어휘 사전 ↗</a></div>
+      </article>
+
+      <article class="panel" data-ph="3">
+        <div class="ph"><span class="n">3</span><div><h3>依外成加</h3><div class="read">의외성가 · 연체</div></div></div>
+        <dl class="pbody">
+          <div class="wide"><dt>원문 구절</dt><dd><span class="q">爾期而不還則年利依外成加</span></dd></div>
+          <div><dt>직역</dt><dd>기한(期)에 이르러도 갚지 않으면(不還), 연리는 외(外)에 의하여 더 붙인다(成加).</dd></div>
+          <div><dt>낱말 뜻</dt><dd>약정한 1년을 넘기면 <b>약정 외의 이자를 가산</b>한다 — 연체이자 조항.</dd></div>
+          <div><dt>오늘의 계약서</dt><dd>연체이자율 · 지연배상금 · 가산금리</dd></div>
+          <div><dt>연결 어휘</dt><dd><div class="vlinks"><a href="#gloss" data-jump="의외성가">의외성가 — 연체 가산</a></div></dd></div>
+          <div class="wide"><dt>판단 포인트</dt><dd>상환이 멈추면 채무가 다시 자라는 구조. 오늘의 자금 추적에서는 <b>연체·재조정·추심</b>으로 이어지는
+            두 번째 흐름의 시작점이며, 고금리 사금융의 전형적 종결 방식입니다.</dd></div>
+        </dl>
+        <div class="decklink noprint"><a href="../lecture_deck.html#p10">웹 덱 10장에서 이 장면 보기 ↗</a><a href="../lecture_deck.html#p11">11장 어휘 사전 ↗</a></div>
+      </article>
+
+      <article class="panel" data-ph="4">
+        <div class="ph"><span class="n">4</span><div><h3>借主 · 證人 · 筆執 手</h3><div class="read">차주 · 증인 · 필집 수결 · 보증</div></div></div>
+        <dl class="pbody">
+          <div class="wide"><dt>원문 구절</dt><dd><span class="q">借主 幼學 朴致遠 · 證人 大山 申泰佐 · 筆執 幼學 李源濟</span></dd></div>
+          <div><dt>직역</dt><dd>차주 박치원, 증인 신태좌, 필집 이원제 — 세 사람이 손수 표시(手)하였다.</dd></div>
+          <div><dt>낱말 뜻</dt><dd><b>수결(手決)</b>은 손으로 그린 자신만의 서명. 필집은 문서를 대신 써 준 사람입니다.</dd></div>
+          <div><dt>오늘의 계약서</dt><dd>차주 · 보증인 · 작성대리인 3자 서명 = 교차검증 체계</dd></div>
+          <div><dt>연결 어휘</dt><dd><div class="vlinks"><a href="#gloss" data-jump="필집">필집 — 대필자</a><a href="#gloss" data-jump="수결">수 — 수결</a></div></dd></div>
+          <div class="wide"><dt>판단 포인트</dt><dd>한 사람의 말로는 성립하지 않는 구조. 오늘의 <b>실소유자 확인(CDD)</b>과 <b>교차검증 QA</b>가 같은 발상입니다.
+            차명·대여 계좌를 가려내는 첫 단서도 ‘서로를 아는 사람이 몇 명인가’입니다.</dd></div>
+        </dl>
+        <div class="decklink noprint"><a href="../lecture_deck.html#p10">웹 덱 10장에서 이 장면 보기 ↗</a><a href="../lecture_deck.html#p11">11장 어휘 사전 ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="gloss">
+    <h2>고문서 어휘 6 — 독음만으로는 부족합니다</h2>
+    <p class="doc-lead">웹 덱 11장과 같은 여섯 어휘입니다. 각 행의 <b>S10 ①~④</b>를 누르면 위 스포트라이트의 해당 구절로 돌아갑니다.
+      여섯 개만 알면 원문 한 장이 오늘의 대출계약서와 같은 구조로 읽힙니다.</p>
     <table class="gloss">
-      <thead><tr><th>한자</th><th>독음</th><th>낱말 뜻풀이</th><th>오늘의 계약서</th></tr></thead>
+      <thead><tr><th>한자</th><th>독음</th><th>낱말 뜻풀이</th><th>오늘의 계약서</th><th class="noprint">스포트라이트</th></tr></thead>
       <tbody>
-        <tr><td class="h">疎文記</td><td class="r">소문기</td><td>사정을 밝혀 쓴 글 — 민간 사금융의 차용증서</td><td class="m">차용증 · 대출계약서</td></tr>
-        <tr><td class="h">臨時資用</td><td class="r">임시자용</td><td>임시로 급하게 쓸 곳이 생김 — 돈을 빌린 목적</td><td class="m">긴급 가계 비상금 (대출 목적)</td></tr>
-        <tr><td class="h">三分五厘</td><td class="r">삼분오리</td><td>원금 100냥당 이자 35냥 — 1년에 35%</td><td class="m">연이율 35% (법정 30% 초과)</td></tr>
-        <tr><td class="h">依外成加</td><td class="r">의외성가</td><td>약정 기한(1년)을 넘기면 더 얹어서 붙임</td><td class="m">연체이자 가산 약정</td></tr>
-        <tr><td class="h">筆執</td><td class="r">필집</td><td>붓을 쥐고 문서를 대신 써 준 사람</td><td class="m">계약서 대필자 (제3자 공증)</td></tr>
-        <tr><td class="h">手</td><td class="r">수 (수결)</td><td>손으로 직접 그린 자신만의 고유 부호</td><td class="m">조선시대 자필 서명 (사인)</td></tr>
+        <tr data-jump="소문기"><td class="h">疎文記</td><td class="r">소문기</td><td>사정을 밝혀 쓴 글 — 민간 사금융의 차용증서</td><td class="m">차용증 · 대출계약서</td><td class="s noprint"><button class="sbtn" type="button" data-ph="1">S10 ①</button></td></tr>
+        <tr data-jump="임시자용"><td class="h">臨時資用</td><td class="r">임시자용</td><td>임시로 급하게 쓸 곳이 생김 — 돈을 빌린 목적</td><td class="m">긴급 가계 비상금 (대출 목적)</td><td class="s noprint"><button class="sbtn" type="button" data-ph="1">S10 ①</button></td></tr>
+        <tr data-jump="삼분오리"><td class="h">三分五厘</td><td class="r">삼분오리</td><td>원금 100냥당 이자 35냥 — 1년에 35%</td><td class="m">연이율 35% (법정 30% 초과)</td><td class="s noprint"><button class="sbtn" type="button" data-ph="2">S10 ②</button></td></tr>
+        <tr data-jump="의외성가"><td class="h">依外成加</td><td class="r">의외성가</td><td>약정 기한(1년)을 넘기면 더 얹어서 붙임</td><td class="m">연체이자 가산 약정</td><td class="s noprint"><button class="sbtn" type="button" data-ph="3">S10 ③</button></td></tr>
+        <tr data-jump="필집"><td class="h">筆執</td><td class="r">필집</td><td>붓을 쥐고 문서를 대신 써 준 사람</td><td class="m">계약서 대필자 (제3자 공증)</td><td class="s noprint"><button class="sbtn" type="button" data-ph="4">S10 ④</button></td></tr>
+        <tr data-jump="수결"><td class="h">手</td><td class="r">수 (수결)</td><td>손으로 직접 그린 자신만의 고유 부호</td><td class="m">조선시대 자필 서명 (사인)</td><td class="s noprint"><button class="sbtn" type="button" data-ph="4">S10 ④</button></td></tr>
       </tbody>
     </table>
 
@@ -196,7 +523,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="why">
     <h2>왜 이 문서를 특강에 넣었나</h2>
     <div class="grid">
       <div class="card"><h3>① 같은 질문, 다른 매체</h3>
@@ -208,10 +535,21 @@
       <div class="card"><h3>④ 기록을 읽는 훈련</h3>
         <p>원문을 탈초하고 국역하는 과정은, 열 이름이 제각각인 은행 파일을 표준 스키마로 정규화하는 일과 같은 훈련입니다.</p></div>
     </div>
-    <p class="note">특강에서는 10~11장에서 다큐멘터리 스포트라이트와 어휘 해제로 다룹니다. 자세한 분석은 아래 보고서와 카드뉴스로 확인하세요.</p>
+    <p class="note">특강에서는 <b>10장(스포트라이트)</b>과 <b>11장(어휘 해제)</b>에서 이 페이지를 그대로 띄웁니다.
+      구절을 누르면 도판과 해설이 함께 움직이므로, 강사의 설명 없이도 원문·독음·뜻이 한 화면에서 이어집니다.
+      상단의 <b>인쇄 / PDF 저장</b>을 누르면 네 구절 해설과 어휘 표가 모두 펼쳐진 A4 배포본이 됩니다.</p>
+    <div class="grid" style="margin-top:24px">
+      <div class="card"><h3>웹 덱에서 이어 보기</h3>
+        <p>10장 소문기 스포트라이트, 11장 어휘 사전으로 바로 이동합니다.</p>
+        <p style="margin-top:10px"><a href="../lecture_deck.html#p10" style="font-size:13px;font-weight:700;color:var(--blue)">10장 열기 ↗</a>
+          &nbsp;·&nbsp; <a href="../lecture_deck.html#p11" style="font-size:13px;font-weight:700;color:var(--blue)">11장 열기 ↗</a></p></div>
+      <div class="card"><h3>실습으로 이어 보기</h3>
+        <p>같은 질문을 2026년 여섯 기관 엑셀에 던집니다 — 열 이름 통일부터 자금 생애주기 추적까지.</p>
+        <p style="margin-top:10px"><a href="../practice/" style="font-size:13px;font-weight:700;color:var(--blue)">실습실 열기 ↗</a></p></div>
+    </div>
   </section>
 
-  <section>
+  <section id="resources">
     <h2>자료</h2>
     <ul class="files">
       <li><span class="fmt">PDF</span><span class="nm">고문서 한 장으로 보는 조선시대 금융대차 분석<small>원문 탈초·국역, 계약 6대 조건, STR 시사점</small></span><a href="고문서_한_장으로_보는_조선시대_금융대차_분석.pdf" download>내려받기</a></li>
@@ -229,10 +567,11 @@
       <img src="carousel/card_5.png" alt="카드뉴스 5">
     </div>
 
-    <h2 style="margin-top:44px">30초 모션</h2>
+    <h2 class="noprint" style="margin-top:44px">30초 모션</h2>
     <video controls preload="metadata" poster="video/frame_scene1_fixed.png">
       <source src="video/joseon_finance_teaser.mp4" type="video/mp4">
     </video>
+    <p class="videofallback">인쇄본에서는 영상을 재생할 수 없습니다 — 영상은 강의 사이트의 이 페이지에서 확인하세요.</p>
   </section>
 </main>
 
@@ -242,39 +581,159 @@
 
 <script>
 (function(){
-  const spots=[...document.querySelectorAll('.spot[data-n]')];
-  const cards=[...document.querySelectorAll('.dcard[data-n]')];
-  function lit(n){
-    cards.forEach(c=>c.classList.toggle('on',c.dataset.n===String(n)));
-    spots.forEach(sp=>{
-      const on=sp.dataset.n===String(n);
-      sp.classList.remove('lit');
-      if(on){void sp.offsetWidth;sp.classList.add('lit');}
-    });
-  }
-  cards.forEach(c=>{
-    c.addEventListener('click',()=>lit(c.dataset.n));
-    c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();lit(c.dataset.n);}});
-  });
-})();
-</script>
+  "use strict";
 
-<script>
-(function(){
-  const plate=document.querySelector('.plate');
-  function align(){
-    const w=plate.clientWidth, h=plate.clientHeight;
-    document.querySelectorAll('.spot[data-x]').forEach(sp=>{
-      const x=parseFloat(sp.dataset.x), y=parseFloat(sp.dataset.y);
-      const img=sp.querySelector('img');
-      if(!img) return;
-      img.style.width=w+'px'; img.style.height='auto';
-      img.style.left=(-x*w)+'px'; img.style.top=(-y*h)+'px';
+  /* ---------- 1) 읽기 레이어 ---------- */
+  var rtabs=[].slice.call(document.querySelectorAll('.rtab'));
+  var rpanels=[].slice.call(document.querySelectorAll('.rpanel'));
+  function showLayer(i){
+    rtabs.forEach(function(b){ b.setAttribute('aria-selected', String(b.dataset.layer===String(i))); });
+    rpanels.forEach(function(p){ p.classList.toggle('on', p.dataset.layer===String(i)); });
+  }
+  rtabs.forEach(function(b){ b.addEventListener('click',function(){ showLayer(b.dataset.layer); }); });
+
+  /* ---------- 2) 구절 스포트라이트 ---------- */
+  var spots=[].slice.call(document.querySelectorAll('.spot[data-n]'));
+  var panels=[].slice.call(document.querySelectorAll('.panel[data-ph]'));
+  var prhs=[].slice.call(document.querySelectorAll('.phr[data-ph]'));
+  var lit=[].slice.call(document.querySelectorAll('.vocab[data-ph]'));
+  var glossRows=[].slice.call(document.querySelectorAll('tr[data-jump]'));
+  var LT={
+    1:{n:'01',hj:'銀兩五十兩',rd:'은량 오십량',p:'<b>원금 50냥</b> — 오늘의 계약서로는 ‘대출금액’, 1년 만기'},
+    2:{n:'02',hj:'三分五厘',rd:'삼분오리',p:'<b>연 35%</b> — 법정 상한 연 30%를 5%포인트 초과'},
+    3:{n:'03',hj:'依外成加',rd:'의외성가',p:'<b>연체이자 가산</b> — 오늘의 ‘지연배상금·가산금리’'},
+    4:{n:'04',hj:'借主 · 證人 · 筆執 手',rd:'차주·증인·필집 수결',p:'<b>3자 연대보증</b> — 오늘의 교차검증·CDD'}
+  };
+  var lt=document.getElementById('lowerthird');
+  var panelsBox=document.getElementById('panels');
+  var showAllBtn=document.getElementById('showAll');
+  var current=1, showAll=false;
+
+  function paint(n){
+    prhs.forEach(function(b){ b.setAttribute('aria-selected', String(b.dataset.ph===String(n))); });
+    spots.forEach(function(s){ s.classList.toggle('lit', s.dataset.n===String(n)); });
+    glossRows.forEach(function(r){
+      r.classList.toggle('hot', !!r.querySelector('[data-ph="'+n+'"]') && r.dataset.jump !== '소문기');
+    });
+    if(showAll){
+      panelsBox.classList.add('showall');
+      panels.forEach(function(p){ p.classList.add('on'); });
+      spots.forEach(function(s){ s.classList.add('lit'); });
+      if(lt) lt.style.display='none';
+    }else{
+      panelsBox.classList.remove('showall');
+      panels.forEach(function(p){ p.classList.toggle('on', p.dataset.ph===String(n)); });
+      if(lt){
+        lt.style.display='';
+        var d=LT[n]; if(d){
+          lt.querySelector('.n').textContent=d.n;
+          lt.querySelector('.hj').textContent=d.hj;
+          lt.querySelector('.rd').textContent=d.rd;
+          lt.querySelector('p').innerHTML=d.p;
+        }
+      }
+    }
+  }
+  function go(n,stop){ if(stop) stopPlay(); current=n; paint(n); }
+  prhs.forEach(function(b){
+    b.addEventListener('click',function(){ go(b.dataset.ph,true); });
+  });
+  panelsBox.addEventListener('click',function(e){
+    var a=e.target.closest('[data-jump]');
+    if(a){ /* 어휘 표로 이동 + 잠깐 강조 */ }
+  });
+  document.querySelectorAll('.rpanel .vocab[data-ph]').forEach(function(v){
+    v.addEventListener('click',function(){
+      var n=v.dataset.ph;
+      go(n,true);
+      var sec=document.getElementById('documentary');
+      if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  [].slice.call(document.querySelectorAll('.sbtn[data-ph]')).forEach(function(b){
+    b.addEventListener('click',function(){
+      var n=b.dataset.ph;
+      go(n,true);
+      var sec=document.getElementById('documentary');
+      if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'});
+      var target=document.querySelector('.panel[data-ph="'+n+'"]');
+      if(target){ target.style.outline='2px solid #E8B24A'; setTimeout(function(){ target.style.outline=''; },1400); }
+    });
+  });
+  [].slice.call(document.querySelectorAll('.vlinks a[data-jump]')).forEach(function(a){
+    a.addEventListener('click',function(){
+      var row=document.querySelector('tr[data-jump="'+a.dataset.jump+'"]');
+      if(row){ [].slice.call(document.querySelectorAll('tr[data-jump]')).forEach(function(r){ r.classList.remove('hot'); });
+        row.classList.add('hot'); }
+    });
+  });
+
+  if(showAllBtn){
+    showAllBtn.addEventListener('click',function(){
+      showAll=!showAll;
+      showAllBtn.setAttribute('aria-pressed',showAll?'true':'false');
+      showAllBtn.textContent=showAll?'한 구절씩 보기':'네 구절 모두 펼치기';
+      if(showAll) stopPlay();
+      paint(current);
     });
   }
-  addEventListener('resize',align);
-  addEventListener('load',align);
-  align();
+
+  /* ---------- 3) 다큐 자동 재생 ---------- */
+  var playBtn=document.getElementById('playBtn');
+  var playLabel=document.getElementById('playLabel');
+  var pbar=document.getElementById('pbar');
+  var timer=null;
+  function stopPlay(){
+    if(timer){ clearInterval(timer); timer=null; }
+    if(playBtn){ playBtn.setAttribute('aria-pressed','false'); playLabel.textContent='자동 재생'; }
+    if(pbar){ pbar.classList.remove('run'); pbar.style.width='0'; }
+  }
+  function startPlay(){
+    if(showAll){ showAll=false; if(showAllBtn){ showAllBtn.setAttribute('aria-pressed','false'); showAllBtn.textContent='네 구절 모두 펼치기'; } }
+    if(playBtn){ playBtn.setAttribute('aria-pressed','true'); playLabel.textContent='자동 재생 중지'; }
+    current=1; paint(1); restartBar();
+    timer=setInterval(function(){
+      current=current%4+1; paint(current); restartBar();
+    },7000);
+  }
+  function restartBar(){
+    if(!pbar) return;
+    pbar.classList.remove('run'); pbar.style.width='0';
+    void pbar.offsetWidth;
+    pbar.style.width=''; pbar.classList.add('run');
+  }
+  if(playBtn){
+    playBtn.addEventListener('click',function(){
+      if(timer) stopPlay(); else startPlay();
+    });
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
+    var t=e.target;
+    if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA')) return;
+    if(e.key==='ArrowRight') go(current%4+1,true);
+    else go(current===1?4:current-1,true);
+  });
+
+  /* ---------- 4) 인쇄 직전 전부 펼침 ---------- */
+  var mqPrint=window.matchMedia && window.matchMedia('print');
+  function beforePrint(){
+    rpanels.forEach(function(p){ p.classList.add('on'); });
+    panelsBox.classList.add('showall');
+    panels.forEach(function(p){ p.classList.add('on'); });
+    spots.forEach(function(s){ s.classList.add('lit'); });
+  }
+  function afterPrint(){
+    showLayer(0);
+    panelsBox.classList.remove('showall');
+    panels.forEach(function(p){ p.classList.toggle('on', p.dataset.ph===String(current)); });
+    spots.forEach(function(s){ s.classList.toggle('lit', s.dataset.n===String(current)); });
+  }
+  window.addEventListener('beforeprint',beforePrint);
+  window.addEventListener('afterprint',afterPrint);
+  if(mqPrint && mqPrint.addEventListener) mqPrint.addEventListener('change',function(e){ if(e.matches) beforePrint(); });
+
+  paint(1);
 })();
 </script>
 </body>

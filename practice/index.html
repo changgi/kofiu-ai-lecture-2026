@@ -6,35 +6,107 @@
 <title>실습 — 여섯 기관 엑셀, 하나의 자금 | KoFIU 2026</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-  :root{--ink:#0F172A;--body:#334155;--muted:#64748B;--soft:#94A3B8;--line:#E2E8F0;
+  :root{--ink:#0F172A;--body:#334155;--muted:#64748B;--soft:#94A3B8;--line:#E2E8F0;--line2:#CBD5E1;
     --blue:#2563EB;--blue-d:#1D4ED8;--blue-t:#EFF6FF;--blue-t2:#DBEAFE;
     --teal:#0D9488;--teal-d:#0F766E;--teal-t:#F0FDFA;--teal-t2:#CCFBF1;--surf:#F8FAFC;
-    --sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+    --amber:#B45309;--amber-t:#FFFBEB;--rose:#BE123C;--rose-t:#FFF1F2;
+    --sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --mono:'D2Coding',ui-monospace,Menlo,Consolas,monospace}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:var(--sans);color:var(--ink);line-height:1.75;word-break:keep-all;letter-spacing:-.01em;
     -webkit-font-smoothing:antialiased;background:#fff}
   a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 32px}
-  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.9);
-    backdrop-filter:blur(10px);z-index:5}
-  .top{display:flex;align-items:center;gap:20px;padding:16px 32px;max-width:1040px;margin:0 auto}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);z-index:20}
+  .top{display:flex;align-items:center;gap:20px;padding:14px 32px;max-width:1080px;margin:0 auto}
   .back{font-size:13px;color:var(--muted)}.back:hover{color:var(--blue)}
   .top b{margin-left:auto;font-size:13px}
-  .hero{padding:62px 0 36px}
+  .top .an{margin-left:14px;font-size:12px;font-weight:700;color:var(--teal-d);border:1px solid var(--teal-t2);
+    background:var(--teal-t);border-radius:999px;padding:5px 12px;white-space:nowrap}
+  .top .an:hover{background:#D9F7F1}
+  .hero{padding:60px 0 34px}
   .k{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--blue)}
   h1{font-size:clamp(30px,4vw,44px);line-height:1.25;letter-spacing:-.04em;margin-top:14px}
-  .lead{font-size:16px;color:var(--muted);margin-top:16px;max-width:740px;line-height:1.8}
+  .lead{font-size:16px;color:var(--muted);margin-top:16px;max-width:780px;line-height:1.8}
+  .lead b{color:var(--ink)}
   section{padding:48px 0;border-top:1px solid var(--line)}
   h2{font-size:23px;letter-spacing:-.03em}
   .sub{font-size:14.5px;color:var(--muted);margin-top:8px}
-  .files{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
-  .file{border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:14px;transition:.18s}
-  .file:hover{border-color:var(--line2,#CBD5E1);background:var(--surf)}
-  .file .bank{width:4px;align-self:stretch;border-radius:2px;background:var(--blue)}
-  .file.b1 .bank{background:var(--teal)}.file.b2 .bank{background:#1E293B}.file.b3 .bank{background:var(--soft)}
-  .file.b4 .bank{background:#7C3AED}.file.b5 .bank{background:#D97706}
-  .file b{font-size:15px}.file small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-  .file span.dl{margin-left:auto;font-size:12px;font-weight:700;color:var(--blue)}
+  .sub b{color:var(--body)}
+  /* ---- 정답 게이트 ---- */
+  .score{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;
+    margin-top:24px;overflow:hidden;background:#fff}
+  .score div{padding:16px 18px;border-left:1px solid var(--line)}
+  .score div:first-child{border-left:0}
+  .score span{display:block;font-size:11.5px;font-weight:700;letter-spacing:1px;color:var(--soft)}
+  .score b{display:block;font-size:22px;letter-spacing:-.03em;margin-top:2px}
+  .score b.t{color:var(--teal-d)}.score b.r{color:var(--rose)}
+  .score small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .gatebtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:inherit;font-size:12.5px;
+    font-weight:700;color:var(--amber);background:var(--amber-t);border:1px solid #FDE68A;border-radius:999px;
+    padding:8px 16px;cursor:pointer}
+  .gatebtn:hover{background:#FEF3C7}
+  .gatebtn[aria-expanded="true"]{background:#FEF3C7;border-color:#F59E0B}
+  .gate-note{font-size:12.5px;color:var(--soft);margin-top:10px}
+  /* ---- 기관 카드 ---- */
+  .insts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+  .inst{border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;
+    min-width:0;transition:border-color .18s,box-shadow .18s}
+  .ih>div{min-width:0}
+  .ih small{overflow-wrap:anywhere;word-break:break-all}
+  .inst:hover{border-color:var(--line2);box-shadow:0 10px 26px -22px rgba(15,23,42,.35)}
+  .ih{display:flex;align-items:flex-start;gap:12px}
+  .ih .bank{width:4px;align-self:stretch;min-height:44px;border-radius:2px;background:var(--blue);flex:0 0 4px}
+  .inst.b1 .bank{background:var(--teal)}.inst.b2 .bank{background:#1E293B}.inst.b3 .bank{background:var(--soft)}
+  .inst.b4 .bank{background:#7C3AED}.inst.b5 .bank{background:#D97706}
+  .ih h3{font-size:16.5px;letter-spacing:-.02em}
+  .ih small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .ih .dl{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--blue);border:1px solid var(--blue-t2);
+    background:var(--blue-t);border-radius:8px;padding:5px 10px;white-space:nowrap}
+  .ih .dl:hover{background:var(--blue-t2)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .meta span{font-size:11.5px;color:var(--muted);background:var(--surf);border:1px solid var(--line);
+    border-radius:999px;padding:2px 9px}
+  .meta span b{color:var(--body);font-weight:700}
+  .cols{font-size:11.5px;color:var(--soft);margin-top:10px;line-height:1.7}
+  .cols code{font-family:var(--mono);color:var(--muted);background:var(--surf);border:1px solid var(--line);
+    border-radius:4px;padding:1px 4px;margin:0 1px;font-size:11.5px}
+  .mini{margin-top:10px;border:1px solid var(--line);border-radius:9px;overflow-x:auto;background:#fff;max-width:100%;min-width:0}
+  .mini table{width:100%;border-collapse:collapse;min-width:400px;font-size:11.5px}
+  .mini th,.mini td{padding:6px 9px;border-bottom:1px solid #F1F5F9;text-align:left;white-space:nowrap}
+  .mini th{background:var(--surf);color:var(--soft);font-weight:700;letter-spacing:.3px;font-size:11px}
+  .mini tr:last-child td{border-bottom:0}
+  .mini td.money{font-family:var(--mono);text-align:right;color:var(--ink)}
+  .mini td.plus{color:var(--teal-d)}.mini td.minus{color:var(--rose)}
+  .sig{font-size:12px;color:var(--muted);margin-top:10px}
+  .sig b{color:var(--rose);font-size:11px;font-weight:700;letter-spacing:.3px}
+  .sig code{font-family:var(--mono);font-size:11.5px;color:var(--blue-d);background:var(--blue-t);
+    border-radius:4px;padding:1px 4px}
+  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .btn{font-family:inherit;font-size:12px;font-weight:700;border-radius:8px;padding:7px 12px;cursor:pointer;
+    border:1px solid var(--line2);background:#fff;color:var(--body)}
+  .btn:hover{border-color:var(--soft);background:var(--surf)}
+  .btn.cp{color:var(--teal-d);border-color:var(--teal-t2);background:var(--teal-t)}
+  .btn.cp:hover{background:#D9F7F1}
+  .btn.ans{color:var(--amber);border-color:#FDE68A;background:var(--amber-t)}
+  .btn.ans:hover{background:#FEF3C7}
+  .btn.an{color:#fff;border-color:var(--blue);background:var(--blue)}
+  .btn.an:hover{background:var(--blue-d)}
+  .btn.done{color:#fff;background:var(--teal-d);border-color:var(--teal-d)}
+  /* 복사용 원문(화면에는 접힘) */
+  .srccopy{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
+  /* 기대 결과 패널 */
+  .anspanel{display:none;margin-top:12px;border:1px solid #FDE68A;background:var(--amber-t);border-radius:10px;
+    padding:14px 16px;font-size:12.5px;line-height:1.75;color:#78350F}
+  .anspanel.open{display:block}
+  .anspanel b{color:#92400E}
+  .anspanel ul{list-style:none;margin-top:6px}
+  .anspanel li{position:relative;padding-left:12px;margin-top:4px}
+  .anspanel li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;
+    background:#D97706}
+  .anspanel code{font-family:var(--mono);font-size:11.5px;background:#FEF3C7;border-radius:4px;padding:0 3px}
+  /* ---- 기존 표 ---- */
   ol.steps{list-style:none;counter-reset:s;margin-top:24px}
   ol.steps li{position:relative;padding:20px 0 20px 62px;border-top:1px solid var(--line);counter-increment:s}
   ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:22px;
@@ -48,27 +120,50 @@
   .prompt p{font-size:16px;line-height:1.8;margin-top:10px}
   .copy{margin-top:16px;font-size:12.5px;font-weight:700;color:var(--teal);border:1px solid var(--teal-t2);
     background:var(--teal-t);border-radius:8px;padding:8px 14px;cursor:pointer;font-family:inherit}
-  table{width:100%;border-collapse:collapse;margin-top:22px;font-size:13.5px}
-  th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
-  th{font-size:11.5px;letter-spacing:.6px;color:var(--soft);font-weight:700;background:var(--surf)}
-  td code{font-family:'D2Coding',ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink2)}
+  .copy:hover{background:#D9F7F1}
+  table.std{width:100%;border-collapse:collapse;margin-top:22px;font-size:13.5px}
+  .std th,.std td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+  .std th{font-size:11.5px;letter-spacing:.6px;color:var(--soft);font-weight:700;background:var(--surf)}
+  .std td code{font-family:var(--mono);font-size:12.5px;color:var(--body)}
   .obs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
   .obs div{border:1px solid var(--line);border-radius:12px;padding:20px}
   .obs b{font-size:15px;display:block;color:var(--teal-d)}
   .obs p{font-size:13.5px;color:var(--muted);margin-top:8px}
   .note{background:var(--teal-t);border:1px solid var(--teal-t2);border-radius:12px;padding:18px 22px;
     margin-top:24px;font-size:14px;color:#134E4A}
+  .note b{color:#0F766E}
   footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:12.5px;color:var(--soft)}
   .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:22px}
-  .tscroll table{margin-top:0;min-width:640px}
+  .tscroll table{margin-top:0;min-width:660px}
   .tscroll::-webkit-scrollbar{height:8px}
-  .tscroll::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:4px}
+  .tscroll::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
   .tscroll-hint{display:none;font-size:12px;color:var(--soft);margin-top:6px}
-  @media(max-width:800px){.files,.obs{grid-template-columns:1fr}
+  /* 라이브 3클릭 */
+  .live{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;counter-reset:lv}
+  .live div{border:1px solid var(--line);border-radius:12px;padding:18px 20px;position:relative;counter-increment:lv}
+  .live div::before{content:counter(lv,decimal-leading-zero);font-size:11.5px;font-weight:700;color:var(--blue);
+    letter-spacing:.6px}
+  .live b{display:block;font-size:15.5px;margin-top:4px}
+  .live p{font-size:13px;color:var(--muted);margin-top:6px}
+  .live code{display:block;font-family:var(--mono);font-size:11.5px;color:var(--blue-d);background:var(--blue-t);
+    border:1px solid var(--blue-t2);border-radius:6px;padding:6px 8px;margin-top:8px;overflow-x:auto;white-space:nowrap}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .cta a{font-size:13px;font-weight:700;border-radius:9px;padding:10px 18px;border:1px solid var(--line2);color:var(--body)}
+  .cta a.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+  .cta a.pri:hover{background:var(--blue-d)}
+  .cta a:hover{background:var(--surf)}
+  @media(max-width:860px){
+    .wrap{padding:0 20px}
+    .top{padding:12px 20px;gap:12px;flex-wrap:wrap}
+    .top .an{margin-left:0}
+    .insts,.obs,.live{grid-template-columns:minmax(0,1fr)}
+    .score{grid-template-columns:1fr 1fr}
+    .score div:nth-child(3){border-left:0;border-top:1px solid var(--line)}
+    .score div:nth-child(4){border-top:1px solid var(--line)}
     .tscroll-hint{display:block}
-    table{font-size:13px}
-    th,td{padding:10px 12px}
-    th{font-size:11.5px}
+    .std{font-size:13px}
+    .std th,.std td{padding:10px 12px}
+    .std th{font-size:11.5px}
   }
 </style>
 </head>
@@ -76,6 +171,7 @@
 <header><div class="top">
   <a class="back" href="../">← 특강 포털</a>
   <b>MODULE 05 · HANDS-ON</b>
+  <a class="an" href="../harness/#analyzer">무전송 분석기 ↗</a>
 </div></header>
 
 <main class="wrap">
@@ -86,26 +182,257 @@
       열 이름도, 날짜 형식도, 금액 표기도 모두 다릅니다. 이 파일들을 하나로 묶어 <b>자금의 생애주기</b>(입금 → 분할·이동 → 종결)를
       따라가는 것이 오늘의 실습입니다. R9~R11(가상계좌 경유·신규계좌 급증·해외송금 분할)은 5·6번 파일에서 실전 검증합니다.
       모든 데이터는 실습용 가상 데이터입니다.</p>
+
+    <div class="score" id="score">
+      <div><span>실습 표본</span><b>52건</b><small>6개 기관 거래 12·9·6·4·9·12</small></div>
+      <div><span>탐지 경보</span><b class="r">23건</b><small>CRITICAL 2 · HIGH 17 · MEDIUM 4</small></div>
+      <div><span>위험도</span><b class="r">100 / 100</b><small>매우 높음</small></div>
+      <div><span>처리 시간</span><b class="t">0.31초</b><small>통합 → 탐지 → 추적</small></div>
+    </div>
+    <button class="gatebtn" type="button" id="gateAll" aria-expanded="false" aria-controls="allAns">
+      정답 먼저 볼까요? — 여섯 기관 기대 탐지 결과 펼치기
+    </button>
+    <div class="anspanel" id="allAns">
+      <b>한 번에 보는 기대 탐지 결과</b>
+      <ul>
+        <li><b>국민은행</b> — 11-03 09:12 사업소득 1,200만원이 50분 35초 안에 4건 1,173만원(98%)으로 분할 → <code>R2</code> <code>R3</code>. 입금 1,410만 대비 출금 1,507만(107%) → <code>R8</code></li>
+        <li><b>신한은행</b> — 588만원 수취 후 21분간 ATM 4회 359만원 → <code>R1</code>, 거래소로 200만·145만원 → <code>R6</code> 2건, 통과형 → <code>R8</code></li>
+        <li><b>농협은행</b> — 95만원씩 15분간 3회(285만원) → <code>R1</code>, 입금 395만 대비 출금 383만(97%) → <code>R8</code></li>
+        <li><b>신협</b> — 290만원 유입 → 280만원 가상자산 매입 → <code>R6</code>. 출금 2건이라 통과형 규칙(3건)에는 미달</li>
+        <li><b>가상자산거래소</b> — 22분간 4명 1,060만원 집금 → <code>R3</code>, 30분간 3계좌 765만원 분할 → <code>R2</code>, 38분간 4계좌 1,010만원 분산 → <code>R9</code>. 다음 날 ‘해외 OTC 송금대행’ 300만원 → <code>R11</code>(CRITICAL)</li>
+        <li><b>핀테크 간편송금</b> — 신규 계좌 충전 900만원 → 26분간 4명 740만원(82%) → <code>R10</code> <code>R3</code> <code>R2</code>, 간편송금 4건 → <code>R9</code>, 해외송금 3건 1,330만원 → <code>R11</code></li>
+        <li><b>복수기관</b> — 신한·농협 ATM 30분 내 7회 644만원 → <code>R1b</code>(CRITICAL), ‘김가상’ 5개 계좌 1,761만원 · ‘응우옌’ 3개 계좌 1,330만원 → <code>R7</code> 2건</li>
+        <li><b>합계</b> — 52건 · 경보 23건(CRITICAL 2 · HIGH 17 · MEDIUM 4) · 위험도 100/100 · 0.31초. 수치는 <code>practice/</code> 샘플 실제 값으로 재현됩니다.</li>
+      </ul>
+    </div>
+    <p class="gate-note">강연 중에는 접어 두고, 수강생이 먼저 추정한 뒤 함께 펼칩니다.</p>
   </div>
 
-  <section>
-    <h2>1. 실습 파일 내려받기</h2>
-    <p class="sub">같은 사람의 거래가 은행 네 곳과 거래소·핀테크에 흩어져 있습니다. 금액과 시각으로 이어 붙이면 한 줄의 흐름이 됩니다.</p>
-    <div class="files">
-      <a class="file" href="샘플1_국민은행_2026-11.xlsx" download><span class="bank"></span><div><b>국민은행</b><small>거래일시 · 적요 · 입금액 / 출금액</small></div><span class="dl">XLSX ↓</span></a>
-      <a class="file b1" href="샘플2_신한은행_2026-11.xlsx" download><span class="bank"></span><div><b>신한은행</b><small>거래일자 · 거래시간 분리 · 구분</small></div><span class="dl">XLSX ↓</span></a>
-      <a class="file b2" href="샘플3_농협_2026-11.xlsx" download><span class="bank"></span><div><b>농협은행</b><small>MM/DD/YYYY · 입금 / 출금 분리</small></div><span class="dl">XLSX ↓</span></a>
-      <a class="file b3" href="샘플4_신협_2026-11.xlsx" download><span class="bank"></span><div><b>신협</b><small>YYYYMMDD · 거래금액 단일 열</small></div><span class="dl">XLSX ↓</span></a>
-      <a class="file b4" href="샘플5_가상자산거래소(VASP)_2026-11.xlsx" download><span class="bank"></span><div><b>가상자산거래소(VASP)</b><small>거래일시 · 구분 · 원화금액 · 거래채널</small></div><span class="dl">XLSX ↓</span></a>
-      <a class="file b5" href="샘플6_핀테크간편송금_2026-11.xlsx" download><span class="bank"></span><div><b>핀테크 간편송금</b><small>거래일시 · 거래유형(충전/송금/해외송금)</small></div><span class="dl">XLSX ↓</span></a>
+  <section id="files">
+    <h2>1. 실습 파일 내려받기 — 기관마다 다른 여섯 개의 표</h2>
+    <p class="sub">같은 사람의 거래가 은행 네 곳과 거래소·핀테크에 흩어져 있습니다. 카드마다 <b>실제 열·행 미리보기</b>와
+      <b>기대 탐지 신호</b>를 붙였습니다. 파일을 내려받은 뒤 <b>프롬프트 복사</b>로 바로 분석을 시작하세요.</p>
+
+    <div class="insts">
+
+      <!-- 1 국민은행 -->
+      <article class="inst" id="kb">
+        <div class="ih"><span class="bank"></span>
+          <div><h3>국민은행</h3><small>샘플1_국민은행_2026-11.xlsx</small></div>
+          <a class="dl" href="샘플1_국민은행_2026-11.xlsx" download>XLSX ↓</a>
+        </div>
+        <div class="meta"><span><b>12</b>행</span><span><b>8</b>열</span><span>2026-11-03 ~ 11-10</span><span>표준형</span></div>
+        <div class="cols">열 — <code>거래일시</code> <code>적요</code> <code>입금액</code> <code>출금액</code> <code>잔액</code> <code>상대계좌번호</code> <code>상대성명</code> <code>거래채널</code></div>
+        <div class="mini">
+          <table aria-label="국민은행 미리보기 3행">
+            <thead><tr><th>거래일시</th><th>적요</th><th>입금액</th><th>출금액</th><th>상대성명</th></tr></thead>
+            <tbody>
+              <tr><td>11-03 09:12</td><td>사업소득</td><td class="money plus">+12,000,000</td><td></td><td>(주)한빛물산</td></tr>
+              <tr><td>11-03 09:40</td><td>이체</td><td></td><td class="money minus">-3,000,000</td><td>김가상</td></tr>
+              <tr><td>11-03 09:51</td><td>이체</td><td></td><td class="money minus">-2,900,000</td><td>김가상</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sig">기대 신호 <code>R2</code> 팬아웃 · <code>R3</code> 신속통과 · <code>R8</code> 통과형</p>
+        <div class="acts">
+          <button class="btn cp" type="button" data-copy="#p-kb">프롬프트 복사</button>
+          <button class="btn ans" type="button" data-toggle="#a-kb" aria-expanded="false" aria-controls="a-kb">정답 보기</button>
+          <a class="btn an" href="../harness/#analyzer">분석기에서 열기 ↗</a>
+        </div>
+        <div class="anspanel" id="a-kb"><b>기대 탐지 — 국민은행</b>
+          <ul>
+            <li>09:12 입금 1,200만원 → 09:40·09:43·09:51·10:02 네 건 <b>1,173만원</b>이 50분 35초 안에 분할(98%).</li>
+            <li>네 건 모두 수취인 <b>김가상</b>, 계좌번호는 4개로 각각 다름. 신협 계좌까지 묶으면 5개 계좌 1,761만원 → <b>복수기관</b> R7로 1건.</li>
+            <li>입금 1,410만 대비 출금 1,507만(107%) → 통과형 계좌.</li>
+            <li>규칙 <code>R2_FAN_OUT</code>·<code>R3_RAPID_PASS_THROUGH</code>·<code>R8_PASS_THROUGH_ACCOUNT</code>(+복수기관 <code>R7</code>).</li>
+          </ul>
+        </div>
+        <p class="srccopy" id="p-kb">첨부한 국민은행 거래내역 엑셀(샘플1)을 읽고, 2026-11-03 09:12 사업소득 입금 12,000,000원이 60분 안에 몇 개 계좌로 얼마씩 나갔는지 표로 정리해줘. 열은 거래일시·적요·입금액·출금액·상대계좌번호·상대성명·거래채널을 써줘. 분할 비율(분할 합계÷최초 입금)과 소요 시간을 분으로 계산하고, 동일 수취인(김가상)의 계좌가 몇 개인지 묶어서 보여줘. 각 판단에 근거 행의 거래일시를 함께 남겨줘.</p>
+      </article>
+
+      <!-- 2 신한은행 -->
+      <article class="inst b1" id="shinhan">
+        <div class="ih"><span class="bank"></span>
+          <div><h3>신한은행</h3><small>샘플2_신한은행_2026-11.xlsx</small></div>
+          <a class="dl" href="샘플2_신한은행_2026-11.xlsx" download>XLSX ↓</a>
+        </div>
+        <div class="meta"><span><b>9</b>행</span><span><b>7</b>열</span><span>2026-11-03 ~ 11-09</span><span>날짜·시간 분리</span></div>
+        <div class="cols">열 — <code>거래일자</code> <code>거래시간</code> <code>구분</code> <code>금액</code> <code>잔액</code> <code>상대방</code> <code>상대계좌</code></div>
+        <div class="mini">
+          <table aria-label="신한은행 미리보기 3행">
+            <thead><tr><th>일자 · 시간</th><th>구분</th><th>금액</th><th>상대방</th></tr></thead>
+            <tbody>
+              <tr><td>11-03 09:41</td><td>입금</td><td class="money plus">+3,000,000</td><td>김가상</td></tr>
+              <tr><td>11-04 10:12</td><td>출금</td><td class="money minus">-900,000</td><td>ATM 신한 성남역</td></tr>
+              <tr><td>11-05 11:20</td><td>출금</td><td class="money minus">-2,000,000</td><td>가상자산거래소</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sig">기대 신호 <code>R1</code> ATM 분할 · <code>R6</code> VASP 종결 · <code>R8</code> 통과형</p>
+        <div class="acts">
+          <button class="btn cp" type="button" data-copy="#p-sh">프롬프트 복사</button>
+          <button class="btn ans" type="button" data-toggle="#a-sh" aria-expanded="false" aria-controls="a-sh">정답 보기</button>
+          <a class="btn an" href="../harness/#analyzer">분석기에서 열기 ↗</a>
+        </div>
+        <div class="anspanel" id="a-sh"><b>기대 탐지 — 신한은행</b>
+          <ul>
+            <li>11-03 김가상에게서 300만·288만, 합계 <b>588만원</b> 수취.</li>
+            <li>11-04 10:12~10:33 <b>21분</b>에 ATM 4회 <b>359만원</b>(90·90·90·89만) — 30분 내 현금 인출 3회 이상.</li>
+            <li>11-05·11-09 거래소로 <b>200만·145만</b> — VASP 종결 2건. 입금 708만 대비 출금 704만(99%) → 통과형.</li>
+            <li>규칙 <code>R1_STRUCTURING_CASH</code>·<code>R6_VASP_TERMINATION</code>×2·<code>R8_PASS_THROUGH_ACCOUNT</code>. 농협 ATM 3회와 묶이면 복수기관 <code>R1b</code>(7회 644만) 1건.</li>
+          </ul>
+        </div>
+        <p class="srccopy" id="p-sh">첨부한 신한은행 거래내역 엑셀(샘플2)을 읽고, 거래일자와 거래시간을 합쳐 하나의 거래일시로 만들어줘. 다음 두 가지를 표로 보여줘. 1) 11월 4일 ATM 출금이 몇 분 사이에 몇 회, 합계 얼마인지(창구·ATM 표기는 상대방 열 기준). 2) 입금 합계 대비 출금 합계 비율과, 출금이 향한 목적지(가상자산거래소 등)별 합계. 각 줄에 근거 거래일시를 붙여줘.</p>
+      </article>
+
+      <!-- 3 농협 -->
+      <article class="inst b2" id="nh">
+        <div class="ih"><span class="bank"></span>
+          <div><h3>농협은행</h3><small>샘플3_농협_2026-11.xlsx</small></div>
+          <a class="dl" href="샘플3_농협_2026-11.xlsx" download>XLSX ↓</a>
+        </div>
+        <div class="meta"><span><b>6</b>행</span><span><b>7</b>열</span><span>2026-11-03 ~ 11-09</span><span>MM/DD/YYYY</span></div>
+        <div class="cols">열 — <code>거래일</code> <code>시간</code> <code>적요</code> <code>입금</code> <code>출금</code> <code>잔액</code> <code>상대계좌</code></div>
+        <div class="mini">
+          <table aria-label="농협은행 미리보기 3행">
+            <thead><tr><th>거래일 · 시간</th><th>적요</th><th>입금</th><th>출금</th></tr></thead>
+            <tbody>
+              <tr><td>11/03 09:44</td><td>타행이체</td><td class="money plus">+2,950,000</td><td></td></tr>
+              <tr><td>11/04 10:14</td><td>ATM출금</td><td></td><td class="money minus">-950,000</td></tr>
+              <tr><td>11/09 16:10</td><td>카드결제</td><td></td><td class="money minus">-980,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sig">기대 신호 <code>R1</code> 한도 직하 반복 · <code>R8</code> 통과형</p>
+        <div class="acts">
+          <button class="btn cp" type="button" data-copy="#p-nh">프롬프트 복사</button>
+          <button class="btn ans" type="button" data-toggle="#a-nh" aria-expanded="false" aria-controls="a-nh">정답 보기</button>
+          <a class="btn an" href="../harness/#analyzer">분석기에서 열기 ↗</a>
+        </div>
+        <div class="anspanel" id="a-nh"><b>기대 탐지 — 농협은행</b>
+          <ul>
+            <li>11-04 10:14·10:21·10:29 <b>15분</b>에 95만원씩 3회, 합계 <b>285만원</b>.</li>
+            <li>CTR 기준 1,000만원의 <b>한도 직하</b> 금액을 반복 — 분할 인출 전형. 신한 ATM 4회와 합치면 30분 내 7회 644만원(복수기관 <code>R1b</code>).</li>
+            <li>입금 395만 대비 출금 383만(97%) → 통과형. 11-09 백화점 98만원으로 잔액 소진.</li>
+            <li>규칙 <code>R1_STRUCTURING_CASH</code>·<code>R8_PASS_THROUGH_ACCOUNT</code>(+복수기관 <code>R1b</code>).</li>
+          </ul>
+        </div>
+        <p class="srccopy" id="p-nh">첨부한 농협은행 거래내역 엑셀(샘플3)을 읽고, 거래일 형식(MM/DD/YYYY)과 시간 열을 합쳐 거래일시로 바꿔줘. ATM 출금만 골라 30분 창 안에서 몇 회·합계 얼마인지, 금액이 100만원 미만으로 반복되는지 표시해줘. 이어서 입금 합계와 출금 합계, 출금 비율을 계산하고 마지막 큰 지출이 어디로 갔는지 적어줘.</p>
+      </article>
+
+      <!-- 4 신협 -->
+      <article class="inst b3" id="sh">
+        <div class="ih"><span class="bank"></span>
+          <div><h3>신협</h3><small>샘플4_신협_2026-11.xlsx</small></div>
+          <a class="dl" href="샘플4_신협_2026-11.xlsx" download>XLSX ↓</a>
+        </div>
+        <div class="meta"><span><b>4</b>행</span><span><b>6</b>열</span><span>2026-11-03 ~ 11-10</span><span>YYYYMMDD</span></div>
+        <div class="cols">열 — <code>날짜</code> <code>적요</code> <code>거래금액</code> <code>잔액</code> <code>계좌번호</code> <code>메모</code></div>
+        <div class="mini">
+          <table aria-label="신협 미리보기 3행">
+            <thead><tr><th>날짜</th><th>적요</th><th>거래금액</th><th>메모</th></tr></thead>
+            <tbody>
+              <tr><td>20261103</td><td>입금</td><td class="money plus">+2,900,000</td><td>타행이체 김가상</td></tr>
+              <tr><td>20261105</td><td>출금</td><td class="money minus">-2,800,000</td><td>가상자산 매입</td></tr>
+              <tr><td>20261110</td><td>출금</td><td class="money minus">-550,000</td><td>현금 인출 창구</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sig">기대 신호 <code>R6</code> VASP 종결</p>
+        <div class="acts">
+          <button class="btn cp" type="button" data-copy="#p-sj">프롬프트 복사</button>
+          <button class="btn ans" type="button" data-toggle="#a-sj" aria-expanded="false" aria-controls="a-sj">정답 보기</button>
+          <a class="btn an" href="../harness/#analyzer">분석기에서 열기 ↗</a>
+        </div>
+        <div class="anspanel" id="a-sj"><b>기대 탐지 — 신협</b>
+          <ul>
+            <li>11-03 국민은행에서 <b>290만원</b> 유입 → 이틀 뒤 <b>280만원</b> ‘가상자산 매입’으로 종결.</li>
+            <li>11-08 현금 50만 입금, 11-10 창구 55만 인출 — 잔액 5만원까지 소진.</li>
+            <li>입금 340만 대비 출금 335만(98.5%)로 비율은 높지만, 출금이 <b>2건</b>이라 통과형 규칙(3건 이상)에는 미달 — 숫자보다 규칙 임계를 먼저 봅니다.</li>
+            <li>규칙 <code>R6_VASP_TERMINATION</code> 1건.</li>
+          </ul>
+        </div>
+        <p class="srccopy" id="p-sj">첨부한 신협 거래내역 엑셀(샘플4)을 읽고, 날짜 형식(YYYYMMDD)과 금액 단일 열(적요로 입출금 구분)을 표준 6열로 바꿔줘. 이 계좌의 입금 합계·출금 합계·출금 비율을 계산하고, 자금이 어디서 들어와 어디서 멈췄는지 ‘최초 입금 → 최종 출금’ 한 줄로 정리해줘. 가상자산 관련 지출은 따로 표시해줘.</p>
+      </article>
+
+      <!-- 5 VASP -->
+      <article class="inst b4" id="vasp">
+        <div class="ih"><span class="bank"></span>
+          <div><h3>가상자산거래소(VASP)</h3><small>샘플5_가상자산거래소(VASP)_2026-11.xlsx</small></div>
+          <a class="dl" href="샘플5_가상자산거래소(VASP)_2026-11.xlsx" download>XLSX ↓</a>
+        </div>
+        <div class="meta"><span><b>9</b>행</span><span><b>8</b>열</span><span>2026-11-12 ~ 11-13</span><span>가상계좌</span></div>
+        <div class="cols">열 — <code>거래일시</code> <code>구분</code> <code>상대방</code> <code>상대계좌</code> <code>원화금액</code> <code>거래채널</code> <code>적요</code> <code>잔액</code></div>
+        <div class="mini">
+          <table aria-label="가상자산거래소 미리보기 3행">
+            <thead><tr><th>거래일시</th><th>구분</th><th>원화금액</th><th>상대방 · 채널</th></tr></thead>
+            <tbody>
+              <tr><td>11-12 09:04</td><td>입금</td><td class="money plus">+4,800,000</td><td>박정연 · 가상계좌</td></tr>
+              <tr><td>11-12 10:02</td><td>출금</td><td class="money minus">-2,600,000</td><td>김동혁 · 오픈뱅킹</td></tr>
+              <tr><td>11-13 14:20</td><td>출금</td><td class="money minus">-3,000,000</td><td>김실장 · 해외 OTC</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sig">기대 신호 <code>R9</code> 채널 경유 · <code>R11</code> 환치 의심 <b>CRITICAL</b> · <code>R2</code> 팬아웃</p>
+        <div class="acts">
+          <button class="btn cp" type="button" data-copy="#p-vasp">프롬프트 복사</button>
+          <button class="btn ans" type="button" data-toggle="#a-vasp" aria-expanded="false" aria-controls="a-vasp">정답 보기</button>
+          <a class="btn an" href="../harness/#analyzer">분석기에서 열기 ↗</a>
+        </div>
+        <div class="anspanel" id="a-vasp"><b>기대 탐지 — 가상자산거래소</b>
+          <ul>
+            <li>09:04~09:26 <b>22분</b>에 4명(박정연·최민서·정하람·윤서준) <b>1,060만원</b> 집금 → 60분 내 2회 유출 100% → <code>R3</code>.</li>
+            <li>10:02~10:24 <b>30분</b>에 3계좌 <b>765만원</b> 분할 → <code>R2</code>. 10:02~10:40 <b>38분</b>에 4계좌 <b>1,010만원</b> 분산 → <code>R9</code>.</li>
+            <li>11-13 14:20 ‘해외 OTC <b>송금대행</b>’ 300만원 → 환치·차명송금 의심 <b>CRITICAL</b>. 입금 1,060만 대비 출금 1,310만(124%) → <code>R8</code>.</li>
+            <li>규칙 <code>R9_VA_CHANNEL_HOP</code>·<code>R11_FX_SPLIT</code>·<code>R2_FAN_OUT</code>·<code>R3</code>·<code>R8</code>.</li>
+          </ul>
+        </div>
+        <p class="srccopy" id="p-vasp">첨부한 가상자산거래소(VASP) 원화입출금 엑셀(샘플5)을 읽고, 입금과 출금을 시간순으로 한 줄 흐름으로 만들어줘. 1) 입금 4건이 몇 분 사이에 몇 명에게서 얼마 들어왔는지, 2) 그 돈이 몇 분 사이에 몇 개 계좌로 얼마씩 나갔는지(분산 비율 포함), 3) ‘송금대행·해외·OTC’ 표기가 붙은 거래를 따로 뽑아 외국환거래법상 신고 대상인지 검토해줘. 근거 거래일시를 모두 남겨줘.</p>
+      </article>
+
+      <!-- 6 핀테크 -->
+      <article class="inst b5" id="fintech">
+        <div class="ih"><span class="bank"></span>
+          <div><h3>핀테크 간편송금</h3><small>샘플6_핀테크간편송금_2026-11.xlsx</small></div>
+          <a class="dl" href="샘플6_핀테크간편송금_2026-11.xlsx" download>XLSX ↓</a>
+        </div>
+        <div class="meta"><span><b>12</b>행</span><span><b>8</b>열</span><span>2026-11-17 ~ 11-25</span><span>거래유형 구분</span></div>
+        <div class="cols">열 — <code>거래일시</code> <code>거래유형</code> <code>상대방</code> <code>상대계좌</code> <code>금액</code> <code>거래채널</code> <code>적요</code> <code>잔액</code></div>
+        <div class="mini">
+          <table aria-label="핀테크 간편송금 미리보기 3행">
+            <thead><tr><th>거래일시</th><th>거래유형</th><th>금액</th><th>상대방</th></tr></thead>
+            <tbody>
+              <tr><td>11-17 20:01</td><td>충전</td><td class="money plus">+9,000,000</td><td>본인계좌</td></tr>
+              <tr><td>11-17 20:06</td><td>송금</td><td class="money minus">-1,850,000</td><td>김하늘</td></tr>
+              <tr><td>11-18 21:10</td><td>해외송금</td><td class="money minus">-4,000,000</td><td>응우옌 · 베트남</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sig">기대 신호 <code>R10</code> 신규계좌 급증 · <code>R9</code> 간편송금 · <code>R11</code> 해외송금 분할</p>
+        <div class="acts">
+          <button class="btn cp" type="button" data-copy="#p-ft">프롬프트 복사</button>
+          <button class="btn ans" type="button" data-toggle="#a-ft" aria-expanded="false" aria-controls="a-ft">정답 보기</button>
+          <a class="btn an" href="../harness/#analyzer">분석기에서 열기 ↗</a>
+        </div>
+        <div class="anspanel" id="a-ft"><b>기대 탐지 — 핀테크 간편송금</b>
+          <ul>
+            <li>11-17 20:01 ‘신규 계좌 개설 충전’ <b>900만원</b> → 20:06~20:27 <b>26분</b>에 4명에게 각 185만원, 합계 <b>740만원(82%)</b> → <code>R10</code>·<code>R3</code>·<code>R2</code>.</li>
+            <li>해외송금 3건(400·450·480만원, 합계 <b>1,330만원</b>)이 4일 안에 건당 신고기준(1,300만원) 미만으로 분할 → <code>R11</code>.</li>
+            <li>20·22일에도 충전 후 같은 날 밤 해외송금 — ‘충전 → 즉시 송금’ 반복. 동일 수취인 ‘응우옌’ 3계좌 → 복수기관 <code>R7</code>.</li>
+            <li>규칙 <code>R10_NEW_ACCOUNT_BURST</code>·<code>R9_VA_CHANNEL_HOP</code>·<code>R11_FX_SPLIT</code>·<code>R2</code>·<code>R3</code>.</li>
+          </ul>
+        </div>
+        <p class="srccopy" id="p-ft">첨부한 핀테크 간편송금 내역 엑셀(샘플6)을 읽고, 거래유형(충전·송금·해외송금) 기준으로 정리해줘. 1) 첫 충전(신규 계좌 개설) 후 24시간 안에 송금된 건수·합계·충전 대비 비율, 2) 해외송금 건별 금액과 합계, 건당 외국환 신고기준(미화 1만 달러 상당) 미만인지, 3) 충전한 날 바로 해외송금한 날이 며칠인지 표로 보여줘. 판단 근거가 되는 거래일시를 빠짐없이 붙여줘.</p>
+      </article>
+
     </div>
   </section>
 
-  <section>
+  <section id="schema">
     <h2>2. 열 이름부터 통일하기</h2>
     <p class="sub">AI에게 바로 “분석해줘”라고 하면 은행마다 다른 열 이름에 먼저 걸립니다. 표준 6개 열로 맞추는 것이 첫 단계입니다.</p>
     <div class="tscroll">
-    <table>
+    <table class="std">
       <thead><tr><th>표준 열</th><th>국민은행</th><th>신한은행</th><th>농협은행</th><th>신협</th><th>VASP</th><th>핀테크</th></tr></thead>
       <tbody>
         <tr><td><code>거래일시</code></td><td><code>거래일시</code></td><td><code>거래일자 + 거래시간</code></td><td><code>거래일 + 시간</code></td><td><code>날짜</code></td><td><code>거래일시</code></td><td><code>거래일시</code></td></tr>
@@ -120,15 +447,14 @@
     <p class="tscroll-hint">← 좌우로 밀면 7개 열 전체가 보입니다.</p>
   </section>
 
-
-  <section>
+  <section id="flow">
     <h2>2-1. 12초 모션 — 자금 생애주기 한눈에</h2>
     <p class="sub">1,200만원 입금 → 50분 내 4개 은행 분할 → ATM 쪼개기 인출 → 가상자산 종결. 장표와 같은 흐름을 움직이는 인포그래픽으로 확인합니다.</p>
     <video src="../assets/lecture/lifecycle_flow.mp4" controls autoplay loop muted playsinline
            style="width:100%;border-radius:12px;border:1px solid #E2E8F0;margin-top:18px;background:#0B1220"></video>
   </section>
 
-  <section>
+  <section id="steps">
     <h2>3. 차례로 실행하기</h2>
     <ol class="steps">
       <li><b>통합</b><p>열 이름·날짜 형식·부호(+/-)를 통일하고 계좌번호·시각·금액 기준으로 여섯 파일을 병합합니다.</p></li>
@@ -137,20 +463,35 @@
       <li><b>종결</b><p>자금이 멈춘 목적지를 찾습니다 — 부동산·가상자산·경마·고가품.</p></li>
     </ol>
 
-    <div class="prompt">
-      <span class="pk">실습 프롬프트</span>
+    <div class="prompt" id="prompt">
+      <span class="pk">실습 프롬프트 — 여섯 파일 한 번에</span>
       <p id="promptText">이 6개 파일의 열 이름을 통일하고 계좌번호·시각·금액 기준으로 병합해줘. 30분 이내 3회 이상 분할 이체된 계좌를 표시하고, 각 묶음의 최초 입금과 최종 인출을 한 표로 정리해.</p>
-      <button class="copy" id="copyPrompt">프롬프트 복사</button>
+      <button class="copy" id="copyPrompt" type="button">프롬프트 복사</button>
     </div>
     <p class="note">결과가 애매하면 <b>“왜 그렇게 묶었는지 근거를 표로 보여줘”</b>로 되묻습니다. 근거 없는 묶음은 버립니다. 이것이 하네스의 교차검증 QA 단계입니다.</p>
   </section>
 
-  <section>
+  <section id="live">
+    <h2>3-1. 라이브 3클릭 — 무전송 분석기</h2>
+    <p class="sub">강연 중 시연은 세 번의 클릭으로 끝납니다. 파일은 서버로 가지 않고 브라우저 메모리에서만 읽힙니다(전송 0바이트).</p>
+    <div class="live">
+      <div><b>파일 넣기</b><p>샘플 6종 버튼 한 번, 또는 내려받은 여섯 파일을 끌어다 놓기.</p><code>샘플 6종 → 자동 파싱</code></div>
+      <div><b>자동 탐지</b><p>R1~R13 전 규칙 + CTR·CDD 자체감사. 경보마다 규칙 코드와 근거 조문.</p><code>경보 23건 · 위험도 100</code></div>
+      <div><b>STR 초안</b><p>시행령 제7조 6항목 마크다운 초안을 그 자리에서 내려받기.</p><code>STR_draft.md ↓</code></div>
+    </div>
+    <div class="cta">
+      <a class="pri" href="../harness/#analyzer">무전송 분석기 열기 ↗</a>
+      <a href="../harness/#analyzer">6개 기관 52건 바로 돌리기</a>
+      <a href="../harness/visual-guide.html">시각 아키텍처 가이드</a>
+    </div>
+  </section>
+
+  <section id="answer">
     <h2>4. 이 데이터에서 보이는 것</h2>
     <p class="sub">정답을 맞히는 실습이 아니라, 같은 결론에 이르는 절차를 익히는 실습입니다.</p>
     <div class="obs">
       <div><b>① 한 번의 입금, 네 갈래</b><p>11월 3일 오전 9시 12분 1,200만원이 들어온 뒤 50분 안에 네 계좌로 300만·295만·290만·288만원이 나갑니다.</p></div>
-      <div><b>② 10분 간격 ATM</b><p>다음 날 오전, 두 은행 ATM에서 90만~95만원이 6~8분 간격으로 반복 인출됩니다.</p></div>
+      <div><b>② 10분 간격 ATM</b><p>다음 날 오전, 두 은행 ATM에서 90만~95만원이 2~8분 간격으로 7회 반복 인출됩니다(합계 644만원).</p></div>
       <div><b>③ 가상자산으로 종결</b><p>모인 자금의 상당 부분이 가상자산거래소와 명품 매장으로 향하며 흐름이 끝납니다.</p></div>
     </div>
     <p class="sub" style="margin-top:24px">포인트 — ‘누가 얼마를 받았나’가 아니라 <b>‘돈이 어디서 시작해 어디서 멈췄나’</b>.</p>
@@ -162,13 +503,76 @@
 </div></footer>
 
 <script>
-document.getElementById('copyPrompt').addEventListener('click', async e => {
-  const t = document.getElementById('promptText').innerText;
-  try{ await navigator.clipboard.writeText(t); e.target.textContent='복사되었습니다 ✓'; }
-  catch(err){ const r=document.createRange(); r.selectNode(document.getElementById('promptText'));
-    getSelection().removeAllRanges(); getSelection().addRange(r); e.target.textContent='선택되었습니다 — Ctrl+C'; }
-  setTimeout(()=>{e.target.textContent='프롬프트 복사';},2400);
-});
+(function(){
+  // 1) 복사 — clipboard API → execCommand → 선택 순서로 폴백
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve,reject){
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length);
+      var ok=false;
+      try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+      document.body.removeChild(ta);
+      ok?resolve():reject(new Error('execCommand 실패'));
+    });
+  }
+  function flash(btn,label){
+    var old=btn.dataset.label||btn.textContent;
+    btn.dataset.label=old; btn.textContent=label; btn.classList.add('done');
+    setTimeout(function(){ btn.textContent=old; btn.classList.remove('done'); },2200);
+  }
+  function selectNode(id){
+    var el=document.querySelector(id); if(!el) return;
+    var r=document.createRange(); r.selectNodeContents(el);
+    var s=getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var src=document.querySelector(btn.dataset.copy);
+      if(!src) return;
+      var text=src.textContent.trim();
+      copyText(text).then(function(){
+        flash(btn,'복사되었습니다 ✓');
+      }).catch(function(){
+        selectNode(btn.dataset.copy);
+        flash(btn,'선택됨 — Ctrl+C');
+      });
+    });
+  });
+
+  var cp=document.getElementById('copyPrompt');
+  if(cp) cp.addEventListener('click',function(){
+    var t=document.getElementById('promptText').innerText;
+    copyText(t).then(function(){ flash(cp,'복사되었습니다 ✓'); })
+      .catch(function(){ selectNode('#promptText'); flash(cp,'선택됨 — Ctrl+C'); });
+  });
+
+  // 2) 정답 토글
+  document.querySelectorAll('[data-toggle]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var panel=document.querySelector(btn.dataset.toggle);
+      if(!panel) return;
+      var open=panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.textContent=open?'정답 접기':'정답 보기';
+    });
+  });
+
+  var gate=document.getElementById('gateAll');
+  if(gate){
+    gate.addEventListener('click',function(){
+      var p=document.getElementById('allAns');
+      var open=p.classList.toggle('open');
+      gate.setAttribute('aria-expanded',open?'true':'false');
+      gate.textContent=open?'정답 접기 — 수강생 추정을 먼저 들어보세요':'정답 먼저 볼까요? — 여섯 기관 기대 탐지 결과 펼치기';
+    });
+  }
+})();
 </script>
 </body>
 </html>
