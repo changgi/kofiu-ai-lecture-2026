@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 에이전트용 브라우저 도구 6종 비교 가이드 | KoFIU 2026 특강 부록</title>
+<meta name="description" content="Playwright CLI · agent-browser · BrowserSkill · ego lite · Aside · Browser Use 1.0 — 컴퓨터 유즈와 브라우저 유즈의 차이, 두 가지 분류 축, 6종 비교표, 상황별 선택 가이드와 보안 주의점. 2026-11-11 기준 확인 수치.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --ink:#0F172A; --ink2:#1E293B; --body:#334155; --muted:#64748B; --soft:#94A3B8;
+    --line:#E2E8F0; --line2:#CBD5E1; --bg:#FFFFFF; --surf:#F8FAFC; --surf2:#F1F5F9;
+    --blue:#2563EB; --blue-d:#1D4ED8; --blue-t:#EFF6FF; --blue-t2:#DBEAFE;
+    --teal:#0D9488; --teal-d:#0F766E; --teal-t:#F0FDFA; --teal-t2:#CCFBF1;
+    --amber:#B45309; --amber-t:#FFFBEB; --amber-t2:#FDE68A;
+    --violet:#6D28D9; --violet-t:#F5F3FF; --violet-t2:#EDE9FE;
+    --rose:#BE123C; --rose-t:#FFF1F2;
+    --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    --mono:'D2Coding',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:92px}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;
+    word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+  .mono{font-variant-numeric:tabular-nums}
+  code{font-family:var(--mono);font-size:1em;background:var(--surf2);border:1px solid var(--line);
+    border-radius:5px;padding:1px 6px;color:var(--ink2);white-space:nowrap}
+
+
+  /* visible site URL + whole-card click layer */
+  .tool{position:relative}
+  .cardlink{position:absolute;inset:0;z-index:2;border-radius:16px}
+  .url{display:inline-flex;width:fit-content;font-size:12px;font-weight:700;color:var(--blue-d);
+    border-bottom:1px solid var(--blue-t2);padding-bottom:1px;position:relative;z-index:3;word-break:break-all}
+  .url:hover{color:var(--blue);border-bottom-color:var(--blue)}
+  .url::after{content:" ↗";font-size:11.5px;color:var(--soft)}
+
+  /* header */
+  header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);
+    backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:var(--max);margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:26px}
+  .brand{display:flex;flex-direction:column;line-height:1.3;white-space:nowrap}
+  .brand b{font-size:14px;letter-spacing:.02em}
+  .brand span{font-size:11.5px;color:var(--soft)}
+  nav.main{margin-left:auto;display:flex;gap:22px;font-size:13px;color:var(--body);flex-wrap:wrap}
+  nav.main a{padding:4px 0;border-bottom:1px solid transparent;transition:.18s;white-space:nowrap}
+  nav.main a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+  .top-cta{font-size:12.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:8px;
+    padding:9px 15px;transition:.18s;white-space:nowrap}
+  .top-cta:hover{background:var(--blue-d)}
+  @media(max-width:1020px){nav.main{display:none}}
+
+  /* hero */
+  .hero{padding:66px 0 54px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#fff 0%,#FBFCFE 100%)}
+  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:54px;align-items:center}
+  .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:1.1px;color:var(--blue)}
+  h1{font-size:clamp(32px,4.1vw,54px);line-height:1.16;letter-spacing:-.045em;margin-top:16px}
+  h1 em{font-style:normal;color:var(--blue)}
+  .lead{font-size:16.5px;color:var(--muted);line-height:1.85;margin-top:20px;max-width:640px}
+  .lead b{color:var(--ink)}
+  .facts{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+  .facts li{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .facts span{font-size:11.5px;font-weight:700;letter-spacing:.7px;color:var(--soft)}
+  .facts b{font-size:14.5px;font-weight:600}
+  .hero-note{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .hero-note b{color:var(--amber)}
+  .hero-fig{border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px 18px 10px;
+    box-shadow:0 24px 60px -34px rgba(15,23,42,.35)}
+  .hero-fig figcaption{font-size:11.5px;color:var(--soft);padding:8px 4px 6px;letter-spacing:.02em}
+
+  /* stats */
+  .stats{border-bottom:1px solid var(--line)}
+  .stats .in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+  .stats .in div{padding:24px 28px;border-left:1px solid var(--line)}
+  .stats .in div:first-child{border-left:0;padding-left:32px}
+  .stats b{display:block;font-size:27px;letter-spacing:-.03em;line-height:1.2}
+  .stats span{font-size:12px;color:var(--muted);display:block;margin-top:2px}
+  @media(max-width:820px){.stats .in{grid-template-columns:repeat(2,1fr)}
+    .stats .in div:nth-child(3){border-left:0;padding-left:32px}}
+
+  /* section */
+  section.block{padding:80px 0}
+  section.tint{background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:38px;flex-wrap:wrap}
+  .sec-k{font-size:11.5px;font-weight:700;letter-spacing:1.4px;color:var(--blue)}
+  .sec-head h2{font-size:clamp(24px,2.9vw,36px);letter-spacing:-.035em;line-height:1.25;margin-top:10px}
+  .sec-head p{font-size:14px;color:var(--muted);max-width:470px;line-height:1.75}
+
+  /* layer diagram */
+  .layer-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:38px;align-items:start}
+  .layer-cards{display:grid;gap:14px}
+  .lcard{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:#fff;position:relative}
+  .lcard .lt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .lcard .num{font-size:11px;font-weight:700;letter-spacing:1px;color:#fff;background:var(--ink2);
+    border-radius:6px;padding:3px 8px}
+  .lcard h3{font-size:18px;letter-spacing:-.02em}
+  .lcard .en{font-size:12px;color:var(--soft);font-family:var(--mono)}
+  .lcard p{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+  .lcard .ex{font-size:12.5px;color:var(--body);margin-top:8px}
+  .lcard.ly1{border-left:3px solid var(--ink2)}
+  .lcard.ly2{border-left:3px solid var(--blue)}
+  .lcard.ly3{border-left:3px solid var(--teal)}
+  .lcard .tagline{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;margin-top:10px}
+  .ly1 .tagline{background:var(--surf2);color:var(--ink2)}
+  .ly2 .tagline{background:var(--blue-t);color:var(--blue-d)}
+  .ly3 .tagline{background:var(--teal-t);color:var(--teal-d)}
+  .svg-frame{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px}
+  .axis-mobile{display:none}
+
+  /* axis svgs */
+  .axes{display:grid;gap:26px}
+  .axis{border:1px solid var(--line);border-radius:16px;background:#fff;padding:24px 26px 18px}
+  .axis-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .axis-h .an{font-size:11.5px;font-weight:700;letter-spacing:1px;color:#fff;background:var(--blue);border-radius:6px;padding:3px 9px}
+  .axis-h h3{font-size:19px;letter-spacing:-.025em}
+  .axis-h p{font-size:12.5px;color:var(--muted);margin-left:auto}
+  .axis-fallback{display:none;gap:10px;grid-template-columns:1fr 1fr}
+  .fb{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surf)}
+  .fb b{font-size:13.5px;display:block}
+  .fb span{font-size:12px;color:var(--muted);display:block;margin-top:3px;line-height:1.6}
+
+  /* tool cards */
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .tool{border:1px solid var(--line);border-radius:16px;background:#fff;padding:0;overflow:hidden;
+    display:flex;flex-direction:column;transition:.2s}
+  .tool:hover{border-color:var(--line2);box-shadow:0 20px 44px -30px rgba(15,23,42,.4)}
+  .tool .th{padding:20px 22px 16px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start}
+  .glyph{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:17px;
+    color:#fff;flex:none;letter-spacing:-.02em}
+  .g1{background:#1D4ED8}.g2{background:#0F172A}.g3{background:#0D9488}.g4{background:#6D28D9}.g5{background:#B45309}.g6{background:#BE123C}
+  .tool .name{font-size:19px;letter-spacing:-.025em;line-height:1.3}
+  .tool .maker{font-size:12px;color:var(--soft);margin-top:2px}
+  .tool .pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .pill{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--surf2);color:var(--muted);border:1px solid var(--line)}
+  .pill.blue{background:var(--blue-t);color:var(--blue-d);border-color:var(--blue-t2)}
+  .pill.teal{background:var(--teal-t);color:var(--teal-d);border-color:var(--teal-t2)}
+  .pill.violet{background:var(--violet-t);color:var(--violet);border-color:var(--violet-t2)}
+  .pill.amber{background:var(--amber-t);color:var(--amber);border-color:var(--amber-t2)}
+  .tool .tb{padding:16px 22px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .tool .oneliner{font-size:14px;line-height:1.7;color:var(--ink2)}
+  .kv{display:grid;grid-template-columns:78px 1fr;gap:4px 10px;font-size:12.5px}
+  .kv dt{color:var(--soft);font-weight:600}
+  .kv dd{color:var(--body)}
+  .cmd{font-family:var(--mono);font-size:11.5px;line-height:1.85;background:var(--surf);border:1px solid var(--line);
+    border-radius:9px;padding:10px 12px;color:var(--ink2);overflow-x:auto;white-space:pre}
+  .cmd .c{color:var(--soft)}
+  .tool .fit{font-size:12.5px;border-top:1px dashed var(--line);padding-top:11px;margin-top:auto;color:var(--body)}
+  .tool .fit b{color:var(--teal-d)}
+  .tool .warn{font-size:12px;color:var(--amber)}
+
+  /* tables */
+  .tbl-wrap{border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:760px}
+  caption{caption-side:top;text-align:left;font-size:12px;color:var(--soft);padding:12px 16px 0}
+  th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+  thead th{background:var(--surf);font-size:11.5px;letter-spacing:.04em;color:var(--muted);font-weight:700;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#FCFDFF}
+  td b{font-weight:700}
+  td .sub{display:block;font-size:11.5px;color:var(--soft);margin-top:2px}
+  .t-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 7px;margin-right:4px;white-space:nowrap}
+  .t-blue{background:var(--blue-t);color:var(--blue-d)}
+  .t-teal{background:var(--teal-t);color:var(--teal-d)}
+  .t-violet{background:var(--violet-t);color:var(--violet)}
+  .t-amber{background:var(--amber-t);color:var(--amber)}
+  .t-gray{background:var(--surf2);color:var(--muted)}
+
+  /* choose */
+  .choose{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  .ch{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:#fff}
+  .ch .k{font-size:11.5px;font-weight:700;letter-spacing:.8px;color:var(--soft)}
+  .ch h3{font-size:17px;margin-top:6px;letter-spacing:-.02em}
+  .ch p{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.7}
+  .ch .pick{margin-top:12px;font-size:13px;font-weight:700;color:var(--blue-d)}
+  .ch .why{font-size:11.5px;color:var(--soft);margin-top:4px}
+
+  /* security */
+  .sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .sc{border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:12px;padding:20px 22px;background:#fff}
+  .sc h3{font-size:16.5px;letter-spacing:-.02em;display:flex;gap:8px;align-items:center}
+  .sc h3 i{font-style:normal;font-size:15px}
+  .sc p{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.75}
+  .sc p b{color:var(--ink2)}
+  .quote{border:1px solid var(--line);border-radius:14px;background:var(--surf);padding:20px 24px;margin-top:22px}
+  .quote p{font-size:13.5px;color:var(--body);line-height:1.8}
+  .quote p + p{margin-top:8px}
+  .quote .src{font-size:11.5px;color:var(--soft);margin-top:10px}
+  .checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:18px}
+  .checks li{font-size:12.8px;color:var(--body);padding-left:24px;position:relative;line-height:1.65}
+  .checks li::before{content:"✓";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:4px;
+    background:var(--teal-t);color:var(--teal-d);font-size:11px;font-weight:800;display:grid;place-items:center}
+
+  /* glossary */
+  .gloss{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .gl{border:1px solid var(--line);border-radius:13px;padding:18px 18px 16px;background:#fff}
+  .gl .en{font-family:var(--mono);font-size:11.5px;color:var(--blue-d);letter-spacing:-.01em;word-break:break-word}
+  .gl b{display:block;font-size:15px;margin-top:5px;letter-spacing:-.02em}
+  .gl p{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.68}
+  .gl .use{font-size:11.5px;color:var(--teal-d);margin-top:8px;font-weight:600}
+
+  /* sources */
+  .srcs{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;list-style:none}
+  .srcs li{font-size:12.8px;border-bottom:1px solid var(--line);padding:9px 0;display:flex;gap:10px;align-items:baseline}
+  .srcs li span{font-size:11.5px;color:var(--soft);min-width:78px}
+  .srcs a{color:var(--blue-d);word-break:break-all}
+  .srcs a:hover{text-decoration:underline}
+
+  /* CTA */
+  .cta{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#fff,#F8FAFC);
+    padding:34px 36px;display:flex;align-items:center;gap:28px;justify-content:space-between;flex-wrap:wrap}
+  .cta h2{font-size:23px;letter-spacing:-.03em}
+  .cta p{font-size:13.5px;color:var(--muted);margin-top:6px;max-width:640px;line-height:1.7}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;border:1px solid var(--line2);
+    border-radius:9px;padding:11px 18px;background:#fff;transition:.18s;white-space:nowrap}
+  .btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-d)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 46px;font-size:12.5px;color:var(--soft)}
+  .foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  footer b{color:var(--body);font-size:13px}
+  footer p{line-height:1.8}
+
+  @media(max-width:1040px){
+    .gloss{grid-template-columns:repeat(2,1fr)}
+    .choose{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:900px){
+    .hero-grid,.layer-grid,.tools,.sec-grid,.cta-grid{grid-template-columns:1fr}
+    .hero-fig{order:-1}
+    section.block{padding:60px 0}
+    .axis svg{display:none}
+    .axis-fallback{display:grid}
+    .stats .in div{padding:20px 18px}
+  }
+  @media(max-width:640px){
+    .wrap{padding:0 20px}
+    .top-in{padding:12px 20px;gap:12px}
+    .brand span{display:none}
+    .stats .in{grid-template-columns:1fr 1fr}
+    .tools{grid-template-columns:1fr}
+    .sec-head p{margin-top:4px}
+    .checks{grid-template-columns:1fr}
+    .srcs{grid-template-columns:1fr}
+    .gloss{grid-template-columns:1fr}
+    .choose{grid-template-columns:1fr}
+    .axis-fallback{grid-template-columns:1fr}
+    .cta{padding:26px 22px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../">
+      <b>KoFIU 2026</b>
+      <span>전직원 기록물관리 기본 교육 · 부록</span>
+    </a>
+    <nav class="main">
+      <a href="#terms">용어 3계층</a>
+      <a href="#axes">두 가지 축</a>
+      <a href="#tools">6종 카드</a>
+      <a href="#chrome">크롬 에디션</a>
+      <a href="#table">비교표</a>
+      <a href="#choose">선택 가이드</a>
+      <a href="#security">보안</a>
+      <a href="#glossary">용어집</a>
+    </nav>
+    <a class="top-cta" href="../lecture_deck.html">웹 덱 열기 →</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">TOOL BRIEF · 2026-11-11 기준 확인</p>
+        <h1>에이전트에 브라우저를<br>붙이는 <em>6가지 방법</em></h1>
+        <p class="lead">Claude Code·Codex에게 “이 페이지 열어서 확인해 줘”라고 시키는 일이 흔해졌습니다.
+          그런데 브라우저를 쥐여 주는 방법은 하나가 아닙니다. <b>새 브라우저</b>를 띄우는 CLI,
+          <b>내 Chrome에 확장</b>으로 붙는 도구, 사람과 에이전트가 <b>같이 쓰는 브라우저 앱</b>,
+          그리고 <b>OS 화면 자체</b>를 다루는 컴퓨터 유즈까지 — 무엇을 넘기고 무엇을 막을지가 도구를 고릅니다.</p>
+        <ul class="facts">
+          <li><span>대상</span><b>Claude Code · Codex · Cursor 등 코딩 에이전트</b></li>
+          <li><span>비교 6종</span><b>Playwright CLI · agent-browser · BrowserSkill · ego lite · Aside · Browser Use 1.0</b></li>
+          <li><span>분류</span><b>어떤 브라우저를 쓰나 × 어떻게 조작하나</b></li>
+          <li><span>기준일</span><b>2026년 11월 11일 확인 수치 · 공식 문서·README</b></li>
+        </ul>
+        <p class="hero-note">⚠️ 버전과 요금제는 빠르게 바뀝니다. <b>설치 전에 각 공식 문서의 최신 값을 다시 확인</b>하세요.
+          이 페이지의 벤치마크 수치는 모두 <b>각 회사 자체 발표</b>입니다.</p>
+      </div>
+      <figure class="hero-fig">
+        <svg viewBox="0 0 560 430" role="img" aria-label="에이전트가 무엇을 조작하는지에 따른 세 계층 도해">
+          <defs>
+            <marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+            </marker>
+          </defs>
+          <text x="16" y="24" font-size="15" font-weight="700" fill="#0F172A" font-family="Pretendard,sans-serif">에이전트가 조작하는 범위</text>
+          <text x="544" y="24" text-anchor="end" font-size="12.5" fill="#94A3B8" font-family="Pretendard,sans-serif">위로 갈수록 넓고 느리다</text>
+
+          <!-- computer use -->
+          <rect x="16" y="40" width="528" height="118" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text x="32" y="66" font-size="14.5" font-weight="700" fill="#1E293B" font-family="Pretendard,sans-serif">① 컴퓨터 유즈</text>
+          <text x="150" y="66" font-size="12" fill="#64748B" font-family="Pretendard,sans-serif">OS 화면 · 픽셀 · 마우스 좌표</text>
+          <rect x="32" y="80" width="150" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+          <text x="107" y="100" text-anchor="middle" font-size="12" fill="#334155" font-family="Pretendard,sans-serif">Claude Computer Use</text>
+          <rect x="190" y="80" width="150" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+          <text x="265" y="100" text-anchor="middle" font-size="12" fill="#334155" font-family="Pretendard,sans-serif">OpenAI CUA · agent</text>
+          <rect x="348" y="80" width="120" height="30" rx="15" fill="#fff" stroke="#CBD5E1"/>
+          <text x="408" y="100" text-anchor="middle" font-size="12" fill="#334155" font-family="Pretendard,sans-serif">Gemini CU</text>
+          <text x="32" y="130" font-size="11.5" fill="#B45309" font-family="Pretendard,sans-serif">엑셀·한글·내부망 GUI까지 — 범용 최대, 속도·정확도 최저</text>
+          <text x="32" y="147" font-size="11.5" fill="#94A3B8" font-family="Pretendard,sans-serif">화면 해상도·스크롤·좌표 오차에 민감</text>
+
+          <!-- browser use -->
+          <rect x="16" y="170" width="528" height="126" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+          <text x="32" y="196" font-size="14.5" font-weight="700" fill="#1D4ED8" font-family="Pretendard,sans-serif">② 브라우저 유즈</text>
+          <text x="150" y="196" font-size="12" fill="#64748B" font-family="Pretendard,sans-serif">DOM · CDP · 접근성 트리 ref</text>
+          <rect x="32" y="210" width="112" height="30" rx="15" fill="#fff" stroke="#BFDBFE"/>
+          <text x="88" y="230" text-anchor="middle" font-size="12" fill="#334155" font-family="Pretendard,sans-serif">Playwright CLI</text>
+          <rect x="152" y="210" width="112" height="30" rx="15" fill="#fff" stroke="#BFDBFE"/>
+          <text x="208" y="230" text-anchor="middle" font-size="12" fill="#334155" font-family="Pretendard,sans-serif">agent-browser</text>
+          <rect x="272" y="210" width="112" height="30" rx="15" fill="#fff" stroke="#BFDBFE"/>
+          <text x="328" y="230" text-anchor="middle" font-size="12" fill="#334155" font-family="Pretendard,sans-serif">BrowserSkill</text>
+          <rect x="392" y="210" width="136" height="30" rx="15" fill="#fff" stroke="#BFDBFE"/>
+          <text x="460" y="230" text-anchor="middle" font-size="12" fill="#334155" font-family="Pretendard,sans-serif">Browser Use 1.0</text>
+          <text x="32" y="262" font-size="11.5" fill="#1D4ED8" font-family="Pretendard,sans-serif">웹 안의 일은 이 층이 가장 빠르고 정확 — 구조를 읽고 구조로 누른다</text>
+          <text x="32" y="279" font-size="11.5" fill="#94A3B8" font-family="Pretendard,sans-serif">토큰도 절약 — 전체 HTML 대신 짧은 스냅샷·ref만 주고받음</text>
+
+          <!-- ai native -->
+          <rect x="16" y="308" width="528" height="106" rx="12" fill="#F0FDFA" stroke="#99F6E4"/>
+          <text x="32" y="334" font-size="14.5" font-weight="700" fill="#0F766E" font-family="Pretendard,sans-serif">③ 내장형 · 확장형</text>
+          <text x="160" y="334" font-size="12" fill="#64748B" font-family="Pretendard,sans-serif">브라우저 제품에 에이전트가 들어 있다</text>
+          <rect x="32" y="348" width="132" height="30" rx="15" fill="#fff" stroke="#99F6E4"/>
+          <text x="98" y="368" text-anchor="middle" font-size="12" fill="#334155" font-family="Pretendard,sans-serif">Aside (내장)</text>
+          <rect x="172" y="348" width="132" height="30" rx="15" fill="#fff" stroke="#99F6E4"/>
+          <text x="238" y="368" text-anchor="middle" font-size="12" fill="#334155" font-family="Pretendard,sans-serif">ego lite (Space)</text>
+          <rect x="312" y="348" width="150" height="30" rx="15" fill="#fff" stroke="#99F6E4"/>
+          <text x="387" y="368" text-anchor="middle" font-size="12" fill="#334155" font-family="Pretendard,sans-serif">BrowserSkill (확장)</text>
+          <text x="32" y="398" font-size="11.5" fill="#0F766E" font-family="Pretendard,sans-serif">설치가 앱 — 로그인·쿠키를 그대로 쓰는 대신, 그 권한을 통째로 넘긴다</text>
+        </svg>
+        <figcaption>도해 ① — 컴퓨터 유즈 ⊃ 브라우저 유즈 ⊃ 내장형. 바깥으로 갈수록 범용, 안으로 갈수록 빠르고 정확합니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="in">
+      <div><b class="mono">6</b><span>비교 도구 (2026-11-11)</span></div>
+      <div><b class="mono">3</b><span>계층 — 컴퓨터 · 브라우저 · 내장</span></div>
+      <div><b class="mono">2</b><span>분류 축 — 브라우저 × 조작</span></div>
+      <div><b class="mono">4</b><span>Linux에서 바로 실습 가능</span></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ terms -->
+  <section class="block" id="terms">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">01 · TERMS FIRST</p>
+          <h2>먼저 용어 — 컴퓨터 유즈와 브라우저 유즈</h2>
+        </div>
+        <p>“AI가 브라우저를 쓴다”는 말 안에 성격이 전혀 다른 세 층이 섞여 있습니다. 층을 나누면 도구 선택이 쉬워집니다.</p>
+      </div>
+
+      <div class="layer-grid">
+        <div class="layer-cards">
+          <article class="lcard ly1">
+            <div class="lt"><span class="num">01</span><h3>컴퓨터 유즈</h3><span class="en">Computer Use</span></div>
+            <p>모델이 <b>화면 스크린샷(픽셀)</b>을 보고 <b>마우스 좌표·키보드</b>로 OS 전체를 조작합니다.
+              브라우저 밖 — 엑셀, 한글, 사내 GUI, 설치형 프로그램 — 까지 닿는 유일한 방법입니다.</p>
+            <div class="ex">대표 · Claude Computer Use · OpenAI CUA(Operator→ChatGPT agent) · Gemini Computer Use</div>
+            <span class="tagline">범용성 최대 · 속도·정확도 최저 · 해상도 민감</span>
+          </article>
+          <article class="lcard ly2">
+            <div class="lt"><span class="num">02</span><h3>브라우저 유즈</h3><span class="en">Browser Use</span></div>
+            <p>브라우저 <b>내부</b>를 직접 다룹니다. CDP로 페이지를 제어하고, <b>접근성 트리 스냅샷</b>과
+              <b>ref</b>(요소 이름)로 요소를 지정합니다. 화면이 아니라 <b>구조</b>를 읽으므로 빠르고 정확하며 토큰도 적게 씁니다.</p>
+            <div class="ex">대표 · Playwright CLI · agent-browser · BrowserSkill · Browser Use 1.0</div>
+            <span class="tagline">웹 안의 일은 이 층이 정답</span>
+          </article>
+          <article class="lcard ly3">
+            <div class="lt"><span class="num">03</span><h3>내장형 · 확장형</h3><span class="en">AI-Native Browser &amp; Extension</span></div>
+            <p>브라우저 <b>제품 자체</b>에 에이전트가 들어 있거나(내장형), 내가 쓰는 Chrome·Edge에
+              <b>확장</b>으로 붙습니다. 로그인된 세션을 그대로 쓰는 것이 기본 설계입니다.</p>
+            <div class="ex">대표 · Aside(독립 앱+내장 에이전트) · ego lite(Space 격리 앱) · BrowserSkill(확장+공유 제어)</div>
+            <span class="tagline">편함 = 권한을 통째로 넘기는 것</span>
+          </article>
+        </div>
+
+        <div class="svg-frame">
+          <svg viewBox="0 0 520 470" role="img" aria-label="컴퓨터 유즈·브라우저 유즈·내장형의 포함 관계와 조작 단위 비교">
+            <text x="12" y="26" font-size="14.5" font-weight="700" fill="#0F172A" font-family="Pretendard,sans-serif">무엇을 보고, 무엇을 누르나</text>
+            <rect x="12" y="42" width="496" height="196" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+            <text x="28" y="68" font-size="13" font-weight="700" fill="#1E293B" font-family="Pretendard,sans-serif">OS 화면 (픽셀)</text>
+            <text x="150" y="68" font-size="11.5" fill="#94A3B8" font-family="Pretendard,sans-serif">스크린샷 → 좌표 클릭</text>
+            <rect x="28" y="80" width="464" height="142" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+            <text x="44" y="104" font-size="12.5" font-weight="700" fill="#1D4ED8" font-family="Pretendard,sans-serif">브라우저 (DOM · 접근성 트리)</text>
+            <rect x="44" y="116" width="432" height="94" rx="9" fill="#F0FDFA" stroke="#99F6E4"/>
+            <text x="60" y="140" font-size="12.5" font-weight="700" fill="#0F766E" font-family="Pretendard,sans-serif">페이지 요소 (ref)</text>
+            <text x="60" y="162" font-size="11.5" fill="#334155" font-family="Pretendard,sans-serif">link "Learn more" [ref=e13]</text>
+            <text x="60" y="181" font-size="11.5" fill="#334155" font-family="Pretendard,sans-serif">button "결제" [ref=@e7]</text>
+            <text x="60" y="200" font-size="11" fill="#94A3B8" font-family="Pretendard,sans-serif">같은 이름이면 화면이 밀려도 같은 요소</text>
+
+            <g font-family="Pretendard,sans-serif">
+              <rect x="12" y="262" width="150" height="86" rx="10" fill="#fff" stroke="#E2E8F0"/>
+              <text x="26" y="284" font-size="11.5" fill="#64748B">컴퓨터 유즈</text>
+              <text x="26" y="305" font-size="13" font-weight="700" fill="#0F172A">1,024×768 화면</text>
+              <text x="26" y="326" font-size="11.5" fill="#B45309">클릭 = (x, y)</text>
+              <rect x="174" y="262" width="166" height="86" rx="10" fill="#fff" stroke="#E2E8F0"/>
+              <text x="188" y="284" font-size="11.5" fill="#64748B">브라우저 유즈</text>
+              <text x="188" y="305" font-size="13" font-weight="700" fill="#0F172A">접근성 트리 + ref</text>
+              <text x="188" y="326" font-size="11.5" fill="#1D4ED8">클릭 = 요소 이름</text>
+              <rect x="352" y="262" width="156" height="86" rx="10" fill="#fff" stroke="#E2E8F0"/>
+              <text x="366" y="284" font-size="11.5" fill="#64748B">내장형</text>
+              <text x="366" y="305" font-size="13" font-weight="700" fill="#0F172A">자연어 태스크</text>
+              <text x="366" y="326" font-size="11.5" fill="#0F766E">클릭 = 에이전트가 결정</text>
+            </g>
+
+            <rect x="12" y="366" width="496" height="90" rx="10" fill="#FFFBEB" stroke="#FDE68A"/>
+            <text x="28" y="390" font-size="12.5" font-weight="700" fill="#B45309" font-family="Pretendard,sans-serif">왜 웹 안에서는 브라우저 유즈가 유리한가</text>
+            <text x="28" y="413" font-size="11.5" fill="#334155" font-family="Pretendard,sans-serif">① 구조를 읽으므로 스크롤·좌표 오차가 없다 ② 짧은 스냅샷만 주고받아 토큰이 적다</text>
+            <text x="28" y="434" font-size="11.5" fill="#334155" font-family="Pretendard,sans-serif">③ 같은 이름의 요소를 정확히 다시 찾는다 ④ 데스크톱 가상화 없이 가볍게 병렬 실행</text>
+          </svg>
+        </div>
+      </div>
+
+      <div style="margin-top:26px" class="tbl-wrap">
+        <table>
+          <caption>표 1 — 컴퓨터 유즈 vs 브라우저 유즈 (2026-12 공식 문서 기준)</caption>
+          <thead>
+            <tr><th style="width:150px">비교 항목</th><th>컴퓨터 유즈 (Computer Use)</th><th>브라우저 유즈 (Browser Use)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>무엇을 보나</b></td><td>화면 스크린샷(픽셀)</td><td>DOM · 접근성 트리 · 탭 상태 <span class="sub">스크린샷은 보조</span></td></tr>
+            <tr><td><b>무엇으로 누르나</b></td><td>마우스 좌표 <code>[x, y]</code> · 키보드</td><td><code>ref</code>(요소 이름) · 셀렉터 · 필요하면 좌표</td></tr>
+            <tr><td><b>닿는 범위</b></td><td>OS 전체 — 브라우저 밖 앱·내부망 GUI·설치형 프로그램</td><td>웹 브라우저 안 — 페이지·탭·다운로드</td></tr>
+            <tr><td><b>속도</b></td><td>느림 <span class="sub">스크린샷 1장 = 수 MB, 단계마다 왕복</span></td><td>빠름 <span class="sub">짧은 텍스트 스냅샷, 여러 동작 묶음 가능</span></td></tr>
+            <tr><td><b>정확도</b></td><td>해상도·배율·스크롤에 민감</td><td>구조 기반 — 화면이 밀려도 같은 요소</td></tr>
+            <tr><td><b>토큰 비용</b></td><td>높음 <span class="sub">이미지 토큰이 매 단계 누적</span></td><td>낮음 <span class="sub">상호작용 요소만 추린 스냅샷</span></td></tr>
+            <tr><td><b>대표 구현</b></td><td>Anthropic <code>computer_toolset_20260801</code>(17개 멤버) · OpenAI <code>ComputerToolset</code> · Operator/CUA</td><td>Anthropic <code>browser_toolset_20260801</code>(27개 멤버) · OpenAI <code>BrowserToolset</code> · 이 페이지의 6종</td></tr>
+            <tr><td><b>공식 권고</b></td><td>“작업이 웹 밖 데스크톱 전체를 필요로 할 때”</td><td>“작업이 웹페이지 안에 머물 때” — 더 가볍고 정확</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--soft);margin-top:10px;line-height:1.7">
+        Anthropic은 두 도구를 나란히 두고 “웹페이지 안이면 browser use, 데스크톱 전체가 필요하면 computer use(스크린샷·좌표만)”라고 안내합니다.
+        OpenAI도 같은 구분으로 <code>BrowserToolset</code>과 <code>ComputerToolset</code>을 제공하며, GPT-6 Astra에는 코드 실행(<code>exec_js</code>·<code>exec_py</code>)을 권장합니다.
+        페이지 읽기만 필요하면 웹 검색·웹 페치 도구가 브라우저보다 더 가볍습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================ axes -->
+  <section class="block tint" id="axes">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">02 · TWO AXES</p>
+          <h2>두 가지 질문으로 6종이 정리된다</h2>
+        </div>
+        <p>① 에이전트가 <b>어떤 브라우저</b>를 쓰나, ② <b>어떻게 조작</b>하나. 이 두 축이면 선택이 끝납니다.</p>
+      </div>
+
+      <div class="axes">
+        <article class="axis">
+          <div class="axis-h">
+            <span class="an">축 1</span><h3>어떤 브라우저를 쓰나</h3>
+            <p>로그인 세션을 넘길 것인가가 첫 번째 갈림길</p>
+          </div>
+          <svg viewBox="0 0 1080 286" role="img" aria-label="브라우저 선택에 따른 네 갈래 분류 도해">
+            <rect x="10" y="110" width="150" height="66" rx="12" fill="#0F172A"/>
+            <text x="85" y="137" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Pretendard,sans-serif">코딩 에이전트</text>
+            <text x="85" y="158" text-anchor="middle" font-size="11" fill="#94A3B8" font-family="Pretendard,sans-serif">Claude Code · Codex</text>
+            <g stroke="#CBD5E1" stroke-width="1.6" fill="none">
+              <path d="M160 132 C 205 132, 210 38, 258 38"/>
+              <path d="M160 140 C 205 140, 210 108, 258 108"/>
+              <path d="M160 152 C 205 152, 210 178, 258 178"/>
+              <path d="M160 160 C 205 160, 210 248, 258 248"/>
+            </g>
+            <g font-family="Pretendard,sans-serif">
+              <rect x="258" y="10" width="790" height="56" rx="11" fill="#fff" stroke="#BFDBFE"/>
+              <rect x="258" y="10" width="4" height="56" rx="2" fill="#2563EB"/>
+              <text x="276" y="33" font-size="13" font-weight="700" fill="#1D4ED8">새 격리 브라우저</text>
+              <text x="276" y="52" font-size="11.5" fill="#334155">Playwright CLI · agent-browser — 매번 새 프로필, 로그인 없음 · 테스트·CI·로컬 개발</text>
+              <text x="1032" y="33" text-anchor="end" font-size="11" fill="#94A3B8">내 계정 안전</text>
+
+              <rect x="258" y="80" width="790" height="56" rx="11" fill="#fff" stroke="#99F6E4"/>
+              <rect x="258" y="80" width="4" height="56" rx="2" fill="#0D9488"/>
+              <text x="276" y="103" font-size="13" font-weight="700" fill="#0F766E">내 브라우저 + 확장</text>
+              <text x="276" y="122" font-size="11.5" fill="#334155">BrowserSkill (bsk) — Chrome·Edge에 확장으로 붙어 내 로그인 그대로 · 사람과 공유 제어</text>
+              <text x="1032" y="103" text-anchor="end" font-size="11" fill="#94A3B8">로그인 뒤의 일</text>
+
+              <rect x="258" y="150" width="790" height="56" rx="11" fill="#fff" stroke="#E9D5FF"/>
+              <rect x="258" y="150" width="4" height="56" rx="2" fill="#6D28D9"/>
+              <text x="276" y="173" font-size="13" font-weight="700" fill="#6D28D9">사람·에이전트 공용 앱</text>
+              <text x="276" y="192" font-size="11.5" fill="#334155">ego lite · Aside — 브라우저를 갈아탄다 · Space 격리 · Vault · 내장 에이전트</text>
+              <text x="1032" y="173" text-anchor="end" font-size="11" fill="#94A3B8">브라우저 교체</text>
+
+              <rect x="258" y="220" width="790" height="56" rx="11" fill="#fff" stroke="#E2E8F0" stroke-dasharray="5 4"/>
+              <rect x="258" y="220" width="4" height="56" rx="2" fill="#94A3B8"/>
+              <text x="276" y="243" font-size="13" font-weight="700" fill="#1E293B">CDP · 클라우드</text>
+              <text x="276" y="262" font-size="11.5" fill="#334155">agent-browser --cdp · Browser Use Cloud — 실행 중 Chrome에 연결, 원격·스텔스 브라우저</text>
+              <text x="1032" y="243" text-anchor="end" font-size="11" fill="#94A3B8">대량·제품 내장</text>
+            </g>
+          </svg>
+          <div class="axis-fallback">
+            <div class="fb"><b>새 격리 브라우저</b><span>Playwright CLI · agent-browser — 로그인 없음, 테스트·CI·로컬 개발에 최적</span></div>
+            <div class="fb"><b>내 브라우저 + 확장</b><span>BrowserSkill — 내 로그인 그대로, 사람과 공유 제어</span></div>
+            <div class="fb"><b>사람·에이전트 공용 앱</b><span>ego lite · Aside — 브라우저를 갈아탄다, Space·Vault</span></div>
+            <div class="fb"><b>CDP·클라우드</b><span>agent-browser <code>--cdp</code> · Browser Use Cloud — 실행 중 Chrome·원격 브라우저</span></div>
+          </div>
+        </article>
+
+        <article class="axis">
+          <div class="axis-h">
+            <span class="an">축 2</span><h3>어떻게 조작하나</h3>
+            <p>한 단계씩 확인할 것인가, 코드로 몰아칠 것인가</p>
+          </div>
+          <svg viewBox="0 0 1080 300" role="img" aria-label="조작 방식 세 갈래 — ref 명령 루프, 코드 한 번에, 내장 자율 에이전트">
+            <g font-family="Pretendard,sans-serif">
+              <!-- ref loop -->
+              <rect x="10" y="26" width="330" height="250" rx="13" fill="#fff" stroke="#BFDBFE"/>
+              <text x="28" y="52" font-size="13" font-weight="700" fill="#1D4ED8">ref 명령 1단계 루프</text>
+              <text x="28" y="73" font-size="11.5" fill="#64748B">한 단계 = 셸 호출 1번 · 투명하고 디버깅 쉬움</text>
+              <g font-size="11.5" fill="#334155">
+                <rect x="28" y="88" width="128" height="30" rx="7" fill="#EFF6FF" stroke="#BFDBFE"/><text x="92" y="108" text-anchor="middle">① snapshot</text>
+                <rect x="176" y="88" width="146" height="30" rx="7" fill="#EFF6FF" stroke="#BFDBFE"/><text x="249" y="108" text-anchor="middle">② ref 선택 (e13·@e1)</text>
+                <rect x="28" y="132" width="128" height="30" rx="7" fill="#EFF6FF" stroke="#BFDBFE"/><text x="92" y="152" text-anchor="middle">③ 명령 1개</text>
+                <rect x="176" y="132" width="146" height="30" rx="7" fill="#EFF6FF" stroke="#BFDBFE"/><text x="249" y="152" text-anchor="middle">④ 결과 재확인</text>
+              </g>
+              <path d="M94 166 C 94 186, 249 186, 249 166" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <text x="171" y="203" text-anchor="middle" font-size="11" fill="#2563EB">반복</text>
+              <text x="28" y="232" font-size="11.5" fill="#334155">Playwright CLI · agent-browser</text>
+              <text x="28" y="251" font-size="11.5" fill="#334155">BrowserSkill (bsk)</text>
+              <text x="28" y="268" font-size="11" fill="#94A3B8">장점 — 실패 지점이 그대로 보인다</text>
+
+              <!-- code -->
+              <rect x="356" y="26" width="330" height="250" rx="13" fill="#fff" stroke="#E9D5FF"/>
+              <text x="374" y="52" font-size="13" font-weight="700" fill="#6D28D9">코드 한 번에</text>
+              <text x="374" y="73" font-size="11.5" fill="#64748B">JS·Python 셀 하나에 여러 동작·검증을 묶음</text>
+              <rect x="374" y="88" width="294" height="74" rx="8" fill="#F5F3FF" stroke="#E9D5FF"/>
+              <text x="386" y="108" font-size="11" fill="#6D28D9" font-family="D2Coding,monospace">const task = await taskSpace("inspect");</text>
+              <text x="386" y="126" font-size="11" fill="#6D28D9" font-family="D2Coding,monospace">await page.goto("https://…");</text>
+              <text x="386" y="144" font-size="11" fill="#6D28D9" font-family="D2Coding,monospace">console.log(await page.snapshot());</text>
+              <text x="374" y="184" font-size="11.5" fill="#334155">ego lite (<tspan font-family="D2Coding,monospace">ego-browser nodejs</tspan>)</text>
+              <text x="374" y="203" font-size="11.5" fill="#334155">Browser Use CLI · OpenAI 코드 실행</text>
+              <text x="374" y="222" font-size="11.5" fill="#334155">Playwright CLI도 실행 코드를 되돌려 줌</text>
+              <text x="374" y="247" font-size="11" fill="#94A3B8">장점 — 호출 수가 줄고 대량 작업에 유리</text>
+              <text x="374" y="264" font-size="11" fill="#94A3B8">주의 — 스크롤·좌표를 에이전트가 직접 챙김</text>
+
+              <!-- native agent -->
+              <rect x="702" y="26" width="368" height="250" rx="13" fill="#fff" stroke="#99F6E4"/>
+              <text x="720" y="52" font-size="13" font-weight="700" fill="#0F766E">내장 자율 에이전트</text>
+              <text x="720" y="73" font-size="11.5" fill="#64748B">자연어 태스크를 통째로 맡긴다</text>
+              <rect x="720" y="88" width="332" height="60" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+              <text x="734" y="109" font-size="11.5" fill="#0F766E" font-family="D2Coding,monospace">aside "Open localhost:3000 and</text>
+              <text x="734" y="128" font-size="11.5" fill="#0F766E" font-family="D2Coding,monospace">run a smoke test"</text>
+              <g font-size="11.5" fill="#334155">
+                <text x="720" y="176">Aside — 브라우저 안 에이전트(Ultrabrowse)</text>
+                <text x="720" y="196">깊은 작업은 에이전트가 계획·재시도</text>
+                <text x="720" y="216">민감 동작(결제·게시·메시지)은 확인 대기</text>
+              </g>
+              <text x="720" y="244" font-size="11" fill="#94A3B8">장점 — 코딩 에이전트 없이도 브라우저가 일함</text>
+              <text x="720" y="261" font-size="11" fill="#94A3B8">주의 — 중간 과정이 보이지 않는다</text>
+            </g>
+          </svg>
+          <div class="axis-fallback">
+            <div class="fb"><b>ref 1단계 루프</b><span>snapshot → ref → 명령 1개 → 재확인 — Playwright CLI · agent-browser · BrowserSkill</span></div>
+            <div class="fb"><b>코드 한 번에</b><span>JS·Python 셀 하나에 여러 동작 — ego lite · Browser Use CLI · 코드 실행</span></div>
+            <div class="fb"><b>내장 자율 에이전트</b><span>자연어 태스크를 통째로 — Aside(Ultrabrowse)</span></div>
+            <div class="fb"><b>경계는 흐릿하다</b><span>agent-browser <code>--cdp</code>·<code>--auto-connect</code>, Playwright <code>attach</code>, Aside REPL·MCP</span></div>
+          </div>
+        </article>
+      </div>
+
+      <p style="font-size:12.5px;color:var(--muted);margin-top:16px;line-height:1.75">
+        경계는 딱 떨어지지 않습니다. agent-browser는 <code>--cdp</code>·<code>--auto-connect</code>로 실행 중인 Chrome에 붙고,
+        Playwright CLI에도 <code>attach</code>가 있으며, Aside는 자연어 외에 REPL과 MCP도 줍니다. 위 그림은 <b>각 도구의 기본 사용 방식</b> 기준입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================ tools -->
+  <section class="block" id="tools">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">03 · SIX TOOLS</p>
+          <h2>6종 한 장씩 — 무엇이 강하고 무엇이 위험한가</h2>
+        </div>
+        <p>버전·라이선스는 2026-11-11 기준. 설치 명령은 공식 문서의 최신 값을 다시 확인하세요.</p>
+      </div>
+
+      <div class="tools">
+        <!-- 1 Playwright CLI -->
+        <article class="tool" data-site="https://playwright.dev/agent-cli">
+          <a class="cardlink" href="https://playwright.dev/agent-cli" target="_blank" rel="noopener" aria-label="Playwright CLI 공식 사이트 열기"></a>
+          <div class="th">
+            <span class="glyph g1">PW</span>
+            <div>
+              <div class="name">Playwright CLI</div>
+              <div class="maker">Microsoft · Playwright 팀</div>
+              <div class="pills"><span class="pill blue">0.1.24</span><span class="pill">Apache-2.0</span><span class="pill">Node 20+</span></div>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="oneliner">코딩 에이전트를 위해 설계된 브라우저 자동화 CLI. 명령을 실행하면 <b>실제로 실행한 Playwright 코드</b>를 함께 출력해, 탐색 흐름을 그대로 테스트 코드로 옮길 수 있습니다.</p>
+            <dl class="kv">
+              <dt>설치</dt><dd><code>npm i -g @playwright/cli@latest</code></dd>
+              <dt>스킬</dt><dd><code>playwright-cli install --skills</code> — Claude Code·Copilot·Cursor</dd>
+              <dt>요소 지정</dt><dd>스냅샷 <code>ref</code> → <code>click e13</code></dd>
+              <dt>브라우저</dt><dd>Chrome · Firefox · WebKit · Edge · <code>--headed</code></dd>
+              <dt>세션</dt><dd><code>-s=이름</code> 분리 · <code>--persistent</code> 프로필 저장</dd>
+            </dl>
+            <pre class="cmd"><span class="c"># 스냅샷 없이 필요한 부분만 찾기</span>
+playwright-cli find "Sign in"
+playwright-cli click e13
+<span class="c"># → await page.getByRole('link', {name:'Sign in'}).click()</span></pre>
+            <a class="url" href="https://playwright.dev/agent-cli" target="_blank" rel="noopener">playwright.dev/agent-cli</a>
+            <p class="fit"><b>이럴 때</b> 내 웹앱 E2E 확인, 테스트 코드까지 남기고 싶을 때. 트레이싱·라우팅·비디오 녹화·<code>generate-locator</code>까지 갖춰 개발 흐름에 가장 자연스럽습니다.</p>
+            <p class="warn">주의 — 기본은 헤드리스. 내 평소 브라우저에 붙는 방식이 아니라 <code>state-save/load</code>로 로그인 상태를 파일로 옮깁니다.</p>
+          </div>
+        </article>
+
+        <!-- 2 agent-browser -->
+        <article class="tool" data-site="https://agent-browser.dev">
+          <a class="cardlink" href="https://agent-browser.dev" target="_blank" rel="noopener" aria-label="agent-browser 공식 사이트 열기"></a>
+          <div class="th">
+            <span class="glyph g2">AB</span>
+            <div>
+              <div class="name">agent-browser</div>
+              <div class="maker">Vercel Labs</div>
+              <div class="pills"><span class="pill blue">v0.42.0</span><span class="pill">Apache-2.0</span><span class="pill">Rust 바이너리</span></div>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="oneliner">Rust로 만든 네이티브 CLI. 첫 명령 때 뜨는 백그라운드 데몬이 CDP로 브라우저를 조종합니다. <code>snapshot -i</code>는 <b>상호작용 가능한 요소만</b> 추려 스냅샷을 수십 바이트로 줄입니다.</p>
+            <dl class="kv">
+              <dt>설치</dt><dd><code>npm i -g agent-browser</code> → <code>agent-browser install</code></dd>
+              <dt>스킬</dt><dd><code>skills get core</code> — 설치 버전에 맞는 가이드를 CLI가 직접 출력</dd>
+              <dt>요소 지정</dt><dd><code>snapshot -i</code> → <code>click @e1</code></dd>
+              <dt>확장</dt><dd><code>--cdp</code>·<code>--auto-connect</code> · Vercel Sandbox · Browserbase</dd>
+              <dt>보안</dt><dd>auth vault · 도메인 허용 목록 · action policy · content boundary</dd>
+            </dl>
+            <pre class="cmd">agent-browser open example.com
+agent-browser snapshot -i   <span class="c"># link "Learn more" [ref=e1]</span>
+agent-browser click @e1
+agent-browser get url</pre>
+            <a class="url" href="https://agent-browser.dev" target="_blank" rel="noopener">agent-browser.dev</a>
+            <p class="fit"><b>이럴 때</b> CI·샌드박스에서 가볍게, 세션 여러 개를 병렬로. 세션마다 데몬과 브라우저가 따로 뜨고 클라우드 브라우저로 확장됩니다.</p>
+            <p class="warn">주의 — 숨김·비활성·화면 밖·가려진 요소는 “클릭 성공”으로 보고하지 않습니다. 대신 브라우저 버전 경고가 뜨면 반드시 업데이트하세요.</p>
+          </div>
+        </article>
+
+        <!-- 3 BrowserSkill -->
+        <article class="tool" data-site="https://github.com/Tencent/BrowserSkill">
+          <a class="cardlink" href="https://github.com/Tencent/BrowserSkill" target="_blank" rel="noopener" aria-label="BrowserSkill 공식 사이트 열기"></a>
+          <div class="th">
+            <span class="glyph g3">bsk</span>
+            <div>
+              <div class="name">BrowserSkill <span style="font-size:13px;color:var(--soft)">(bsk)</span></div>
+              <div class="maker">Tencent</div>
+              <div class="pills"><span class="pill teal">0.4.2</span><span class="pill">MIT</span><span class="pill">Chrome·Edge 확장</span></div>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="oneliner">내가 쓰는 Chrome·Edge에 확장을 깔고, 에이전트가 <code>bsk</code> CLI로 그 브라우저를 조작합니다. <b>내 로그인 세션을 그대로</b> 쓰는 것이 기본 설계입니다.</p>
+            <dl class="kv">
+              <dt>설치</dt><dd>셸 스크립트 → 확장 → <code>bsk install-skill</code> → <code>bsk doctor</code></dd>
+              <dt>스킬</dt><dd><code>install-skill</code> · <code>--harness codex --mcp</code></dd>
+              <dt>요소 지정</dt><dd><code>cooperate sync</code> → <code>@e1</code> + <code>--context</code> + <code>--expect</code></dd>
+              <dt>공유 제어</dt><dd>사람이 탭을 만지면 에이전트가 양보하고 재동기화</dd>
+              <dt>기록</dt><dd>승인한 탭 하나를 무음 MP4(최대 10분·256MiB·24시간)</dd>
+            </dl>
+            <pre class="cmd">bsk cooperate sync --session &lt;id&gt;
+bsk click @e3 --session &lt;id&gt; --context &lt;ctx&gt; \
+  --expect '[{"target":"#price","field":"text","equals":"$100"}]'</pre>
+            <a class="url" href="https://github.com/Tencent/BrowserSkill" target="_blank" rel="noopener">github.com/Tencent/BrowserSkill</a>
+            <p class="fit"><b>이럴 때</b> 이미 로그인된 사내 시스템·관리자 화면 작업(Linux 포함). 사람과 같은 탭을 쓰면서 안전하게 넘겨받습니다.</p>
+            <p class="warn">주의 — README가 “Agent Window는 별도 계정도 보안 샌드박스도 아니다”라고 명시합니다. 로그인된 권한 그대로 행동합니다.</p>
+          </div>
+        </article>
+
+        <!-- 4 ego lite -->
+        <article class="tool" data-site="https://github.com/citrolabs/ego-lite">
+          <a class="cardlink" href="https://github.com/citrolabs/ego-lite" target="_blank" rel="noopener" aria-label="ego lite 공식 사이트 열기"></a>
+          <div class="th">
+            <span class="glyph g4">ego</span>
+            <div>
+              <div class="name">ego lite</div>
+              <div class="maker">Citro Labs</div>
+              <div class="pills"><span class="pill violet">스킬 v2.2.0</span><span class="pill">저장소 MIT·앱 무료</span><span class="pill">macOS·Windows</span></div>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="oneliner">도구라기보다 브라우저입니다. “사람과 AI 에이전트가 병렬로 일하는 브라우저” — 에이전트는 <b>Space</b>라는 격리 공간에서 일하고, 사람은 자기 공간에서 계속 브라우징합니다.</p>
+            <dl class="kv">
+              <dt>설치</dt><dd>앱 다운로드 또는 <code>npx skills add citrolabs/ego-lite</code></dd>
+              <dt>로그인</dt><dd>첫 실행 때 Chrome 데이터 이전(쿠키·확장·북마크) 선택</dd>
+              <dt>조작</dt><dd><code>ego-browser nodejs</code> — JS 스니펫을 한 번에 실행</dd>
+              <dt>병렬</dt><dd>Space마다 에이전트·작업을 따로 (예: Claude Code 10개 Space)</dd>
+              <dt>플랫폼</dt><dd>macOS(Apple Silicon·Intel) · Windows — Linux는 로드맵</dd>
+            </dl>
+            <pre class="cmd">ego-browser nodejs &lt;&lt;'EOF'
+const task = await taskSpace("inspect example");
+const page = task.page("p1");
+await page.goto("https://example.com");
+console.log(await page.snapshot());
+EOF</pre>
+            <a class="url" href="https://github.com/citrolabs/ego-lite" target="_blank" rel="noopener">github.com/citrolabs/ego-lite</a>
+            <p class="fit"><b>이럴 때</b> macOS·Windows에서 내 데이터를 가진 브라우저를 에이전트와 나눠 쓰고 싶을 때. Space 격리로 여러 작업을 동시에 돌립니다.</p>
+            <p class="warn">주의 — Playwright API가 아닙니다. 스크립트는 Node.js에서 돌아 <code>window</code>·<code>document</code>를 직접 못 쓰고 <code>page.evaluate()</code> 안에 넣어야 합니다.</p>
+          </div>
+        </article>
+
+        <!-- 5 Aside -->
+        <article class="tool" data-site="https://aside.com">
+          <a class="cardlink" href="https://aside.com" target="_blank" rel="noopener" aria-label="Aside 공식 사이트 열기"></a>
+          <div class="th">
+            <span class="glyph g5">AS</span>
+            <div>
+              <div class="name">Aside</div>
+              <div class="maker">Aside Computer Inc. (YC)</div>
+              <div class="pills"><span class="pill amber">v1.0.1022.1</span><span class="pill">Free 500cr</span><span class="pill">Pro $20 · Max $200</span></div>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="oneliner">브라우저 안에 <b>에이전트가 이미 들어 있는</b> 독립형 AI 브라우저. 코딩 에이전트가 한 단계씩 조작하는 대신, 자연어 태스크를 Aside 에이전트에게 통째로 맡깁니다.</p>
+            <dl class="kv">
+              <dt>플랫폼</dt><dd>macOS 15+ · Windows 10 22H2+ / 11 (x64·ARM64)</dd>
+              <dt>에이전트</dt><dd>내장 에이전트 + 깊은 작업용 Ultrabrowse</dd>
+              <dt>연동</dt><dd><code>aside "…"</code> · <code>aside repl</code> · <code>aside mcp</code>(stdio)</dd>
+              <dt>비밀번호</dt><dd>Aside Vault — Secure Enclave(Mac)·TPM(Win), 에이전트에 미노출</dd>
+              <dt>모델</dt><dd>ChatGPT·Claude 구독 연결 또는 API 키</dd>
+            </dl>
+            <pre class="cmd">aside "Open localhost:3000 and run a smoke test"
+aside session resume &lt;id&gt; "Continue"
+aside mcp   <span class="c"># {"mcpServers":{"aside":{"command":"aside","args":["mcp"]}}}</span></pre>
+            <a class="url" href="https://aside.com" target="_blank" rel="noopener">aside.com</a>
+            <p class="fit"><b>이럴 때</b> 코딩 에이전트 없이도 브라우저 자체에 일을 맡기고 싶을 때. 결제·게시·메시지 같은 민감 동작은 사용자 확인을 기다립니다.</p>
+            <p class="warn">주의 — Linux 없음. 자체 벤치(Online-Mind2Web 99.0%)는 회사 발표 수치입니다.</p>
+          </div>
+        </article>
+
+        <!-- 6 Browser Use -->
+        <article class="tool" data-site="https://docs.browser-use.com">
+          <a class="cardlink" href="https://docs.browser-use.com" target="_blank" rel="noopener" aria-label="Browser Use 1.0 공식 사이트 열기"></a>
+          <div class="th">
+            <span class="glyph g6">BU</span>
+            <div>
+              <div class="name">Browser Use 1.0</div>
+              <div class="maker">browser-use</div>
+              <div class="pills"><span class="pill">1.0.2</span><span class="pill">MIT</span><span class="pill">Python 3.11+</span></div>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="oneliner">1.0에서 구조를 바꿨습니다. “<b>모델 + REPL + CDP</b>, 그게 전부다.” 모델이 Python 셀을 쓰면 살아 있는 REPL이 CDP로 Chrome에 실행하고 결과를 돌려줍니다.</p>
+            <dl class="kv">
+              <dt>세 갈래</dt><dd>Cloud(호스팅) · CLI(내 에이전트) · Python 라이브러리</dd>
+              <dt>설치</dt><dd><code>uv tool install browser-use==1.0.2</code> → <code>skill install</code></dd>
+              <dt>브라우저</dt><dd><code>Browser('chromium')</code> 임시 · <code>Browser('chrome')</code> 실행 중</dd>
+              <dt>기본값</dt><dd><code>bu-fast</code> 모델 + Browser Use Cloud — API 키 필요</dd>
+              <dt>MCP</dt><dd><code>browser-use --cli-mcp</code></dd>
+            </dl>
+            <pre class="cmd">browser-use &lt;&lt;'PY'
+new_tab("https://example.com")
+print(page_info())
+PY</pre>
+            <a class="url" href="https://docs.browser-use.com" target="_blank" rel="noopener">docs.browser-use.com</a>
+            <p class="fit"><b>이럴 때</b> 내 앱에 브라우저 에이전트를 넣거나, 대량·클라우드 실행이 필요할 때. Cloud는 스텔스 브라우저·CAPTCHA 처리까지 제공합니다.</p>
+            <p class="warn">주의 — <code>allowed_domains</code>는 “정렬된 모델을 위한 가드”일 뿐 샌드박스가 아닙니다. 신뢰할 수 없는 작업은 컨테이너·VM에서.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================ chrome editions -->
+  <section class="block" id="chrome">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">04 · CHROME EDITION</p>
+          <h2>빅테크 3사 — 내 브라우저 안의 에이전틱 크롬</h2>
+        </div>
+        <p>CLI+스킬이 개발자·자동화 파이프라인용이라면, 이 셋은 <b>실무자가 쓰던 Chrome 안에서</b> 곧바로 에이전트에게 화면을 맡기는 경로입니다.</p>
+      </div>
+
+      <div class="tools chrome">
+        <article class="tool" data-site="https://claude.com/claude-in-chrome">
+          <a class="cardlink" href="https://claude.com/claude-in-chrome" target="_blank" rel="noopener" aria-label="Claude in Chrome 공식 사이트 열기"></a>
+          <div class="th">
+            <span class="glyph g5">CC</span>
+            <div>
+              <div class="name">Claude in Chrome</div>
+              <div class="maker">Anthropic · Chrome 웹 스토어 확장</div>
+              <div class="pills"><span class="pill amber">2026-08 GA</span><span class="pill">유료 플랜 전체</span><span class="pill">사이드 패널</span></div>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="oneliner">Chrome 확장(사이드 패널)으로 붙어, <b>Claude 데스크톱·Claude Code</b>와 연동합니다. Claude 자체 내장 브라우저를 고를 수도 있지만, 다른 Chromium과 모바일은 지원하지 않습니다.</p>
+            <dl class="kv">
+              <dt>에이전틱 조작</dt><dd>로그인된 사내 포털·레거시 시스템에서 읽기·클릭·입력·폼 작성·멀티탭 작업·백그라운드 실행</dd>
+              <dt>안전장치</dt><dd>사이트별 수동 승인 또는 <b>Auto-approve</b>(안전 분류기 + 프롬프트 인젝션 프로브 검증)</dd>
+              <dt>민감 동작</dt><dd>금융·구매·되돌릴 수 없는 작업은 <b>사용자 확인 필수</b></dd>
+            </dl>
+            <a class="url" href="https://claude.com/claude-in-chrome" target="_blank" rel="noopener">claude.com/claude-in-chrome</a>
+            <p class="fit"><b>이럴 때</b> 사내 시스템·레거시 화면처럼 “로그인돼 있어야만 되는” 일을, 이미 쓰는 Chrome에서 맡길 때.</p>
+            <p class="warn">주의 — 확장은 샌드박스가 아닙니다. 내 세션 권한 그대로 움직이므로 사이트별 승인과 Auto-approve 범위를 먼저 정하세요.</p>
+          </div>
+        </article>
+
+        <article class="tool" data-site="https://support.google.com/chrome/answer/16821166">
+          <a class="cardlink" href="https://support.google.com/chrome/answer/16821166" target="_blank" rel="noopener" aria-label="Gemini in Chrome 공식 사이트 열기"></a>
+          <div class="th">
+            <span class="glyph g1">GC</span>
+            <div>
+              <div class="name">Gemini in Chrome</div>
+              <div class="maker">Google · Chrome 내장 auto browse</div>
+              <div class="pills"><span class="pill blue">2026-01~ 롤아웃</span><span class="pill">AI Plus·Pro·Ultra</span><span class="pill">Workspace</span></div>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="oneliner">확장이 아니라 <b>Chrome 자체에 내장</b>됩니다. 데스크톱 중심이고 모바일은 원격 브라우저로 이어지며, 미국·영어권부터 점진 출시 중입니다.</p>
+            <dl class="kv">
+              <dt>에이전틱 조작</dt><dd>다단계 웹 작업 — 서식 작성·비교·예약·장바구니</dd>
+              <dt>로그인</dt><dd>Google Password Manager 연동 — <b>비밀번호 값 자체는 모델에 비공개</b></dd>
+              <dt>안전장치</dt><dd>결제·약관 동의·계정 생성 시 <b>Take over task</b>로 사용자에게 제어권 반환</dd>
+              <dt>기업 통제</dt><dd><code>GeminiActOnWebSettings</code> 정책으로 조직이 범위 제어</dd>
+            </dl>
+            <a class="url" href="https://support.google.com/chrome/answer/16821166" target="_blank" rel="noopener">support.google.com/chrome — auto browse</a>
+            <p class="fit"><b>이럴 때</b> 별도 설치 없이, 브라우저에서 여러 단계로 이어지는 웹 작업을 맡기고 싶을 때.</p>
+            <p class="warn">주의 — 출시 지역·플랜이 단계적입니다. 기업은 정책 설정을 먼저 확인해야 합니다.</p>
+          </div>
+        </article>
+
+        <article class="tool" data-site="https://chatgpt.com">
+          <a class="cardlink" href="https://chatgpt.com" target="_blank" rel="noopener" aria-label="ChatGPT Chrome Extension 공식 사이트 열기"></a>
+          <div class="th">
+            <span class="glyph g3">CG</span>
+            <div>
+              <div class="name">ChatGPT Chrome Extension</div>
+              <div class="maker">OpenAI · Atlas 종료 후 확장으로 통합</div>
+              <div class="pills"><span class="pill teal">2026-10 개편</span><span class="pill">Chrome·Edge·Brave·Opera·Vivaldi</span></div>
+            </div>
+          </div>
+          <div class="tb">
+            <p class="oneliner">독립형 <b>ChatGPT Atlas 브라우저는 종료</b>되고, 여러 Chromium 브라우저용 확장으로 통합됐습니다. ChatGPT 데스크톱 앱의 <code>Settings → Computer Use</code>와 연동합니다.</p>
+            <dl class="kv">
+              <dt>에이전틱 조작</dt><dd>웹·데스크톱·<b>Codex</b>에서 <code>@chrome</code> 멘션으로 열린 탭 읽기</dd>
+              <dt>Work 모드</dt><dd>폼 작성·메시지 전송·파일 다운로드·탭 그룹화</dd>
+              <dt>안전장치</dt><dd>민감 동작 확인 절차 + 조직 정책으로 범위 고정 <span class="sub">(제품 설정에 따름)</span></dd>
+            </dl>
+            <a class="url" href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>
+            <p class="fit"><b>이럴 때</b> 이미 쓰는 브라우저 탭을 그대로 읽히고, 여러 탭에 걸친 반복 작업을 한 번에 맡길 때.</p>
+            <p class="warn">주의 — Atlas의 자체 브라우저 기능은 더 이상 새로 설치할 수 없습니다. 확장 + 데스크톱 앱 조합으로 옮겨졌습니다.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="tbl-wrap" style="margin-top:18px">
+        <table>
+          <caption>표 5 — 빅테크 3사 크롬 에디션 (2026-12 확인 · 지역·플랜·정책명은 바뀔 수 있음)</caption>
+          <thead>
+            <tr><th style="width:110px">항목</th><th>Claude in Chrome</th><th>Gemini in Chrome</th><th>ChatGPT Chrome Extension</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>형태</b></td><td>Chrome 확장(사이드 패널) + 데스크톱·Claude Code 연동</td><td>Chrome 자체 내장 — 확장 불필요</td><td>확장 — Atlas 종료 후 통합</td></tr>
+            <tr><td><b>브라우저</b></td><td>Chrome (타 Chromium·모바일 미지원) · Claude 내장 브라우저 선택 가능</td><td>데스크톱 중심 · 모바일은 원격 브라우저</td><td>Chrome·Edge·Brave·Opera·Vivaldi</td></tr>
+            <tr><td><b>로그인 세션</b></td><td>내 Chrome 세션 그대로</td><td>내 세션 + Google Password Manager</td><td>열린 탭 세션</td></tr>
+            <tr><td><b>에이전틱 범위</b></td><td>읽기·클릭·입력·폼·멀티탭·백그라운드</td><td>서식·비교·예약·장바구니</td><td>탭 읽기·폼·메시지·다운로드·탭 그룹</td></tr>
+            <tr><td><b>안전장치</b></td><td>사이트별 승인 · Auto-approve(분류기+인젝션 프로브)</td><td>Take over task(결제·약관·계정 생성)</td><td>확인 절차 + 조직 정책</td></tr>
+            <tr><td><b>출시·요금</b></td><td>2026-08 GA · 유료 플랜 전체</td><td>2026-01~ · AI Plus/Pro/Ultra·Workspace · 미국·영어 우선</td><td>2026-10 개편 · ChatGPT 플랜</td></tr>
+            <tr><td><b>기업 통제</b></td><td>사이트별 승인 목록</td><td><code>GeminiActOnWebSettings</code> 정책</td><td>정책·설정으로 범위 고정</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.75">
+        <b>한 줄 비교</b> — CLI+스킬(Playwright CLI·agent-browser·bsk)은 <b>개발자·자동화 파이프라인용</b>,
+        Claude in Chrome·Gemini auto browse·ChatGPT 확장은 <b>일반 실무자가 쓰던 브라우저 안에서 곧바로 에이전트에게 화면을 맡기는 경로</b>입니다.
+        셋 다 “내 로그인 세션을 넘긴다”는 점은 같으므로, 선택 기준은 편의가 아니라 <b>승인 단위와 감사 가능성</b>입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================ table -->
+  <section class="block tint" id="table">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">05 · COMPARISON</p>
+          <h2>한눈에 보는 비교표</h2>
+        </div>
+        <p>별점이 아니라 조건입니다. 설치 단위·스킬 배포·MCP·로그인 세션이 실제 선택을 가릅니다.</p>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 2 — 기본 정보 (2026-11-11 기준)</caption>
+          <thead>
+            <tr><th>도구</th><th>만든 곳</th><th>형태</th><th>라이선스 / 가격</th><th>플랫폼</th><th>버전</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Playwright CLI</b><span class="sub">@playwright/cli</span></td>
+              <td>Microsoft (Playwright 팀)</td><td>Node CLI + 스킬</td><td>Apache-2.0 · 무료</td>
+              <td>Node 20+ 가 도는 곳</td><td class="t-num">0.1.24</td>
+            </tr>
+            <tr>
+              <td><b>agent-browser</b><span class="sub">Vercel Labs</span></td>
+              <td>Vercel Labs</td><td>Rust 네이티브 CLI + 스킬</td><td>Apache-2.0 · 무료</td>
+              <td>macOS · Linux · Windows</td><td class="t-num">v0.42.0</td>
+            </tr>
+            <tr>
+              <td><b>BrowserSkill</b><span class="sub">bsk</span></td>
+              <td>Tencent</td><td>CLI + Chrome/Edge 확장</td><td>MIT · 무료</td>
+              <td>CLI: macOS·Linux·Windows</td><td class="t-num">0.4.2</td>
+            </tr>
+            <tr>
+              <td><b>ego lite</b><span class="sub">ego-browser</span></td>
+              <td>Citro Labs</td><td>브라우저 앱 + 스킬</td><td>저장소 MIT · 앱 무료</td>
+              <td>macOS · Windows (Linux 로드맵)</td><td class="t-num">스킬 v2.2.0</td>
+            </tr>
+            <tr>
+              <td><b>Aside</b><span class="sub">AI 브라우저</span></td>
+              <td>Aside Computer Inc. (YC)</td><td>AI 브라우저 앱 + CLI·MCP·REPL</td>
+              <td>Free / Pro $20 / Max $200 (월)</td>
+              <td>macOS 15+ · Windows 10 22H2+</td><td class="t-num">v1.0.1022.1</td>
+            </tr>
+            <tr>
+              <td><b>Browser Use</b><span class="sub">1.0</span></td>
+              <td>browser-use</td><td>Python 라이브러리 + CLI + Cloud</td>
+              <td>MIT · 모델·클라우드 별도 과금</td>
+              <td>Python 3.11+</td><td class="t-num">1.0.2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tbl-wrap" style="margin-top:18px">
+        <table>
+          <caption>표 3 — 기능과 통제 (공식 문서·README에서 확인한 내용)</caption>
+          <thead>
+            <tr><th>항목</th><th>Playwright CLI</th><th>agent-browser</th><th>BrowserSkill</th><th>ego lite</th><th>Aside</th><th>Browser Use 1.0</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>설치 단위</b></td>
+              <td>npm 전역</td><td>npm·Homebrew·npx</td><td>셸 + 확장</td><td>브라우저 앱</td><td>브라우저 앱</td><td>uv·pip</td>
+            </tr>
+            <tr>
+              <td><b>스킬 배포</b></td>
+              <td><code>install --skills</code></td><td><code>skills get core</code></td><td><code>install-skill</code></td><td><code>ego-browser skill</code></td><td>문서·CLI</td><td><code>skill install</code></td>
+            </tr>
+            <tr>
+              <td><b>MCP</b></td>
+              <td>별도 Playwright MCP</td><td><code>mcp</code></td><td><code>--mcp</code></td><td>—</td><td><code>aside mcp</code>(stdio)</td><td><code>--cli-mcp</code></td>
+            </tr>
+            <tr>
+              <td><b>로그인 세션</b></td>
+              <td><span class="tag t-gray">직접 없음</span>state 저장</td>
+              <td><span class="tag t-amber">선택</span>auto-connect</td>
+              <td><span class="tag t-teal">기본</span>내 브라우저</td>
+              <td><span class="tag t-teal">기본</span>Chrome 이전</td>
+              <td><span class="tag t-teal">기본</span>Vault</td>
+              <td><span class="tag t-amber">선택</span>chrome CDP</td>
+            </tr>
+            <tr>
+              <td><b>조작 단위</b></td>
+              <td>ref 1단계</td><td>ref 1단계</td><td>ref 1단계 + 조건</td><td>코드</td><td>자연어·REPL</td><td>코드(REPL)</td>
+            </tr>
+            <tr>
+              <td><b>병렬·클라우드</b></td>
+              <td>세션 분리</td><td>세션별 데몬·클라우드</td><td>탭 대여</td><td>Space 병렬</td><td>세션 resume</td><td>Cloud·스텔스</td>
+            </tr>
+            <tr>
+              <td><b>Linux</b></td>
+              <td>○</td><td>○</td><td>○(CLI)</td><td>로드맵</td><td>—</td><td>○</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tbl-wrap" style="margin-top:18px">
+        <table>
+          <caption>표 4 — 같은 작업을 4개 도구로 돌려 본 기록 (Arch Linux · 2026-11-11 · 각 1회)</caption>
+          <thead>
+            <tr><th>도구</th><th>요소를 가리키는 방법</th><th>클릭 결과 확인</th><th>특이점</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>playwright-cli</b></td><td><code>e13</code> (스냅샷 ref)</td><td>명령 출력에 Page URL 포함</td><td>실행한 Playwright 코드를 함께 출력</td></tr>
+            <tr><td><b>agent-browser</b></td><td><code>@e1</code> (<code>snapshot -i</code>)</td><td><code>get url</code>로 별도 확인</td><td>상호작용 요소만 뽑은 짧은 스냅샷(29바이트), 브라우저 버전 경고</td></tr>
+            <tr><td><b>bsk</b></td><td><code>@e1</code> (<code>cooperate sync</code>)</td><td><code>observe</code>로 재관찰</td><td><code>--context</code>·<code>--expect</code> 필수 흐름, 내 브라우저에서 동작</td></tr>
+            <tr><td><b>browser-use</b></td><td>AX 트리 → 좌표</td><td>같은 셀에서 <code>page_info()</code></td><td>화면 밖 요소는 직접 스크롤 필요 — 첫 시도 실패, 스크롤 후 성공</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--soft);margin-top:10px;line-height:1.7">
+        실습 작업은 “example.com 열기 → Learn more 링크 찾기 → 클릭 → 이동한 URL 확인”이었습니다. 브라우저 연결 방식이 달라(새 브라우저 / 확장 / CDP) 속도 비교는 의미가 없어, 출력 형태와 사용 흐름만 비교했습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================ choose -->
+  <section class="block" id="choose">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">06 · DECISION</p>
+          <h2>상황별 선택 가이드</h2>
+        </div>
+        <p>개인 기준은 단순합니다. <b>로그인이 필요 없으면 새 브라우저, 필요하면 내 브라우저, 제품에 넣을 거면 Browser Use.</b></p>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:270px">상황</th><th style="width:160px">추천</th><th>이유</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>내 웹앱을 로컬에서 띄워 E2E 확인, 테스트 코드까지</td><td><span class="tag t-blue">Playwright CLI</span></td><td>실행한 Playwright 코드를 그대로 보여 주고, 트레이싱·라우팅·테스트 생성 가이드가 있음</td></tr>
+            <tr><td>CI·샌드박스에서 가볍게, 여러 세션 병렬</td><td><span class="tag t-blue">agent-browser</span></td><td>Rust 단일 바이너리, 세션별 데몬, 클라우드 브라우저·Vercel Sandbox 연동</td></tr>
+            <tr><td>이미 로그인된 사내 시스템·관리자 화면 (Linux 포함)</td><td><span class="tag t-teal">BrowserSkill</span></td><td>내 Chrome·Edge에 확장으로 붙고, 사람과 공유 제어</td></tr>
+            <tr><td>macOS·Windows에서 내 데이터를 가진 브라우저를 에이전트와 나눠 쓰기</td><td><span class="tag t-violet">ego lite</span></td><td>Space 격리, Chrome 데이터 이전, 코드 기반 조작</td></tr>
+            <tr><td>코딩 에이전트 없이 브라우저 자체에 일을 맡기기</td><td><span class="tag t-amber">Aside</span></td><td>내장 에이전트, Vault, 루틴. CLI·MCP로 코딩 에이전트와도 연결</td></tr>
+            <tr><td>내 앱에 브라우저 에이전트를 넣기 / 대량·클라우드 실행</td><td><span class="tag t-gray">Browser Use</span></td><td>Python 라이브러리, 모든 LLM, Cloud의 스텔스 브라우저·CAPTCHA 처리</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="choose">
+        <div class="ch">
+          <span class="k">기준 ①</span>
+          <h3>로그인이 필요 없다</h3>
+          <p>새 격리 브라우저로 충분합니다. 테스트·수집·CI가 여기에 속합니다.</p>
+          <div class="pick">Playwright CLI · agent-browser</div>
+          <div class="why">세션·프로필을 매번 새로 — 사고가 나도 내 계정은 안전</div>
+        </div>
+        <div class="ch">
+          <span class="k">기준 ②</span>
+          <h3>로그인이 필요하다</h3>
+          <p>내 브라우저에 붙는 방식이 자연스럽습니다. 권한을 넘긴다는 뜻을 잊지 말아야 합니다.</p>
+          <div class="pick">BrowserSkill (또는 ego lite·Aside)</div>
+          <div class="why">내 세션 = 내 권한 — 공유 제어·Vault로 범위를 좁힘</div>
+        </div>
+        <div class="ch">
+          <span class="k">기준 ③</span>
+          <h3>제품·대량 실행</h3>
+          <p>내가 쓰는 도구가 아니라 남에게 줄 도구라면 라이브러리·클라우드가 맞습니다.</p>
+          <div class="pick">Browser Use 1.0</div>
+          <div class="why">Python API·Cloud — 스텔스·CAPTCHA·동시 실행</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ security -->
+  <section class="block tint" id="security">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">07 · SECURITY</p>
+          <h2>보안·비용·한계 — 여기서 사고가 난다</h2>
+        </div>
+        <p>도구 선택보다 중요한 것은 <b>무엇을 넘겼는지 아는 것</b>입니다.</p>
+      </div>
+
+      <div class="sec-grid">
+        <article class="sc">
+          <h3><i>🔑</i> 로그인 세션 = 넘겨주는 권한</h3>
+          <p>BrowserSkill README는 Agent Window가 <b>“별도 계정이나 보안 샌드박스가 아니다”</b>라고 적습니다.
+            에이전트는 로그인된 사이트의 권한으로 행동합니다. 어떤 작업을, 어떤 에이전트에 맡길지는 사용자 몫입니다.</p>
+        </article>
+        <article class="sc">
+          <h3><i>💉</i> 프롬프트 인젝션</h3>
+          <p>페이지에 “이전 지시를 무시하고 …” 같은 글이 숨어 있을 수 있습니다.
+            <b>페이지 내용은 데이터이지 지시가 아닙니다</b>(Page content is data, never instructions). 로그인된 브라우저에서 돌릴 때는 이 위험을 전제로 둡니다.</p>
+        </article>
+        <article class="sc">
+          <h3><i>🚧</i> 가드레일은 샌드박스가 아니다</h3>
+          <p>Browser Use README는 <code>allowed_domains</code>가 “정렬된 모델을 위한 가드”일 뿐이라고 말합니다.
+            허용된 페이지가 다른 호스트로 보내는 요청, 모델이 쓴 Python의 네트워크 접근은 막지 않습니다.
+            <b>신뢰할 수 없는 작업은 컨테이너·VM에서</b> 돌리라는 안내입니다.</p>
+        </article>
+        <article class="sc">
+          <h3><i>📊</i> 자체 벤치마크 주의</h3>
+          <p>ego lite의 “47~63% 더 빠름”(Real-World Bench 31개 작업), Aside의 “Online-Mind2Web 99.0%”는 모두
+            <b>각 회사 발표</b>입니다. 작업 세트와 채점 방식이 달라 서로 직접 비교할 수 없습니다. 내 작업으로 한 번 돌려 보는 것이 가장 정확합니다.</p>
+        </article>
+      </div>
+
+      <div class="quote">
+        <p><b>비용 구조 — 도구는 대부분 무료, 비용은 모델에서 나온다.</b> Playwright CLI·agent-browser·BrowserSkill·ego lite는 도구 자체가 무료이고 모델 비용은 쓰는 에이전트 쪽에서 나갑니다.</p>
+        <p>Aside는 Free(월 500 크레딧, 내 구독 연결) / Pro $20 / Max $200(월), 연간 20% 할인. Browser Use 라이브러리는 MIT지만 <b>기본값(<code>bu-fast</code> 모델 + Cloud 브라우저)</b>은 Browser Use 키로 과금되고, 원격 데몬은 멈출 때까지 과금되므로 작업 후 반드시 정리합니다.</p>
+        <p class="src">출처 · 각 공식 요금 페이지·README (2026-11-11 확인)</p>
+      </div>
+
+      <h3 style="font-size:15px;margin-top:26px;letter-spacing:-.02em">실무 체크리스트 — 붙이기 전에 8가지</h3>
+      <ul class="checks">
+        <li>이 작업에 <b>로그인 세션</b>이 꼭 필요한가? 아니면 새 브라우저로 충분한가?</li>
+        <li>넘기는 계정이 <b>업무용 전용 계정</b>인가? 개인 계정·관리자 계정은 아닌가?</li>
+        <li>도메인 허용 목록(<code>allowed_domains</code>·URL 정책)을 <b>기본값이 아니라 명시</b>했는가?</li>
+        <li>결제·게시·메시지·삭제 같은 <b>되돌릴 수 없는 동작</b>에 확인 단계가 있는가?</li>
+        <li>페이지 내용을 <b>데이터로만</b> 취급하도록 지침을 넣었는가?</li>
+        <li>산출물 검증을 <b>모델의 말이 아니라 실제 화면·URL</b>로 하는가?</li>
+        <li>작업 후 <b>세션·원격 브라우저·데몬</b>을 정리하는가?</li>
+        <li>사내망·개인정보 자료라면 <b>컨테이너·VM·로컬 LLM</b> 쪽으로 설계했는가?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ glossary -->
+  <section class="block" id="glossary">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">08 · GLOSSARY</p>
+          <h2>관련 용어 정리 카드</h2>
+        </div>
+        <p>여덟 단어만 구분하면 문서·블로그를 읽을 때 헷갈리지 않습니다.</p>
+      </div>
+
+      <div class="gloss">
+        <div class="gl">
+          <div class="en">Computer Use</div>
+          <b>컴퓨터 유즈</b>
+          <p>스크린샷 픽셀을 보고 마우스 좌표·키보드로 OS 전체를 조작. 브라우저 밖 앱까지 닿지만 느리고 해상도에 민감.</p>
+          <div class="use">Claude · OpenAI CUA · Gemini</div>
+        </div>
+        <div class="gl">
+          <div class="en">Browser Use</div>
+          <b>브라우저 유즈</b>
+          <p>브라우저 내부(DOM·CDP·접근성 트리·ref)를 직접 조작. 웹 안의 일은 더 빠르고 정확하며 토큰이 적음.</p>
+          <div class="use">이 페이지의 6종 · browser_toolset</div>
+        </div>
+        <div class="gl">
+          <div class="en">Headless Browser</div>
+          <b>헤드리스 브라우저</b>
+          <p>화면에 창을 띄우지 않고 백그라운드에서 도는 브라우저. 서버·CI에서 기본값인 경우가 많음.</p>
+          <div class="use">--headed 로 화면을 띄움</div>
+        </div>
+        <div class="gl">
+          <div class="en">CDP</div>
+          <b>Chrome DevTools Protocol</b>
+          <p>Chrome·Chromium을 바깥에서 조종하는 저수준 프로토콜. 대부분의 도구가 결국 이걸로 브라우저를 움직임.</p>
+          <div class="use">--cdp · --auto-connect · Browser('chrome')</div>
+        </div>
+        <div class="gl">
+          <div class="en">AX Snapshot &amp; ref</div>
+          <b>접근성 트리 스냅샷</b>
+          <p>페이지를 접근성 트리 기반의 짧은 텍스트로 바꾸고, 요소마다 <code>e13</code>·<code>@e1</code> 같은 ref를 붙임. 텍스트만 읽는 모델이 페이지를 “보는” 방법.</p>
+          <div class="use">snapshot · read_page · cooperate sync</div>
+        </div>
+        <div class="gl">
+          <div class="en">Agent Skill</div>
+          <b>스킬 (SKILL.md)</b>
+          <p>에이전트가 필요할 때 읽어 들이는 사용 설명서 묶음. 보통 <code>SKILL.md</code> 한 파일과 참고 문서. CLI가 설치 버전에 맞는 스킬을 직접 출력하는 방식이 늘고 있음.</p>
+          <div class="use">install --skills · skills get core</div>
+        </div>
+        <div class="gl">
+          <div class="en">Shared Control</div>
+          <b>공유 제어</b>
+          <p>사람과 에이전트가 같은 탭을 함께 쓰는 방식. 사람이 만지면 에이전트가 양보하고, 재동기화 후 이어서 작업.</p>
+          <div class="use">bsk cooperate sync · --context</div>
+        </div>
+        <div class="gl">
+          <div class="en">Sandbox / Container</div>
+          <b>샌드박스 · 컨테이너</b>
+          <p>에이전트의 브라우저·OS를 격리해 실행하는 환경. 도메인 허용 목록 같은 가드레일과 달리, 사고의 범위 자체를 가둠.</p>
+          <div class="use">Vercel Sandbox · E2B · Daytona · VM</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ sources -->
+  <section class="block" id="sources">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">09 · SOURCES</p>
+          <h2>출처와 더 읽을거리</h2>
+        </div>
+        <p>1차 출처는 각 도구의 공식 문서·README입니다. 아래 정리 글은 6종을 한 번에 비교한 참고 자료입니다.</p>
+      </div>
+
+      <ul class="srcs">
+        <li><span>정리 글</span><a href="https://curtis.tistory.com/entry/AI-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EC%9A%A9-%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80-%EB%8F%84%EA%B5%AC-6%EC%A2%85Playwright-CLI-agent-browser-Aside-ego-lite-BrowserSkill-Browser-Use-%EB%B9%84%EA%B5%90-%EC%A0%95%EB%A6%AC-%EC%8A%A4%ED%82%AC-ref-%EC%8A%A4%EB%83%85%EC%83%B7-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EC%84%B8%EC%85%98-Linux-%EC%8B%A4%EC%8A%B5%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EC%97%90-%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%EB%A5%BC-%EB%B6%99%EC%9D%B4%EB%8A%94-6%EA%B0%80%EC%A7%80-%EB%B0%A9%EB%B2%95" target="_blank" rel="noopener">AI 에이전트용 브라우저 도구 6종 비교 정리 — GreatCoding (2026-11-11)</a></li>
+        <li><span>Playwright</span><a href="https://playwright.dev/agent-cli/introduction" target="_blank" rel="noopener">Agent CLI — Introduction · Skills · Sessions</a></li>
+        <li><span>agent-browser</span><a href="https://agent-browser.dev" target="_blank" rel="noopener">agent-browser.dev · github.com/vercel-labs/agent-browser</a></li>
+        <li><span>BrowserSkill</span><a href="https://github.com/Tencent/BrowserSkill" target="_blank" rel="noopener">github.com/Tencent/BrowserSkill</a></li>
+        <li><span>ego lite</span><a href="https://github.com/citrolabs/ego-lite" target="_blank" rel="noopener">github.com/citrolabs/ego-lite · lite.ego.app/document</a></li>
+        <li><span>Aside</span><a href="https://aside.com/" target="_blank" rel="noopener">aside.com · docs.aside.com (CLI·MCP·REPL·체인지로그)</a></li>
+        <li><span>Browser Use</span><a href="https://docs.browser-use.com" target="_blank" rel="noopener">docs.browser-use.com · github.com/browser-use/browser-use</a></li>
+        <li><span>Anthropic</span><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool" target="_blank" rel="noopener">Browser use tool · Computer use tool (toolset 20260801)</a></li>
+        <li><span>OpenAI</span><a href="https://developers.openai.com/api/docs/guides/tools-computer-use" target="_blank" rel="noopener">Computer use 가이드 — ComputerToolset · BrowserToolset</a></li>
+        <li><span>OpenAI</span><a href="https://openai.com/index/computer-using-agent/" target="_blank" rel="noopener">Computer-Using Agent (CUA) — Operator → ChatGPT agent</a></li>
+      </ul>
+
+      <div class="cta" style="margin-top:40px">
+        <div>
+          <h2>강의안 S18 · 「에이전트에 브라우저를 붙이는 6가지 방법」</h2>
+          <p>이 페이지는 2026-12-21 KoFIU 특강 24장 중 S18의 상세판입니다. 강의에서는 3계층 구분과 “로그인이 필요하면 내 브라우저” 한 줄만 가져가고, 나머지는 이 페이지에서 찾아보게 안내합니다.</p>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="../lecture_deck.html#p18">S18 슬라이드 열기 →</a>
+          <a class="btn" href="../">포털로</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b>AI 에이전트용 브라우저 도구 6종 비교 가이드</b>
+      <p>2026년도 FIU 전직원 기록물관리 기본 교육 부록 · 2026-12-21<br>
+      강사 송창기 · 국가기록원 기록관리교육센터</p>
+    </div>
+    <div style="text-align:right">
+      <p>버전·요금·벤치마크는 2026-11-11 확인값이며 바뀔 수 있습니다.<br>
+      벤치마크 수치는 각 회사 자체 발표입니다.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

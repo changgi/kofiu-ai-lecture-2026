@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>생성형 인공지능(AI) 활용 역량 강화 — 2026 FIU 전직원 특강 웹 덱</title>
-<meta name="description" content="2026년 12월 21일 금융정보분석원(KoFIU) 전 직원 대상 생성형 인공지능(AI) 활용 역량 강화 특강 — 23장 웹 덱.">
+<meta name="description" content="2026년 12월 21일 금융정보분석원(KoFIU) 전 직원 대상 생성형 인공지능(AI) 활용 역량 강화 특강 — 24장 웹 덱.">
 <meta name="theme-color" content="#0B1220">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +50,56 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 .seedlink:hover{color:#1E40AF;border-bottom-color:#1D4ED8}
 .seedlink::before{content:"▸";font-size:14px}
 .slide.dark .seedlink{color:#E8B24A;border-bottom-color:#5B4A22}
+
+
+
+/* visible site URLs + click layers */
+.imgwrap{display:block;position:relative;width:100%;height:100%}
+.sitechip{position:absolute;right:8px;bottom:8px;z-index:3;font-size:11px;font-weight:700;color:var(--ink2);
+  background:rgba(255,255,255,.94);border:1px solid var(--line2);border-radius:6px;padding:2px 8px;letter-spacing:0;
+  max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cardlink{position:absolute;inset:0;z-index:2;border-radius:inherit}
+.card,.tcard,.bt-tool{position:relative}
+
+/* 18 browser tools */
+.bt-layers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bt-layer{border:1px solid var(--line);border-radius:12px;padding:10px 18px 11px;background:var(--surf)}
+.bt-layer.ly2{background:var(--blue-t);border-color:var(--blue-t2)}
+.bt-layer.ly3{background:var(--teal-t);border-color:var(--teal-t2)}
+.bt-layer .lno{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--muted)}
+.bt-layer.ly2 .lno{color:var(--blue-d)} .bt-layer.ly3 .lno{color:var(--teal-d)}
+.bt-layer .lname{display:flex;align-items:baseline;gap:10px;margin-top:1px}
+.bt-layer .lname b{font-size:19px;letter-spacing:-.03em}
+.bt-layer .lname em{font-style:normal;font-size:11.5px;color:var(--soft)}
+.bt-layer .lrange{font-size:12.5px;font-weight:700;margin-top:3px;color:var(--ink2)}
+.bt-layer.ly2 .lrange{color:var(--blue-d)} .bt-layer.ly3 .lrange{color:var(--teal-d)}
+.bt-layer .ltools{font-size:11.5px;color:var(--body);margin-top:3px}
+.bt-layer .lnote{font-size:11px;color:var(--muted);margin-top:2px}
+.bt-tools{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:12px;margin-top:14px;flex:1;min-height:0}
+.bt-tool{border:1px solid var(--line);border-radius:12px;padding:9px 16px 10px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.bt-tool::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--blue)}
+.bt-tool.t-teal::before{background:var(--teal)}
+.bt-tool.t-violet::before{background:var(--violet)}
+.bt-tool.t-amber::before{background:var(--amber)}
+.bt-tool.t-rose::before{background:#BE123C}
+.bt-tool .th{display:flex;align-items:baseline;gap:10px}
+.bt-tool .nm{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.bt-tool .ver{margin-left:auto;font-size:11.5px;color:var(--soft);font-weight:500;white-space:nowrap}
+.bt-tool .mk{font-size:11.5px;color:var(--soft);margin-top:2px}
+.bt-tool .ln{font-size:13px;color:var(--body);margin-top:6px;line-height:1.45}
+.bt-tool .sp{font-family:"D2Coding",ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt-tool .rk{font-size:11px;color:var(--amber);margin-top:4px;line-height:1.4}
+.bt-tool .fit{margin-top:auto;border-top:1px solid var(--line);padding-top:6px;font-size:12px;font-weight:700;color:var(--blue-d)}
+.bt-tool.t-teal .fit{color:var(--teal-d)}
+.bt-tool.t-violet .fit{color:var(--violet)}
+.bt-tool.t-amber .fit{color:var(--amber)}
+.bt-tool.t-rose .fit{color:#BE123C}
+.bt-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.bt-pick{border:1px solid var(--line);background:var(--surf);border-radius:10px;padding:7px 16px 8px}
+.bt-pick .k{font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--soft)}
+.bt-pick b{display:block;font-size:14px;margin-top:1px}
+.bt-pick span.k{display:inline}
+.bt-pick span{font-size:11.5px;color:var(--muted)}
 
 /* one-click copy + overview */
 .cbtn{appearance:none;-webkit-appearance:none;font:inherit;font-family:var(--sans);font-size:12px;
@@ -1040,6 +1090,21 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
 
   /* 17 kofiu harness */
   .kh-grid{grid-template-columns:1fr;gap:16px}
+  .bt-layers,.bt-tools,.bt-picks{grid-template-columns:1fr}
+  .bt-tools{display:flex;flex-direction:column;gap:10px}
+  .bt-layer{padding:9px 12px}
+  .bt-layer .lname b{font-size:16px}
+  .bt-layer .lname em{font-size:10.5px}
+  .bt-layer .lrange{font-size:11.5px}
+  .bt-layer .ltools,.bt-layer .lnote{font-size:11px}
+  .bt-tool{padding:8px 12px 9px}
+  .bt-tool .nm{font-size:15px}
+  .bt-tool .mk,.bt-tool .ver{font-size:11px}
+  .bt-tool .ln{font-size:12px}
+  .bt-tool .sp,.bt-tool .rk{font-size:11px}
+  .bt-tool .fit{font-size:11.5px}
+  .bt-pick{padding:7px 12px 8px}
+  .bt-pick b{font-size:13.5px}
   .kh-left .shot img{width:100%;height:auto;aspect-ratio:16/9}
   .kh-left figcaption{font-size:11px;margin-top:6px}
   .kh-bench-row{grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
@@ -1333,13 +1398,13 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
         <aside class="agenda">
           <span class="ag-k">CONTENTS</span>
           <b class="ag-t">오늘의 다섯 모듈</b>
-          <ul><li><span class="no">01</span><div><b>AI 지형 읽기</b><em>성능 리더보드 · 4대 Agent Tool</em></div></li><li><span class="no">02</span><div><b>환경 · 로컬 LLM</b><em>실행 환경 · 로컬/클라우드 GPU · 비서 7종</em></div></li><li><span class="no">03</span><div><b>특화 · 영상</b><em>특화 6종 · 영상 7종 · 테크트리</em></div></li><li><span class="no">04</span><div><b>기록에서 금융으로</b><em>1870년 소문기 스포트라이트 · 해제</em></div></li><li><span class="no">05</span><div><b>실전</b><em>연결 5층 · 추천 스택 · 직접 만들기 · 하네스 · ANA · KoFIU 하네스 · 6개 기관 추적</em></div></li></ul>
-          <span class="ag-f">23 slides · 120 min · Q&amp;A</span>
+          <ul><li><span class="no">01</span><div><b>AI 지형 읽기</b><em>성능 리더보드 · 4대 Agent Tool</em></div></li><li><span class="no">02</span><div><b>환경 · 로컬 LLM</b><em>실행 환경 · 로컬/클라우드 GPU · 비서 7종</em></div></li><li><span class="no">03</span><div><b>특화 · 영상</b><em>특화 6종 · 영상 7종 · 테크트리</em></div></li><li><span class="no">04</span><div><b>기록에서 금융으로</b><em>1870년 소문기 스포트라이트 · 해제</em></div></li><li><span class="no">05</span><div><b>실전</b><em>연결 5층 · 추천 스택 · 직접 만들기 · 하네스 · ANA · KoFIU 하네스 · 에이전트 브라우저 · 6개 기관 추적</em></div></li></ul>
+          <span class="ag-f">24 slides · 120 min · Q&amp;A</span>
         </aside>
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">01 / 23</span></div>
+        <span class="pg">01 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="세 지표를 화면으로 보여주며 설명합니다. Arena Elo는 사람이 블라인드로 고른 선호도, Artificial Analysis는 지능·속도·비용을 한 축에 놓은 지표, SWE-bench는 실제 코드 수정 능력입니다. 표는 2026년 12월 Arena Agent Arena Index 상위 6개로, Claude Fable 5.2가 1,449로 1위, 막대 길이는 1,180~1,449 구간을 편 차이입니다. 2위부터 6위가 1,284~1,342에 몰려 있다는 점, 즉 상위권이 이미 평준화됐다는 점을 짚고, 그래서 모델 선택보다 &#x27;어디에 무엇을 붙이느냐&#x27;가 중요하다고 강조합니다. 마지막 두 열은 작업당 비용과 시간이라 같은 성능이면 이 두 열로 고르면 된다고 안내합니다.">
@@ -1350,7 +1415,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       <div class="rule"></div>
       <div class="content">
         <div class="board-grid">
-          <figure class="shot"><img src="assets/lecture/previews/arena.jpg" alt="실시간 AI 성능 리더보드" loading="lazy"><figcaption>lmarena.ai · Agent Arena Index &amp; Top 15</figcaption></figure>
+          <figure class="shot"><a class="imgwrap" href="https://lmarena.ai" target="_blank" rel="noopener" aria-label="실시간 AI 성능 리더보드 공식 사이트 열기"><img src="assets/lecture/previews/arena.jpg" alt="실시간 AI 성능 리더보드" loading="lazy"><span class="sitechip">lmarena.ai</span></a><figcaption>lmarena.ai · Agent Arena Index &amp; Top 15</figcaption></figure>
           <div class="board-right">
             <span class="k">Agent Arena Index · 2026.12 TOP 6</span>
             <div class="bhead"><span>모델</span><span>Arena Index</span><span></span><span>$/TASK</span><span>TIME</span></div>
@@ -1411,7 +1476,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">02 / 23</span></div>
+        <span class="pg">02 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="네 도구는 우열이 아니라 역할이 다릅니다. Claude는 100만 토큰 문맥과 Artifacts로 긴 공문·법령·계약서를 통째로 읽고 보고서 완성도가 높습니다. ChatGPT는 파이썬 샌드박스로 10만 행 엑셀·CSV를 직접 정제·집계하고 차트까지 재현 가능하게 만듭니다. Gemini는 200만 토큰으로 1시간 영상·음성·PDF를 한 번에 넣는 조사형이고, Manus는 독립 클라우드 가상 컴퓨터(Manus Sandbox)에서 목표만 주면 계획-실행-최종 산출물까지 원스톱으로 끝냅니다. FIU 업무로 옮기면 정제-ChatGPT, 판단-Claude, 조사-Gemini, 실행-Manus로 나눠 쓰는 것이 가장 안정적입니다. Manus는 복잡한 작업일수록 크레딧이 빨리 소모되고, 공유 시 샌드박스 안의 민감 데이터가 노출될 수 있다는 점을 함께 짚습니다.">
@@ -1423,7 +1488,8 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       <div class="content">
         <div class="grid four">
         <article class="card ac a0">
-          <div class="thumb"><img src="assets/lecture/previews/claude.jpg" alt="Claude" loading="lazy"></div>
+          <a class="cardlink" href="https://claude.ai" target="_blank" rel="noopener" aria-label="Claude 열기"></a>
+          <div class="thumb"><a class="imgwrap" href="https://claude.ai" target="_blank" rel="noopener" aria-label="Claude 공식 사이트 열기"><img src="assets/lecture/previews/claude.jpg" alt="Claude" loading="lazy"><span class="sitechip">claude.ai</span></a></div>
           <span class="label">ANTHROPIC</span>
           <h2>Claude</h2>
           <span class="pill">컨텍스트 1,000,000</span>
@@ -1431,7 +1497,8 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
           <div class="fit"><span>적합</span><b>판단 · 심사보고서</b></div>
         </article>
         <article class="card ac a1">
-          <div class="thumb"><img src="assets/lecture/previews/chatgpt.jpg" alt="ChatGPT" loading="lazy"></div>
+          <a class="cardlink" href="https://chatgpt.com" target="_blank" rel="noopener" aria-label="ChatGPT 열기"></a>
+          <div class="thumb"><a class="imgwrap" href="https://chatgpt.com" target="_blank" rel="noopener" aria-label="ChatGPT 공식 사이트 열기"><img src="assets/lecture/previews/chatgpt.jpg" alt="ChatGPT" loading="lazy"><span class="sitechip">chatgpt.com</span></a></div>
           <span class="label">OPENAI</span>
           <h2>ChatGPT</h2>
           <span class="pill">Python 샌드박스</span>
@@ -1439,7 +1506,8 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
           <div class="fit"><span>적합</span><b>정제 · 거래원장</b></div>
         </article>
         <article class="card ac a2">
-          <div class="thumb"><img src="assets/lecture/previews/gemini.jpg" alt="Gemini" loading="lazy"></div>
+          <a class="cardlink" href="https://gemini.google.com" target="_blank" rel="noopener" aria-label="Gemini 열기"></a>
+          <div class="thumb"><a class="imgwrap" href="https://gemini.google.com" target="_blank" rel="noopener" aria-label="Gemini 공식 사이트 열기"><img src="assets/lecture/previews/gemini.jpg" alt="Gemini" loading="lazy"><span class="sitechip">gemini.google.com</span></a></div>
           <span class="label">GOOGLE</span>
           <h2>Gemini</h2>
           <span class="pill">컨텍스트 2,000,000</span>
@@ -1447,7 +1515,8 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
           <div class="fit"><span>적합</span><b>조사 · 회의록 요약</b></div>
         </article>
         <article class="card ac a3">
-          <div class="thumb"><img src="assets/lecture/previews/manus.jpg" alt="Manus" loading="lazy"></div>
+          <a class="cardlink" href="https://manus.im" target="_blank" rel="noopener" aria-label="Manus 열기"></a>
+          <div class="thumb"><a class="imgwrap" href="https://manus.im" target="_blank" rel="noopener" aria-label="Manus 공식 사이트 열기"><img src="assets/lecture/previews/manus.jpg" alt="Manus" loading="lazy"><span class="sitechip">manus.im</span></a></div>
           <span class="label">MANUS</span>
           <h2>Manus</h2>
           <span class="pill">마누스 2.0 · Studio</span>
@@ -1459,7 +1528,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">03 / 23</span></div>
+        <span class="pg">03 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="여기서 말하는 차이는 성능이 아니라 권한입니다. 브라우저는 편하지만 파일이 밖으로 나가고, 데스크톱은 내 폴더에 붙고, 터미널은 반복을 자동화합니다. 아래 게이지는 각 환경이 내 PC와 업무에 어디까지 손을 뻗는지를 세 칸으로 보여줍니다 — 브라우저 1칸, 데스크톱 2칸, 터미널 3칸입니다. 교육 후 직원들이 자기 업무에 맞는 환경을 고르게 하는 것이 목표입니다. 등급이 있는 기록물은 어떤 자료가 어디로 나가는지를 먼저 확인해야 합니다.">
@@ -1511,7 +1580,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">04 / 23</span></div>
+        <span class="pg">04 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="망분리 환경에서 가장 자주 받는 질문이 &#x27;그럼 외부 AI는 못 쓰나&#x27;입니다. 두 갈래로 답합니다. 위쪽 세 개는 사내에서 직접 돌리는 도구입니다. Ollama는 터미널에서 ollama run llama3.3 한 줄로 모델을 받아 로컬 API 서버까지 띄우고, LM Studio는 GUI에서 클릭 몇 번으로 같은 일을 합니다. vLLM은 PagedAttention으로 수십 명이 동시에 물려도 처리량이 유지돼 사내 서비스 표준으로 쓰입니다. 장점은 분명합니다 — 외부로 나가는 바이트가 0이고, 토큰 비용이 없고, 사내 DB·문서와 바로 붙습니다. 대신 70B급을 돌리려면 VRAM 48~80GB GPU 서버가 필요하고, 최상위 상용 모델과는 복합 추론에서 차이가 나며, 양자화와 업데이트를 직접 관리해야 합니다. 아래쪽은 반대로 클라우드 GPU를 빌리는 길입니다. AWS EC2 G5·P5, GCP A3·G2는 보안 VPC 안에서 쓰고, RunPod·Lambda는 A100·H100을 시간당으로 빌려 PoC나 단발 작업에 적합합니다. ComfyUI Cloud나 힉스필드 GPU 임대는 노드 기반 생성 파이프라인과 시네마틱 렌더링을 클라우드에서 돌립니다. 결론은 하나입니다 — 민감 자료는 사내, 큰 연산은 임대.">
@@ -1524,7 +1593,8 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
         <div class="sechead"><span class="no">01</span><b>사내 온프레미스 구축</b><em>망분리 100% · 토큰비 0원</em></div>
         <div class="trow">
             <article class="tcard">
-              <div class="tshot"><img src="assets/lecture/previews/ollama.jpg" alt="Ollama" loading="lazy"></div>
+              <a class="cardlink" href="https://ollama.com" target="_blank" rel="noopener" aria-label="Ollama 열기"></a>
+              <div class="tshot"><a class="imgwrap" href="https://ollama.com" target="_blank" rel="noopener" aria-label="Ollama 공식 사이트 열기"><img src="assets/lecture/previews/ollama.jpg" alt="Ollama" loading="lazy"><span class="sitechip">ollama.com</span></a></div>
               <div class="tbody">
                 <span class="label">OLLAMA · CLI</span>
                 <h2>Ollama</h2>
@@ -1533,7 +1603,8 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
               </div>
             </article>
             <article class="tcard">
-              <div class="tshot"><img src="assets/lecture/previews/lmstudio.jpg" alt="LM Studio" loading="lazy"></div>
+              <a class="cardlink" href="https://lmstudio.ai" target="_blank" rel="noopener" aria-label="LM Studio 열기"></a>
+              <div class="tshot"><a class="imgwrap" href="https://lmstudio.ai" target="_blank" rel="noopener" aria-label="LM Studio 공식 사이트 열기"><img src="assets/lecture/previews/lmstudio.jpg" alt="LM Studio" loading="lazy"><span class="sitechip">lmstudio.ai</span></a></div>
               <div class="tbody">
                 <span class="label">LM STUDIO · GUI</span>
                 <h2>LM Studio</h2>
@@ -1542,7 +1613,8 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
               </div>
             </article>
             <article class="tcard">
-              <div class="tshot"><img src="assets/lecture/previews/vllm.jpg" alt="vLLM" loading="lazy"></div>
+              <a class="cardlink" href="https://vllm.ai" target="_blank" rel="noopener" aria-label="vLLM 열기"></a>
+              <div class="tshot"><a class="imgwrap" href="https://vllm.ai" target="_blank" rel="noopener" aria-label="vLLM 공식 사이트 열기"><img src="assets/lecture/previews/vllm.jpg" alt="vLLM" loading="lazy"><span class="sitechip">vllm.ai</span></a></div>
               <div class="tbody">
                 <span class="label">VLLM · SERVING</span>
                 <h2>vLLM</h2>
@@ -1557,7 +1629,8 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
         <div class="sechead"><span class="no">02</span><b>클라우드 GPU 자원 임대</b><em>시간제 · 탄력 과금</em></div>
         <div class="trow">
             <article class="tcard">
-              <div class="tshot"><img src="assets/lecture/previews/awsp5.jpg" alt="AWS · GCP" loading="lazy"></div>
+              <a class="cardlink" href="https://aws.amazon.com" target="_blank" rel="noopener" aria-label="AWS · GCP 열기"></a>
+              <div class="tshot"><a class="imgwrap" href="https://aws.amazon.com" target="_blank" rel="noopener" aria-label="AWS · GCP 공식 사이트 열기"><img src="assets/lecture/previews/awsp5.jpg" alt="AWS · GCP" loading="lazy"><span class="sitechip">aws.amazon.com</span></a></div>
               <div class="tbody">
                 <span class="label">AWS · GOOGLE CLOUD</span>
                 <h2>AWS · GCP</h2>
@@ -1566,7 +1639,8 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
               </div>
             </article>
             <article class="tcard">
-              <div class="tshot"><img src="assets/lecture/previews/runpod.jpg" alt="RunPod · Lambda" loading="lazy"></div>
+              <a class="cardlink" href="https://runpod.io" target="_blank" rel="noopener" aria-label="RunPod · Lambda 열기"></a>
+              <div class="tshot"><a class="imgwrap" href="https://runpod.io" target="_blank" rel="noopener" aria-label="RunPod · Lambda 공식 사이트 열기"><img src="assets/lecture/previews/runpod.jpg" alt="RunPod · Lambda" loading="lazy"><span class="sitechip">runpod.io</span></a></div>
               <div class="tbody">
                 <span class="label">RUNPOD · LAMBDA</span>
                 <h2>RunPod · Lambda</h2>
@@ -1575,7 +1649,8 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
               </div>
             </article>
             <article class="tcard">
-              <div class="tshot"><img src="assets/lecture/previews/comfy.jpg" alt="ComfyUI Cloud" loading="lazy"></div>
+              <a class="cardlink" href="https://comfy.org" target="_blank" rel="noopener" aria-label="ComfyUI Cloud 열기"></a>
+              <div class="tshot"><a class="imgwrap" href="https://comfy.org" target="_blank" rel="noopener" aria-label="ComfyUI Cloud 공식 사이트 열기"><img src="assets/lecture/previews/comfy.jpg" alt="ComfyUI Cloud" loading="lazy"><span class="sitechip">comfy.org</span></a></div>
               <div class="tbody">
                 <span class="label">COMFY CLOUD · HIGGSFIELD</span>
                 <h2>ComfyUI Cloud</h2>
@@ -1588,7 +1663,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">05 / 23</span></div>
+        <span class="pg">05 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="답변만 하던 챗봇이 이제 클라우드 컴퓨터 한 대를 받아 24시간 돌아갑니다. 위 세 종은 글로벌 상시 실행형 — 닷츠는 GPT-6 Astra 기반에 닷마다 전용 PC와 4,000여 개 앱을 붙였고, 메타 뮤즈는 Muse Secure VM과 Sentinel 보안 관문을 세워 예약·구매와 Link 일회용 카드 결제까지 합니다(현재 미국·캐나다·일본·싱가포르·호주 제공, 한국 미출시). 그록봇은 여러 봇이 컴퓨터를 공유하며 팀으로 핸드오프하고, 승인 규칙을 자연어로 씁니다. 아래 네 종은 생활 밀착형 — 피클은 한국 계정 무료로 새벽 4시에 한도가 초기화되고 예약·주문·전화 대행을 끝까지 처리하며, 큐는 비서 전용 이메일·전화번호·가상컴퓨터를 줘 독립 정체성으로 일하게 하고, 부이는 메신저에서 친구들과 함께 식당·주문·일정을 조율하며, 인스팅트는 앱 설치 없이 문자·왓츠앱·전화만으로 내 휴대폰·컴퓨터에서 처리합니다. 마지막으로 두 가지만 강조합니다. 첫째, 경쟁력은 답변 품질이 아니라 얼마나 끝까지 처리하는가입니다. 둘째, 그래서 메일 발송·결제처럼 되돌릴 수 없는 작업은 반드시 사용자 승인을 받게 하고, 비밀번호는 비서가 읽지 못하는 볼트에 두는 통제가 함께 가야 합니다.">
@@ -1603,19 +1678,22 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
           <div class="band-head"><span class="no">01</span><b>글로벌 상시 실행형</b><em>전용 VM · 24시간 선제 실행</em></div>
           <div class="grid three">
             <article class="card b b3">
-              <div class="thumb"><img src="assets/lecture/previews/dots.jpg" alt="닷츠 (Dots)" loading="lazy"></div>
+              <a class="cardlink" href="https://openai.com" target="_blank" rel="noopener" aria-label="닷츠 (Dots) 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://openai.com" target="_blank" rel="noopener" aria-label="닷츠 (Dots) 공식 사이트 열기"><img src="assets/lecture/previews/dots.jpg" alt="닷츠 (Dots)" loading="lazy"><span class="sitechip">openai.com</span></a></div>
               <span class="label">OPENAI · 2026.09</span>
               <h2>닷츠 (Dots)</h2>
               <p class="line">전용 PC에서 24시간 먼저 살피고 처리</p>
             </article>
             <article class="card b b3">
-              <div class="thumb"><img src="assets/lecture/previews/muse.jpg" alt="뮤즈 (Muse)" loading="lazy"></div>
+              <a class="cardlink" href="https://www.meta.ai" target="_blank" rel="noopener" aria-label="뮤즈 (Muse) 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://www.meta.ai" target="_blank" rel="noopener" aria-label="뮤즈 (Muse) 공식 사이트 열기"><img src="assets/lecture/previews/muse.jpg" alt="뮤즈 (Muse)" loading="lazy"><span class="sitechip">meta.ai</span></a></div>
               <span class="label">META · 2026.09</span>
               <h2>뮤즈 (Muse)</h2>
               <p class="line">웹 예약·구매, Link 일회용 카드 결제</p>
             </article>
             <article class="card b b3">
-              <div class="thumb"><img src="assets/lecture/previews/grok.jpg" alt="그록봇 (Grok Bot)" loading="lazy"></div>
+              <a class="cardlink" href="https://x.ai" target="_blank" rel="noopener" aria-label="그록봇 (Grok Bot) 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://x.ai" target="_blank" rel="noopener" aria-label="그록봇 (Grok Bot) 공식 사이트 열기"><img src="assets/lecture/previews/grok.jpg" alt="그록봇 (Grok Bot)" loading="lazy"><span class="sitechip">x.ai</span></a></div>
               <span class="label">xAI · 2026.08</span>
               <h2>그록봇 (Grok Bot)</h2>
               <p class="line">여러 봇이 PC를 공유하고 핸드오프</p>
@@ -1625,25 +1703,29 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
           <div class="band-head"><span class="no">02</span><b>생활 밀착 · 독립형</b><em>전화 · 메신저 · 문자로 지시</em></div>
           <div class="grid four2">
             <article class="card b b4">
-              <div class="thumb"><img src="assets/lecture/previews/pickle.jpg" alt="피클 (Pickle)" loading="lazy"></div>
+              <a class="cardlink" href="https://pickle.com/ko" target="_blank" rel="noopener" aria-label="피클 (Pickle) 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://pickle.com/ko" target="_blank" rel="noopener" aria-label="피클 (Pickle) 공식 사이트 열기"><img src="assets/lecture/previews/pickle.jpg" alt="피클 (Pickle)" loading="lazy"><span class="sitechip">pickle.com</span></a></div>
               <span class="label">PICKLE · 한국</span>
               <h2>피클 (Pickle)</h2>
               <p class="line">예약·주문·전화 대행을 끝까지</p>
             </article>
             <article class="card b b4">
-              <div class="thumb"><div class="mono-tile">CUE</div></div>
+              <a class="cardlink" href="https://manus.im" target="_blank" rel="noopener" aria-label="큐 (Cue) 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://manus.im" target="_blank" rel="noopener" aria-label="큐 (Cue) 공식 사이트 열기"><div class="mono-tile">CUE</div><span class="sitechip">manus.im</span></a></div>
               <span class="label">CUE · MANUS</span>
               <h2>큐 (Cue)</h2>
               <p class="line">비서 전용 이메일·전화번호·PC</p>
             </article>
             <article class="card b b4">
-              <div class="thumb"><img src="assets/lecture/previews/vooy.jpg" alt="부이 (Vooy)" loading="lazy"></div>
+              <a class="cardlink" href="https://vooy.com/ko" target="_blank" rel="noopener" aria-label="부이 (Vooy) 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://vooy.com/ko" target="_blank" rel="noopener" aria-label="부이 (Vooy) 공식 사이트 열기"><img src="assets/lecture/previews/vooy.jpg" alt="부이 (Vooy)" loading="lazy"><span class="sitechip">vooy.com</span></a></div>
               <span class="label">VOOY KOREA</span>
               <h2>부이 (Vooy)</h2>
               <p class="line">그룹 대화에서 함께 조율</p>
             </article>
             <article class="card b b4">
-              <div class="thumb"><img src="assets/lecture/previews/instinct.jpg" alt="인스팅트 (Instinct)" loading="lazy"></div>
+              <a class="cardlink" href="https://instinct.com" target="_blank" rel="noopener" aria-label="인스팅트 (Instinct) 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://instinct.com" target="_blank" rel="noopener" aria-label="인스팅트 (Instinct) 공식 사이트 열기"><img src="assets/lecture/previews/instinct.jpg" alt="인스팅트 (Instinct)" loading="lazy"><span class="sitechip">instinct.com</span></a></div>
               <span class="label">INSTINCT</span>
               <h2>인스팅트 (Instinct)</h2>
               <p class="line">문자·왓츠앱으로 지시, 내 기기에서 실행</p>
@@ -1654,7 +1736,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">06 / 23</span></div>
+        <span class="pg">06 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="특화 도구는 범용 모델의 빈칸을 채웁니다. 회의와 면담은 클로바노트로 받아쓰고 화자를 분리해 요약하며, 조사는 젠스파크가 하위 과제로 쪼개 병렬로 모으고 교차 팩트체크해 Sparkpage 보고서로 만듭니다. 발표자료는 감마가 개요만으로 30초 만에 조판합니다. 아래 세 종은 여기서 끝나지 않고 실제 서비스로 띄우는 인프라입니다. GitHub는 코드·문서 버전관리와 Copilot, Actions 자동화, Pages 배포까지, Vercel은 AI가 짜준 웹 앱·대시보드·MCP 서버를 Git push 한 번으로 1분 만에 전 세계에 배포합니다. Supabase는 PostgreSQL 기반 DB·인증·스토리지를 제공해 부서용 조회·관리 앱을 바로 만들게 합니다. 마지막 10퍼센트의 판단과 검수는 반드시 사람 몫이라고 강조합니다.">
@@ -1669,19 +1751,22 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
           <div class="band-head"><span class="no">01</span><b>회의 · 조사 · 문서</b><em>녹음 → 조사 → 발표자료</em></div>
           <div class="grid three">
             <article class="card b b3">
-              <div class="thumb"><img src="assets/lecture/previews/clovanote.jpg" alt="클로바노트" loading="lazy"></div>
+              <a class="cardlink" href="https://clovanote.naver.com" target="_blank" rel="noopener" aria-label="클로바노트 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://clovanote.naver.com" target="_blank" rel="noopener" aria-label="클로바노트 공식 사이트 열기"><img src="assets/lecture/previews/clovanote.jpg" alt="클로바노트" loading="lazy"><span class="sitechip">clovanote.naver.com</span></a></div>
               <span class="label">NAVER · STT</span>
               <h2>클로바노트</h2>
               <p class="line">회의·면담 녹취를 요약 노트로</p>
             </article>
             <article class="card b b3">
-              <div class="thumb"><img src="assets/lecture/previews/genspark.jpg" alt="젠스파크" loading="lazy"></div>
+              <a class="cardlink" href="https://www.genspark.ai" target="_blank" rel="noopener" aria-label="젠스파크 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://www.genspark.ai" target="_blank" rel="noopener" aria-label="젠스파크 공식 사이트 열기"><img src="assets/lecture/previews/genspark.jpg" alt="젠스파크" loading="lazy"><span class="sitechip">genspark.ai</span></a></div>
               <span class="label">GENSPARK</span>
               <h2>젠스파크</h2>
               <p class="line">교차 팩트체크로 심층 보고서</p>
             </article>
             <article class="card b b3">
-              <div class="thumb"><img src="assets/lecture/previews/gamma.jpg" alt="감마 (Gamma)" loading="lazy"></div>
+              <a class="cardlink" href="https://gamma.app" target="_blank" rel="noopener" aria-label="감마 (Gamma) 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://gamma.app" target="_blank" rel="noopener" aria-label="감마 (Gamma) 공식 사이트 열기"><img src="assets/lecture/previews/gamma.jpg" alt="감마 (Gamma)" loading="lazy"><span class="sitechip">gamma.app</span></a></div>
               <span class="label">GAMMA</span>
               <h2>감마 (Gamma)</h2>
               <p class="line">개요만 넣으면 슬라이드 완성</p>
@@ -1691,19 +1776,22 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
           <div class="band-head"><span class="no">02</span><b>AI 코딩 · 배포 인프라</b><em>만든 도구를 실무 서비스로</em></div>
           <div class="grid three">
             <article class="card b b3">
-              <div class="thumb"><img src="assets/lecture/previews/github.jpg" alt="GitHub" loading="lazy"></div>
+              <a class="cardlink" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub 공식 사이트 열기"><img src="assets/lecture/previews/github.jpg" alt="GitHub" loading="lazy"><span class="sitechip">github.com</span></a></div>
               <span class="label">GITHUB</span>
               <h2>GitHub</h2>
               <p class="line">버전관리부터 자동 배포까지</p>
             </article>
             <article class="card b b3">
-              <div class="thumb"><img src="assets/lecture/previews/vercel.jpg" alt="Vercel" loading="lazy"></div>
+              <a class="cardlink" href="https://vercel.com" target="_blank" rel="noopener" aria-label="Vercel 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://vercel.com" target="_blank" rel="noopener" aria-label="Vercel 공식 사이트 열기"><img src="assets/lecture/previews/vercel.jpg" alt="Vercel" loading="lazy"><span class="sitechip">vercel.com</span></a></div>
               <span class="label">VERCEL</span>
               <h2>Vercel</h2>
               <p class="line">웹 앱·MCP 서버를 바로 라이브로</p>
             </article>
             <article class="card b b3">
-              <div class="thumb"><img src="assets/lecture/previews/supabase.jpg" alt="Supabase" loading="lazy"></div>
+              <a class="cardlink" href="https://supabase.com" target="_blank" rel="noopener" aria-label="Supabase 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://supabase.com" target="_blank" rel="noopener" aria-label="Supabase 공식 사이트 열기"><img src="assets/lecture/previews/supabase.jpg" alt="Supabase" loading="lazy"><span class="sitechip">supabase.com</span></a></div>
               <span class="label">SUPABASE</span>
               <h2>Supabase</h2>
               <p class="line">백엔드 없이 부서 앱 완성</p>
@@ -1714,7 +1802,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">07 / 23</span></div>
+        <span class="pg">07 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="영상 모델은 성능 순위보다 &#x27;어떤 제약을 먼저 푸느냐&#x27;로 고릅니다. 엔진 네 종부터 — Runway Gen-4.5는 2~10초 클립을 유연하게 만들고 컷 편집과 카메라 제어로 이어 붙이는 워크플로가 강합니다. Kling 4.0은 단일 컷을 최장 30초까지 늘리고 스테레오 오디오를 함께 만들며 Omni로 캐릭터를 유지합니다. Veo 3.1과 Flow는 네이티브 대사·효과음을 만들고 구글 생태계와 붙고, Wan 2.6/3.0은 멀티샷 스토리텔링과 레퍼런스 비디오로 캐릭터를 유지합니다. 스튜디오 세 종은 여러 모델을 한 화면에서 씁니다. 빠나나 AI는 Seedance·Kling·Veo·Nano Banana 등 85종 모델을 한곳에서 쓰는 한국형 통합 플랫폼으로 실패 시 자동 환불과 종량제를 제공합니다. 드리미나는 바이트댄스의 Seedance 2.5와 Seedream 5.0 Pro를 묶은 이미지·영상 원스톱 스튜디오이고, 힉스필드는 시네마틱 카메라 워크와 아나모픽·파사드 연출, 캐릭터 일관성에 특화된 연출 스튜디오입니다. 마지막에 선택 기준 한 줄을 다시 읽어 줍니다.">
@@ -1729,25 +1817,29 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
           <div class="band-head"><span class="no">01</span><b>핵심 AI 영상 엔진</b><em>컷 길이 · 사운드 · 캐릭터</em></div>
           <div class="grid four2">
             <article class="card b b4">
-              <div class="thumb"><img src="assets/lecture/previews/runway.jpg" alt="Runway" loading="lazy"></div>
+              <a class="cardlink" href="https://runwayml.com" target="_blank" rel="noopener" aria-label="Runway 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://runwayml.com" target="_blank" rel="noopener" aria-label="Runway 공식 사이트 열기"><img src="assets/lecture/previews/runway.jpg" alt="Runway" loading="lazy"><span class="sitechip">runwayml.com</span></a></div>
               <span class="label">GEN-4.5</span>
               <h2>Runway</h2>
               <p class="line">컷 편집·카메라 제어 워크플로</p>
             </article>
             <article class="card b b4">
-              <div class="thumb"><img src="assets/lecture/previews/kling.jpg" alt="클링 (Kling)" loading="lazy"></div>
+              <a class="cardlink" href="https://klingai.com" target="_blank" rel="noopener" aria-label="클링 (Kling) 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://klingai.com" target="_blank" rel="noopener" aria-label="클링 (Kling) 공식 사이트 열기"><img src="assets/lecture/previews/kling.jpg" alt="클링 (Kling)" loading="lazy"><span class="sitechip">klingai.com</span></a></div>
               <span class="label">4.0</span>
               <h2>클링 (Kling)</h2>
               <p class="line">스테레오 오디오 · Omni 일관성</p>
             </article>
             <article class="card b b4">
-              <div class="thumb"><img src="assets/lecture/previews/veo.jpg" alt="Veo / Flow" loading="lazy"></div>
+              <a class="cardlink" href="https://labs.google/flow" target="_blank" rel="noopener" aria-label="Veo / Flow 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://labs.google/flow" target="_blank" rel="noopener" aria-label="Veo / Flow 공식 사이트 열기"><img src="assets/lecture/previews/veo.jpg" alt="Veo / Flow" loading="lazy"><span class="sitechip">labs.google/flow</span></a></div>
               <span class="label">GOOGLE · VEO 3.1</span>
               <h2>Veo / Flow</h2>
               <p class="line">네이티브 오디오 · Google 생태계</p>
             </article>
             <article class="card b b4">
-              <div class="thumb"><img src="assets/lecture/previews/wan.jpg" alt="Wan" loading="lazy"></div>
+              <a class="cardlink" href="https://wan.video" target="_blank" rel="noopener" aria-label="Wan 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://wan.video" target="_blank" rel="noopener" aria-label="Wan 공식 사이트 열기"><img src="assets/lecture/previews/wan.jpg" alt="Wan" loading="lazy"><span class="sitechip">wan.video</span></a></div>
               <span class="label">ALIBABA · 2.6 / 3.0</span>
               <h2>Wan</h2>
               <p class="line">레퍼런스 비디오로 캐릭터 유지</p>
@@ -1757,19 +1849,22 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
           <div class="band-head"><span class="no">02</span><b>통합 크리에이티브 스튜디오</b><em>이미지 · 영상 원스톱</em></div>
           <div class="grid three">
             <article class="card b b3">
-              <div class="thumb"><img src="assets/lecture/previews/bbanana.jpg" alt="빠나나 AI" loading="lazy"></div>
+              <a class="cardlink" href="https://www.bbanana.ai" target="_blank" rel="noopener" aria-label="빠나나 AI 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://www.bbanana.ai" target="_blank" rel="noopener" aria-label="빠나나 AI 공식 사이트 열기"><img src="assets/lecture/previews/bbanana.jpg" alt="빠나나 AI" loading="lazy"><span class="sitechip">bbanana.ai</span></a></div>
               <span class="label">BBANANA.AI · 한국</span>
               <h2>빠나나 AI</h2>
               <p class="line">Seedance·Kling·Veo를 한곳에서</p>
             </article>
             <article class="card b b3">
-              <div class="thumb"><img src="assets/lecture/previews/dreamina.jpg" alt="드리미나 (Dreamina)" loading="lazy"></div>
+              <a class="cardlink" href="https://dreamina.capcut.com" target="_blank" rel="noopener" aria-label="드리미나 (Dreamina) 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://dreamina.capcut.com" target="_blank" rel="noopener" aria-label="드리미나 (Dreamina) 공식 사이트 열기"><img src="assets/lecture/previews/dreamina.jpg" alt="드리미나 (Dreamina)" loading="lazy"><span class="sitechip">dreamina.capcut.com</span></a></div>
               <span class="label">BYTEDANCE</span>
               <h2>드리미나 (Dreamina)</h2>
               <p class="line">30초 영상 + 이미지 원스톱</p>
             </article>
             <article class="card b b3">
-              <div class="thumb"><img src="assets/lecture/previews/higgsfield.jpg" alt="힉스필드 (Higgsfield)" loading="lazy"></div>
+              <a class="cardlink" href="https://higgsfield.ai" target="_blank" rel="noopener" aria-label="힉스필드 (Higgsfield) 열기"></a>
+              <div class="thumb"><a class="imgwrap" href="https://higgsfield.ai" target="_blank" rel="noopener" aria-label="힉스필드 (Higgsfield) 공식 사이트 열기"><img src="assets/lecture/previews/higgsfield.jpg" alt="힉스필드 (Higgsfield)" loading="lazy"><span class="sitechip">higgsfield.ai</span></a></div>
               <span class="label">HIGGSFIELD</span>
               <h2>힉스필드 (Higgsfield)</h2>
               <p class="line">아나모픽·파사드 연출 특화</p>
@@ -1780,7 +1875,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">08 / 23</span></div>
+        <span class="pg">08 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="고수들의 공통점은 최신 모델을 쫓는 게 아니라 구조를 쌓는다는 점입니다. 도구를 고정하고, 문맥을 문서로 만들고, 반복을 자동화하고, 실패를 기록합니다. 네 단계가 계단처럼 올라가는 모양으로, L1에서 L4로 갈수록 내 손을 떠나 시스템이 일하게 됩니다. 카르파티의 &#x27;영어가 새로운 프로그래밍 언어&#x27;라는 말과 윌리슨의 프롬프트 인젝션 연구를 함께 소개합니다.">
@@ -1826,7 +1921,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">09 / 23</span></div>
+        <span class="pg">09 / 24</span></div>
     </section>
 
     <section class="slide dark" data-notes="다큐멘터리처럼 도판을 어둡게 깔고 분석할 네 구절만 스포트라이트로 비췄습니다. 1870년 차용증서 한 장에 당사자·원금·금리·만기·연체·보증이 모두 들어 있습니다. 원문은 &#x27;右疎文爲臨時資用而向幼學金應濟 銀兩五十兩以同治十年二月初一日 約定年利三分五厘計一年後依數成還&#x27;입니다. 한자를 모르는 분들을 위해 구절마다 독음을 붙였습니다 — 우 소문 위 임시자용(잠깐 쓸 돈), 향 유학 김응제 은량 오십량(김응제에게 은화 50냥), 이 삼분오리 계(연 35%), 연리 의외 성가(연체 가산), 차주 박치원·증인 신태좌·필집 이원제(3인 수결). 『경국대전』의 사채 이자 상한은 월 3푼, 연 30%였으니 이 문서는 법정 상한을 5%포인트 넘긴 약정입니다. 오늘 은행 거래 데이터에서 보는 항목과 놀랍도록 같습니다. 세 가지로 매칭해 설명합니다 — 이자제한법 위반 징후, 차명·연대보증 구조, 자금 생애주기 추적. 기록을 읽는 훈련이 곧 데이터를 읽는 훈련이라는 연결점만 남기고 넘어갑니다.">
@@ -1835,7 +1930,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       <p class="sub">음영은 흐리고, 분석할 네 구절만 환하게 — 한자 독음과 오늘의 금융 언어로 다시 읽는다</p>
       <div class="doc-wrap">
         <div class="plate">
-          <img src="case-somungi/joseon_loan_contract_somungi.png" alt="소문기" loading="lazy">
+          <span class="imgwrap"><img src="case-somungi/joseon_loan_contract_somungi.png" alt="소문기" loading="lazy"></span>
           <div class="dimmer"></div>
           <div class="spot" data-n="1" style="left:66.80%;top:11.10%;width:4.90%;height:33.40%;background-image:url('case-somungi/joseon_loan_contract_somungi.png');background-size:1200px 800px;background-position:-801.6px -88.8px"><i>1</i></div><div class="spot" data-n="2" style="left:59.10%;top:32.60%;width:6.20%;height:31.00%;background-image:url('case-somungi/joseon_loan_contract_somungi.png');background-size:1200px 800px;background-position:-709.2px -260.8px"><i>2</i></div><div class="spot" data-n="3" style="left:51.30%;top:77.00%;width:6.20%;height:20.80%;background-image:url('case-somungi/joseon_loan_contract_somungi.png');background-size:1200px 800px;background-position:-615.6px -616.0px"><i>3</i></div><div class="spot" data-n="4" style="left:9.00%;top:74.40%;width:22.80%;height:11.80%;background-image:url('case-somungi/joseon_loan_contract_somungi.png');background-size:1200px 800px;background-position:-108.0px -595.2px"><i>4</i></div>
           <a class="plate-zoom" href="case-somungi/joseon_loan_contract_somungi.png" target="_blank" rel="noopener">원본 크게 보기 ↗</a>
@@ -1928,7 +2023,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">11 / 23</span></div>
+        <span class="pg">11 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="다섯 단어가 자주 뒤섞여 쓰입니다. API는 가장 아래층의 배관입니다 — 서버와 클라이언트가 데이터를 주고받는 규격이고, 은행 계좌조회 REST API가 예입니다. 플러그인은 특정 앱 전용 부품입니다. ChatGPT 플러그인이나 크롬 확장처럼 그 플랫폼 안에서만 작동합니다. 커넥터는 저장소와 도구 사이를 OAuth로 인증해 잇는 보안 파이프입니다. 스킬은 도구가 아니라 판단 지침입니다 — 언제 무엇을 어떤 순서로 쓸지 적은 매뉴얼이고, .claude/skills/가 그 예입니다. MCP는 이 모두를 하나의 표준 포트로 묶는 개방형 프로토콜입니다. 아래 구조도처럼 원시 DB가 커넥터로 MCP 서버에 붙고, 에이전트가 스킬에 따라 판단해 보고서를 냅니다.">
@@ -1977,7 +2072,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">12 / 23</span></div>
+        <span class="pg">12 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="개념을 배웠으니 오늘 바로 쓸 것을 골라 드립니다. 스킬 세 개 — 공문서 요약은 정부 기안 양식을 따르게 하고, 엑셀 이상거래 탐지는 분할 이체를 잡는 절차를 매뉴얼로 적어 두고, 개인정보 마스킹은 클라우드 AI에 넣기 전에 지우는 절차입니다. 커넥터는 구글 워크스페이스·MS365와 사내 RDBMS. 플러그인은 Advanced Data Analysis(파이썬 실행)와 브라우저 리더. MCP는 fetch, sqlite/postgres, 그리고 직접 만든 archive-tools입니다. 아래 순서대로 붙이면 됩니다 — 절차를 정하고, 인증을 맺고, 표준으로 노출하고, 에이전트가 실행합니다. 스킬 칸의 세 번째, 개인정보 마스킹만 조금 더 설명합니다. 순서는 세 단계입니다. ① 지운다 — /harness/#masker에 엑셀이나 CSV를 끌어다 놓으면 성명·계좌번호·주민번호·전화·이메일·카드번호가 자동으로 가명 처리되고, 같은 사람은 같은 코드(#1), 같은 계좌는 같은 코드(#A01)로 남아 연결성은 그대로입니다(가상 샘플 49건 · 3ms · 네트워크 0건). ② 묻는다 — 마스킹된 표와 함께 제공되는 안전한 프롬프트를 그대로 클라우드 AI에 붙여 넣고 분석·요약·보고서 초안을 받습니다. ③ 되돌린다 — AI 답변에 남은 가명 코드를 매핑표로 내 PC에서 되돌립니다. 브라우저는 버튼 두 번(9건 · 1ms), 터미널은 scripts/mask_pii.py --unmask로 복원 건수·미매칭 코드까지 리포트로 남깁니다. 규칙은 하나입니다 — 매핑표는 로컬 전용, 절대 외부로 내보내지 않습니다.">
@@ -2018,7 +2113,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">13 / 23</span></div>
+        <span class="pg">13 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="수강생들이 가장 놀라는 부분입니다. 파이썬을 배울 필요가 없습니다. 화면의 다섯 문장을 Claude나 ChatGPT에 그대로 붙여 넣으면 app.py, config.json, manifest.json, SKILL.md, server.py 초안이 10초 만에 나옵니다. 초안을 받은 뒤 우리 부서 데이터에 맞게 고치면 그것이 곧 업무 자동화 도구가 됩니다. 코드를 두려워할 필요가 없다는 것, 어려운 것은 무엇을 붙일지 정하는 일이라는 것을 강조합니다.">
@@ -2070,7 +2165,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">14 / 23</span></div>
+        <span class="pg">14 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="하네스는 &#x27;프롬프트 잘 쓰기&#x27;가 아니라 &#x27;팀을 구성하는 일&#x27;입니다. 마켓플레이스에서 설치하고, 대화로 역할을 나누고, evolve로 다듬습니다. harness-100에는 10개 도메인 100종의 실제 구성이 있고, 각 하네스는 전문가 에이전트 4~5명과 오케스트레이터 스킬로 이루어집니다. 그대로 가져와 FIU용으로 바꾸면 됩니다. 에이전트는 정제-추적-탐지-QA 네 명으로 나눕니다. 구조는 .claude/agents/(누가)와 .claude/skills/(언제 무엇을 부를지)로 나뉩니다. 마지막 띠 하나만 더 붙입니다 — 2026년 12월 MSRA의 Freehand 실험입니다. 고정된 프롬프트·도구·타임아웃이 약한 모델에는 목발이지만(+5.1~6.7점), 프론티어 모델에는 감옥이 됩니다. 프론티어 3모델군·5영역 11개 설정 전부에서 1차 하네스를 이겼고, 비용은 49% 낮았습니다. 그래서 우리는 판단은 모델에 열어 두고, 금융 법령·계산·망분리만 코드로 고정했습니다.">
@@ -2081,8 +2176,8 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       <div class="rule"></div>
       <div class="content">
         <div class="har-grid">
-          <figure class="shot"><img src="assets/lecture/previews/harness.jpg" alt="harness"><figcaption>revfactory.github.io/harness</figcaption></figure>
-          <figure class="shot"><img src="assets/lecture/previews/harness100.jpg" alt="harness-100"><figcaption>github.com/revfactory/harness-100</figcaption></figure>
+          <figure class="shot"><a class="imgwrap" href="https://github.com/revfactory/harness" target="_blank" rel="noopener" aria-label="harness 공식 사이트 열기"><img src="assets/lecture/previews/harness.jpg" alt="harness" loading="lazy"><span class="sitechip">revfactory.github.io/harness</span></a><figcaption>revfactory.github.io/harness</figcaption></figure>
+          <figure class="shot"><a class="imgwrap" href="https://github.com/revfactory/harness-100" target="_blank" rel="noopener" aria-label="harness-100 공식 사이트 열기"><img src="assets/lecture/previews/harness100.jpg" alt="harness-100" loading="lazy"><span class="sitechip">github.com/revfactory/harness-100</span></a><figcaption>github.com/revfactory/harness-100</figcaption></figure>
         </div>
         <div class="code-row"><div class="codecell"><span>마켓 등록</span><b>/plugin marketplace add revfactory/harness</b><button class="cbtn ccb" type="button" data-copy="/plugin marketplace add revfactory/harness" aria-label="클립보드에 복사">복사</button></div><div class="codecell"><span>설치</span><b>/plugin install harness@harness-marketplace</b><button class="cbtn ccb" type="button" data-copy="/plugin install harness@harness-marketplace" aria-label="클립보드에 복사">복사</button></div><div class="codecell"><span>팀 생성</span><b>&quot;하네스 구성해줘&quot;</b><button class="cbtn ccb" type="button" data-copy="&quot;하네스 구성해줘&quot;" aria-label="클립보드에 복사">복사</button></div><div class="codecell"><span>반복 개선</span><b>/harness:evolve</b><button class="cbtn ccb" type="button" data-copy="/harness:evolve" aria-label="클립보드에 복사">복사</button></div></div>
         <div class="agents"><span class="k">FIU 팀 4명</span><span class="agent">데이터 정제</span><span class="agent">자금 흐름 추적</span><span class="agent">이상징후 탐지</span><span class="agent">교차검증 QA</span></div>
@@ -2098,7 +2193,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">15 / 23</span></div>
+        <span class="pg">15 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="하네스가 &#x27;팀을 구성하는 일&#x27;이라면, ANA는 &#x27;앱을 쓰면서 고치는 일&#x27;입니다. anahub.io의 ANA(Agent-Native Agent)는 코딩 에이전트가 앱 안에 함께 사는 셀프 호스팅 앱입니다. 화면에서 데이터를 보고 같은 화면의 채팅으로 말하면, 에이전트가 데이터를 읽고 필요하면 앱의 코드까지 다시 씁니다. 요구사항 문서를 넘기고 몇 달 기다리던 일이, 쓰는 자리에서 바로 고쳐 가는 일로 바뀝니다. 세 가지 원리만 기억하면 됩니다 — 첫째 화면이 곧 맥락(Watch + Converse), 둘째 없는 기능은 그 자리에서 만들고 스킬·API로 승격, 셋째 에이전트는 변경안 카드를 먼저 올리고 사람이 승인해야 적용. 왼쪽 아래 도해가 ANA의 뼈대입니다 — 화면과 서버, 채널 코어, tmux 세션, 그 안의 코딩 에이전트가 분리돼 있어서 브라우저 탭을 닫아도 작업이 계속되고, 대화 원장(.ana)이 세션을 넘어 맥락을 이어 붙입니다. 이 그림의 전체 판은 강의 사이트의 &#x27;시각적 아키텍처 가이드&#x27;(harness/visual-guide.html) 04장에 있고, 그림마다 SVG·PNG로 바로 내려받아 보고서에 붙일 수 있습니다. 오른쪽 네 사례는 모두 하나의 ANA 베이스에서 자란 실제 앱입니다 — 가족용 ANA Home은 급식 API 수집기를 스스로 만들어 알레르기 코드까지 채웠고, AIF R&amp;D는 138쪽 제안서의 장비 표를 168건 자산 DB에서 조립합니다. AIWork는 착수회의 기록 한 번으로 연차보고서를 갱신하고, ANA Science는 CT 검사를 나란히 비교합니다. 아키텍처는 의존성 없는 channel-core.js 한 파일과 tmux 안의 코딩 에이전트 세션뿐이고, 소스는 AGPL-3.0으로 공개되어 있습니다. 마지막으로 공공 실무에 붙여 봅니다 — 개발 요청서를 내고 6개월을 기다리던 행정 시스템을, 실무자가 화면을 보며 말로 고쳐 쓰는 날이 이미 와 있다는 점입니다. 다만 에이전트가 코드를 고칠 수 있는 만큼, 승인 절차와 로그는 반드시 남겨야 한다고 짚어 줍니다.">
@@ -2110,8 +2205,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       <div class="content">
         <div class="ana-grid">
           <div class="ana-left">
-            <figure class="shot"><img src="assets/lecture/previews/ana.jpg" alt="ANA 대시보드"
-              style="object-position:top center">
+            <figure class="shot"><a class="imgwrap" href="https://anahub.io" target="_blank" rel="noopener" aria-label="ANA 대시보드 공식 사이트 열기"><img src="assets/lecture/previews/ana.jpg" alt="ANA 대시보드" loading="lazy"><span class="sitechip">anahub.io</span></a>
               <figcaption>anahub.io — 대시보드 옆 채팅으로 앱을 고쳐 나간다</figcaption></figure>
             
             <div class="aguide">
@@ -2163,20 +2257,19 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">16 / 23</span></div>
+        <span class="pg">16 / 24</span></div>
     </section>
 
-    <section class="slide" data-notes="여기서부터는 도구 이야기가 아니라 &#x27;내 업무용으로 개조한 사례&#x27;입니다. 이 하네스는 금융정보분석원 공식 PDF 75건 — 연차보고서 6개 판본(2019~2024), 제재공시 31건, 보도자료 33건 — 을 내려받아 읽고, 스캔본은 페이지 이미지로 직접 판독해 수치를 페이지 단위로 확인한 뒤 코드로 옮긴 것입니다. 에이전트 4명이 역할을 나눕니다 — str-analyst가 여섯 기관(은행 4 + 가상자산거래소 + 핀테크 간편송금)의 엑셀을 표준 스키마로 합쳐 R1~R13으로 탐지하고, kofiu-legal-advisor가 7개 법령의 조문을 인용하며, cdd-sanction-checker가 고객확인과 CTR·CDD 자체감사를 검증하고, aml-report-writer가 시행령 제7조 6항목으로 공문 초안을 씁니다. R9~R13은 은행·핀테크 서비스 구조에서 나온 규칙입니다. 가상계좌·오픈뱅킹·간편송금 경유(R9), 비대면 신규계좌의 고액 유입 후 일괄출금(R10), 해외송금·환치기 분할(R11), 그리고 제재공시에서 반복된 CTR 지연·CDD 누락(R12·R13)입니다. 특히 이번 4차 버전의 핵심은 오른쪽 세 번째 카드입니다 — 포털의 &#x27;엑셀 분석기&#x27;는 파일을 서버로 보내지 않고 브라우저 안에서만 SheetJS로 읽어 R1~R13을 계산합니다. 망분리 PC에서도 그대로 돌아가고, 분석이 끝나면 STR 초안을 마크다운으로 바로 내려받습니다. 숫자는 실측입니다. 6개 기관 52건은 0.31초에 통합·탐지·추적이 끝나고(경보 23건, 위험도 100/100), 5만 건 합성 거래는 2.6초에 처리되며, 회귀 검사 267개가 전부 통과합니다. 교육생이 자기 부서 엑셀을 그대로 넣어도 됩니다 — 열 이름이 달라도 일곱 개 표준 필드(거래일시·계좌·방향·금액·상대방·상대계좌·채널)를 정규식과 값 분포로 자동 추측하는 대화형 컬럼 매퍼가 있고, 드롭다운으로 한 번 고치면 즉시 다시 분석하며 그 매핑을 agency_profile.json으로 저장해 CLI와 똑같이 씁니다. 실데이터가 없으면 브라우저에서 가상 2만 건을 0.5초에 만들어 0.6초에 분석합니다(경보 220건, 서버 전송 0바이트). 같은 파일을 CLI로 돌려도 경보가 231건으로 1:1 일치하는 것을 교차검증 20개로 고정해 두었습니다. 주소는 changgi.github.io/kofiu-ai-lecture-2026/harness — 3분 시연, kofiu-harness.zip, 샘플 6종을 바로 받을 수 있습니다. 오른쪽 아래 도해는 이 하네스의 실행 순서를 한 장으로 그린 것입니다 — 왼쪽 반원이 ReAct 루프(추론·행동·관찰), 오른쪽 9단계가 실측 파이프라인입니다. 이 도해와 세션·가드레일 도해는 강의 사이트의 &#x27;시각적 아키텍처 가이드&#x27;(harness/visual-guide.html)에 전체 판으로 있고, 그림마다 SVG·PNG로 내려받아 과제 보고서에 그대로 붙일 수 있습니다.">
+    <section class="slide" data-notes="여기서부터는 도구 이야기가 아니라 &#x27;내 업무용으로 개조한 사례&#x27;입니다. 이 하네스는 금융정보분석원 공식 PDF 75건 — 연차보고서 6개 판본(2019~2024), 제재공시 31건, 보도자료 33건 — 을 내려받아 읽고, 스캔본은 페이지 이미지로 직접 판독해 수치를 페이지 단위로 확인한 뒤 코드로 옮긴 것입니다. 에이전트 4명이 역할을 나눕니다 — str-analyst가 여섯 기관(은행 4 + 가상자산거래소 + 핀테크 간편송금)의 엑셀을 표준 스키마로 합쳐 R1~R13으로 탐지하고, kofiu-legal-advisor가 7개 법령의 조문을 인용하며, cdd-sanction-checker가 고객확인과 CTR·CDD 자체감사를 검증하고, aml-report-writer가 시행령 제7조 6항목으로 공문 초안을 씁니다. R9~R13은 은행·핀테크 서비스 구조에서 나온 규칙입니다. 가상계좌·오픈뱅킹·간편송금 경유(R9), 비대면 신규계좌의 고액 유입 후 일괄출금(R10), 해외송금·환치기 분할(R11), 그리고 제재공시에서 반복된 CTR 지연·CDD 누락(R12·R13)입니다. 특히 이번 4차 버전의 핵심은 오른쪽 세 번째 카드입니다 — 포털의 &#x27;엑셀 분석기&#x27;는 파일을 서버로 보내지 않고 브라우저 안에서만 SheetJS로 읽어 R1~R13을 계산합니다. 망분리 PC에서도 그대로 돌아가고, 분석이 끝나면 STR 초안을 마크다운으로 바로 내려받습니다. 숫자는 실측입니다. 6개 기관 52건은 0.31초에 통합·탐지·추적이 끝나고(경보 23건, 위험도 100/100), 5만 건 합성 거래는 2.6초에 처리되며, 회귀 검사 311개가 전부 통과합니다. 교육생이 자기 부서 엑셀을 그대로 넣어도 됩니다 — 열 이름이 달라도 일곱 개 표준 필드(거래일시·계좌·방향·금액·상대방·상대계좌·채널)를 정규식과 값 분포로 자동 추측하는 대화형 컬럼 매퍼가 있고, 드롭다운으로 한 번 고치면 즉시 다시 분석하며 그 매핑을 agency_profile.json으로 저장해 CLI와 똑같이 씁니다. 실데이터가 없으면 브라우저에서 가상 2만 건을 0.5초에 만들어 0.6초에 분석합니다(경보 220건, 서버 전송 0바이트). 같은 파일을 CLI로 돌려도 경보가 231건으로 1:1 일치하는 것을 교차검증 20개로 고정해 두었습니다. 주소는 changgi.github.io/kofiu-ai-lecture-2026/harness — 3분 시연, kofiu-harness.zip, 샘플 6종을 바로 받을 수 있습니다. 오른쪽 아래 도해는 이 하네스의 실행 순서를 한 장으로 그린 것입니다 — 왼쪽 반원이 ReAct 루프(추론·행동·관찰), 오른쪽 9단계가 실측 파이프라인입니다. 이 도해와 세션·가드레일 도해는 강의 사이트의 &#x27;시각적 아키텍처 가이드&#x27;(harness/visual-guide.html)에 전체 판으로 있고, 그림마다 SVG·PNG로 내려받아 과제 보고서에 그대로 붙일 수 있습니다.">
       
       <div class="kicker">MODULE 05 · KOFIU DOMAIN HARNESS<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
       <h1>금융정보분석원 전용 업무 하네스 (kofiu-harness)</h1>
-      <p class="sub">공식 PDF 75건 · 7개 법령 · R1~R13 — 6개 기관 0.31초 · 검사 267개</p>
+      <p class="sub">공식 PDF 75건 · 7개 법령 · R1~R13 — 6개 기관 0.31초 · 검사 311개</p>
       <div class="rule"></div>
       <div class="content">
         <div class="kh-grid">
           <div class="kh-left">
-            <figure class="shot"><img src="assets/lecture/previews/kofiu_harness.jpg" alt="KoFIU 하네스 라이브 화면"
-              style="object-position:top center">
+            <figure class="shot"><a class="imgwrap" href="https://changgi.github.io/kofiu-ai-lecture-2026/harness/" target="_blank" rel="noopener" aria-label="KoFIU 하네스 라이브 화면 공식 사이트 열기"><img src="assets/lecture/previews/kofiu_harness.jpg" alt="KoFIU 하네스 라이브 화면" loading="lazy"><span class="sitechip">kofiu-harness</span></a>
               <figcaption>changgi.github.io/kofiu-ai-lecture-2026/harness — 6개 기관 52건 · 경보 23건 · 위험도 100 · 0.31초</figcaption></figure>
             <div class="kh-bench-row">
         <div class="kh-bench b0"><b>0.31s</b><span>6개 기관 · 52건</span><em>통합 → 탐지 → 추적</em></div>
@@ -2193,7 +2286,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
         <div class="kh-skill"><span class="sn">4</span><code>fiu-annual-report-insights</code>
           <em>공식 통계·유형 대조</em><b>6개년 STR·VASP 시계열</b></div>
         <div class="kh-skill"><span class="sn">5</span><code>harness-setup</code>
-          <em>설치·오케스트레이션·품질 게이트</em><b>1분 설치 · 267개 검사</b></div></div>
+          <em>설치·오케스트레이션·품질 게이트</em><b>1분 설치 · 311개 검사</b></div></div>
           </div>
           <div class="kh-right">
             <div class="kh-head"><span>4대 전문 에이전트</span><em>역할이 곱 품질 — 서로의 결과를 검증</em></div>
@@ -2235,7 +2328,103 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">17 / 23</span></div>
+        <span class="pg">17 / 24</span></div>
+    </section>
+
+    <section class="slide" data-notes="브라우저를 붙이는 일은 도구 선택이 아니라 권한 선택입니다. 먼저 세 층으로 나눕니다. ① 컴퓨터 유즈 — 화면 스크린샷을 보고 마우스 좌표로 누릅니다. Claude Computer Use, OpenAI의 컴퓨터 유즈 에이전트(Operator에서 ChatGPT agent로), Gemini가 여기 있고, 엑셀·한글·사내 GUI까지 닿는 유일한 방법입니다. 다만 느리고 해상도·스크롤·좌표 오차에 민감합니다. ② 브라우저 유즈 — 브라우저 내부를 직접 다룹니다. 접근성 트리 스냅샷과 ref, CDP로 요소를 지정합니다. Anthropic도 computer toolset과 browser toolset을 나눠 두고 &#x27;웹페이지 안이면 browser, 데스크톱 전체가 필요하면 computer&#x27;라고 안내합니다. 웹 안의 일은 이 층이 빠르고 정확하고 토큰도 적습니다. ③ 내장형·확장형 — Aside는 브라우저 안에 에이전트가 들어 있고, ego lite는 Space로 격리하고, BrowserSkill은 내 Chrome에 확장으로 붙습니다. 편한 만큼 로그인 세션을 통째로 넘깁니다. 6종은 두 축으로 정리됩니다 — 어떤 브라우저를 쓰나(새 격리 / 내 브라우저 / 공용 앱 / CDP·클라우드), 어떻게 조작하나(ref 1단계 루프 / 코드 한 번에 / 내장 자율 에이전트). 실무 기준은 한 줄입니다. 로그인이 필요 없으면 Playwright CLI·agent-browser, 필요하면 BrowserSkill, 제품에 넣거나 대량이면 Browser Use, 브라우저를 갈아탈 생각이면 ego lite·Aside. 마지막으로 권한을 짚습니다 — 로그인 세션은 넘겨주는 권한이고, 페이지 내용은 데이터이지 지시가 아니며, allowed_domains 같은 가드레일은 샌드박스가 아닙니다. 6종 전체 비교표·보안 체크리스트·용어 8개는 포털의 /browser-agents/ 페이지에 있으니 강의 뒤에 찾아보시게 안내합니다.">
+      
+      <div class="kicker">MODULE 05 · AGENT BROWSER<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
+      <h1>에이전트에 브라우저를 붙이는 6가지 방법</h1>
+      <p class="sub">컴퓨터 유즈(화면) → 브라우저 유즈(웹 내부) → 내장형 — 무엇을 넘기고 무엇을 막을지</p>
+      <div class="rule"></div>
+      <div class="content">
+        <div class="bt-layers">
+        <article class="bt-layer ly1">
+          <div class="lno">LAYER 01</div>
+          <div class="lname"><b>컴퓨터 유즈</b><em>Computer Use</em></div>
+          <div class="lrange">OS 화면 · 픽셀 · 마우스 좌표</div>
+          <div class="ltools">Claude Computer Use · OpenAI CUA · Gemini</div>
+          <div class="lnote">엑셀·한글·내부망 GUI까지 — 범용 최대, 느리고 해상도에 민감</div>
+        </article>
+        <article class="bt-layer ly2">
+          <div class="lno">LAYER 02</div>
+          <div class="lname"><b>브라우저 유즈</b><em>Browser Use</em></div>
+          <div class="lrange">DOM · CDP · 접근성 트리 ref</div>
+          <div class="ltools">Playwright CLI · agent-browser · BrowserSkill · Browser Use</div>
+          <div class="lnote">웹 안의 일은 가장 빠르고 정확 — 구조를 읽고 구조로 누른다</div>
+        </article>
+        <article class="bt-layer ly3">
+          <div class="lno">LAYER 03</div>
+          <div class="lname"><b>내장형 · 확장형</b><em>AI-Native Browser</em></div>
+          <div class="lrange">브라우저 제품 안에 에이전트</div>
+          <div class="ltools">Aside(내장) · ego lite(Space) · BrowserSkill(확장)</div>
+          <div class="lnote">설치가 앱 — 로그인·쿠키를 그대로 쓰는 대신 권한을 통째로 넘긴다</div>
+        </article></div>
+        <div class="bt-tools">
+        <article class="bt-tool t-blue">
+          <a class="cardlink" href="https://playwright.dev/agent-cli" target="_blank" rel="noopener" aria-label="Playwright CLI 열기"></a>
+          <div class="th"><span class="nm">Playwright CLI</span><span class="ver">0.1.24</span></div>
+          <div class="mk">Microsoft · Node CLI + 스킬 · Apache-2.0 · playwright.dev/agent-cli</div>
+          <div class="ln">실행한 Playwright 코드를 함께 출력 — E2E·테스트 코드화</div>
+          <div class="sp">npm i -g @playwright/cli · playwright-cli install --skills</div>
+          <div class="rk">주의 · 기본 헤드리스 · 내 평소 브라우저에 붙지 않음(상태 파일로 이전)</div>
+          <div class="fit">적합 · 내 웹앱 테스트</div>
+        </article>
+        <article class="bt-tool t-blue">
+          <a class="cardlink" href="https://agent-browser.dev" target="_blank" rel="noopener" aria-label="agent-browser 열기"></a>
+          <div class="th"><span class="nm">agent-browser</span><span class="ver">v0.42.0</span></div>
+          <div class="mk">Vercel Labs · Rust 바이너리 + 스킬 · Apache-2.0 · agent-browser.dev</div>
+          <div class="ln">snapshot -i 경량 ref(@e1) · Vercel Sandbox·클라우드</div>
+          <div class="sp">npm i -g agent-browser · agent-browser skills get core</div>
+          <div class="rk">주의 · 가려진 요소는 성공으로 보고하지 않음 · 브라우저 버전 경고 확인</div>
+          <div class="fit">적합 · CI·병렬 세션</div>
+        </article>
+        <article class="bt-tool t-teal">
+          <a class="cardlink" href="https://github.com/Tencent/BrowserSkill" target="_blank" rel="noopener" aria-label="BrowserSkill 열기"></a>
+          <div class="th"><span class="nm">BrowserSkill</span><span class="ver">0.4.2</span></div>
+          <div class="mk">Tencent · bsk · CLI + Chrome·Edge 확장 · MIT · github.com/Tencent/BrowserSkill</div>
+          <div class="ln">내 로그인 그대로 · cooperate sync 공유 제어</div>
+          <div class="sp">bsk install-skill · bsk doctor · cooperate sync</div>
+          <div class="rk">주의 · Agent Window는 샌드박스 아님 — 로그인 권한 그대로 행동</div>
+          <div class="fit">적합 · 로그인 뒤 사내 화면</div>
+        </article>
+        <article class="bt-tool t-violet">
+          <a class="cardlink" href="https://github.com/citrolabs/ego-lite" target="_blank" rel="noopener" aria-label="ego lite 열기"></a>
+          <div class="th"><span class="nm">ego lite</span><span class="ver">스킬 v2.2.0</span></div>
+          <div class="mk">Citro Labs · macOS·Win 브라우저 앱 · MIT/무료 · github.com/citrolabs/ego-lite</div>
+          <div class="ln">Space 병렬 격리 · ego-browser 코드 일괄 조작</div>
+          <div class="sp">npx skills add citrolabs/ego-lite · ego-browser nodejs</div>
+          <div class="rk">주의 · Playwright API 아님 · window·document는 page.evaluate 안에서</div>
+          <div class="fit">적합 · 브라우저 교체</div>
+        </article>
+        <article class="bt-tool t-amber">
+          <a class="cardlink" href="https://aside.com" target="_blank" rel="noopener" aria-label="Aside 열기"></a>
+          <div class="th"><span class="nm">Aside</span><span class="ver">v1.0.1022.1</span></div>
+          <div class="mk">Aside (YC) · AI 브라우저 앱 · Free 500cr · aside.com</div>
+          <div class="ln">내장 자율 에이전트(Ultrabrowse) · Vault로 비밀번호 미노출</div>
+          <div class="sp">aside mcp (stdio) · aside repl · Vault(Secure Enclave/TPM)</div>
+          <div class="rk">주의 · Linux 없음 · 결제·게시·메시지는 사용자 확인 대기</div>
+          <div class="fit">적합 · 코딩 에이전트 없이</div>
+        </article>
+        <article class="bt-tool t-rose">
+          <a class="cardlink" href="https://docs.browser-use.com" target="_blank" rel="noopener" aria-label="Browser Use 1.0 열기"></a>
+          <div class="th"><span class="nm">Browser Use 1.0</span><span class="ver">1.0.2</span></div>
+          <div class="mk">browser-use · Python 라이브러리+Cloud · MIT · docs.browser-use.com</div>
+          <div class="ln">모델+REPL+CDP · Browser(&#x27;chrome&#x27;)·Cloud 스텔스</div>
+          <div class="sp">uv tool install browser-use==1.0.2 · --cli-mcp</div>
+          <div class="rk">주의 · allowed_domains는 샌드박스 아님 · Cloud·원격 데몬 과금 정리</div>
+          <div class="fit">적합 · 제품 내장·대량</div>
+        </article></div>
+        <div class="bt-picks">
+        <div class="bt-pick"><span class="k">로그인 필요 없음</span><b>Playwright CLI · agent-browser</b><span>새 격리 브라우저 — 내 계정은 안전</span></div>
+        <div class="bt-pick"><span class="k">로그인 필요</span><b>BrowserSkill</b><span>내 Chrome에 확장 — 공유 제어로 범위를 좁힘</span></div>
+        <div class="bt-pick"><span class="k">제품·대량 실행</span><b>Browser Use 1.0</b><span>브라우저를 갈아탈 땐 ego lite · Aside</span></div></div>
+        <div class="strip"><span>한 줄</span><p>로그인 없으면 새 브라우저 · 있으면 내 브라우저 · 제품에 넣으면 Browser Use — 로그인 세션은 넘겨주는 권한</p></div>
+        <p class="source">출처 · curtis.tistory.com 6종 비교(2026-11-11) · 각 공식 문서·README · 상세 비교: changgi.github.io/kofiu-ai-lecture-2026/browser-agents/</p>
+      </div>
+      
+      <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
+        <span class="pg">18 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="오늘의 실습 장면입니다. 여섯 파일은 열 이름과 날짜 형식이 모두 다릅니다. 먼저 통일하고, 그다음 입금-분할-인출-종결 네 단계로 자금의 생애를 따라갑니다. 화면의 숫자는 실습 파일 실제 값입니다 — 09:12에 국민은행으로 1,200만 원이 들어오고, 09:40부터 10:02까지 50분 안에 신한 300만·농협 295만·신협 290만·신한 288만, 네 건으로 1,173만 원이 쪼개져 나갑니다. 이어 10:12부터 10:33까지 성남 일대 ATM에서 7번에 걸쳐 644만 원을 인출하고, 11월 5일과 9일에 거래소로 625만 원이 넘어갑니다. 여기에 두 기관을 더 붙입니다. 가상자산거래소 원장에서는 네 명이 22분 안에 가상계좌로 1,060만 원을 집금한 뒤 38분 만에 오픈뱅킹으로 4개 계좌에 1,010만 원을 분산 출금하고(R9), 다음 날 &#x27;해외 OTC 송금대행&#x27;으로 300만 원을 빼갑니다(R11 CRITICAL). 핀테크 원장에서는 신규 개설 충전 900만 원이 26분 안에 4명에게 740만 원(82%)으로 송금되고(R10·R9), 해외송금 3건 1,330만 원이 건당 1만 불 환산 미만으로 쪼개집니다(R11 HIGH). 프롬프트는 화면에 그대로 띄워 두고 직원들이 따라 치게 합니다. 결과가 애매하면 &#x27;왜 그렇게 묶었는지 근거를 표로 보여줘&#x27;로 되묻고, 근거 없는 묶음은 버립니다. 포털의 엑셀 분석기에 이 여섯 파일을 끌어다 놓으면 같은 결과가 브라우저 안에서 0.1초대에 재현됩니다.">
@@ -2269,7 +2458,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">18 / 23</span></div>
+        <span class="pg">19 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="도구를 만들기 전에 근거부터 쌓았습니다. 금융정보분석원 공식 PDF 75건 — 연차보고서 6개 판본(2019~2024), 제재공시 31건, 보도자료 33건, 유권해석·브로슈어 — 을 내려받아 읽고, 스캔본은 페이지 이미지로 직접 판독해 수치를 페이지 단위로 확인했습니다. 먼저 세 개의 숫자입니다. 2024년 STR은 1,084,143건으로 사상 처음 100만 건을 넘었고 전년 대비 19.6% 늘었습니다. CTR은 약 2,059만 건으로 STR의 약 19배인데, 이는 자동·객관 보고라서 건수 자체가 업무량입니다. 그리고 상세분석 33,834건 가운데 33,286건, 98.4%를 10개 법집행기관에 제공했습니다 — 분석의 병목은 수집이 아니라 선별입니다. 네 번째 숫자는 가상자산입니다. 2024년 VASP STR 19,658건(1.81%)이 2025년 62,055건(4.65%)으로 3년 만에 1.8배가 되었고, 은행 STR이 2019년 70.7만에서 2023년 44.8만으로 줄어 비은행 비중이 50.7%가 되었습니다. 아래 다섯 건은 제재공시에서 뽑은 실제 사례입니다 — 수협은행 10억 원은 EDD 대상 86명의 주소를 확인하지 않은 일, 강원랜드 5억 6,400만 원은 고객확인서 43,060건 미보존, 토스뱅크 3억 1,890만 원은 CDD 2,464건과 CTR 42건 최대 240일 지연, 국민은행 3억 원은 CDD 자료 68건을 5년이 지나기 전에 폐기한 일, 빗썸은 미신고 VASP와의 거래 금지 의무 위반으로 영업일부정지 6개월입니다. 패턴이 보입니다 — 탐지 실패보다 절차 누락이 제재를 부릅니다. 그래서 하네스의 R12(CTR 지연·미보고)와 R13(CDD 필수항목 누락)이 별도 규칙으로 존재합니다. 오른쪽 일곱 개 법령이 R1~R13의 근거이고, 이 조문을 근거 없이 인용하지 않도록 법령 DB를 따로 두었습니다.">
@@ -2331,10 +2520,10 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">19 / 23</span></div>
+        <span class="pg">20 / 24</span></div>
     </section>
 
-    <section class="slide" data-notes="지난 장이 ‘무엇을 만들었나’였다면, 이 장은 ‘어떻게 쓰나’입니다. 포털의 엑셀 분석기는 파일을 서버로 보내지 않습니다. 브라우저 안에서 SheetJS로 엑셀을 읽고 자바스크립트로 R1~R13을 계산하기 때문에, 망분리 PC에서도 그대로 돌아갑니다. 3단계입니다. 첫째, 파일을 끌어다 놓거나 ‘샘플 6종’ 버튼을 누릅니다. 둘째, 자동으로 통합·탐지·추적이 끝나고 경보 23건과 위험도 100이 뜹니다. 경보마다 규칙 코드와 근거 조문이 붙습니다. 셋째, STR 초안을 마크다운으로 내려받습니다. 오른쪽 여섯 카드는 실제 샘플에서 무엇이 걸리는지입니다 — 국민은행은 1,200만 입금이 50분 안에 네 건 1,173만으로 쪼개지고, 신한은행은 300만·288만을 받아 ATM에서 네 번 359만을 인출합니다. 농협은 95만 원씩 세 번, 한도 직하로 반복합니다. 신협은 소액 현금과 가상자산 매입 280만으로 조용히 빠져나가고, 가상자산거래소는 네 명이 22분 만에 1,060만을 집금한 뒤 38분 만에 1,010만을 오픈뱅킹으로 네 계좌에 분산합니다. 핀테크는 신규 계좌에 900만을 충전한 뒤 26분 만에 740만, 82%를 네 명에게 송금합니다. 숫자는 모두 실습 파일의 실제 값이고, 결과는 0.31초에 나옵니다. 교육생 파일은 열 이름이 제각각입니다 — 그래서 대화형 컬럼 매퍼를 붙였습니다. 파일을 넣으면 거래일시·계좌·방향·금액·상대방·상대계좌·채널 일곱 필드를 자동으로 추측해 표 위에 보여 주고, 틀린 칸만 드롭다운으로 고치면 그 자리에서 다시 분석합니다. 고친 매핑은 agency_profile.json으로 저장되어 다음 파일과 CLI에서도 그대로 쓰입니다. 실데이터를 가져오지 못한 부서를 위해 가상 거래내역 생성기도 넣었습니다 — 500·5,000·20,000건을 고를 수 있고, 2만 건은 생성 0.5초·분석 0.6초(경보 220건, 파일 1.9MB, 서버 전송 0바이트)입니다. 브라우저와 CLI가 같은 파일에서 같은 경보를 내는지도 교차검증 20개로 고정했습니다 — 가상 2만 건에서 231건 1:1, 전체 검사는 267개입니다. 그리고 이 장의 마지막 줄, 보안 3단계입니다. 클라우드 AI에 꼭 넣어야 하는 자료는 /harness/#masker에서 지우고(가상 샘플 49건·3ms) 묻고, 돌아온 답변의 가명 코드를 버튼 두 번(9건·1ms)으로 되돌립니다. 매핑표는 로컬 전용입니다. 결과가 애매하면 ‘왜 그렇게 묶었는지 근거를 표로 보여줘’로 되묻고, 근거 없는 묶음은 버립니다. 이 되묻기가 하네스의 교차검증 QA입니다. 오른쪽 카드의 규칙 표기는 분석기 23건 출력과 맞췄습니다 — 신협은 출금이 2건이라 통과형(R8) 임계 3건에 미달해 R6 1건만 걸리고, 신한은 R1·R6·R8, 농협은 R1·R8입니다. R1b(30분 내 7회 644만)는 한 기관이 아니라 신한과 농협을 합쳐야 잡히는 복수기관 연계 경보입니다.">
+    <section class="slide" data-notes="지난 장이 ‘무엇을 만들었나’였다면, 이 장은 ‘어떻게 쓰나’입니다. 포털의 엑셀 분석기는 파일을 서버로 보내지 않습니다. 브라우저 안에서 SheetJS로 엑셀을 읽고 자바스크립트로 R1~R13을 계산하기 때문에, 망분리 PC에서도 그대로 돌아갑니다. 3단계입니다. 첫째, 파일을 끌어다 놓거나 ‘샘플 6종’ 버튼을 누릅니다. 둘째, 자동으로 통합·탐지·추적이 끝나고 경보 23건과 위험도 100이 뜹니다. 경보마다 규칙 코드와 근거 조문이 붙습니다. 셋째, STR 초안을 마크다운으로 내려받습니다. 오른쪽 여섯 카드는 실제 샘플에서 무엇이 걸리는지입니다 — 국민은행은 1,200만 입금이 50분 안에 네 건 1,173만으로 쪼개지고, 신한은행은 300만·288만을 받아 ATM에서 네 번 359만을 인출합니다. 농협은 95만 원씩 세 번, 한도 직하로 반복합니다. 신협은 소액 현금과 가상자산 매입 280만으로 조용히 빠져나가고, 가상자산거래소는 네 명이 22분 만에 1,060만을 집금한 뒤 38분 만에 1,010만을 오픈뱅킹으로 네 계좌에 분산합니다. 핀테크는 신규 계좌에 900만을 충전한 뒤 26분 만에 740만, 82%를 네 명에게 송금합니다. 숫자는 모두 실습 파일의 실제 값이고, 결과는 0.31초에 나옵니다. 교육생 파일은 열 이름이 제각각입니다 — 그래서 대화형 컬럼 매퍼를 붙였습니다. 파일을 넣으면 거래일시·계좌·방향·금액·상대방·상대계좌·채널 일곱 필드를 자동으로 추측해 표 위에 보여 주고, 틀린 칸만 드롭다운으로 고치면 그 자리에서 다시 분석합니다. 고친 매핑은 agency_profile.json으로 저장되어 다음 파일과 CLI에서도 그대로 쓰입니다. 실데이터를 가져오지 못한 부서를 위해 가상 거래내역 생성기도 넣었습니다 — 500·5,000·20,000건을 고를 수 있고, 2만 건은 생성 0.5초·분석 0.6초(경보 220건, 파일 1.9MB, 서버 전송 0바이트)입니다. 브라우저와 CLI가 같은 파일에서 같은 경보를 내는지도 교차검증 20개로 고정했습니다 — 가상 2만 건에서 231건 1:1, 전체 검사는 311개입니다. 그리고 이 장의 마지막 줄, 보안 3단계입니다. 클라우드 AI에 꼭 넣어야 하는 자료는 /harness/#masker에서 지우고(가상 샘플 49건·3ms) 묻고, 돌아온 답변의 가명 코드를 버튼 두 번(9건·1ms)으로 되돌립니다. 매핑표는 로컬 전용입니다. 결과가 애매하면 ‘왜 그렇게 묶었는지 근거를 표로 보여줘’로 되묻고, 근거 없는 묶음은 버립니다. 이 되묻기가 하네스의 교차검증 QA입니다. 오른쪽 카드의 규칙 표기는 분석기 23건 출력과 맞췄습니다 — 신협은 출금이 2건이라 통과형(R8) 임계 3건에 미달해 R6 1건만 걸리고, 신한은 R1·R6·R8, 농협은 R1·R8입니다. R1b(30분 내 7회 644만)는 한 기관이 아니라 신한과 농협을 합쳐야 잡히는 복수기관 연계 경보입니다.">
       
       <div class="kicker">MODULE 05 · HANDS-ON LAB<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
       <h1>6개 기관 실습 — 무전송 분석기 3단계</h1>
@@ -2376,10 +2565,10 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">20 / 23</span></div>
+        <span class="pg">21 / 24</span></div>
     </section>
 
-    <section class="slide" data-notes="패키지로 묶었습니다. 목적은 하나입니다 — 교육생이 오늘 오후에 자기 PC에서 같은 화면을 띄우는 것. 압축을 풀고 macOS·Linux는 bash start.sh, Windows는 WSL2에서 start-wsl.ps1 한 줄이면 서버가 뜨고 브라우저가 열립니다. 왼쪽 여섯 블록이 안에 든 것입니다. ANA 런타임은 upstream channel-core.js를 고치지 않고 그대로 넣었고, KoFIU 하네스는 에이전트 4·스킬 5·법령 DB·검사 267개, revfactory harness 2.1.0과 harness-100(한국어 100·영어 100)도 원본 그대로 포함했습니다. 6개 기관 실습 데이터와 CTR·CDD 점검표 양식, 포털·대시보드, 실행 가이드 9쪽과 실무 매뉴얼 8쪽까지 한 폴더에 있습니다. 오른쪽은 매뉴얼에 실린 프롬프트 10선 중 셋입니다. 그대로 복사해 붙여넣으면 되고, 숫자와 기관명만 바꾸면 됩니다. 배포는 구글 드라이브 폴더로 하고 있습니다 — 12개 파일, 33.3MB, 링크만 주면 동료가 바로 받습니다. 한 가지 솔직하게 말씀드립니다. 이 환경에는 tmux와 Claude Code가 없어서 대화 주입은 테스트용 셰임으로 검증했습니다. 실기기에서 첫 로그인 한 번을 마치면 그때 실제 경로가 확인됩니다.">
+    <section class="slide" data-notes="패키지로 묶었습니다. 목적은 하나입니다 — 교육생이 오늘 오후에 자기 PC에서 같은 화면을 띄우는 것. 압축을 풀고 macOS·Linux는 bash start.sh, Windows는 WSL2에서 start-wsl.ps1 한 줄이면 서버가 뜨고 브라우저가 열립니다. 왼쪽 여섯 블록이 안에 든 것입니다. ANA 런타임은 upstream channel-core.js를 고치지 않고 그대로 넣었고, KoFIU 하네스는 에이전트 4·스킬 5·법령 DB·검사 311개, revfactory harness 2.1.0과 harness-100(한국어 100·영어 100)도 원본 그대로 포함했습니다. 6개 기관 실습 데이터와 CTR·CDD 점검표 양식, 포털·대시보드, 실행 가이드 9쪽과 실무 매뉴얼 8쪽까지 한 폴더에 있습니다. 오른쪽은 매뉴얼에 실린 프롬프트 10선 중 셋입니다. 그대로 복사해 붙여넣으면 되고, 숫자와 기관명만 바꾸면 됩니다. 배포는 구글 드라이브 폴더로 하고 있습니다 — 12개 파일, 33.3MB, 링크만 주면 동료가 바로 받습니다. 한 가지 솔직하게 말씀드립니다. 이 환경에는 tmux와 Claude Code가 없어서 대화 주입은 테스트용 셰임으로 검증했습니다. 실기기에서 첫 로그인 한 번을 마치면 그때 실제 경로가 확인됩니다.">
       
       <div class="kicker">MODULE 05 · DELIVERY PACKAGE<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
       <h1>ANA 스탠드얼론 올인원 패키지</h1>
@@ -2394,7 +2583,7 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
             <div class="ev-head" style="margin-top:18px"><span>패키지 구성</span><em>한 폴더 · 압축 해제 후 바로 실행</em></div>
             <div class="pk-parts">
         <div class="pk-part"><span class="no">01</span><b>ANA 런타임</b><p>channel-core.js 무수정 · tmux + Claude Code · AGPL-3.0</p></div>
-        <div class="pk-part"><span class="no">02</span><b>KoFIU 하네스</b><p>에이전트 4 · 스킬 5 · R1~R13 · 법령 DB · 267개 검사</p></div>
+        <div class="pk-part"><span class="no">02</span><b>KoFIU 하네스</b><p>에이전트 4 · 스킬 5 · R1~R13 · 법령 DB · 311개 검사</p></div>
         <div class="pk-part"><span class="no">03</span><b>revfactory harness</b><p>v2.1.0 원본 + harness-100 (ko 100 · en 100)</p></div>
         <div class="pk-part"><span class="no">04</span><b>실습 데이터</b><p>6개 기관 엑셀 52건 · CTR·CDD 점검표 양식</p></div>
         <div class="pk-part"><span class="no">05</span><b>포털·대시보드</b><p>무전송 분석기 · 탐색기 · 채팅 · 터미널 드로어</p></div>
@@ -2403,7 +2592,7 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
         <div class="pk-bench"><b>2,060</b><span>패키지 파일</span><em>압축 전 57MB</em></div>
         <div class="pk-bench"><b>33.3MB</b><span>배포 zip</span><em>무결성 검사 통과</em></div>
         <div class="pk-bench"><b>8종</b><span>HTTP 200</span><em>대시보드·포털·PDF·엑셀</em></div>
-        <div class="pk-bench"><b>267/267</b><span>회귀 검사</span><em>전부 통과</em></div></div>
+        <div class="pk-bench"><b>311/311</b><span>회귀 검사</span><em>전부 통과</em></div></div>
           </div>
           <aside class="pk-right">
             <a class="pk-drive" href="https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK" target="_blank" rel="noopener">
@@ -2421,7 +2610,7 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">21 / 23</span></div>
+        <span class="pg">22 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="오늘 배포하는 PDF 네 종입니다. 왼쪽부터 교육계획서 2쪽 — 공문의 주제·일시·세부 내용과 1:1로 맞춘 정규 계획서입니다. 소문기 분석 2쪽 — 1870년 차용증서 원문을 탈초·국역하고 계약 6대 조건과 오늘의 STR 시사점을 붙였습니다. ANA 실행 가이드 9쪽 — 압축을 풀고 start.sh 또는 start-wsl.ps1로 띄우는 것부터 첫 로그인까지, 명령을 그대로 복사할 수 있게 썼습니다. 실무 매뉴얼 8쪽 — 무전송 분석기와 탐색기 사용법, 그리고 실무 프롬프트 10선입니다. 네 PDF 모두 포털 자료실에서 1쪽 미리보기와 함께 바로 열리고, 웹 덱에서는 이 장의 카드를 누르면 새 탭에서 PDF가 열립니다. PPTX에는 같은 미리보기와 요약이 도형·텍스트로 들어가 있어 인쇄해도 그대로 읽힙니다. 페이지 크기는 A4(596×843pt), 여백은 상하 18mm·좌우 16mm로 통일했고, 본문 10.4pt·표 9.2pt·코드 8.6pt로 조판해 인쇄에서 잘리지 않는 것을 확인했습니다.">
@@ -2465,7 +2654,7 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">22 / 23</span></div>
+        <span class="pg">23 / 24</span></div>
     </section>
 
     <section class="slide" data-notes="마무리입니다. 퀴즈 3문항으로 오늘의 핵심을 확인하고, 6줄 요약으로 정리합니다. 정답자는 2명, 스타벅스 카드 2만원권을 드립니다. 남은 시간은 Q&amp;A로 — 각 기관 업무에 바로 붙일 수 있는 질문을 받습니다. 닫기 전에 한 줄만 더 붙입니다 — 오늘 가져가실 도구는 세 가지입니다. 무전송 분석기(파일이 PC를 떠나지 않는다), 대화형 컬럼 매퍼(우리 부서 열 이름 그대로), 그리고 개인정보 마스킹(넣기 전에 지우고, 답을 받고, 내 PC에서 되돌린다). 세 가지 모두 /harness/ 한 주소에 있습니다.">
@@ -2528,21 +2717,21 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
       </div>
       
       <div class="foot"><span class="mark"></span>금융정보분석원(KoFIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
-        <span class="pg">23 / 23</span></div>
+        <span class="pg">24 / 24</span></div>
     </section>
   </div>
 </div>
 <div class="hud">
-  <span class="count">01 / 23</span>
+  <span class="count">01 / 24</span>
   <span class="bar"><i></i></span>
   <span class="hint"><kbd>←</kbd> <kbd>→</kbd> 이동 · <kbd>N</kbd> 발표자 노트 · <kbd>T</kbd> 타임키퍼 · <kbd>F</kbd> 전체화면 · <a class="home" href="./">포털로</a></span>
-  <button class="hudbtn" id="ovBtn" type="button">⛶ 23장 전체 보기 <kbd>G</kbd></button>
+  <button class="hudbtn" id="ovBtn" type="button">⛶ 24장 전체 보기 <kbd>G</kbd></button>
 </div>
 <button class="hudbtn ovtop" id="ovTopBtn" type="button" aria-label="전체 장표 보기">⛶ 전체 보기</button>
 <nav class="mnav" aria-label="슬라이드 이동">
   <button class="mbtn prev" type="button" aria-label="이전 슬라이드">◀ 이전</button>
   <button class="mbtn mid" type="button" id="mnavToc" aria-haspopup="dialog" aria-expanded="false" aria-label="목차 열기">
-    <b id="mnavCountText">1 / 23</b><span>목차 ▾</span>
+    <b id="mnavCountText">1 / 24</b><span>목차 ▾</span>
   </button>
   <button class="mbtn next" type="button" aria-label="다음 슬라이드">다음 ▶</button>
   <button class="mbtn nbtn" type="button" id="mnavOverview" aria-label="전체 장표 보기">⛶</button>
@@ -2550,9 +2739,9 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
 </nav>
 <div class="toc-sheet" id="tocSheet" role="dialog" aria-modal="true" aria-label="슬라이드 목차">
   <div class="toc-panel">
-    <div class="toc-head"><b>23장 목차</b>
+    <div class="toc-head"><b>24장 목차</b>
       <button class="toc-close" type="button" id="tocClose" aria-label="목차 닫기">✕</button></div>
-    <ol class="toc-list"><li><button type="button" data-goto="1"><span class="tn">01</span><span class="tt">생성형 인공지능(AI) 활용 역량 강화</span></button></li><li><button type="button" data-goto="2"><span class="tn">02</span><span class="tt">실시간 AI 성능 리더보드</span></button></li><li><button type="button" data-goto="3"><span class="tn">03</span><span class="tt">4대 Agent Tool: 무엇을 맡길까</span></button></li><li><button type="button" data-goto="4"><span class="tn">04</span><span class="tt">같은 AI, 어디서 돌리느냐</span></button></li><li><button type="button" data-goto="5"><span class="tn">05</span><span class="tt">로컬 LLM 구축과 GPU 임대</span></button></li><li><button type="button" data-goto="6"><span class="tn">06</span><span class="tt">에이전트형 AI 비서 7종</span></button></li><li><button type="button" data-goto="7"><span class="tn">07</span><span class="tt">특화 AI 6종: 기록에서 배포까지</span></button></li><li><button type="button" data-goto="8"><span class="tn">08</span><span class="tt">AI 영상 7종: 엔진 4 + 스튜디오 3</span></button></li><li><button type="button" data-goto="9"><span class="tn">09</span><span class="tt">도구가 아니라 구조를 만든다</span></button></li><li><button type="button" data-goto="10"><span class="tn">10</span><span class="tt">1870년 소문기 한 장</span></button></li><li><button type="button" data-goto="11"><span class="tn">11</span><span class="tt">한자, 뜻까지 알아야 읽힌다</span></button></li><li><button type="button" data-goto="12"><span class="tn">12</span><span class="tt">API · 플러그인 · 커넥터 · 스킬 · MCP</span></button></li><li><button type="button" data-goto="13"><span class="tn">13</span><span class="tt">실무에서 바로 쓰는 추천 라인업</span></button></li><li><button type="button" data-goto="14"><span class="tn">14</span><span class="tt">코딩 몰라도, 말 한마디로 만든다</span></button></li><li><button type="button" data-goto="15"><span class="tn">15</span><span class="tt">30분 만에 만드는 나의 AI 팀</span></button></li><li><button type="button" data-goto="16"><span class="tn">16</span><span class="tt">ANA (Agent-Native Agent)</span></button></li><li><button type="button" data-goto="17"><span class="tn">17</span><span class="tt">금융정보분석원 전용 업무 하네스 (kofiu-harness)</span></button></li><li><button type="button" data-goto="18"><span class="tn">18</span><span class="tt">여섯 기관 엑셀, 하나의 자금 생애주기</span></button></li><li><button type="button" data-goto="19"><span class="tn">19</span><span class="tt">공식 PDF 75건이 말하는 세 개의 숫자</span></button></li><li><button type="button" data-goto="20"><span class="tn">20</span><span class="tt">6개 기관 실습 — 무전송 분석기 3단계</span></button></li><li><button type="button" data-goto="21"><span class="tn">21</span><span class="tt">ANA 스탠드얼론 올인원 패키지</span></button></li><li><button type="button" data-goto="22"><span class="tn">22</span><span class="tt">붙임 PDF 4종 — 1쪽부터 그대로</span></button></li><li><button type="button" data-goto="23"><span class="tn">23</span><span class="tt">정리와 퀴즈</span></button></li></ol>
+    <ol class="toc-list"><li><button type="button" data-goto="1"><span class="tn">01</span><span class="tt">생성형 인공지능(AI) 활용 역량 강화</span></button></li><li><button type="button" data-goto="2"><span class="tn">02</span><span class="tt">실시간 AI 성능 리더보드</span></button></li><li><button type="button" data-goto="3"><span class="tn">03</span><span class="tt">4대 Agent Tool: 무엇을 맡길까</span></button></li><li><button type="button" data-goto="4"><span class="tn">04</span><span class="tt">같은 AI, 어디서 돌리느냐</span></button></li><li><button type="button" data-goto="5"><span class="tn">05</span><span class="tt">로컬 LLM 구축과 GPU 임대</span></button></li><li><button type="button" data-goto="6"><span class="tn">06</span><span class="tt">에이전트형 AI 비서 7종</span></button></li><li><button type="button" data-goto="7"><span class="tn">07</span><span class="tt">특화 AI 6종: 기록에서 배포까지</span></button></li><li><button type="button" data-goto="8"><span class="tn">08</span><span class="tt">AI 영상 7종: 엔진 4 + 스튜디오 3</span></button></li><li><button type="button" data-goto="9"><span class="tn">09</span><span class="tt">도구가 아니라 구조를 만든다</span></button></li><li><button type="button" data-goto="10"><span class="tn">10</span><span class="tt">1870년 소문기 한 장</span></button></li><li><button type="button" data-goto="11"><span class="tn">11</span><span class="tt">한자, 뜻까지 알아야 읽힌다</span></button></li><li><button type="button" data-goto="12"><span class="tn">12</span><span class="tt">API · 플러그인 · 커넥터 · 스킬 · MCP</span></button></li><li><button type="button" data-goto="13"><span class="tn">13</span><span class="tt">실무에서 바로 쓰는 추천 라인업</span></button></li><li><button type="button" data-goto="14"><span class="tn">14</span><span class="tt">코딩 몰라도, 말 한마디로 만든다</span></button></li><li><button type="button" data-goto="15"><span class="tn">15</span><span class="tt">30분 만에 만드는 나의 AI 팀</span></button></li><li><button type="button" data-goto="16"><span class="tn">16</span><span class="tt">ANA (Agent-Native Agent)</span></button></li><li><button type="button" data-goto="17"><span class="tn">17</span><span class="tt">금융정보분석원 전용 업무 하네스 (kofiu-harness)</span></button></li><li><button type="button" data-goto="18"><span class="tn">18</span><span class="tt">에이전트에 브라우저를 붙이는 6가지 방법</span></button></li><li><button type="button" data-goto="19"><span class="tn">19</span><span class="tt">여섯 기관 엑셀, 하나의 자금 생애주기</span></button></li><li><button type="button" data-goto="20"><span class="tn">20</span><span class="tt">공식 PDF 75건이 말하는 세 개의 숫자</span></button></li><li><button type="button" data-goto="21"><span class="tn">21</span><span class="tt">6개 기관 실습 — 무전송 분석기 3단계</span></button></li><li><button type="button" data-goto="22"><span class="tn">22</span><span class="tt">ANA 스탠드얼론 올인원 패키지</span></button></li><li><button type="button" data-goto="23"><span class="tn">23</span><span class="tt">붙임 PDF 4종 — 1쪽부터 그대로</span></button></li><li><button type="button" data-goto="24"><span class="tn">24</span><span class="tt">정리와 퀴즈</span></button></li></ol>
   </div>
 </div>
 <aside class="notes" id="notes"><div class="notes-head"><h3>발표자 노트</h3>
@@ -2572,7 +2761,7 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="ov" id="ovSheet" role="dialog" aria-modal="true" aria-label="전체 장표 보기">
   <div class="ov-panel">
-    <div class="ov-head"><div><b>23장 전체 보기</b><span>모듈별 카드 · 누르면 그 장으로 바로 이동 · <kbd>G</kbd> 닫기</span></div>
+    <div class="ov-head"><div><b>24장 전체 보기</b><span>모듈별 카드 · 누르면 그 장으로 바로 이동 · <kbd>G</kbd> 닫기</span></div>
       <button class="ov-close" type="button" id="ovClose" aria-label="닫기">✕</button></div>
     <div class="ov-body" id="ovBody"></div>
   </div>
@@ -2594,7 +2783,7 @@ const isMobile=()=>MQ.matches;
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------------- speaker timekeeper (hidden; T or the notes button) ---------------- */
-const TK_REC=[9,5,7,6,6,7,5,5,3,4,3,3,2,3,3,4,7,3,2,8,3,2,3];
+const TK_REC=[9,5,7,6,6,7,5,5,3,4,3,3,2,3,3,4,6,2,3,1,8,3,2,3];
 const tk=document.getElementById('tk');
 const tkBtn=document.getElementById('tkBtn');
 let tkRun=false,tkAccum=0,tkBase=0,tkTick=0,tkSlideAt=0;
