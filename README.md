@@ -58,7 +58,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | `qa_portal_v20.py` | 포털 검색·추천기 브라우저 점검(데스크톱 1920×1080 / 모바일 390×844, 42검사) |
 | `qa_portal_v21.py` | **실무 프롬프트 빌더 점검** — 12종 조립·변수·슬롯·복사·해시 딥링크·`#masker` 직결·두 뷰포트 넘침/글자/오류 (100검사) |
 | `qa_portal_v22.py` | QR 인라인 디코딩 · 공문서·한글 표 복사 · 3단 파이프라인 (48검사) |
-| `qa_portal_v23.py` | **발표자 콘솔 동기화**(덱↔콘솔·점프·폴백) · **#analyzer 6개 기관 통합 시연**(52·23·100·R1b) · CLI 1:1 · 1920/390 넘침 0 · 오류 0 (104검사) |
+| `qa_portal_v23.py` | **발표자 콘솔 동기화**(덱↔콘솔·P키 새 창·점프·폴백) · **#analyzer 6개 기관 통합 시연**(52·23·100·R1b) · CLI 1:1 · 1920/390 넘침 0 · 오류 0 (106검사) |
 | `tools/build_presenter.py` | 콘솔 데이터 생성기 — `--check`로 덱 노트와 일치 여부 확인 |
 | `tools/check_deck.py` | **덱 기하 검사** — 24장을 실제로 띄워 장표 밖 요소(OUT OF BOUNDS)·잘린 글자(TEXT OVERFLOW) 0 확인 |
 | `tools/build_search_index.py` | 검색 인덱스 생성기 — `--check`로 저장본과 일치 여부 확인 |
@@ -199,7 +199,7 @@ cd repos/kofiu-ai-lecture-2026 && python3 qa_portal_v20.py
 # ②-2 실무 프롬프트 빌더 · #masker 직결 점검 — 100검사 (두 뷰포트 · 스크린샷 downloads/kofiu-v21-prompts/)
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v21.py
 
-# ②-3 발표자 콘솔 동기화 · 6개 기관 통합 시연 — 104검사 (스크린샷 downloads/kofiu-v23-presenter/)
+# ②-3 발표자 콘솔 동기화 · 6개 기관 통합 시연 — 106검사 (스크린샷 downloads/kofiu-v23-presenter/)
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v23.py
 
 # ②-4 덱 기하 검사 — slides 24 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0

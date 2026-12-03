@@ -168,6 +168,13 @@ async def browser_checks(base):
         box_p = await deck.eval_on_selector("#presBtn", "e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}")
         box_o = await deck.eval_on_selector("#ovTopBtn", "e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}")
         check("콘솔 버튼과 전체 보기가 겹치지 않음", box_p[0] + box_p[2] < box_o[0] + 1 and box_p[1] == box_o[1], f"{box_p} / {box_o}")
+        async with ctx.expect_page(timeout=6000) as pinfo:
+            await deck.keyboard.press("p")
+        popen = await pinfo.value
+        await popen.wait_for_load_state("load")
+        check("P 키 → 발표자 콘솔 새 창", popen.url.rstrip("/").endswith("/presenter"), popen.url)
+        check("새 창 제목 = 발표자 콘솔", "발표자 콘솔" in (await popen.title()), await popen.title())
+        await popen.close()
 
         pres, perr, ppost = await new_page(ctx)
         await pres.goto(f"{base}/presenter/", wait_until="load")
