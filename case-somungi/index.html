@@ -638,10 +638,6 @@
   prhs.forEach(function(b){
     b.addEventListener('click',function(){ go(b.dataset.ph,true); });
   });
-  panelsBox.addEventListener('click',function(e){
-    var a=e.target.closest('[data-jump]');
-    if(a){ /* 어휘 표로 이동 + 잠깐 강조 */ }
-  });
   document.querySelectorAll('.rpanel .vocab[data-ph]').forEach(function(v){
     v.addEventListener('click',function(){
       var n=v.dataset.ph;
