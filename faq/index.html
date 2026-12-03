@@ -490,7 +490,7 @@
               <tr><td>csv</td><td>traded_at·kind·won·partner·partner_acct·route·note</td><td>값 분포로 추정</td><td class="num">22건 · 경보 9건</td></tr>
             </tbody></table></div>
           <h3>저장하면 CLI가 그대로 읽습니다</h3>
-          <p><b>“agency_profile.json 저장”</b> → <code>data/agency_profile.json</code>에 넣거나 <code>KOFIU_AGENCY_PROFILE=/경로/agency_profile.json</code>으로 지정.</p>
+          <p><b>“agency_profile.json 저장”</b>을 누르고, 그 파일을 <code>data/agency_profile.json</code>에 넣거나 환경변수 <code>KOFIU_AGENCY_PROFILE</code>로 경로를 지정하면 CLI가 읽습니다.</p>
           <p>실측: 저장한 프로파일로 같은 파일을 CLI에 돌려 <b>22건 · 경보 11건 · 0.22초</b>, 기관명도 지정한 이름으로 출력됐습니다.</p>
           <div class="warnbox"><b>참고</b> 브라우저판과 CLI는 같은 규칙·임계값을 쓰지만, 같은 시간창의 중복 경보를 묶는 방식이 달라 파일에 따라 <b>±1~2건</b> 차이가 날 수 있습니다. 제출용 수치는 CLI로 다시 산출하세요.</div>
           <div class="ev"><span class="k">근거</span><span class="num">실측 · 매핑 7/7 자동 · CLI 0.22초</span>
@@ -519,7 +519,7 @@
             <li><b>관세청</b>: R11을 7일 → 30일, 신고 기준 USD 1만(원화 1,300만)으로 — 외국환거래법 제16조·제18조.</li>
             <li><b>공정위</b>: R2를 “동일 원사업자 → 다수 수급사업자 분할 지급”으로, R3를 “지급 직후 유용”으로 — 하도급법 제13조·제13조의2.</li>
           </ul>
-          <p>바꾸는 순서는 <a href="../harness/docs-EXTENDING_FOR_YOUR_AGENCY.html"><b>다른 기관에서 10분 만에 쓰기</b></a>에 명령과 함께 정리돼 있습니다.</p>
+          <p>바꾸는 순서는 <a href="../harness/docs-EXTENDING_FOR_YOUR_AGENCY.html"><b>다른 기관에서 10분 만에 쓰기</b></a> 문서에 명령과 함께 정리돼 있습니다.</p>
           <div class="ev"><span class="k">근거</span><span class="num">R1~R13 · 세부 변형 16 · 프리셋 3단</span>
             <span class="file">detection_rules.json · agency_profile.example.json</span></div>
           <p class="say"><b>현장 멘트</b>“규칙을 우리 업무에 맞추는 건 코드 수정이 아니라 표 채우기입니다. 단, 바꾸면 테스트 기대값도 같이 바꿔야 합니다.”</p>
