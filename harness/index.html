@@ -709,6 +709,51 @@ footer a{color:var(--muted)}
   .an-preset.on{border-color:var(--gold);background:rgba(212,175,55,.12)}
   .an-preset.on b{color:var(--gold2)}
   .an-ph{font-size:11px;color:var(--soft);margin-left:auto;line-height:1.5}
+  /* ⚙️ 규칙 임계치 직접 조정 — 기본 접힘, 값 변경 시 이 브라우저에서 즉시 재분석 */
+  .an-th{border:1px solid var(--line2);border-radius:10px;background:#080D17;margin-bottom:14px}
+  .an-th.tuned{border-color:rgba(251,191,36,.52);box-shadow:inset 0 0 0 1px rgba(251,191,36,.12)}
+  .an-th.open{border-color:rgba(34,211,238,.45)}
+  .an-th-hd{appearance:none;font:inherit;width:100%;display:flex;align-items:center;gap:8px;text-align:left;
+    background:none;border:0;padding:11px 14px;cursor:pointer;color:var(--body);flex-wrap:wrap}
+  .an-th-hd:hover .an-th-t{color:var(--gold2)}
+  .an-th-t{font-size:12.5px;font-weight:700;color:var(--ink)}
+  .an-th-s{margin-left:auto;font-size:11px;color:var(--soft);font-variant-numeric:tabular-nums}
+  .an-th-s.on{color:var(--gold2);font-weight:700}
+  .an-th-ar{font-style:normal;font-size:11px;color:var(--soft);transition:transform .2s}
+  .an-th-hd[aria-expanded="true"] .an-th-ar{transform:rotate(180deg)}
+  .an-th-body{padding:0 14px 14px;border-top:1px solid var(--line2)}
+  .an-th-lead{font-size:11.5px;color:var(--muted);line-height:1.75;margin:10px 0 12px}
+  .an-th-lead b{color:var(--ink)}
+  .an-th-lead code{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--cyan)}
+  .an-th-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:7px 10px}
+  .an-th-field{border:1px solid var(--line2);border-radius:7px;background:#0A101C;padding:6px 9px 7px;
+    display:grid;grid-template-columns:1fr 94px;gap:3px 8px;align-items:center;min-width:0}
+  .an-th-field.chg{border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.06)}
+  .an-th-fl{grid-column:1/3;display:flex;align-items:baseline;gap:6px;min-width:0}
+  .an-th-fl code{flex:none;font-family:ui-monospace,Menlo,monospace;font-size:10px;color:var(--cyan)}
+  .an-th-fl b{font-size:11.5px;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .an-th-fl em{flex:none;margin-left:auto;font-style:normal;font-size:10px;color:var(--soft)}
+  .an-th-field input[type=range]{grid-column:1;width:100%;height:16px;accent-color:#FBBF24;background:transparent}
+  .an-th-field input[type=number]{grid-column:2;width:100%;background:#060A12;border:1px solid var(--line2);border-radius:4px;
+    color:var(--ink);font-size:11px;padding:3px 5px;font-family:inherit;font-variant-numeric:tabular-nums;text-align:right}
+  .an-th-field input[type=number]:focus{outline:none;border-color:var(--gold)}
+  .an-th-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .an-th-chk{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--body);cursor:pointer}
+  .an-th-chk input{accent-color:#FBBF24;width:14px;height:14px}
+  .an-th-hint{font-size:11px;color:var(--soft)}
+  .an-th-acts{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .an-th-btn{appearance:none;font:inherit;font-size:11.5px;color:var(--body);background:#0A101C;border:1px solid var(--line2);
+    border-radius:6px;padding:6px 11px;cursor:pointer}
+  .an-th-btn:hover{border-color:var(--gold);color:var(--gold2)}
+  .an-th-btn.primary{border-color:rgba(212,175,55,.6);color:var(--gold2);font-weight:700;background:rgba(212,175,55,.1)}
+  .an-th-msg{font-size:11px;color:var(--cyan);min-height:1em;line-height:1.5;flex:1;min-width:120px}
+  .an-th-cmd{display:block;margin-top:8px;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--muted);
+    background:#060A12;border:1px dashed var(--line2);border-radius:5px;padding:6px 9px;overflow-x:auto;white-space:nowrap}
+  @media(max-width:640px){
+    .an-th-grid{grid-template-columns:1fr}
+    .an-th-cmd{white-space:normal;word-break:break-all}
+    .an-presets .an-th-s{white-space:normal}
+  }
   /* 가상 거래내역 생성기 */
   .an-synth{margin-top:12px;border:1px solid rgba(212,175,55,.28);border-radius:10px;
     background:linear-gradient(180deg,rgba(212,175,55,.06),rgba(10,16,28,.4));padding:12px 14px}
@@ -928,6 +973,8 @@ footer a{color:var(--muted)}
       <p>은행 4개에 가상자산거래소·핀테크를 더한 <b>6개 기관</b> 엑셀을 그대로 끌어다 놓으세요.
         서버 전송 없이 이 브라우저 안에서 R1~R13을 계산해 위험도·경보·자금 흐름·STR 초안을 만듭니다. 망분리 PC에서도 그대로 동작합니다.
         같은 자료를 <b>표준·정밀·광역</b> 3단 민감도로 다시 돌려 보거나, 노드·기관을 눌러 해당 경보만 추려 볼 수 있습니다.
+        <b>⚙️ 규칙 임계치 직접 조정</b>을 펼치면 R1·R1b·R3·R6·R11의 핵심 임계치를 숫자·슬라이더로 바꿔 <b>서버 전송 0회</b>로 즉시 재분석하고,
+        그 기준을 담은 <code>agency_profile.json</code>을 내려받아 CLI에서도 같은 임계치로 돌릴 수 있습니다.
         열 이름이 다른 타 부서·타 기관 엑셀은 아래 <b>열 매핑</b>에서 표준 7필드를 드롭다운으로 고쳐 바로 분석하고,
         마음에 들면 <code>agency_profile.json</code>으로 저장해 CLI에 그대로 넘길 수 있습니다.
         실습할 파일이 없으면 <b>🧪 가상 엑셀 생성</b>으로 500·5,000·20,000건을 브라우저 메모리에서 즉시 만들어 넣고,
@@ -953,6 +1000,7 @@ footer a{color:var(--muted)}
       <span class="an-six-note">누른 기관만 분석 · 여섯 개를 다 넣으려면 위 통합 시연</span>
     </div>
     <div class="an-presets" id="anPresets" role="group" aria-label="탐지 민감도 프리셋"></div>
+    <div class="an-th" id="anTh" role="group" aria-label="규칙 임계치 직접 조정"></div>
     <div class="an-lens" id="anLens" role="group" aria-label="타 기관 적용 예시">
       <span class="an-pl">타 기관 1분 체험</span>
       <button class="an-preset on" type="button" data-lens="kofiu" aria-pressed="true"><b>금융정보분석원</b><i>기본 · CTR/CDD</i></button>
@@ -1531,7 +1579,7 @@ footer a{color:var(--muted)}
         <div class="fmt">ZIP</div><a href="visual-harness-guide-skill.zip" download>스킬·스크립트 ZIP 받기 ↓</a>
       </div>
       <div class="res-row">
-        <div><b>kofiu-harness.zip (통합본)</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 362개 — Windows·macOS/Linux 실행기 모두 포함</small></div>
+        <div><b>kofiu-harness.zip (통합본)</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 362개 — Windows·macOS/Linux 실행기 모두 포함 · <code>run_full_audit.py --rules</code> 로 화면에서 조정한 임계치 그대로 실행</small></div>
         <div class="fmt">ZIP</div><a href="kofiu-harness.zip" download>내려받기 ↓</a>
       </div>
       <div class="res-row">
@@ -1875,7 +1923,7 @@ v.addEventListener("error",()=>{
 <script src="assets/vendor/xlsx.full.min.js?v=6"></script>
 <script src="assets/legal-notes.js?v=1"></script>
 <script src="assets/kofiu_search.js?v=6"></script>
-<script src="assets/analyzer.js?v=16"></script>
+<script src="assets/analyzer.js?v=17"></script>
 <script src="assets/agency-lenses.js?v=1"></script>
 <script src="../assets/prompts-data.js?v=1"></script>
 <script src="assets/masker.js?v=4"></script>

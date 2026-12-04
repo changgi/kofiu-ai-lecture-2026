@@ -16,7 +16,7 @@
 | 웹 페이지 | 10 | 포털 · 웹 덱 · 하네스 · 시각 가이드 · 브라우저 에이전트 · 실습 · 현장 Q&A · 소문기 사례 · **실무 프롬프트** · **실전 퀴즈/체크리스트** |
 | 강의 장표 | 24장 (5개 모듈) | `lecture_deck.html` · PPTX · PDF · PNG 24장 |
 | 실무 프롬프트 | 12종 (4분류) | `prompts/` — 변수 치환 · 마스킹 슬롯 · 출력 형식 고정 · 원클릭 복사 |
-| 통합 검색 인덱스 | 153항목 | 장표 24 · 페이지 절 54 · 자료 10 · 도구·용어 65 (`assets/search-index.js`) |
+| 통합 검색 인덱스 | 156항목 | 장표 24 · 페이지 절 57 · 자료 10 · 도구·용어 65 (`assets/search-index.js`) |
 | 도구 추천 조합 | 18가지 (3×3×2) | 포털 `#tool-finder` |
 | 하네스 검사 | 362/362 | `kofiu-harness` — 브라우저↔CLI 교차검증 포함 |
 | 배포 PDF | 8종 | 계획서 · 소문기 · 실행 가이드 · 실무 매뉴얼 · Q&A · 큐시트 · 치트시트 · 전체 강의안 |
@@ -38,7 +38,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 특강 포털 — 개요, **통합 검색(Ctrl K)**, **우리 부서 AI 도구 1분 추천기**, 12·21 3단계 체험 코스, 5개 모듈 커리큘럼, 바로가기, 자료실(붙임 PDF 미리보기) |
-| `assets/search-index.js` | **정적 검색 인덱스 154항목** — 장표 제목·키워드, 페이지 절, PDF·ZIP, 도구·용어. 생성기 `tools/build_search_index.py` |
+| `assets/search-index.js` | **정적 검색 인덱스 156항목** — 장표 제목·키워드, 페이지 절, PDF·ZIP, 도구·용어. 생성기 `tools/build_search_index.py` |
 | `lecture_deck.html` | **24장 웹 덱**(단일 HTML) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면, `G` 24장 전체 보기, **`P` 발표자 콘솔**, 프롬프트·명령 원클릭 복사, 모바일 하단 고정 내비·스와이프 |
 | `presenter/` | **발표자 콘솔(듀얼 창)** — 공유 창은 덱 하나만 두고 보조 모니터에서 현재·다음 장표 미리보기 · 발표자 노트 24장(A-/A+) · 120분 타임키퍼 · 1클릭 시연 런처. 덱과 `BroadcastChannel`(미지원 시 `localStorage`) **0바이트 양방향 동기화** — 콘솔에서 넘기면 공유 화면이 따라오고, 덱에서 넘겨도 콘솔이 따라온다 |
 | `presenter/deck-data.js` | 콘솔 데이터(장표 24장 노트·권장 시간) — 원본은 덱의 `data-notes`, 생성기 `tools/build_presenter.py --check` |
@@ -46,12 +46,12 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | `assets/lecture/previews/` | 장표에 삽입된 실제 사이트·앱 캡처 34종 + 시각 가이드 도해 3종 |
 | `assets/plan/` | 공식 교육계획서 — PDF · HWPX · MD, 페이지 미리보기 |
 | `assets/docs/` | ANA 스탠드얼론 실행 가이드(10쪽) · 실무 매뉴얼(8쪽) · **120분 실강연 큐시트**(A4 9쪽) · **수강생 1쪽 치트시트** · **현장 Q&A 예상답변집**(8쪽) + 1쪽 미리보기 |
-| `harness/` | **KoFIU 전용 하네스** — 무전송 분석기(R1~R13 · 탐지 민감도 3단 · 열 매핑 · 타 기관 1분 체험 · SVG 자금 흐름 · CSV · STR 초안 · A4 리포트 인쇄) · **0바이트 개인정보 마스킹·비식별화(`#masker`)** · 법령 탐색기 · 시각적 아키텍처 가이드, 에이전트 4 · 스킬 5 · **검사 362개**, ZIP 배포 |
+| `harness/` | **KoFIU 전용 하네스** — 무전송 분석기(R1~R13 · 탐지 민감도 3단 · **⚙️ 규칙 임계치 직접 조정(15항목 즉시 재분석 · `agency_profile.json` → CLI `--rules`)** · 열 매핑 · 타 기관 1분 체험 · SVG 자금 흐름 · CSV · STR 초안 · A4 리포트 인쇄) · **0바이트 개인정보 마스킹·비식별화(`#masker`)** · 법령 탐색기 · 시각적 아키텍처 가이드, 에이전트 4 · 스킬 5 · **검사 362개**, ZIP 배포 |
 | `harness/visual-guide.html` | 시각적 아키텍처 가이드 — Maarten 6축 · 7개 SVG 도해 · 그림마다 `SVG 저장`/`PNG 저장 ×2` · `PDF 저장 / 인쇄`(A4 약 14쪽) |
 | `browser-agents/` | **AI 에이전트용 브라우저 도구 6종 비교** — 컴퓨터 유즈 vs 브라우저 유즈 3계층, 인라인 SVG 두 축, 6종 카드·비교표, **빅테크 크롬 에디션 3사**(Claude in Chrome · Gemini in Chrome · ChatGPT 확장), 상황별 선택, 보안 8체크, 용어 8개 (S18 상세판) |
 | `practice/` | 다중 기관 엑셀 실습 — 샘플 거래내역 6종(XLSX), 열 매핑표, 4단계 가이드, 프롬프트, 라이브 3클릭 |
 | `faq/` | **현장 Q&A 예상답변집 12문항** — 보안·망분리 3, 법령·책임 3, 기술·성능 4, 도입·운영 2 (근거 법령·실측 수치) |
-| `quiz/` | **실전 5문항 퀴즈 & 내 업무 체크리스트** — 보기 선택 즉시 정오답·해설·관련 페이지 딥링크, 5항목 체크로 내일 아침 1~2분 액션 요약·복사, `localStorage` 저장, **외부 요청 0건**(망분리 PC에서도 동작) |
+| `quiz/` | **실전 5문항 퀴즈 & 내 업무 체크리스트 & 부서 실행 카드** — 보기 선택 즉시 정오답·해설·관련 페이지 딥링크, 5항목 체크로 내일 아침 1~2분 액션 요약·복사, **부서 유형(심사·분석/기획·법령/일반 행정)×데이터 등급(A/B/C) → 「우리 부서 AI 도입 1쪽 실행 카드」(A4 1쪽 인쇄·공문용 텍스트 복사)**, `localStorage` 저장, **외부 요청 0건**(망분리 PC에서도 동작) |
 | `prompts/` | **실무 프롬프트 빌더 12종** — 4분류 · 입력 변수 즉시 치환 · 마스킹 자료 슬롯 · 출력 형식 고정(보고서/표/개조식) · 원클릭 복사 · `#p01`~`#p12` 딥링크 · 전부 브라우저 안에서(0바이트) |
 | `assets/prompts-data.js` | 프롬프트 12종 정의(목적·변수·슬롯·출력 형식·본문) — `/prompts/`와 `#masker` 2단계가 함께 읽는 한 곳 |
 | `case-somungi/` | 1870년 소문기(疎文記) 사례 — 보고서 PDF·HWPX·MD, 발표 PPTX, 카드뉴스 5컷, 30초 영상 |
@@ -59,6 +59,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | `qa_portal_v21.py` | **실무 프롬프트 빌더 점검** — 12종 조립·변수·슬롯·복사·해시 딥링크·`#masker` 직결·두 뷰포트 넘침/글자/오류 (100검사) |
 | `qa_portal_v22.py` | QR 인라인 디코딩 · 공문서·한글 표 복사 · 3단 파이프라인 (48검사) |
 | `qa_portal_v23.py` | **발표자 콘솔 동기화**(덱↔콘솔·P키 새 창·점프·폴백) · **#analyzer 6개 기관 통합 시연**(52·23·100·R1b) · CLI 1:1 · 1920/390 넘침 0 · 오류 0 (106검사) |
+| `qa_portal_v24.py` | **⚙️ 규칙 임계치 직접 조정**(기본 접힘·15항목·값 변경 즉시 재분석·네트워크 0건·JSON 내려받기·화면↔CLI 1:1·기본값 복원) · **부서 AI 도입 1쪽 실행 카드**(부서×등급·점수·체크 결합·A4 1쪽 인쇄·텍스트 복사) · 1920/390 넘침 0 · 오류 0 (126검사) |
 | `tools/build_presenter.py` | 콘솔 데이터 생성기 — `--check`로 덱 노트와 일치 여부 확인 |
 | `tools/check_deck.py` | **덱 기하 검사** — 24장을 실제로 띄워 장표 밖 요소(OUT OF BOUNDS)·잘린 글자(TEXT OVERFLOW) 0 확인 |
 | `tools/build_search_index.py` | 검색 인덱스 생성기 — `--check`로 저장본과 일치 여부 확인 |
@@ -202,6 +203,9 @@ python3 repos/kofiu-ai-lecture-2026/qa_portal_v21.py
 # ②-3 발표자 콘솔 동기화 · 6개 기관 통합 시연 — 106검사 (스크린샷 downloads/kofiu-v23-presenter/)
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v23.py
 
+# ②-4 규칙 임계치 직접 조정 · 부서 AI 도입 1쪽 실행 카드 — 126검사 (downloads/kofiu-v24-tune/ — A4 PDF 포함)
+python3 repos/kofiu-ai-lecture-2026/qa_portal_v24.py
+
 # ②-4 덱 기하 검사 — slides 24 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0
 python3 repos/kofiu-ai-lecture-2026/tools/check_deck.py
 
@@ -242,7 +246,7 @@ python3 repos/kofiu-harness/scripts/make_standalone_zip.py      # kofiu-ana-stan
 
 ```bash
 cd repos/kofiu-ai-lecture-2026
-python3 tools/build_search_index.py     # assets/search-index.js (152항목)
+python3 tools/build_search_index.py     # assets/search-index.js (156항목)
 python3 tools/build_search_index.py --check
 ```
 

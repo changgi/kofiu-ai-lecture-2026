@@ -64,6 +64,71 @@
   };
   let TH = PRESETS.standard.th;
 
+  // ---------------------------------------------------------------- 규칙 임계치 직접 조정
+  // 화면에서 바꾼 값은 CLI(data/detection_rules.json)와 같은 키 이름으로 내보낸다.
+  // agency_profile.json 의 thresholds 블록을 그대로 --rules 로 넘기면 같은 기준이 된다.
+  const TUNE_FIELDS = [
+    { k: "r1Window", rule: "R1·R2", name: "분할 시간창", unit: "분", min: 5, max: 120, step: 5, cli: "window_min" },
+    { k: "r1Count", rule: "R1·R2", name: "최소 건수", unit: "회", min: 2, max: 6, step: 1, cli: "min_split_count" },
+    { k: "r1Min", rule: "R1", name: "건당 기준금액", unit: "원", min: 0, max: 1000000, step: 100000, cli: "r1_min_amount",
+      note: "0 = 제한 없음" },
+    { k: "r1bWindow", rule: "R1b", name: "복수기관 연계 시간창", unit: "분", min: 10, max: 120, step: 5, cli: "r1b_window_min" },
+    { k: "r1bBanks", rule: "R1b", name: "최소 기관 수", unit: "곳", min: 2, max: 4, step: 1, cli: "r1b_min_banks" },
+    { k: "r2Amount", rule: "R2", name: "분할 이체 합계 기준", unit: "원", min: 1000000, max: 20000000, step: 1000000, cli: "fanout_min_amount" },
+    { k: "r3Window", rule: "R3", name: "급속이체 시간창", unit: "분", min: 10, max: 180, step: 5, cli: "pass_through_minutes" },
+    { k: "r3Ratio", rule: "R3", name: "급속이체 유출 비율", unit: "%", min: 50, max: 100, step: 5, cli: "pass_through_ratio" },
+    { k: "nearRatio", rule: "R4·R5", name: "CTR 직하 비율", unit: "%", min: 70, max: 99, step: 1, cli: "near_ctr_ratio" },
+    { k: "r6Start", rule: "R6", name: "심야시간 시작", unit: "시", min: 0, max: 23, step: 1, cli: "r6_night_start" },
+    { k: "r6End", rule: "R6", name: "심야시간 종료", unit: "시", min: 0, max: 23, step: 1, cli: "r6_night_end" },
+    { k: "r11Usd", rule: "R11", name: "신고 기준금액", unit: "USD", min: 5000, max: 20000, step: 1000, cli: "fx_report_usd" },
+    { k: "r11Rate", rule: "R11", name: "적용 환율", unit: "원/USD", min: 1100, max: 1500, step: 10, cli: "fx_krw_per_usd" },
+    { k: "r11Days", rule: "R11", name: "분할 창", unit: "일", min: 1, max: 30, step: 1, cli: "fx_window_days" },
+    { k: "r11Count", rule: "R11", name: "최소 건수", unit: "건", min: 2, max: 5, step: 1, cli: "fx_min_count" },
+  ];
+  const TUNE_DEFAULT = {
+    r1Window: 30, r1Count: 3, r1Min: 0, r1bWindow: 30, r1bBanks: 2, r2Amount: 5000000,
+    r3Window: 60, r3Ratio: 80, nearRatio: 90, r6Start: 22, r6End: 6, r6Only: false,
+    r11Usd: 10000, r11Rate: 1300, r11Days: 7, r11Count: 2,
+  };
+  let TUNE = Object.assign({}, TUNE_DEFAULT);
+
+  function tuneFromTh(th) {
+    return Object.assign({}, TUNE_DEFAULT, {
+      r1Window: th.r1[0], r1Count: th.r1[1], r1Min: th.r1[2] || 0,
+      r1bWindow: th.r1b[0], r1bBanks: th.r1b[2], r2Amount: th.r2[2],
+      r3Window: th.r3[0], r3Ratio: Math.round(th.r3[1] * 100),
+      nearRatio: Math.round(th.r4[0] * 100),
+      r11Days: th.r11[0], r11Count: th.r11[1],
+      r11Usd: th.r11[3] || 10000, r11Rate: th.r11[2] || 1300,
+    });
+  }
+
+  function thFromTune(base) {
+    base = base || PRESETS.standard.th;
+    return Object.assign({}, base, {
+      r1: [TUNE.r1Window, TUNE.r1Count, TUNE.r1Min],
+      r1b: [TUNE.r1bWindow, TUNE.r1Count, TUNE.r1bBanks],
+      r2: [TUNE.r1Window, TUNE.r1Count, TUNE.r2Amount],
+      r3: [TUNE.r3Window, TUNE.r3Ratio / 100],
+      r4: [TUNE.nearRatio / 100, base.r4[1]], r5: [TUNE.nearRatio / 100],
+      r6: [TUNE.r6Start, TUNE.r6End, TUNE.r6Only ? 1 : 0],
+      r11: [TUNE.r11Days, TUNE.r11Count, TUNE.r11Rate, TUNE.r11Usd],
+    });
+  }
+
+  function changedTune() {
+    const d = TUNE_DEFAULT;
+    return TUNE_FIELDS.filter((f) => Number(TUNE[f.k]) !== Number(d[f.k]))
+      .concat(TUNE.r6Only !== d.r6Only ? [{ k: "r6Only", rule: "R6", name: "심야에만 R6 경보" }] : []);
+  }
+
+  function tuneSummary(v) {
+    const f = TUNE_FIELDS.find((x) => x.k === v.k);
+    if (!f) return v.name;
+    const val = (f.unit === "원" || f.unit === "USD") ? won(TUNE[f.k]) : TUNE[f.k];
+    return `${f.rule} ${f.name} ${val}${f.unit}`;
+  }
+
   const SAMPLES = [
     "샘플1_국민은행_2026-11.xlsx",
     "샘플2_신한은행_2026-11.xlsx",
@@ -694,9 +759,11 @@
     const alerts = [];
     const push = (o) => alerts.push(Object.assign({ confidence: 0.8 }, o));
 
-    // R1 동일 계좌 분할 현금 인출
+    // R1 동일 계좌 분할 현금 인출 (th.r1 = [창(분), 횟수, 건당 기준금액])
     const cashOut = tx.filter((t) => t.isCash && t.direction === "출금");
-    groupBy(cashOut, key).forEach((rows, k) => {
+    const r1Min = Number(th.r1[2]) || 0;
+    const cashR1 = r1Min > 0 ? cashOut.filter((t) => t.amount >= r1Min) : cashOut;
+    groupBy(cashR1, key).forEach((rows, k) => {
       const st = windowStats(rows, th.r1[0], (t) => t.amount);
       clusters(rows, th.r1[0]).forEach((cl) => {
         let bi = -1, best = 0;
@@ -705,7 +772,8 @@
           const r = rows[bi], s = st[bi];
           push({ rule: "R1_STRUCTURING_CASH", severity: "HIGH", bank: r.bank, subject: r.subject,
             dt: r.dt, amount: r.amount, counterparty: r.counterparty, windowCount: s.n, windowSum: s.sum,
-            detail: `${th.r1[0]}분 내 현금 인출 ${s.n}회, 합계 ${won(s.sum)}원`,
+            detail: `${th.r1[0]}분 내 현금 인출 ${s.n}회, 합계 ${won(s.sum)}원` +
+              (r1Min > 0 ? ` (건당 ${won(r1Min)}원 이상)` : ""),
             legal_hook: "특정금융정보법 제4조의2제2항(분할보고), 제4조(STR)", confidence: 0.9 });
         }
       });
@@ -835,11 +903,19 @@
       }
     });
 
-    // R6 가상자산 종결
-    tx.filter((t) => t.isVasp && t.direction === "출금").forEach((t) => {
+    // R6 가상자산 종결 (th.r6 = [심야 시작, 심야 종료, 심야 한정 여부])
+    const r6 = th.r6 || [22, 6, 0];
+    const nightOnly = !!r6[2];
+    const inNight = (d) => {
+      const h = d.getHours();
+      return r6[0] <= r6[1] ? (h >= r6[0] && h < r6[1]) : (h >= r6[0] || h < r6[1]);
+    };
+    tx.filter((t) => t.isVasp && t.direction === "출금")
+      .filter((t) => !nightOnly || inNight(t.dt)).forEach((t) => {
       push({ rule: "R6_VASP_TERMINATION", severity: "HIGH", bank: t.bank, subject: t.subject, dt: t.dt,
         amount: t.amount, counterparty: t.counterparty, windowCount: 1, windowSum: t.amount,
-        detail: `가상자산사업자(추정)에게 ${won(t.amount)}원 이체 — 자금 흐름 종결점`,
+        detail: `가상자산사업자(추정)에게 ${won(t.amount)}원 이체 — 자금 흐름 종결점` +
+          (nightOnly ? ` (심야 ${p2(r6[0])}–${p2(r6[1])}시 한정)` : ""),
         legal_hook: "특정금융정보법 제5조의3(전신송금 정보), 제4조(STR)", confidence: 0.8 });
     });
 
@@ -927,7 +1003,7 @@
           detail: `환치·역송금·송금대행 표기 ${arb.length}건, 합계 ${won(sum)}원 — 무등록 외국환업무·차명송금 의심`,
           legal_hook: "외국환거래법 제8조(등록)·제27조의2(벌칙), 특정금융정보법 제4조(STR)", confidence: 0.9 });
       }
-      const thr = FX_REPORT_USD * FX_KRW;
+      const thr = (Number(th.r11[3]) || FX_REPORT_USD) * (Number(th.r11[2]) || FX_KRW);
       const small = rows.filter((t) => t.amount < thr);
       if (small.length < th.r11[1]) return;
       const sum = small.reduce((s, t) => s + t.amount, 0);
@@ -1159,7 +1235,7 @@
     const { tx, alerts, risk } = STATE;
     const d = new Date();
     const stamp = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
-    const pset = PRESETS[STATE.preset || "standard"];
+    const pset = presetInfo();
     const inst = byInstitution(alerts, tx);
     const crit = alerts.filter((a) => a.severity === "CRITICAL").length;
     const high = alerts.filter((a) => a.severity === "HIGH").length;
@@ -1174,7 +1250,7 @@
     const html = [];
     html.push('<div style="font-family:\'맑은 고딕\',\'Malgun Gothic\',\'Noto Sans KR\',sans-serif;font-size:10.5pt;color:#000">');
     html.push(`<p style="font-size:13.5pt;font-weight:bold;margin:0 0 5pt">${esc(title)}</p>`);
-    html.push(`<p ${DOC_META}>생성 ${stamp} · 브라우저 로컬 분석(서버 전송 0바이트) · 탐지 민감도 ${esc(pset.label)}(${esc(pset.sub)}) · R12·R13은 법정 기준 고정</p>`);
+    html.push(`<p ${DOC_META}>생성 ${stamp} · 브라우저 로컬 분석(서버 전송 0바이트) · 탐지 민감도 ${esc(pset.label)}(${esc(pset.sub)}) · R12·R13은 법정 기준 고정${STATE.tuned ? ` · 조정: ${esc(changedTune().map(tuneSummary).join(", "))}` : ""}</p>`);
     html.push(`<p ${DOC_META}>분석 거래 <b>${tx.length.toLocaleString("ko-KR")}건</b> / ${banks}개 기관 · 탐지 경보 <b>${alerts.length}건</b>(CRITICAL ${crit} · HIGH ${high} · MEDIUM ${mid}) · 종합 위험도 <b>${scored.score}/100(${esc(scored.band)})</b></p>`);
 
     html.push(`<p ${DOC_HEAD}>1. 기관별 위험도</p>`);
@@ -1345,7 +1421,7 @@
     `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`) : "";
 
   let STATE = { tx: [], alerts: [], risk: null, files: [], raw: [], maps: {}, activeFile: null,
-    elapsed: 0, preset: "standard", selFilter: null, legalOpen: null };
+    elapsed: 0, preset: "standard", tuned: false, tuneOpen: false, selFilter: null, legalOpen: null };
 
   function sortAlerts(alerts) {
     alerts.sort((a, b) => (SEV_ORDER[a.severity] - SEV_ORDER[b.severity]) ||
@@ -1376,25 +1452,226 @@
         return `<button type="button" class="an-preset ${k === cur ? "on" : ""}" data-preset="${k}" aria-pressed="${k === cur}" title="${esc(p.label)} (${esc(p.sub)}) — ${esc(p.note)}">
           <b>${esc(p.label)}</b><i>${esc(p.sub)}</i>${c ? `<em>${c.n}건</em>` : ""}</button>`;
       }).join("") +
-      `<span class="an-ph">${esc(PRESETS[cur].note)}</span>`;
+      (STATE.tuned ? `<button type="button" class="an-preset tuned" data-preset-open="1" aria-pressed="true" title="규칙 임계치 직접 조정 — 누르면 패널을 엽니다">
+          <b>⚙️ 직접 조정</b><i>${changedTune().length}개 항목</i><em>${STATE.alerts.length}건</em></button>` : "") +
+      `<span class="an-ph">${esc(presetInfo().note)}</span>`;
+    const openBtn = el.querySelector("[data-preset-open]");
+    if (openBtn) openBtn.addEventListener("click", () => { STATE.tuneOpen = true; renderTune(); const b = $("#anThBody"); if (b) b.scrollIntoView({ behavior: "smooth", block: "center" }); });
     el.querySelectorAll("[data-preset]").forEach((b) => {
       b.addEventListener("click", () => applyPreset(b.dataset.preset));
     });
   }
 
   function applyPreset(k) {
-    if (!PRESETS[k] || k === STATE.preset) return;
+    if (!PRESETS[k]) return;
+    if (k === STATE.preset && !STATE.tuned) return;
     STATE.preset = k;
+    STATE.tuned = false;
     TH = PRESETS[k].th;
+    TUNE = tuneFromTh(TH);
     STATE.selFilter = null;
     if (STATE.tx.length) {
       const t0 = performance.now();
       STATE.alerts = sortAlerts(detect(STATE.tx, TH).concat(STATE.auditAlerts || []));
       STATE.risk = riskScore(STATE.alerts);
-      STATE.elapsed = Math.round(performance.now() - t0);
+      STATE.elapsed = Math.max(1, Math.round(performance.now() - t0));
       renderResult();
     }
     renderPresets();
+    renderTune();
+  }
+
+  // ---------------------------------------------------------------- 규칙 임계치 직접 조정 UI
+  // 접기/펴기 기본 접힘 — 펴면 15개 핵심 임계치를 숫자·슬라이더로 바꾸고,
+  // 값이 바뀔 때마다 이 브라우저에서만 다시 계산한다(네트워크 요청 0건).
+  function presetInfo() {
+    const p = PRESETS[STATE.preset || "standard"] || PRESETS.standard;
+    if (!STATE.tuned) return { label: p.label, sub: p.sub, note: p.note };
+    const n = changedTune().length;
+    return { label: `${p.label}+조정`, sub: `직접 조정 ${n}개`,
+      note: changedTune().map(tuneSummary).join(" · ") || p.note };
+  }
+
+  function fmtTuneVal(f, v) {
+    if (f.unit === "원" || f.unit === "USD") return won(v);
+    return String(v);
+  }
+
+  function renderTune() {
+    const el = $("#anTh");
+    if (!el) return;
+    const open = STATE.tuneOpen;
+    const changed = changedTune();
+    const stateTxt = changed.length ? `조정 ${changed.length}개 적용 중 · 서버 전송 0회` : `표준과 동일 · 서버 전송 0회`;
+    if (!el.dataset.mount) {
+      el.innerHTML = `
+        <button type="button" class="an-th-hd" id="anThBtn" aria-expanded="false" aria-controls="anThBody">
+          <span class="an-th-t">⚙️ 규칙 임계치 직접 조정</span>
+          <span class="an-th-s" id="anThState"></span><i class="an-th-ar" aria-hidden="true">▾</i></button>
+        <div class="an-th-body" id="anThBody" hidden>
+          <p class="an-th-lead">값을 바꿈면 <b>이 브라우저 안에서만</b> 즉시 재분석됩니다 — 경보 수·위험도·자금 흐름이 바로 갱신되고 네트워크 요청은 0건입니다.
+            조정한 값과 열 매핑은 <b>agency_profile.json</b> 으로 내려받아 CLI(<code>run_full_audit.py --rules</code>)에서 같은 기준으로 쓸 수 있습니다.</p>
+          <div class="an-th-grid" id="anThGrid"></div>
+          <div class="an-th-row">
+            <label class="an-th-chk"><input type="checkbox" id="anThNight"> <span>R6를 심야 시간대에만 경보</span></label>
+            <span class="an-th-hint" id="anThNightHint"></span>
+          </div>
+          <div class="an-th-acts">
+            <button type="button" class="an-th-btn primary" id="anThJson">⬇ agency_profile.json 내려받기</button>
+            <button type="button" class="an-th-btn" id="anThReset">↺ 기본값 복원</button>
+            <button type="button" class="an-th-btn" id="anThCmd">CLI 명령 복사</button>
+            <span class="an-th-msg" id="anThMsg" aria-live="polite"></span>
+          </div>
+          <code class="an-th-cmd" id="anThCmdText">python3 scripts/run_full_audit.py --input practice --out out/ --rules data/agency_profile.json</code>
+        </div>`;
+      el.dataset.mount = "1";
+      el.querySelector("#anThBtn").addEventListener("click", () => {
+        STATE.tuneOpen = !STATE.tuneOpen;
+        renderTune();
+      });
+      el.querySelector("#anThNight").addEventListener("change", (e) => setTune("r6Only", e.target.checked));
+      el.querySelector("#anThReset").addEventListener("click", resetTune);
+      el.querySelector("#anThJson").addEventListener("click", downloadAgencyProfile);
+      el.querySelector("#anThCmd").addEventListener("click", copyCliCmd);
+      const grid = el.querySelector("#anThGrid");
+      grid.innerHTML = TUNE_FIELDS.map((f) => `
+        <div class="an-th-field" data-f="${f.k}">
+          <div class="an-th-fl"><code>${esc(f.rule)}</code><b>${esc(f.name)}</b><em>${esc(f.unit)}</em></div>
+          <input type="range" data-range="${f.k}" min="${f.min}" max="${f.max}" step="${f.step}" aria-label="${esc(f.rule)} ${esc(f.name)}">
+          <input type="number" data-num="${f.k}" min="${f.min}" max="${f.max}" step="${f.step}" inputmode="numeric" aria-label="${esc(f.rule)} ${esc(f.name)} 숫자">
+        </div>`).join("");
+      grid.querySelectorAll("[data-range]").forEach((r) => r.addEventListener("input", () => setTune(r.dataset.range, Number(r.value))));
+      grid.querySelectorAll("[data-num]").forEach((r) => r.addEventListener("input", () => {
+        const v = Number(r.value);
+        if (r.value !== "" && isFinite(v)) setTune(r.dataset.num, v);
+      }));
+    }
+    const btn = el.querySelector("#anThBtn"), body = el.querySelector("#anThBody");
+    btn.setAttribute("aria-expanded", String(!!open));
+    btn.classList.toggle("on", !!open);
+    body.hidden = !open;
+    el.classList.toggle("open", !!open);
+    el.classList.toggle("tuned", changed.length > 0);
+    el.querySelector("#anThState").textContent = stateTxt;
+    const st = el.querySelector("#anThState");
+    if (st) st.classList.toggle("on", changed.length > 0);
+    TUNE_FIELDS.forEach((f) => {
+      const box = el.querySelector(`.an-th-field[data-f="${f.k}"]`);
+      if (!box) return;
+      const rg = box.querySelector("[data-range]"), nm = box.querySelector("[data-num]");
+      if (rg) rg.value = TUNE[f.k];
+      if (nm && document.activeElement !== nm) nm.value = TUNE[f.k];
+      box.classList.toggle("chg", Number(TUNE[f.k]) !== Number(TUNE_DEFAULT[f.k]));
+    });
+    const nk = el.querySelector("#anThNight");
+    if (nk) nk.checked = !!TUNE.r6Only;
+    const nh = el.querySelector("#anThNightHint");
+    if (nh) nh.textContent = `${String(TUNE.r6Start).padStart(2, "0")}시–${String(TUNE.r6End).padStart(2, "0")}시 이체만 R6 경보`;
+  }
+
+  function setTune(k, v) {
+    if (!(k in TUNE)) return;
+    if (k === "r6Only") { TUNE.r6Only = !!v; }
+    else {
+      const f = TUNE_FIELDS.find((x) => x.k === k);
+      if (!f) return;
+      v = Math.min(f.max, Math.max(f.min, Number(v) || 0));
+      TUNE[k] = v;
+    }
+    STATE.tuned = true;
+    TH = thFromTune(PRESETS[STATE.preset || "standard"].th);
+    STATE.selFilter = null;
+    if (STATE.tx.length) {
+      const t0 = performance.now();
+      STATE.alerts = sortAlerts(detect(STATE.tx, TH).concat(STATE.auditAlerts || []));
+      STATE.risk = riskScore(STATE.alerts);
+      STATE.elapsed = Math.max(1, Math.round(performance.now() - t0));
+      renderResult();
+    }
+    renderPresets();
+    renderTune();
+    const msg = $("#anThMsg");
+    if (msg) msg.textContent = STATE.tx.length ? `재분석 · 경보 ${STATE.alerts.length}건 · ${STATE.elapsed}ms` : "값을 저장했습니다 — 파일을 넣으면 이 값으로 바로 분석합니다.";
+  }
+
+  function resetTune() {
+    STATE.preset = "standard";
+    STATE.tuned = false;
+    TUNE = Object.assign({}, TUNE_DEFAULT);
+    TH = PRESETS.standard.th;
+    STATE.selFilter = null;
+    if (STATE.tx.length) {
+      const t0 = performance.now();
+      STATE.alerts = sortAlerts(detect(STATE.tx, TH).concat(STATE.auditAlerts || []));
+      STATE.risk = riskScore(STATE.alerts);
+      STATE.elapsed = Math.max(1, Math.round(performance.now() - t0));
+      renderResult();
+    }
+    renderPresets();
+    renderTune();
+    const msg = $("#anThMsg");
+    if (msg) msg.textContent = STATE.tx.length ? `기본값(표준)으로 되돌렸습니다 · 경보 ${STATE.alerts.length}건` : "기본값(표준)으로 되돌렸습니다.";
+  }
+
+  // CLI(run_full_audit.py)가 읽는 임계키 그대로
+  function cliThresholds() {
+    return {
+      window_min: TUNE.r1Window, min_split_count: TUNE.r1Count, r1_min_amount: TUNE.r1Min,
+      r1b_window_min: TUNE.r1bWindow, r1b_min_banks: TUNE.r1bBanks,
+      fanout_min_amount: TUNE.r2Amount,
+      pass_through_minutes: TUNE.r3Window, pass_through_ratio: TUNE.r3Ratio / 100,
+      near_ctr_ratio: TUNE.nearRatio / 100,
+      r6_night_only: !!TUNE.r6Only, r6_night_start: TUNE.r6Start, r6_night_end: TUNE.r6End,
+      fx_report_usd: TUNE.r11Usd, fx_krw_per_usd: TUNE.r11Rate,
+      fx_window_days: TUNE.r11Days, fx_min_count: TUNE.r11Count,
+    };
+  }
+
+  function activeMap() {
+    if (STATE.activeFile && STATE.maps[STATE.activeFile]) return STATE.maps[STATE.activeFile];
+    const k = Object.keys(STATE.maps || {})[0];
+    return k ? STATE.maps[k] : null;
+  }
+
+  function agencyProfileJson() {
+    const map = activeMap();
+    const base = map ? profileJson(map) : {
+      name: "우리기관", base: null, required: [], date_cols: [], time_col: null, amount_col: null,
+      dir_col: null, in_col: null, out_col: null, cp_name_col: null, cp_acct_col: null,
+      channel_col: null, memo_col: null, own_acct_col: null, dir_in_pat: MAP_DEFAULT_IN,
+    };
+    const changed = changedTune();
+    const obj = Object.assign({}, base);
+    obj["_설명"] = "무전송 분석기 「규칙 임계치 직접 조정」에서 내려받은 기관 프로파일입니다. " +
+      "data/agency_profile.json 으로 복사하면 kofiu_analyze.py·run_full_audit.py 가 열 매핑을 자동 인식하고, " +
+      "`run_full_audit.py --rules data/agency_profile.json` 으로 **같은 임계치**를 그대로 씁니다(thresholds 블록).";
+    obj.thresholds = cliThresholds();
+    obj.tuning = {
+      "_설명": "화면에 보이는 값 그대로(조정 전 기본값도 함께 — 기본값은 data/detection_rules.json 과 같습니다)",
+      preset: (PRESETS[STATE.preset || "standard"] || PRESETS.standard).label,
+      tuned: changed.length > 0, changed: changed.map((c) => c.k),
+      values: Object.assign({}, TUNE), defaults: Object.assign({}, TUNE_DEFAULT),
+    };
+    obj.cli = { rules: "data/agency_profile.json",
+      command: "python3 scripts/run_full_audit.py --input practice --out out/ --rules data/agency_profile.json" };
+    obj.exported_at = new Date().toISOString().slice(0, 16).replace("T", " ") + " (KST 기준 브라우저 시각)";
+    obj.source = "kofiu.archives.ai.kr/harness/#analyzer — 규칙 임계치 직접 조정";
+    return obj;
+  }
+
+  function downloadAgencyProfile() {
+    const obj = agencyProfileJson();
+    downloadText("agency_profile.json", JSON.stringify(obj, null, 2), "application/json;charset=utf-8");
+    const msg = $("#anThMsg");
+    const n = changedTune().length;
+    if (msg) msg.textContent = `agency_profile.json 내려받음 — 임계치 ${n ? n + "개 조정" : "기본값"} · 열 매핑 ${obj.date_cols && obj.date_cols[0] ? obj.date_cols[0] : "미지정"} · CLI --rules 로 그대로`;
+  }
+
+  async function copyCliCmd() {
+    const cmd = "python3 scripts/run_full_audit.py --input practice --out out/ --rules data/agency_profile.json";
+    const msg = $("#anThMsg");
+    try { await navigator.clipboard.writeText(cmd); if (msg) msg.textContent = "CLI 명령을 복사했습니다 — data/agency_profile.json 을 두고 실행하세요."; }
+    catch (e) { if (msg) msg.textContent = "복사가 차단되었습니다 — 아래 명령을 직접 선택해 복사하세요."; }
   }
 
   function toggleFilter(f) {
@@ -1764,7 +2041,7 @@
     const inst = byInstitution(alerts, tx);
     const crit = alerts.filter((a) => a.severity === "CRITICAL").length;
     const high = alerts.filter((a) => a.severity === "HIGH").length;
-    const pset = PRESETS[STATE.preset || "standard"];
+    const pset = presetInfo();
     kpis.innerHTML = `
       <div class="an-kpi"><span>분석 거래</span><b>${tx.length}</b><small>${new Set(tx.map(t=>t.bank)).size}개 기관</small></div>
       <div class="an-kpi"><span>탐지 경보</span><b>${alerts.length}</b><small>CRITICAL ${crit} · HIGH ${high} · ${esc(pset.label)}</small></div>
@@ -2032,7 +2309,7 @@
     STATE.elapsed = Math.max(1, Math.round(performance.now() - t0));
     STATE.selFilter = null;
     STATE.counts = presetCounts();
-    renderFiles(); renderResult(); renderPresets(); renderMapper();
+    renderFiles(); renderResult(); renderPresets(); renderTune(); renderMapper();
     const btn = $("#anStr"); if (btn) btn.disabled = !STATE.tx.length;
     const mk = $("#anToMasker"); if (mk) mk.disabled = !STATE.tx.length;
     const dc = $("#anDocCopy"); if (dc) dc.disabled = !(STATE.tx.length || STATE.alerts.length);
@@ -2177,15 +2454,17 @@
     });
     window.addEventListener("afterprint", closePrintReport);
     renderPresets();
+    renderTune();
     renderMapper();
     initSynth();
     const reset = $("#anReset");
     if (reset) reset.addEventListener("click", () => {
       STATE = { tx: [], alerts: [], risk: null, files: [], raw: [], maps: {}, activeFile: null,
-        elapsed: 0, preset: "standard", legalOpen: null,
+        elapsed: 0, preset: "standard", tuned: false, tuneOpen: STATE.tuneOpen, legalOpen: null,
         selFilter: null, counts: null, ruleFilter: null, filter: "ALL" };
       TH = PRESETS.standard.th;
-      input.value = ""; showSixOut(false); renderFiles(); renderResult(); renderPresets(); renderMapper();
+      TUNE = Object.assign({}, TUNE_DEFAULT);
+      input.value = ""; showSixOut(false); renderFiles(); renderResult(); renderPresets(); renderTune(); renderMapper();
       $("#anKpis").innerHTML = ""; $("#anBars").innerHTML = ""; $("#anDrivers").innerHTML = "";
       $("#anStr").disabled = true;
       const am = $("#anToMasker"); if (am) am.disabled = true;
@@ -2205,7 +2484,10 @@
     alertsCsv, ruleSummary, reportHtml, openPrintReport, closePrintReport,
     docTables, copyDocTables,
     guessMapping, profileFromMap, profileJson, runAnalysis, renderMapper, refreshPreview,
-    synthFile, synthAoa, synthTransactions };
+    synthFile, synthAoa, synthTransactions,
+    agencyProfileJson, cliThresholds, tuneState: () => ({ tune: Object.assign({}, TUNE), tuned: STATE.tuned,
+      preset: STATE.preset, changed: changedTune().map((c) => c.k) }),
+    setTune, resetTune, renderTune, presetInfo, TUNE_FIELDS, TUNE_DEFAULT };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
