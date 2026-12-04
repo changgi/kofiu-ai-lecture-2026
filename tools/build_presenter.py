@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""발표자 콘솔 데이터 생성기 — presenter/deck-data.js
+"""발표자 콘솔 데이터 생성기 — presenter/deck-data.js · presenter/cuesheet-data.js
 
 `lecture_deck.html` 한 파일이 발표자 노트·장표 제목·권장 시간의 유일한 원본이다.
-덱의 `data-notes`·`<h1>`·`TK_REC` 를 읽어 콘솔이 쓰는 데이터 파일을 만든다.
+덱의 `data-notes`·`<h1>`·`TK_REC` 를 읽어 콘솔이 쓰는 데이터 파일 두 개를 만든다.
+  · deck-data.js      장표 24장의 제목·노트·권장 시간
+  · cuesheet-data.js  120분(14:00–16:00) 라이브 큐시트 구간 — 장표별 권장 시간을 그대로 쓰고,
+                      오프닝 2분 · 휴식 10분 · S21 라이브 2분할 · 퀴즈·Q&A·마무리만 나눈다.
+
 (콘솔 화면 `presenter/index.html` 은 사람이 쓰고, 이 스크립트는 데이터만 만진다.)
 
     python3 tools/build_presenter.py           # 생성
@@ -23,12 +27,96 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DECK = ROOT / "lecture_deck.html"
 OUT = ROOT / "presenter" / "deck-data.js"
+OUT_CUE = ROOT / "presenter" / "cuesheet-data.js"
 
 SECTION_RE = re.compile(r'<section class="slide[^"]*"(.*?)>(.*?)</section>', re.S)
 NOTES_RE = re.compile(r'data-notes="(.*?)"', re.S)
 H1_RE = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S)
 TK_RE = re.compile(r"const TK_REC=\[([0-9,\s]+)\]")
 TAG_RE = re.compile(r"<[^>]+>")
+
+# ── 120분 라이브 큐시트 구성 ────────────────────────────────────────────────
+# TK_REC 는 장표별 권장 분(합 103분)이다. 그중 1장의 9분은 오프닝 2분 + S01 7분으로 나누고,
+# 1부(50분)와 2부(50분) 사이에 휴식 10분을 넣는다. S21(8분)은 분석기 6분 + #masker 2분.
+# 나머지 120-103-10-? = 17분은 3부(퀴즈·Q&A·마무리 7분)와 오프닝 2분·S21 분할 0분에서 온다.
+OPEN_MIN = 2
+BREAK_AFTER_SLIDE = 8
+BREAK_MIN = 10
+S21_SPLIT = (("s21a", 6), ("s21b", 2))   # S21 안에서 분석기 → #masker
+TAIL = [("quiz", 3, 24), ("qa", 3, 24), ("close", 1, 24)]
+START_CLOCK = "14:00"
+TOTAL_MIN = 120
+
+# 말할 것(핵심 한 줄) — 120분_강연_큐시트.md 의 표와 같다.
+SAY = {
+    1: "성능은 매달 바뀝니다. 그래서 도구 이름이 아니라 구조를 봐야 합니다.",
+    2: "리더보드는 '무엇이 가장 좋은가'가 아니라 내 작업에 무엇이 맞는가를 고르는 지도입니다.",
+    3: "챗·검색·코딩·자동화 — 네 가지를 구분하면 무엇을 맡길지가 보입니다.",
+    4: "같은 모델도 어디서 돌리느냐가 보안과 비용을 결정합니다.",
+    5: "망분리 환경의 답은 로컬입니다. 오늘 그 실물을 보여드립니다.",
+    6: "비서는 역할을 나눠야 쓸 만해집니다 — 한 명에게 다 시키면 아무것도 못 합니다.",
+    7: "기록에서 배포까지 — 특화 도구는 한 업무를 끝까지 봅니다.",
+    8: "영상은 엔진 4 + 스튜디오 3으로 나눠 봅니다. 오늘은 개념만.",
+    9: "도구는 바뀌고 구조는 남습니다.",
+    10: "1870년 종이 한 장에 오늘 계약서의 항목이 전부 들어 있습니다.",
+    11: "독음만으로는 부족합니다. 뜻과 오늘의 언어를 1:1로 붙입니다.",
+    12: "다섯 단어가 자주 뒤섞입니다. 층이 다릅니다.",
+    13: "오늘 바로 쓸 조합 세 줄 — 그리고 넣기 전에 지우는 스킬 하나.",
+    14: "말 한마디로 업무 도구가 됩니다.",
+    15: "에이전트 4명이면 하루 업무가 됩니다.",
+    16: "이건 내 PC에서 도는 에이전트 런타임입니다.",
+    17: "공식 PDF 75건을 읽혀 규칙 13개로 바꿨습니다. 52건 → 경보 23건, 0.31초.",
+    18: "브라우저를 붙이는 건 도구 선택이 아니라 권한 선택입니다 — 컴퓨터 유즈는 화면, 브라우저 유즈는 구조.",
+    19: "은행마다 열 이름이 다릅니다. 하나의 자금으로 이어 붙입니다.",
+    20: "숫자 세 개만 기억하십시오.",
+    21: "파일은 PC를 떠나지 않습니다. 0바이트.",
+    22: "압축 풀고 start.sh 한 줄이면 오늘 오후에 같은 화면입니다.",
+    23: "배포본 네 종, 1쪽부터 그대로 보시면 됩니다.",
+    24: "오늘 가져가실 것은 세 문장입니다.",
+}
+# 화면 · 클릭
+DO = {
+    1: "1장 — 오늘의 다섯 모듈만 짚고 넘어갑니다.",
+    2: "2장 → 리더보드 링크는 새 탭에서 30초만.",
+    3: "3장 — 네 도구의 역할 차이.",
+    4: "4장 — 브라우저·데스크톱·터미널 권한 게이지.",
+    5: "5장 — 위쪽 로컬 3종, 아래쪽 임대 GPU.",
+    6: "6장 — 비서 7종 카드.",
+    7: "7장 — 특화 AI 6종.",
+    8: "8장 — 영상은 재생하지 않고 포스터만.",
+    9: "9장 — L1 → L4 네 단계.",
+    10: "소문기 탭 → 4단 읽기(원문·독음·국역·오늘의 계약서) → 구절 ①②③④.",
+    11: "같은 탭 — 어휘 표 6개 + 구절 카드 왕복 1회.",
+    12: "12장 — 다섯 연결 계층.",
+    13: "13장 — 스킬 셋째 카드 '개인정보 마스킹' 짚고 '지운다·묻는다·되돌린다'.",
+    14: "14장 — 다섯 문장 프롬프트.",
+    15: "15장 — harness 마켓 → 팀 구성.",
+    16: "16장 — ANA 화면.",
+    17: "하네스 탭 → 에이전트 4 카드 → R9~R13 카드 → 우측 숫자.",
+    18: "browser-agents/ 상단 → 3계층 띠 → 6종 카드.",
+    19: "실습 탭 → 기관 카드 6개 스크롤.",
+    20: "20장 — 세 숫자만.",
+    21: "실습 탭 정답 토글 → 분석기 탭 샘플 6종 → 경보 1건 → STR 초안 → 가상 2만 건 → 열 매퍼.",
+    22: "22장 → 드라이브 ANA 스탠드얼론 폴더.",
+    23: "23장 — 붙임 PDF 4종.",
+    24: "24장 — 정리 3문장.",
+}
+# 구간에서 바로 여는 시연 화면(새 탭) — 포털 기준 상대 경로
+TARGET = {
+    10: "../case-somungi/", 11: "../case-somungi/", 13: "../prompts/",
+    17: "../harness/", 18: "../browser-agents/", 19: "../practice/",
+    21: "../harness/#analyzer", "s21b": "../harness/#masker",
+    "quiz": "../quiz/",
+}
+CUTS = [
+    {"slide": 13, "min": 2, "alt": "“13장에 정리해 두었습니다” 한 문장"},
+    {"slide": 20, "min": 1, "alt": "S17에서 이미 숫자를 말했으므로 생략"},
+    {"slide": 22, "min": 3, "alt": "S23에서 “배포본은 포털에”로 통합"},
+    {"slide": 23, "min": 2, "alt": "채팅에 링크만"},
+    {"slide": 15, "min": 3, "alt": "S16 ANA로 바로 연결"},
+    {"slide": 12, "min": 3, "alt": "“12장 참고” 한 문장"},
+    {"slide": 18, "min": 2, "alt": "“18장·포털 /browser-agents/에 정리” 한 문장"},
+]
 
 
 def plain(s: str) -> str:
@@ -37,8 +125,7 @@ def plain(s: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
 
 
-def build() -> str:
-    deck = DECK.read_text(encoding="utf-8")
+def slides_of(deck: str) -> list[dict]:
     m = TK_RE.search(deck)
     rec = [int(x) for x in m.group(1).split(",") if x.strip()] if m else []
     slides = []
@@ -49,8 +136,14 @@ def build() -> str:
         title = plain(h1.group(1)) if h1 else ""
         slides.append({"n": i + 1, "title": title, "notes": notes,
                        "rec": rec[i] if i < len(rec) else 0})
+    return slides
+
+
+def build() -> str:
+    deck = DECK.read_text(encoding="utf-8")
+    slides = slides_of(deck)
     total = sum(s["rec"] for s in slides)
-    data = {"total": 120, "deckMinutes": total, "count": len(slides),
+    data = {"total": TOTAL_MIN, "deckMinutes": total, "count": len(slides),
             "source": "lecture_deck.html", "slides": slides}
     body = json.dumps(data, ensure_ascii=False, indent=1)
     return (
@@ -61,23 +154,115 @@ def build() -> str:
     )
 
 
+def cue_segments(slides: list[dict]) -> list[dict]:
+    """장표 권장 시간 → 120분 큐시트 구간(오프닝·휴식·S21 분할·3부 포함)."""
+    segs: list[dict] = []
+
+    def add(sid: str, mins: int, kind: str, slide: int, label: str, say: str, do: str, target,
+            code: str = ""):
+        segs.append({"id": sid, "min": mins, "kind": kind, "slide": slide, "code": code,
+                     "label": label, "say": say, "do": do, "target": target})
+
+    add("open", OPEN_MIN, "open", 1, "오프닝 — 화면공유",
+        "오늘 120분은 AI를 '구경'하는 시간이 아니라, 내 업무에 붙이는 시간입니다.",
+        "장표 1장 전체화면 · 마이크 확인 · 채팅에 질문 안내", None, "OPEN")
+    for s in slides:
+        n = s["n"]
+        if n == BREAK_AFTER_SLIDE + 1:
+            add("break", BREAK_MIN, "break", 0, "휴식",
+                "10분 휴식입니다. 15:00 정각에 2부 시작합니다.",
+                "채팅 공지 → 분석기 샘플 6종 미리 한 번 돌리기 → 마이크 해제 확인", None, "BREAK")
+        if n == 21:
+            for sid, mins in S21_SPLIT:
+                say = ("파일은 PC를 떠나지 않습니다. 0바이트." if sid == "s21a" else
+                       "지운다 → 묻는다 → 되돌린다. 이 순서가 전부입니다.")
+                do = (DO[21] if sid == "s21a" else
+                      "#masker 가상 샘플 → 마스킹 실행 → 프롬프트 복사 → 예시 AI 답변 → 0바이트 복원")
+                label = ("6개 기관 실습 — 무전송 분석기 3단계" if sid == "s21a"
+                         else "개인정보 — 지운다·묻는다·되돌린다")
+                add(sid, mins, "slide", 21, label, say, do,
+                    TARGET.get(sid) or ("../harness/#analyzer" if sid == "s21a" else None),
+                    "S21" if sid == "s21a" else "S21-2")
+            continue
+        dur = s["rec"] - (OPEN_MIN if n == 1 else 0)
+        if dur <= 0:
+            raise SystemExit(f"장표 {n} 권장 시간이 오프닝보다 짧습니다: {s['rec']}")
+        add(f"s{n:02d}", dur, "slide", n, s["title"], SAY.get(n, ""), DO.get(n, ""),
+            TARGET.get(n), f"S{n:02d}")
+    for sid, mins, slide in TAIL:
+        say = {"quiz": "정답을 채팅에 먼저 올리신 두 분께 스타벅스 카드 2만원.",
+               "qa": "답하지 못한 질문은 자료와 함께 회신드리겠습니다.",
+               "close": "자료는 포털에 그대로 있습니다. 오늘 오후에 한 번만 직접 돌려 보세요."}[sid]
+        do = {"quiz": "24장 퀴즈 3문항 → 채팅 정답 확인",
+              "qa": "채팅 질문 읽기 — Q&A 15선 카드로 15초 답변",
+              "close": "마무리 한 줄 · 자료 링크 채팅에 남기기"}[sid]
+        label = {"quiz": "퀴즈 3문항", "qa": "현장 Q&A", "close": "마무리"}[sid]
+        add(sid, mins, sid, slide, label, say, do, TARGET.get(sid),
+            {"quiz": "QUIZ", "qa": "Q&A", "close": "END"}[sid])
+
+    t = 0
+    hh, mm = (int(x) for x in START_CLOCK.split(":"))
+    for i, s in enumerate(segs):
+        s["i"] = i
+        s["t"] = t
+        mins = hh * 60 + mm + t
+        s["clock"] = f"{mins // 60:02d}:{mins % 60:02d}"
+        s["end"] = f"{(mins + s['min']) // 60:02d}:{(mins + s['min']) % 60:02d}"
+        t += s["min"]
+    if t != TOTAL_MIN:
+        raise SystemExit(f"큐시트 합계가 {t}분입니다 — {TOTAL_MIN}분이어야 합니다.")
+    covered = {s["slide"] for s in segs if s["slide"]}
+    missing = [n for n in range(1, len(slides) + 1) if n not in covered]
+    if missing:
+        raise SystemExit(f"큐시트에 빠진 장표: {missing}")
+    return segs
+
+
+def build_cuesheet(slides: list[dict]) -> str:
+    segs = cue_segments(slides)
+    data = {
+        "date": "2026-12-21", "startClock": START_CLOCK, "total": TOTAL_MIN,
+        "deckMinutes": sum(s["rec"] for s in slides),
+        "source": "lecture_deck.html TK_REC + 120분 큐시트 (오프닝 2분 · 휴식 10분 · S21 6+2분)",
+        "segments": segs, "cuts": CUTS,
+    }
+    body = json.dumps(data, ensure_ascii=False, indent=1)
+    return (
+        "/* 자동 생성 — tools/build_presenter.py\n"
+        "   원본: lecture_deck.html (TK_REC) + documents/fiu-lecture-plan/120분_강연_큐시트.md\n"
+        f"   구간 {len(segs)}개 · 합계 {TOTAL_MIN}분 ({START_CLOCK}–16:00) */\n"
+        f"window.KOFIU_CUESHEET={body};\n"
+    )
+
+
 def main() -> int:
+    deck = DECK.read_text(encoding="utf-8")
+    slides = slides_of(deck)
     js = build()
+    cue = build_cuesheet(slides)
+
     if "--check" in sys.argv:
         cur = OUT.read_text(encoding="utf-8") if OUT.is_file() else ""
-        if cur == js:
+        cur_cue = OUT_CUE.read_text(encoding="utf-8") if OUT_CUE.is_file() else ""
+        if cur == js and cur_cue == cue:
             n = len(json.loads(re.search(r"window\.KOFIU_DECK_DATA=(.*);\s*$", js, re.S).group(1))["slides"])
-            print(f"OK — presenter/deck-data.js 최신 (장표 {n}장)")
+            nseg = len(json.loads(re.search(r"window\.KOFIU_CUESHEET=(.*);\s*$", cue, re.S).group(1))["segments"])
+            print(f"OK — presenter/deck-data.js 최신 (장표 {n}장) · cuesheet-data.js 최신 (구간 {nseg}개)")
             return 0
-        print("STALE — presenter/deck-data.js 가 lecture_deck.html 과 다릅니다. "
+        print("STALE — presenter/deck-data.js 또는 cuesheet-data.js 가 lecture_deck.html 과 다릅니다. "
               "python3 tools/build_presenter.py 로 재생성하세요.")
         return 1
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(js, encoding="utf-8")
+    OUT_CUE.write_text(cue, encoding="utf-8")
     data = json.loads(re.search(r"window\.KOFIU_DECK_DATA=(.*);\s*$", js, re.S).group(1))
+    cue_data = json.loads(re.search(r"window\.KOFIU_CUESHEET=(.*);\s*$", cue, re.S).group(1))
     empty = [s["n"] for s in data["slides"] if not s["notes"]]
     print(f"wrote {OUT.relative_to(ROOT)} — 장표 {data['count']}장 · "
           f"노트 {sum(len(s['notes']) for s in data['slides']):,}자 · 권장 {data['deckMinutes']}분")
+    print(f"wrote {OUT_CUE.relative_to(ROOT)} — 구간 {len(cue_data['segments'])}개 · "
+          f"{cue_data['startClock']}–16:00 {cue_data['total']}분")
     if empty:
         print(f"경고: 발표자 노트가 빈 장표 {empty}")
         return 1

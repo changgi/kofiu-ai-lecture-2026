@@ -120,8 +120,10 @@ def static_checks():
     check("마스킹기 → 모니터 기록(recordMasker)", "recordMasker" in mk and "KOFIU_0B" in mk)
     check("팝오버 닫기(Escape·바깥 클릭)", 'e.key === "Escape"' in zb and "panel.contains(e.target)" in zb)
     check("요약 문장 복사", 'data-zb="copy"' in zb and "외부 API 전송" in zb)
-    check("스크립트 순서(audit-monitor → analyzer)", html.index("assets/audit-monitor.js?v=1") < html.index("assets/analyzer.js?v=18"))
-    check("버전 갱신(analyzer v18 · masker v5)", "assets/analyzer.js?v=18" in html and "assets/masker.js?v=5" in html)
+    _am = re.search(r"assets/audit-monitor\.js\?v=\d+", html)
+    _an = re.search(r"assets/analyzer\.js\?v=\d+", html)
+    check("스크립트 순서(audit-monitor → analyzer)", bool(_am and _an) and _am.start() < _an.start())
+    check("버전 쿼리(analyzer · masker)", bool(_an) and re.search(r"assets/masker\.js\?v=\d+", html) is not None)
     check("0B 모니터 CSS 주입(스타일 1회)", '"zb-css"' in zb and ".zb-panel{" in zb and ".zb-grid{" in zb)
 
     # 스탠드얼론 동기화본

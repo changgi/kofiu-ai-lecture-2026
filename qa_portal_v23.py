@@ -8,7 +8,7 @@
 점검
   1. 정적 — 콘솔·덱·분석기·검색 인덱스의 배선(버튼·단축키·채널 이름·폴백)과 데이터 최신성
   2. CLI 1:1 — run_full_audit.py 를 실제로 돌려 52건·23경보·R1b 가 화면 기대값과 같은지
-  3. 동기화 — 덱 → 콘솔, 콘솔 → 덱, 장표 점프, 노트·글자 크기, 타임키퍼, 런처 링크
+  3. 동기화 — 덱 → 콘솔, 콘솔 → 덱, 장표 점프, 노트·글자 크기, 120분 큐시트 타이머, 런처 링크
   4. 폴백 — BroadcastChannel 을 지운 창에서도 localStorage 이벤트로 같은 이동
   5. #analyzer — 「6개 기관 통합 시연」 1클릭 → 52·23·100·R1b·자금 흐름 SVG, 기관별 1클릭
   6. 넘침·오류 — 1920×1080 · 390×844 가로 넘침 0 · 콘솔 오류 0 · POST 0건
@@ -86,7 +86,7 @@ def static_checks():
     check("콘솔 이전/다음 버튼", 'id="prevBtn"' in pres and 'id="nextBtn"' in pres)
     check("콘솔 장표 점프 select", 'id="jumpSel"' in pres)
     check("콘솔 발표자 노트 A-/A+", 'id="fsDown"' in pres and 'id="fsUp"' in pres)
-    check("콘솔 120분 타임키퍼 3버튼", all(f'id="{i}"' in pres for i in ("tkStart", "tkPause", "tkReset")))
+    check("콘솔 120분 큐시트 4버튼", all(f'id="{i}"' in pres for i in ("csStart", "csPause", "csNextSeg", "csReset")))
     for href, label in (("../harness/#analyzer", "분석기"), ("../harness/#masker", "마스킹"),
                         ("../prompts/", "프롬프트"), ("../quiz/", "퀴즈"),
                         ("../harness/visual-guide.html", "시각 가이드")):
@@ -217,21 +217,24 @@ async def browser_checks(base):
         size2 = await pres.eval_on_selector("#notesList .nt.on p", "e=>parseFloat(getComputedStyle(e).fontSize)")
         check("A- 로 노트 글자 작아짐", size2 < size1, f"{size1}→{size2}")
 
-        # 타임키퍼
-        await pres.click("#tkStart")
+        # 120분 라이브 큐시트 타이머 (v29 에서 타임키퍼 → 큐시트)
+        await pres.click("#csStart")
         await pres.wait_for_timeout(1300)
-        el = await pres.inner_text("#tkElapsed")
-        check("타임키퍼 시작", el not in ("00:00", "") and "진행" in (await pres.inner_text("#tkState")), el)
-        check("현재 장표 권장 시간 표시", "권장" in (await pres.inner_text("#tkSlide")), await pres.inner_text("#tkSlide"))
-        await pres.click("#tkPause")
-        paused = await pres.inner_text("#tkElapsed")
+        el = await pres.inner_text("#csElapsed")
+        check("큐시트 타이머 시작", el not in ("00:00", "") and "진행" in (await pres.inner_text("#csState")), el)
+        check("현재 구간 권장 시간 표시", "분" in (await pres.inner_text("#csNowMin")), await pres.inner_text("#csNowMin"))
+        await pres.click("#csPause")
+        paused = await pres.inner_text("#csElapsed")
         await pres.wait_for_timeout(700)
-        check("일시정지하면 멈춤", (await pres.inner_text("#tkElapsed")) == paused, paused)
-        await pres.click("#tkReset")
+        check("일시정지하면 멈춤", (await pres.inner_text("#csElapsed")) == paused, paused)
+        await pres.click("#csNextSeg")
+        await pres.wait_for_timeout(300)
+        check("다음 구간 점프 → S01", (await pres.inner_text("#csNowCode")) == "S01")
+        await pres.click("#csReset")
         await pres.wait_for_timeout(200)
-        check("리셋 → 00:00", (await pres.inner_text("#tkElapsed")) == "00:00")
-        check("남은 시간 120분 기준", "119:" in (await pres.inner_text("#tkRemain")) or "120:" in (await pres.inner_text("#tkRemain")),
-              await pres.inner_text("#tkRemain"))
+        check("리셋 → 00:00", (await pres.inner_text("#csElapsed")) == "00:00")
+        check("남은 시간 120분 기준", "2:00:00" in (await pres.inner_text("#csLeft")),
+              await pres.inner_text("#csLeft"))
 
         # 런처 링크
         hrefs = await pres.eval_on_selector_all(".launch a", "els=>els.map(e=>[e.getAttribute('href'),e.target])")

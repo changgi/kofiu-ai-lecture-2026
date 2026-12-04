@@ -353,6 +353,7 @@ footer a{color:var(--muted)}
     <a class="nav-cta" href="kofiu-harness.zip" download>하네스 내려받기</a>
   </div>
   <nav class="mnav" aria-label="모바일 메뉴">
+    <a href="#missions">🎯 실습 미션</a>
     <a href="#analyzer">엑셀 분석기</a>
     <a href="#masker">PII 마스킹</a>
     <a href="../prompts/">실무 프롬프트</a>
@@ -396,6 +397,7 @@ footer a{color:var(--muted)}
         법집행기관 통보용 공문 초안까지 씁니다.</p>
       <div class="actions">
         <button class="btn primary tour-cta" id="tourStart" type="button">🎯 1분 핵심 시연 투어 <em>3단계 · 클릭 3번</em></button>
+        <a class="btn" href="#missions">🎯 실습 미션 5종 <em>10분 · 자동 채점</em></a>
         <a class="btn" href="kofiu-harness.zip" download>kofiu-harness.zip 내려받기</a>
         <a class="btn" href="#demo">3분 시연 보기</a>
         <a class="btn ghost" href="visual-guide.html">시각적 아키텍처 가이드 →</a>
@@ -509,6 +511,229 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+<!-- 🎯 실전 실습 미션 5종 -->
+<section id="missions">
+  <style>
+  .ms-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid rgba(212,175,55,.4);
+    border-radius:10px;padding:13px 16px;background:linear-gradient(100deg,rgba(212,175,55,.12),rgba(13,21,36,0) 70%)}
+  .ms-prog{flex:1;min-width:220px}
+  .ms-prog .row{display:flex;align-items:baseline;gap:9px}
+  .ms-prog b{font-size:20px;color:var(--gold2);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .ms-prog .row span{font-size:11.5px;color:var(--muted);line-height:1.5}
+  .ms-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:8px}
+  .ms-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .45s ease}
+  .ms-reset{flex:none;font-size:11.5px;font-weight:700;color:var(--muted);border:1px solid var(--line2);
+    background:none;border-radius:6px;padding:7px 11px;cursor:pointer}
+  .ms-reset:hover{color:var(--ink);border-color:var(--soft)}
+  .ms-list{list-style:none;margin:16px 0 0;display:grid;gap:8px}
+  .ms-item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:start;
+    border:1px solid var(--line2);border-left:3px solid var(--line2);border-radius:10px;padding:13px 15px;
+    background:rgba(255,255,255,.015);transition:border-color .2s,background .2s}
+  .ms-item:hover{border-color:rgba(212,175,55,.28)}
+  .ms-no{width:34px;height:34px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;
+    font-size:13px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+  .ms-body{min-width:0}
+  .ms-t{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .ms-t b{font-size:14px;color:var(--ink);letter-spacing:-.01em}
+  .ms-state{font-size:11px;font-weight:800;color:var(--soft);border:1px solid var(--line2);
+    border-radius:20px;padding:1px 8px;white-space:nowrap}
+  .ms-state.on{color:#0A101C;background:var(--ok);border-color:var(--ok)}
+  .ms-do,.ms-exp{font-size:12px;line-height:1.65;color:var(--body);margin-top:4px}
+  .ms-do em{font-style:normal;color:var(--gold2);border-bottom:1px dotted rgba(212,175,55,.6)}
+  .ms-do>b,.ms-exp>b{font-size:11px;letter-spacing:.6px;color:var(--soft);margin-right:5px;font-weight:700}
+  .ms-exp{color:var(--muted)}
+  .ms-need{font-size:11px;color:var(--soft);margin-top:3px;line-height:1.5}
+  .ms-ev{font-size:11.5px;color:var(--cyan);margin-top:6px;padding:5px 8px;border-left:2px solid rgba(94,234,212,.45);
+    background:rgba(94,234,212,.06);border-radius:0 5px 5px 0;font-variant-numeric:tabular-nums}
+  .ms-side{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+  .ms-side button{font:inherit;font-size:11px;font-weight:700;color:var(--gold2);background:rgba(212,175,55,.08);
+    border:1px solid rgba(212,175,55,.45);border-radius:6px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+  .ms-side button:hover{background:var(--gold);color:#0A101C}
+  .ms-side .ms-photo{color:var(--muted);border-color:var(--line2);background:none}
+  .ms-side .ms-photo:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+  .ms-item.done{border-left-color:var(--ok);background:rgba(52,211,153,.05)}
+  .ms-item.done .ms-no{border-color:var(--ok);color:var(--ok);background:rgba(52,211,153,.12)}
+  .ms-item.done .ms-no::before{content:"✓"}
+  .ms-item.done .ms-no{font-size:0}
+  .ms-item.done .ms-no::before{font-size:15px}
+  .ms-flash{animation:msFlash 2s ease-out 1}
+  @keyframes msFlash{0%,35%{box-shadow:0 0 0 2px rgba(212,175,55,.85) inset}100%{box-shadow:0 0 0 2px rgba(212,175,55,0) inset}}
+  /* 수료 배지 · 리포트 */
+  .ms-badge{margin-top:18px;border:1px solid rgba(212,175,55,.55);border-radius:12px;overflow:hidden;
+    background:linear-gradient(120deg,rgba(212,175,55,.14),rgba(13,21,36,.7) 55%)}
+  .ms-badge[hidden]{display:none}
+  .ms-bd{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px;padding:20px 22px}
+  .ms-seal{width:150px;height:150px;border-radius:50%;border:2px solid var(--gold);display:grid;place-content:center;
+    text-align:center;gap:2px;background:radial-gradient(circle at 50% 30%,rgba(212,175,55,.22),transparent 70%)}
+  .ms-seal b{font-size:10px;letter-spacing:1.6px;color:var(--gold2);font-weight:700}
+  .ms-seal span{font-family:var(--serif);font-size:44px;line-height:1;color:var(--ink);letter-spacing:-.04em}
+  .ms-seal i{font-style:normal;font-size:11px;color:var(--gold2);letter-spacing:1.2px;font-weight:700}
+  .ms-bd-txt h3{font-family:var(--serif);font-size:24px;color:var(--ink);letter-spacing:-.02em;font-weight:600}
+  .ms-bd-txt p{font-size:12.5px;color:var(--body);line-height:1.7;margin-top:6px}
+  .ms-bd-txt code{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--gold2);
+    border:1px solid rgba(212,175,55,.45);border-radius:5px;padding:2px 8px;background:rgba(0,0,0,.25)}
+  .ms-bd acts,.ms-bd .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .ms-bd .acts button{font:inherit;font-size:11.5px;font-weight:700;color:var(--ink);border:1px solid var(--line2);
+    background:rgba(255,255,255,.04);border-radius:6px;padding:7px 11px;cursor:pointer}
+  .ms-bd .acts button:hover{border-color:var(--gold);color:var(--gold2)}
+  .ms-bd .acts button.pri{background:var(--gold);border-color:var(--gold);color:#0A101C}
+  .ms-bd .acts button.pri:hover{background:var(--gold2);color:#0A101C}
+  .ms-report{margin-top:12px;max-height:240px;overflow:auto;font-family:ui-monospace,Menlo,monospace;
+    font-size:11px;line-height:1.65;color:var(--body);background:rgba(0,0,0,.32);border:1px solid var(--line2);
+    border-radius:8px;padding:12px 14px;white-space:pre-wrap;word-break:break-all}
+  .ms-fine{font-size:11px;color:var(--soft);margin-top:8px}
+  /* 진행 도크 · 알림 */
+  .ms-dock{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:8px;
+    border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:6px 13px 6px 7px;cursor:pointer;
+    background:rgba(13,21,36,.94);color:var(--ink);box-shadow:0 10px 26px rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+  .ms-dock:hover{border-color:var(--gold)}
+  .ms-dock-ring{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:0;
+    background:conic-gradient(var(--gold) var(--p,0deg),rgba(255,255,255,.12) 0)}
+  .ms-dock-ring::after{content:"";width:18px;height:18px;border-radius:50%;background:#0D1524}
+  .ms-dock-n{font-size:12px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums}
+  .ms-dock em{font-style:normal;font-size:11px;color:var(--muted)}
+  .ms-dock.done{border-color:rgba(52,211,153,.6)}
+  .ms-dock.done .ms-dock-ring{background:conic-gradient(var(--ok) 360deg,rgba(255,255,255,.12) 0)}
+  .ms-dock.done .ms-dock-n{color:var(--ok)}
+  body.tour-on .ms-dock{display:none}
+  .ms-toast{position:fixed;right:16px;top:74px;z-index:80;max-width:min(420px,calc(100vw - 32px));
+    border:1px solid rgba(52,211,153,.5);border-radius:9px;padding:10px 13px;font-size:12px;line-height:1.55;
+    background:rgba(10,20,32,.97);color:var(--body);box-shadow:0 12px 30px rgba(0,0,0,.45);
+    opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .2s}
+  .ms-toast.show{opacity:1;transform:none}
+  .ms-toast b{color:var(--ink)}
+  .ms-toast i{font-style:normal;color:var(--gold2);font-weight:800}
+  .ms-toast.warn{border-color:rgba(251,191,36,.6)}
+  @media(max-width:760px){
+    .ms-item{grid-template-columns:30px minmax(0,1fr);gap:10px}
+    .ms-state{margin-left:auto}
+    .ms-no{width:28px;height:28px;font-size:12px}
+    .ms-side{grid-column:2;flex-direction:row}
+    .ms-bd{grid-template-columns:1fr;justify-items:start;gap:14px}
+    .ms-seal{width:112px;height:112px}
+    .ms-seal span{font-size:32px}
+    .ms-dock{right:10px;bottom:10px;padding:5px 10px 5px 6px}
+    .ms-dock em{display:none}
+    .ms-toast{top:auto;bottom:64px;right:10px;left:10px;max-width:none}
+  }
+  @media(prefers-reduced-motion:reduce){.ms-flash{animation:none}.ms-bar i,.ms-dock-ring{transition:none}}
+  </style>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">HANDS-ON · 5 MISSIONS · 10 MIN</p><h2>직접 해 보면,<br>10분에 끝납니다</h2></div>
+      <p>아래 다섯 개를 <b>이 화면에서 직접</b> 조작하면 결과를 읽어 자동으로 체크합니다.
+        다섯 개를 마치면 <b class="gold">연습용 수료 배지</b>와 인증 코드가 붙은 <b>요약 리포트</b>가 나옵니다 —
+        순서는 상관없고, 모든 계산은 이 브라우저에서만 돕니다(서버 전송 0B).</p>
+    </div>
+
+    <div class="ms-head">
+      <div class="ms-prog">
+        <div class="row"><b id="msCount">0 / 5</b><span id="msHint">미션을 하나씩 눌러 시작하세요 — 순서는 상관없습니다.</span></div>
+        <div class="ms-bar"><i id="msBar"></i></div>
+      </div>
+      <button class="ms-reset" id="msReset" type="button">다시 도전</button>
+    </div>
+
+    <ol class="ms-list" id="msList">
+      <li class="ms-item" data-ms="1">
+        <div class="ms-no" aria-hidden="true">1</div>
+        <div class="ms-body">
+          <div class="ms-t"><b>🛡️ 지운다 — 민감정보 0바이트 마스킹</b><span class="ms-state">미완료</span></div>
+          <p class="ms-do"><b>이렇게</b> 「0바이트 마스킹」에서 <em>가상 민감정보 샘플 1클릭</em> → <em>마스킹 실행</em></p>
+          <p class="ms-exp"><b>기대</b> 마스킹 49건 · 주민번호·계좌·카드가 가명으로 · 실행 중 네트워크 0건</p>
+          <p class="ms-need">원문은 이 탭의 메모리에만 올라갑니다 — 업로드 폼이 없습니다.</p>
+          <p class="ms-ev" hidden></p>
+        </div>
+        <div class="ms-side">
+          <button type="button" class="ms-go">이동 ↓</button>
+          <button type="button" class="ms-photo">결과 보기</button>
+        </div>
+      </li>
+      <li class="ms-item" data-ms="2">
+        <div class="ms-no" aria-hidden="true">2</div>
+        <div class="ms-body">
+          <div class="ms-t"><b>🔍 찾는다 — R1~R13로 여섯 기관 이상거래 탐지</b><span class="ms-state">미완료</span></div>
+          <p class="ms-do"><b>이렇게</b> 「엑셀 분석기」 맨 위 <em>🔥 6개 기관 통합 시연</em></p>
+          <p class="ms-exp"><b>기대</b> 52건 · 경보 23건 · 위험도 100 · R1b CRITICAL(신한·농협 복수기관)</p>
+          <p class="ms-need">여섯 파일을 한 번에 병합해 R1~R13을 JavaScript로 계산합니다.</p>
+          <p class="ms-ev" hidden></p>
+        </div>
+        <div class="ms-side">
+          <button type="button" class="ms-go">이동 ↓</button>
+          <button type="button" class="ms-photo">결과 보기</button>
+        </div>
+      </li>
+      <li class="ms-item" data-ms="3">
+        <div class="ms-no" aria-hidden="true">3</div>
+        <div class="ms-body">
+          <div class="ms-t"><b>🏛️ 넓힌다 — 다른 기관 업무로 1클릭 전환</b><span class="ms-state">미완료</span></div>
+          <p class="ms-do"><b>이렇게</b> 분석기의 <em>타 기관 1분 체험</em>에서 <em>관세청</em> 또는 <em>공정거래위원회</em></p>
+          <p class="ms-exp"><b>기대</b> 관세청 9건 → 3경보(R11) / 공정위 10건 → 3경보(R2·R3·R10) · 표본 내장, 네트워크 0건</p>
+          <p class="ms-need">열 이름·임계치·근거 법령만 바뀌고 엔진은 그대로입니다.</p>
+          <p class="ms-ev" hidden></p>
+        </div>
+        <div class="ms-side">
+          <button type="button" class="ms-go">이동 ↓</button>
+          <button type="button" class="ms-photo">결과 보기</button>
+        </div>
+      </li>
+      <li class="ms-item" data-ms="4">
+        <div class="ms-no" aria-hidden="true">4</div>
+        <div class="ms-body">
+          <div class="ms-t"><b>📄 보고한다 — 공문서 보고서(.doc) 원클릭</b><span class="ms-state">미완료</span></div>
+          <p class="ms-do"><b>이렇게</b> 분석 결과 오른쪽 <em>📄 공문서 보고서(.doc) 저장</em></p>
+          <p class="ms-exp"><b>기대</b> 문서번호·수신·R1~R13 적발 요약·결재란이 있는 .doc 1장 + 0B 실증 서명</p>
+          <p class="ms-need">미션 2의 분석 결과를 그대로 씁니다 — 먼저 분석이 있어야 합니다.</p>
+          <p class="ms-ev" hidden></p>
+        </div>
+        <div class="ms-side">
+          <button type="button" class="ms-go">이동 ↓</button>
+          <button type="button" class="ms-photo">결과 보기</button>
+        </div>
+      </li>
+      <li class="ms-item" data-ms="5">
+        <div class="ms-no" aria-hidden="true">5</div>
+        <div class="ms-body">
+          <div class="ms-t"><b>🔄 돌려쓴다 — 프롬프트 결합 → 0바이트 복원</b><span class="ms-state">미완료</span></div>
+          <p class="ms-do"><b>이렇게</b> 마스킹 결과 아래 <em>STR 심사요지서</em> 틀 → <em>예시 AI 답변 불러오기</em> → <em>0바이트로 원문 복원</em></p>
+          <p class="ms-exp"><b>기대</b> 완성 프롬프트 1장 + 복원 9건 — 매핑표는 이 PC에만 남습니다</p>
+          <p class="ms-need">미션 1의 마스킹 결과를 그대로 씁니다 — 지운다 · 묻는다 · 되돌린다.</p>
+          <p class="ms-ev" hidden></p>
+        </div>
+        <div class="ms-side">
+          <button type="button" class="ms-go">이동 ↓</button>
+          <button type="button" class="ms-photo">결과 보기</button>
+        </div>
+      </li>
+    </ol>
+
+    <div class="ms-badge" id="msBadge" hidden>
+      <div class="ms-bd">
+        <div class="ms-seal" aria-hidden="true"><b>KoFIU HARNESS</b><span>5/5</span><i>실습 수료</i></div>
+        <div class="ms-bd-txt">
+          <h3>실전 실습 미션 5종 — 완주했습니다</h3>
+          <p><b id="msBdMeta">—</b><br>인증 코드 <code id="msBdCode">—</code></p>
+          <div class="acts">
+            <button type="button" class="pri" id="msBdCopy">인증 코드 복사</button>
+            <button type="button" id="msBdMd">.md 내려받기</button>
+            <button type="button" id="msBdDoc">.doc 내려받기</button>
+            <button type="button" id="msBdPrint">인쇄 / PDF</button>
+          </div>
+          <p class="ms-fine">12·21 특강 실습 체험용입니다 — 실제 수료증이 아닙니다. 인증 코드는 채팅에 올려 주세요.</p>
+        </div>
+      </div>
+      <pre class="ms-report" id="msReport">—</pre>
+    </div>
+  </div>
+</section>
+
+<!-- 진행 도크 · 완료 알림 -->
+<button class="ms-dock" id="msDock" type="button" aria-label="실습 미션 진행 상황 — 누르면 미션으로 이동">
+  <span class="ms-dock-ring" aria-hidden="true"></span>
+  <span class="ms-dock-n">0/5</span><em>실습 미션</em>
+</button>
+<div class="ms-toast" id="msToast" role="status" aria-live="polite"></div>
+
 <!-- ANALYZER -->
 <section id="analyzer">
   <style>
@@ -571,7 +796,7 @@ footer a{color:var(--muted)}
   .lens-th b{color:var(--gold2);white-space:nowrap;font-weight:600;flex:none;min-width:132px}
   .lens-th span{color:var(--body)}
   .lens-rules td:first-child{white-space:normal}
-  .lens-rules i{display:block;font-style:normal;font-size:10.5px;color:var(--soft);margin-top:2px}
+  .lens-rules i{display:block;font-style:normal;font-size:11px;color:var(--soft);margin-top:2px}
   .lens-cli{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2)}
   .lens-cli>span{font-size:11px;letter-spacing:.4px;color:var(--soft);font-weight:700;flex:none}
   .lens-cli code{flex:1 1 320px;min-width:0;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--cyan);
@@ -2044,6 +2269,7 @@ v.addEventListener("error",()=>{
 <script src="assets/masker.js?v=5"></script>
 <script src="assets/pii-compare.js?v=1"></script>
 <script src="assets/tour.js?v=1"></script>
+<script src="assets/missions.js?v=1"></script>
 <script src="assets/search.js?v=6"></script>
 </body>
 </html>

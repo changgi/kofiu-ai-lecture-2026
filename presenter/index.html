@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>발표자 콘솔 — 생성형 인공지능(AI) 활용 역량 강화 (KoFIU)</title>
-<meta name="description" content="온나라 PC 영상회의 화면 공유 창(lecture_deck.html)과 0바이트로 동기화되는 발표자 전용 듀얼 창 콘솔 — 현재·다음 장표 미리보기, 발표자 노트 24장, 120분 타임키퍼, 1클릭 시연 런처.">
+<meta name="description" content="온나라 PC 영상회의 화면 공유 창(lecture_deck.html)과 0바이트로 동기화되는 발표자 전용 듀얼 창 콘솔 — 현재·다음 장표 미리보기, 발표자 노트 24장, 120분 라이브 큐시트·타이머, 1클릭 시연 런처.">
 <meta name="robots" content="noindex">
 <style>
   :root{
@@ -81,28 +81,90 @@
     background:var(--blue-t);border-radius:8px;padding:7px 10px;white-space:nowrap}
   .hint{font-size:10.5px;color:var(--soft);margin-top:8px;line-height:1.55}
 
-  /* ── 타임키퍼 ─────────────────────────────────────────── */
-  .tk .top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-  .tk .top b{font-size:12px;letter-spacing:.5px;color:var(--ink2)}
-  .tk .state{margin-left:auto;font-size:11px;font-weight:700;color:var(--soft)}
-  .tk .state.run{color:var(--teal-d)}
-  .tk .clock{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
-  .tk .clock b{font-size:40px;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-  .tk .clock span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .tk .clock span.over{color:var(--red);font-weight:800}
-  .tk .bar{height:7px;border-radius:99px;background:var(--surf2);overflow:hidden;margin:10px 0 9px}
-  .tk .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--blue));transition:width .3s}
-  .tk .bar.over i{background:linear-gradient(90deg,#F59E0B,var(--red))}
-  .tk .meta{display:flex;gap:7px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .tk .meta span{border:1px solid var(--line);border-radius:7px;padding:3px 8px;background:var(--surf)}
-  .tk .meta span.warn{border-color:#FCD34D;background:#FFFBEB;color:var(--amber);font-weight:800}
-  .tk .meta span.rec{color:var(--ink2);font-weight:700}
-  .tk .btns{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
-  .tk .btns button{border:1px solid var(--line2);border-radius:8px;padding:8px 6px;font-size:12px;font-weight:700;
+  /* ── 120분 라이브 큐시트 · 타이머 ─────────────────────── */
+  .cs .top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .cs .top b{font-size:12px;letter-spacing:.5px;color:var(--ink2)}
+  .cs .top i{font-style:normal;font-size:10px;font-weight:800;color:var(--blue-d);background:var(--blue-t);
+    border:1px solid var(--blue-t2);border-radius:5px;padding:1px 5px}
+  .cs .state{margin-left:auto;font-size:11px;font-weight:700;color:var(--soft)}
+  .cs .state.run{color:var(--teal-d)}
+  .cs-clock{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .cs-clock .big{display:flex;align-items:baseline;gap:7px;min-width:0}
+  .cs-clock .big b{font-size:38px;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+  .cs-clock .left{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .cs-clock .left.over{color:var(--red);font-weight:800}
+  .cs-when{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:1px;
+    font-size:11px;color:var(--soft);font-variant-numeric:tabular-nums;text-align:right}
+  .cs-when b{font-size:11.5px;color:var(--ink2);font-weight:700}
+  .cs-rail{position:relative;display:flex;gap:1px;height:14px;margin:9px 0 3px;background:var(--surf2);
+    border-radius:4px;overflow:hidden}
+  .cs-rail button{flex:0 0 auto;border:0;height:100%;padding:0;background:#DCE3EE;cursor:pointer;min-width:3px;
+    transition:background .12s}
+  .cs-rail button:hover{background:var(--blue)}
+  .cs-rail button.break{background:#F1F5F9;box-shadow:inset 0 -3px 0 #CBD5E1}
+  .cs-rail button.seen{background:#AEBBCE}
+  .cs-rail button.on{background:var(--teal)}
+  .cs-rail button.over{background:var(--red)}
+  .cs-rail i{position:absolute;top:0;bottom:0;width:2px;background:var(--ink2);opacity:.55;pointer-events:none}
+  .cs-now{border:1px solid var(--line);border-radius:9px;padding:9px 11px 10px;margin-top:9px;background:var(--surf)}
+  .cs-now-h{display:flex;align-items:baseline;gap:7px;min-width:0}
+  .cs-now-h .code{flex:none;font-size:10.5px;font-weight:800;color:var(--blue-d);letter-spacing:.4px}
+  .cs-now-h b{font-size:13px;color:var(--ink);line-height:1.35;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cs-now-h em{margin-left:auto;flex:none;font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
+  .cs-do{font-size:11px;color:var(--body);line-height:1.5;margin-top:4px}
+  .cs-say{font-size:12px;color:var(--ink2);line-height:1.55;margin-top:5px;padding-left:8px;
+    border-left:2px solid var(--teal-t2);font-weight:600}
+  .cs-seg{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:10.5px;color:var(--soft);
+    font-variant-numeric:tabular-nums}
+  .cs-seg i{font-style:normal;font-weight:800;color:var(--ink2)}
+  .cs-seg i.over{color:var(--red)}
+  .cs-seg span:last-child{margin-left:auto;white-space:nowrap}
+  .cs-bar{height:5px;border-radius:99px;background:#E2E8F0;overflow:hidden;margin-top:6px}
+  .cs-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--blue));transition:width .3s}
+  .cs-bar.over i{background:linear-gradient(90deg,#F59E0B,var(--red))}
+  .cs-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+  .cs-btns button{border:1px solid var(--line2);border-radius:8px;padding:8px 4px;font-size:11.5px;font-weight:700;
     background:#fff;color:var(--ink2)}
-  .tk .btns button:hover{border-color:var(--ink2)}
-  .tk .btns button#tkStart{background:var(--teal-t);border-color:var(--teal-t2);color:var(--teal-d)}
-  .tk .btns button#tkStart.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .cs-btns button:hover{border-color:var(--ink2)}
+  .cs-btns button#csStart{background:var(--teal-t);border-color:var(--teal-t2);color:var(--teal-d)}
+  .cs-btns button#csStart.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .cs-btns button#csNextSeg{background:var(--blue-t);border-color:var(--blue-t2);color:var(--blue-d)}
+  .cs-acts{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}
+  .cs-acts a,.cs-acts button{font:inherit;font-size:11px;font-weight:700;border-radius:7px;padding:5px 9px;
+    border:1px solid var(--line2);background:#fff;color:var(--ink2);white-space:nowrap}
+  .cs-acts a:hover,.cs-acts button:hover:not(:disabled){border-color:var(--blue);color:var(--blue-d);background:var(--blue-t)}
+  .cs-acts button:disabled{opacity:.4;cursor:default}
+  .cs-acts .sync{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--red);background:#FFF1F2;
+    border:1px solid #FECDD3;border-radius:7px;padding:4px 8px;cursor:pointer}
+  .cs-acts .drift{font-size:10.5px;font-weight:800;color:var(--amber);background:#FFFBEB;border:1px solid #FCD34D;
+    border-radius:7px;padding:4px 8px}
+  .cs-acts button.drift.soon{color:var(--red);background:#FFF1F2;border-color:#FECDD3}
+  .cs-cut{font-size:10.5px;color:var(--amber);line-height:1.55;margin-top:7px;border-left:2px solid #FCD34D;
+    padding:2px 0 2px 8px}
+  .cs-list-h{display:flex;align-items:baseline;gap:8px;margin:22px 0 8px}
+  .cs-list-h b{font-size:12px;letter-spacing:.5px;color:var(--ink2)}
+  .cs-list-h span{font-size:10.5px;color:var(--soft);margin-left:auto}
+  .cs-list{max-height:290px;overflow:auto;border:1px solid var(--line);border-radius:9px;background:#fff}
+  .cs-row{display:flex;align-items:stretch;border-bottom:1px solid var(--surf2)}
+  .cs-row:last-child{border-bottom:0}
+  .cs-row .main{flex:1;min-width:0;display:grid;grid-template-columns:38px 46px minmax(0,1fr) 34px;
+    gap:6px;align-items:baseline;text-align:left;padding:5px 7px;font:inherit}
+  .cs-row .main:hover{background:var(--blue-t)}
+  .cs-row .main:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+  .cs-row .t{font-size:10.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+  .cs-row .c{font-size:10px;font-weight:800;color:var(--blue-d);letter-spacing:.2em;white-space:nowrap;overflow:hidden}
+  .cs-row .l{font-size:11.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cs-row .m{font-size:10.5px;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+  .cs-row .go{flex:none;display:grid;place-items:center;width:24px;font-size:11px;color:var(--blue-d);
+    border-left:1px solid var(--surf2)}
+  .cs-row .go:hover{background:var(--blue-t)}
+  .cs-row .go[hidden]{display:none}
+  .cs-row.break .l,.cs-row.break .c{color:var(--muted)}
+  .cs-row.on{background:var(--teal-t)}
+  .cs-row.on .main{background:var(--teal-t)}
+  .cs-row.on .l{font-weight:700;color:var(--ink)}
+  .cs-row.on .c{color:var(--teal-d)}
+  .cs-row.past .l{color:var(--muted)}
 
   /* ── 시연 런처 ────────────────────────────────────────── */
   .launch{display:grid;grid-template-columns:1fr 1fr;gap:7px}
@@ -240,7 +302,7 @@
     .grid{grid-template-columns:1fr}
     .notes-card{max-height:none}
     .nts{overflow:visible}
-    .tk .clock b{font-size:34px}
+    .cs-clock .big b{font-size:32px}
   }
   @media (max-width:460px){
     .pc-top{padding:9px 13px;gap:8px}
@@ -254,7 +316,7 @@
     .nt p{font-size:14.5px}
     .next-row .shot{width:104px}
   }
-  @media print{.pc-top,.navc,.tk .btns,.launch,.fs{display:none!important}
+  @media print{.pc-top,.navc,.cs-btns,.cs-acts,.launch,.fs{display:none!important}
     body{background:#fff}.nts{overflow:visible}.notes-card{max-height:none}}
 </style>
 </head>
@@ -359,20 +421,41 @@
         <p class="hint">← → 키로도 넘어갑니다. 공유 창(<code>lecture_deck.html</code>)과 <b>BroadcastChannel 0바이트</b>로 즉시 동기화 — 덱에서 넘겨도 이 콘솔이 따라옵니다.</p>
       </section>
 
-      <!-- 타임키퍼 -->
-      <section class="card tk" aria-label="120분 타임키퍼">
-        <div class="top"><b>⏱ 120분 타임키퍼</b><span class="state" id="tkState">대기</span></div>
-        <div class="clock"><b id="tkElapsed">00:00</b><span id="tkRemain">/ 120:00 남음</span></div>
-        <div class="bar" id="tkBarWrap"><i id="tkBar"></i></div>
-        <div class="meta">
-          <span class="rec" id="tkSlide">S01 · 권장 9분</span>
-          <span id="tkOnSlide">이 장 00:00</span>
+      <!-- ⏱️ 120분 라이브 큐시트 · 타이머 -->
+      <section class="card cs" aria-label="120분 라이브 큐시트와 타이머">
+        <div class="top"><b>⏱️ 120분 라이브 큐시트</b><i>14:00–16:00</i><span class="state" id="csState">대기</span></div>
+        <div class="cs-clock">
+          <div class="big"><b id="csElapsed">00:00</b><span class="left" id="csLeft">/ 120:00 남음</span></div>
+          <div class="cs-when"><span id="csPlan">계획 14:00–14:02</span><b id="csNowClock">지금 —:—</b></div>
         </div>
-        <div class="btns">
-          <button id="tkStart" type="button">▶ 시작</button>
-          <button id="tkPause" type="button">❚❚ 일시정지</button>
-          <button id="tkReset" type="button">↺ 리셋</button>
+        <div class="cs-rail" id="csRail" role="group" aria-label="120분 구간 막대 — 누르면 그 구간으로"><i id="csTick"></i></div>
+        <div class="cs-now" id="csNow" aria-live="polite">
+          <div class="cs-now-h"><span class="code" id="csNowCode">OPEN</span><b id="csNowLabel">오프닝</b><em id="csNowMin">2분</em></div>
+          <p class="cs-do" id="csNowDo">장표 1장 전체화면 · 마이크 확인</p>
+          <p class="cs-say" id="csNowSay">오늘 120분은 AI를 '구경'하는 시간이 아니라, 내 업무에 붙이는 시간입니다.</p>
+          <div class="cs-seg"><i id="csSegTime">00:00 / 02:00</i><span id="csNext">다음 S01 · 7분</span></div>
+          <div class="cs-bar" id="csBarWrap"><i id="csBar"></i></div>
         </div>
+        <div class="cs-btns">
+          <button id="csStart" type="button">▶ 시작</button>
+          <button id="csPause" type="button">❚❚ 정지</button>
+          <button id="csNextSeg" type="button">⏭ 다음 구간</button>
+          <button id="csReset" type="button">↺ 리셋</button>
+        </div>
+        <div class="cs-acts">
+          <button id="csOpen" type="button">↗ 이 구간 시연 열기</button>
+          <button id="csSync" class="sync" type="button" hidden>공유 창 S01 ≠ 큐시트 → 맞추기</button>
+          <span class="drift" id="csDrift" hidden></span>
+        </div>
+        <p class="cs-cut" id="csCut" hidden></p>
+        <p class="hint">T 시작/정지 · J 다음 구간 · 구간을 누르면 <b>공유 창 장표가 따라 이동</b>합니다.
+          ↗는 그 구간의 시연 화면을 새 탭으로 엽니다 — 12·21에는 탭 8개를 미리 열어 두세요.</p>
+      </section>
+
+      <!-- 전체 큐시트 -->
+      <section class="card" aria-label="전체 큐시트" style="padding:12px 13px 13px">
+        <div class="cs-list-h" style="margin-top:2px"><b>전체 큐시트</b><span id="csCount">30구간 · 120분</span></div>
+        <div class="cs-list" id="csList" role="list"></div>
       </section>
 
       <!-- 시연 런처 -->
@@ -426,6 +509,7 @@
 </footer>
 
 <script src="deck-data.js"></script>
+<script src="cuesheet-data.js"></script>
 <script src="qa-data.js"></script>
 <script>
 (function(){
@@ -517,8 +601,7 @@
         list.scrollTop = Math.max(0, top);
       }
     }
-    slideAt = now();
-    tkSync();
+    csOnSlide();
   }
 
   /* ── 동기화: BroadcastChannel, 없으면 localStorage ───── */
@@ -575,40 +658,214 @@
     else if (e.key === 'End') { e.preventDefault(); goto(N - 1); }
   });
 
-  /* ── 120분 타임키퍼 ──────────────────────────────────── */
-  let run = false, accum = 0, base = 0, slideAt = 0, tick = 0;
+  /* ── ⏱️ 120분 라이브 큐시트 · 타이머 ───────────────────
+     presenter/cuesheet-data.js (tools/build_presenter.py 생성) 의 30구간을 쓴다.
+     구간 클릭 = 그 장표로(공유 창 동기화) + 타이머를 그 구간 시작으로.
+     시연 화면은 ↗ 버튼으로 새 탭에 연다. 계산은 모두 이 창 안에서(네트워크 0건). */
+  const CS = window.KOFIU_CUESHEET || { total: 120, startClock: '14:00', segments: [], cuts: [] };
+  const SEG = CS.segments || [];
+  const CSTOTAL = (CS.total || 120) * 60;
+  const csSt = { run: false, accum: 0, base: 0, i: -1, tick: 0, started: false };
   const tf = (sec) => { sec = Math.max(0, Math.floor(sec));
     return pad(Math.floor(sec / 60)) + ':' + pad(sec % 60); };
-  const now = () => accum + (run ? (Date.now() - base) / 1000 : 0);
-  function tkSync() {
-    const el = now(), s = S[cur] || { rec: 0 };
-    const rec = (s.rec || 0) * 60, on = el - slideAt, rem = TOTAL - el;
-    $('tkElapsed').textContent = tf(el);
-    const rm = $('tkRemain');
-    rm.textContent = rem >= 0 ? '/ 120:00 중 ' + tf(rem) + ' 남음' : '초과 +' + tf(-rem);
-    rm.classList.toggle('over', rem < 0);
-    const w = Math.min(100, el / TOTAL * 100);
-    $('tkBar').style.width = w.toFixed(1) + '%';
-    $('tkBarWrap').classList.toggle('over', rem < 0);
-    const chip = $('tkSlide');
-    chip.textContent = 'S' + pad((S[cur] || {}).n || 1) + ' · 권장 ' + (s.rec || 0) + '분';
-    const osc = $('tkOnSlide');
-    osc.textContent = '이 장 ' + tf(on) + (rec && on > rec ? ' · 초과' : '');
-    chip.classList.toggle('warn', !!rec && on > rec);
-    osc.classList.toggle('warn', !!rec && on > rec);
+  /* 전체 시간(00:00:00) — 120분은 59분을 넘으므로 시:분:초로 쓴다 */
+  const tfBig = (sec) => { sec = Math.max(0, Math.floor(sec));
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), ss = sec % 60;
+    return h ? h + ':' + pad(m) + ':' + pad(ss) : pad(m) + ':' + pad(ss); };
+  const csNow = () => csSt.accum + (csSt.run ? (Date.now() - csSt.base) / 1000 : 0);
+  const segAt = (sec) => { let k = 0;
+    for (let i = 0; i < SEG.length; i++) if (sec >= SEG[i].t * 60) k = i;
+    return k; };
+
+  /* 막대 — 구간 길이에 비례, 누르면 그 구간으로 */
+  const csRail = $('csRail');
+  const railBtns = SEG.map((s) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.style.flexBasis = (s.min / CS.total * 100).toFixed(3) + '%';
+    b.className = s.kind === 'break' ? 'break' : '';
+    b.title = s.clock + ' ' + s.code + ' · ' + s.label + ' · ' + s.min + '분';
+    b.setAttribute('aria-label', b.title + ' — 이 구간으로 이동');
+    b.addEventListener('click', () => jump(s.i));
+    csRail.appendChild(b);
+    return b;
+  });
+
+  /* 전체 큐시트 목록 */
+  const csList = $('csList');
+  const csRows = SEG.map((s) => {
+    const row = document.createElement('div');
+    row.className = 'cs-row' + (s.kind === 'break' ? ' break' : '');
+    const main = document.createElement('button');
+    main.type = 'button'; main.className = 'main'; main.dataset.i = String(s.i);
+    row.setAttribute('role', 'listitem');
+    main.innerHTML = '<span class="t">' + s.clock + '</span><span class="c">' + s.code +
+      '</span><span class="l"></span><span class="m">' + s.min + '분</span>';
+    main.querySelector('.l').textContent = s.label;
+    main.title = s.clock + '–' + s.end + ' · ' + s.min + '분 — 누르면 이 구간으로';
+    main.addEventListener('click', () => jump(s.i));
+    row.appendChild(main);
+    if (s.target) {
+      const a = document.createElement('a');
+      a.className = 'go'; a.href = s.target; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = '↗'; a.title = '시연 화면 열기 — ' + s.target;
+      a.setAttribute('aria-label', s.code + ' 시연 화면 열기');
+      row.appendChild(a);
+    } else {
+      const sp = document.createElement('span');
+      sp.className = 'go'; sp.hidden = true; sp.textContent = '↗';
+      row.appendChild(sp);
+    }
+    csList.appendChild(row);
+    return row;
+  });
+  $('csCount').textContent = SEG.length + '구간 · ' + CS.total + '분 · 14:00–16:00';
+
+  function csRowIntoView(k) {
+    const row = csRows[k];
+    if (!row) return;
+    const top = row.offsetTop - csList.offsetTop;
+    if (top < csList.scrollTop || top + row.offsetHeight > csList.scrollTop + csList.clientHeight - 4) {
+      csList.scrollTop = Math.max(0, top - csList.clientHeight / 2);
+    }
   }
-  function setRun(on) {
-    run = on;
-    $('tkState').textContent = on ? '진행 중' : (accum > 0 ? '일시정지' : '대기');
-    $('tkState').classList.toggle('run', on);
-    $('tkStart').classList.toggle('on', on);
-    clearInterval(tick);
-    if (on) tick = setInterval(tkSync, 500);
-    tkSync();
+
+  function csPaint() {
+    if (!SEG.length) return;
+    const el = Math.max(0, csNow());
+    const k = segAt(el), s = SEG[k];
+    if (k !== csSt.i) { csSt.i = k; csRowIntoView(k); }
+    const segSec = s.min * 60, on = el - s.t * 60, rem = CSTOTAL - el;
+    $('csElapsed').textContent = tfBig(el);
+    const left = $('csLeft');
+    left.textContent = rem >= 0 ? '/ 2:00:00 — ' + tfBig(rem) + ' 남음' : '초과 +' + tfBig(-rem);
+    left.classList.toggle('over', rem < 0);
+    $('csPlan').textContent = '계획 ' + s.clock + '–' + s.end;
+    const d = new Date();
+    $('csNowClock').textContent = '지금 ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    $('csNowCode').textContent = s.code;
+    $('csNowLabel').textContent = s.label;
+    $('csNowMin').textContent = s.min + '분';
+    $('csNowDo').textContent = s.do || '';
+    $('csNowSay').textContent = s.say || '';
+    $('csNowSay').style.display = s.say ? '' : 'none';
+    const over = on > segSec + 1;
+    const st = $('csSegTime');
+    st.textContent = tf(on) + ' / ' + tf(segSec) + (over ? ' · 초과' : '');
+    st.classList.toggle('over', over);
+    const nx = SEG[k + 1];
+    $('csNext').textContent = nx ? '다음 ' + nx.code + ' · ' + nx.min + '분' : '마지막 구간';
+    $('csBar').style.width = Math.min(100, on / segSec * 100).toFixed(1) + '%';
+    $('csBarWrap').classList.toggle('over', over);
+    const openBtn = $('csOpen');
+    openBtn.disabled = !s.target;
+    openBtn.dataset.i = String(s.i);
+    $('csTick').style.left = Math.min(100, el / CSTOTAL * 100).toFixed(2) + '%';
+    railBtns.forEach((b, i) => {
+      b.classList.toggle('on', i === k);
+      b.classList.toggle('over', i === k && over);
+      b.classList.toggle('seen', i < k);
+    });
+    csRows.forEach((r, i) => {
+      r.classList.toggle('on', i === k);
+      r.classList.toggle('past', i < k);
+    });
+    /* 시작 시각 대비 지연 — 기기 시계가 큐시트와 같은 날·가까울 때만 */
+    const planMin = (parseInt(CS.startClock.split(':')[0], 10) * 60 + parseInt(CS.startClock.split(':')[1], 10)) +
+      Math.floor(el / 60);
+    const nowMin = d.getHours() * 60 + d.getMinutes();
+    const diff = nowMin - planMin;
+    const drift = $('csDrift'), cut = $('csCut');
+    if (csSt.started && Math.abs(diff) <= 90) {
+      drift.hidden = false;
+      drift.textContent = diff >= 0 ? diff + '분 지연' : Math.abs(diff) + '분 여유';
+      drift.classList.toggle('soon', diff >= 5);
+      if (diff >= 5) {
+        const c = (CS.cuts || []).find((x) => !isPast(x));
+        cut.hidden = false;
+        cut.innerHTML = '지금 <b>' + diff + '분 지연</b> — 컷 ' + (c ? '1순위 <b>S' + pad(c.slide) + '</b>(' + c.min +
+          '분) · ' + c.alt : '목록 끝 — Q&amp;A를 채팅 회신으로 전환');
+      } else { cut.hidden = true; }
+    } else {
+      drift.hidden = true; cut.hidden = true;
+      if (csSt.started) $('csNowClock').textContent = '지금 ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' · 리허설';
+    }
+    csSyncChip();
   }
-  $('tkStart').addEventListener('click', () => { if (run) return; base = Date.now(); setRun(true); });
-  $('tkPause').addEventListener('click', () => { if (!run) return; accum = now(); setRun(false); });
-  $('tkReset').addEventListener('click', () => { run = false; accum = 0; slideAt = 0; setRun(false); });
+
+  function isPast(c) {
+    const seg = SEG.find((s) => s.slide === c.slide && s.kind === 'slide');
+    return !!seg && seg.t * 60 + seg.min * 60 < csNow();
+  }
+
+  function csSyncChip() {
+    const chip = $('csSync'), s = SEG[csSt.i];
+    const deckN = (S[cur] || {}).n || 0;
+    if (!chip || !s || !s.slide || !deckN || s.slide === deckN) { if (chip) chip.hidden = true; return; }
+    chip.hidden = false;
+    chip.textContent = '공유 창 S' + pad(deckN) + ' ≠ 큐시트 S' + pad(s.slide) + ' → 맞추기';
+    chip.dataset.n = String(s.slide);
+  }
+
+  function csOnSlide() { if (SEG.length) { csSyncChip(); } }
+
+  function jump(i) {
+    if (!SEG.length) return;
+    i = Math.max(0, Math.min(SEG.length - 1, i));
+    csSt.accum = SEG[i].t * 60;
+    csSt.base = Date.now();
+    csSt.started = true;
+    csPaint();
+    const s = SEG[i];
+    if (s.slide && s.slide !== ((S[cur] || {}).n || 0)) goto(s.slide - 1);
+  }
+
+  function csSetRun(on) {
+    csSt.run = on;
+    $('csState').textContent = on ? '진행 중' : (csSt.accum > 0 ? '일시정지' : '대기');
+    $('csState').classList.toggle('run', on);
+    $('csStart').classList.toggle('on', on);
+    $('csStart').textContent = on ? '▶ 진행 중' : '▶ 시작';
+    clearInterval(csSt.tick);
+    if (on) csSt.tick = setInterval(csPaint, 500);
+    csPaint();
+  }
+  $('csStart').addEventListener('click', () => {
+    if (csSt.run) return;
+    csSt.base = Date.now(); csSt.started = true; csSetRun(true);
+  });
+  $('csPause').addEventListener('click', () => {
+    if (!csSt.run) return;
+    csSt.accum = csNow(); csSetRun(false);
+  });
+  $('csNextSeg').addEventListener('click', () => {
+    const k = Math.min(SEG.length - 1, segAt(csNow()) + 1);
+    jump(k); flash($('csNow'));
+  });
+  $('csReset').addEventListener('click', () => {
+    csSt.run = false; csSt.accum = 0; csSt.base = Date.now(); csSt.started = false;
+    csSt.i = -1; csSetRun(false);
+  });
+  $('csOpen').addEventListener('click', () => {
+    const s = SEG[+$('csOpen').dataset.i];
+    if (s && s.target) window.open(s.target, '_blank', 'noopener');
+  });
+  $('csSync').addEventListener('click', () => {
+    const n = +$('csSync').dataset.n;
+    if (n) goto(n - 1);
+  });
+  addEventListener('keydown', (e) => {
+    const tg = e.target && e.target.tagName;
+    if (tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA') return;
+    if (e.key === 't' || e.key === 'T') {
+      e.preventDefault();
+      if (csSt.run) { csSt.accum = csNow(); csSetRun(false); }
+      else { csSt.base = Date.now(); csSt.started = true; csSetRun(true); }
+    } else if (e.key === 'j' || e.key === 'J') {
+      e.preventDefault();
+      jump(Math.min(SEG.length - 1, segAt(csNow()) + 1));
+    }
+  });
 
   /* ── 기관 전환 리허설 체크 ────────────────────────────── */
   const KEY_AG = 'kofiu.presenter.agencyq';
@@ -793,7 +1050,7 @@
   qaPaintCats(); qaPaintList(); qaStatus();
 
   apply(0);
-  tkSync();
+  csPaint();
   status();
 })();
 </script>

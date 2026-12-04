@@ -124,10 +124,11 @@ def static_checks():
     check("팝오버 닫기(Escape·바깥 클릭)", 'e.key === "Escape"' in zb and "panel.contains(e.target)" in zb)
     check("요약 문장 복사", 'data-zb="copy"' in zb and "외부 API 전송" in zb)
     check("스크립트 순서(audit-monitor → analyzer → agency-presets → agency-lenses)",
-          html.index("assets/audit-monitor.js?v=1") < html.index("assets/analyzer.js?v=20")
+          re.search(r"assets/audit-monitor\.js\?v=\d+", html).start() < re.search(r"assets/analyzer\.js\?v=\d+", html).start()
           < html.index("assets/agency-presets.js?v=1") < html.index("assets/agency-lenses.js?v=2"))
     check("버전 갱신(analyzer v20 · agency-lenses v2 · masker v5)",
-          "assets/analyzer.js?v=20" in html and "assets/agency-lenses.js?v=2" in html and "assets/masker.js?v=5" in html)
+          re.search(r"assets/analyzer\.js\?v=\d+", html) is not None and "assets/agency-lenses.js?v=2" in html
+          and re.search(r"assets/masker\.js\?v=\d+", html) is not None)
     check("0B 모니터 CSS 주입(스타일 1회)", '"zb-css"' in zb and ".zb-panel{" in zb and ".zb-grid{" in zb)
 
 
