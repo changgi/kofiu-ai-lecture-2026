@@ -927,6 +927,17 @@
       renderResult();
       setStatus("마스킹 완료 · " + state.result.total + "건 · " + ms + "ms · 실행 중 네트워크 요청 " +
         state.result.network + "건 · 서버 전송 0바이트", "ok");
+      // 「🛡️ 0B 무전송 실증 모니터」 — 이번 마스킹의 실측값
+      if (window.KOFIU_0B && window.KOFIU_0B.recordMasker) {
+        var rowsN = state.result.kind === "table"
+          ? (state.input.sheets || [state.input.table]).reduce(function (s, t) { return s + t.rows.length; }, 0)
+          : String(state.input.text || "").split(/\r?\n/).length;
+        window.KOFIU_0B.recordMasker({
+          caseKey: state.input.name + "#" + rowsN,
+          files: [{ name: state.input.name, agency: "", rows: rowsN }],
+          rows: rowsN, ms: ms, masked: state.result.total,
+        });
+      }
     } catch (err) {
       setStatus("처리에 실패했습니다: " + err.message, "warn");
     }

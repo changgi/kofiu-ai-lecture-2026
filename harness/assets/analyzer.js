@@ -1864,15 +1864,46 @@
     });
   }
 
+  // 병합 목록 — 올린 파일별 건수·기관 태그(수정 가능)·개별 제거/추가
   function renderFiles() {
     const el = $("#anFiles");
-    if (!STATE.files.length) { el.innerHTML = ""; return; }
-    el.innerHTML = STATE.files.map((f) => `
-      <div class="an-file ${f.error ? "err" : ""}">
-        <b>${esc(f.name)}</b>
-        <span>${f.error ? "⚠ " + esc(f.error) : `${esc(f.profile)} · ${f.rows}행 · 입금 ${won(f.inflow)} / 출금 ${won(f.outflow)}`}</span>
-        <i>${f.size}</i>
-      </div>`).join("");
+    if (!el) return;
+    const list = STATE.files || [];
+    const head = $("#anMerge");
+    if (!list.length) {
+      el.innerHTML = "";
+      if (head) head.hidden = true;
+      return;
+    }
+    if (head) head.hidden = false;
+    const live = list.filter((f) => !f.error);
+    const txFiles = live.filter((f) => f.kind !== "audit");
+    const txRows = txFiles.reduce((s, f) => s + (f.rows || 0), 0);
+    const agencies = [...new Set(txFiles.map((f) => f.agency).filter(Boolean))];
+    const sum = $("#anMergeSum");
+    if (sum) {
+      sum.innerHTML = `<b>${list.length}개 파일</b> · 기관 <b>${agencies.length}곳</b> · ` +
+        `<b>${txRows.toLocaleString("ko-KR")}건</b> → 단일 사건으로 병합`;
+    }
+    el.innerHTML = list.map((f) => {
+      const err = f.error ? "err" : "";
+      const audit = f.kind === "audit";
+      const meta = f.error ? "⚠ " + esc(f.error)
+        : audit ? `${esc(f.profile)} · ${f.audit}건 감사 · 거래로는 세지 않음`
+        : `${f.rows}건 · 입금 ${won(f.inflow)} / 출금 ${won(f.outflow)}`;
+      return `<div class="an-file an-q ${err}" data-key="${esc(f.key)}">
+        <b title="${esc(f.file || f.name)}">${esc(f.file || f.name)}</b>
+        <span>${meta}</span>
+        <i>${esc(f.size || "")}</i>
+        <label class="an-q-ag"><span>기관</span>
+          <input type="text" value="${esc(f.agency || "")}" data-qag="${esc(f.key)}"
+            ${audit || f.error ? "disabled" : ""} aria-label="이 파일의 기관명"></label>
+        <div class="an-q-acts">
+          ${audit || f.error ? "" : `<button type="button" data-qmap="${esc(f.key)}">열 매핑</button>`}
+          <button type="button" class="del" data-qdel="${esc(f.key)}" aria-label="이 파일 병합 목록에서 빼기">✕ 빼기</button>
+        </div>
+      </div>`;
+    }).join("");
   }
 
   // ---------------------------------------------------------------- 대화형 열 매핑 UI
@@ -1896,15 +1927,15 @@
     }
     const item = raws.find((r) => r.name === STATE.activeFile) || raws[0];
     STATE.activeFile = item.name;
-    const m = STATE.maps[item.name] || guessMapping(item.cols, item.rows, item.h, item.name);
+    const m = STATE.maps[item.name] || guessMapping(item.cols, item.rows, item.h, item.file || item.name);
     STATE.maps[item.name] = m;
     const split = m.mode === "split";
     const cols = item.cols;
     const tabs = raws.length > 1 ? `<div class="mp-tabs">${raws.map((r) =>
-      `<button type="button" class="${r.name === item.name ? "on" : ""}" data-mpfile="${esc(r.name)}">${esc(r.name)}</button>`).join("")}</div>` : "";
+      `<button type="button" class="${r.name === item.name ? "on" : ""}" data-mpfile="${esc(r.name)}" title="${esc(r.file || r.name)}">${esc(r.agency || r.file || r.name)}</button>`).join("")}</div>` : "";
     el.innerHTML = `
       <div class="mp-hd">
-        <div class="mp-title"><b>열 매핑</b><span>${esc(item.name)} · ${cols.length}개 열 → 표준 7필드</span></div>
+        <div class="mp-title"><b>열 매핑</b><span>${esc(item.file || item.name)} · ${cols.length}개 열 → 표준 7필드</span></div>
         <span class="mp-badge ${m.guessed ? "" : "auto"}">${m.guessed ? "자동 추측" : "기관 프로파일 인식"}</span>
       </div>
       ${tabs}
@@ -1967,7 +1998,7 @@
     $("#mpApply").addEventListener("click", () => { collectMap(); refreshPreview(); runAnalysis(); });
     $("#mpRe").addEventListener("click", () => {
       const it = rawItem(); if (!it) return;
-      STATE.maps[it.name] = guessMapping(it.cols, it.rows, it.h, it.name);
+      STATE.maps[it.name] = guessMapping(it.cols, it.rows, it.h, it.file || it.name);
       renderMapper();
       refreshPreview();
     });
@@ -2216,86 +2247,149 @@
 
   /* #masker → #analyzer 무전송 직결: File 없이 이미 메모리에 있는 표(AOA)를 바로 분석한다.
    * payload = [{name, rows: [[헤더],[...],...]}], 네트워크 요청 0건. */
+  // ---------------------------------------------------------------- 병합 큐 (여러 기관 파일 → 단일 사건)
+  // 파일을 하나씩 올리든, 여러 개를 한 번에 끌어다 놓든, 나중에 더하든 큐에 쌓아 두고
+  // 전체를 하나의 사건으로 다시 계산한다. 파일마다 기관명·열 매핑을 따로 보관하므로
+  // 기관명을 고치면 R1b(복수기관 연계) 판정까지 즉시 바뀐다.
+  let QUEUE = [];
+  let QUEUE_SEQ = 0;
+
+  function uniqueKey(name) {
+    const base = String(name || "파일").trim() || "파일";
+    if (!QUEUE.some((e) => e.key === base)) return base;
+    let i = 2;
+    while (QUEUE.some((e) => e.key === base + " (" + i + ")")) i++;
+    return base + " (" + i + ")";
+  }
+
+  function queueEntry(name, rows, size) {
+    rows = rows || [];
+    if (!rows.length) throw new Error("행이 없습니다");
+    const h = findHeader(rows);
+    const cols = (rows[h] || []).map((x) => String(x == null ? "" : x).trim());
+    const sig = auditSignature(cols);
+    const key = uniqueKey(name);
+    const bodyRows = Math.max(0, rows.length - h - 1);
+    if (sig) {
+      return { key: key, file: name, name: key,
+        agency: sig === "ctr" ? "CTR 보고대장" : "CDD 고객확인대장",
+        kind: "audit", auditType: sig, rows: bodyRows, raw: rows, cols: cols, h: h,
+        alerts: auditAlerts(sig, rows), map: null, size: size || "", error: null };
+    }
+    const map = guessMapping(cols, rows, h, name);
+    return { key: key, file: name, name: key, agency: map.name || agencyNameFromFile(name),
+      kind: "tx", auditType: null, rows: bodyRows, raw: rows, cols: cols, h: h, alerts: [],
+      map: map, size: size || "", error: null };
+  }
+
+  function errorEntry(name, message, size) {
+    const key = uniqueKey(name || "파일");
+    return { key: key, file: name || "파일", name: key, agency: "", kind: "tx", auditType: null,
+      rows: 0, raw: [], cols: [], h: 0, alerts: [], map: null, size: size || "",
+      error: message || "파싱 실패" };
+  }
+
+  // 큐 → 분석기가 쓰는 STATE.raw / STATE.maps / STATE.files 로 펼친다.
+  function applyQueue() {
+    STATE.raw = [];
+    STATE.maps = {};
+    STATE.auditAlerts = [];
+    QUEUE.forEach((e) => {
+      if (e.error) return;
+      if (e.kind === "audit") { STATE.auditAlerts = STATE.auditAlerts.concat(e.alerts || []); return; }
+      STATE.maps[e.key] = e.map;
+      STATE.raw.push({ key: e.key, name: e.key, file: e.file, agency: e.agency,
+        rows: e.raw, cols: e.cols, h: e.h });
+    });
+    STATE.files = QUEUE.map((e) => ({
+      key: e.key, name: e.name, file: e.file, agency: e.agency, kind: e.kind || "tx",
+      size: e.size, error: e.error || null,
+      audit: e.kind === "audit" ? (e.alerts || []).length : 0,
+      profile: e.error ? "" : (e.kind === "audit" ? e.agency : (e.map && e.map.name) || ""),
+      rows: e.error ? 0 : e.rows, inflow: 0, outflow: 0,
+    }));
+    if (!STATE.activeFile || !STATE.raw.some((r) => r.key === STATE.activeFile)) {
+      STATE.activeFile = STATE.raw.length ? STATE.raw[0].key : null;
+    }
+  }
+
+  // 파일을 읽어 병합 큐에 넣는다. opts.add=false(기본) 면 기존 목록을 비우고 새 사건으로 시작한다.
+  async function analyzeFiles(fileList, opts) {
+    opts = opts || {};
+    const t0 = performance.now();
+    showSixOut(false);
+    if (!opts.add) QUEUE = [];
+    const files = [...fileList];
+    const bad = [];
+    for (const f of files) {
+      const size = (f.size / 1024).toFixed(0) + "KB";
+      try {
+        const buf = await f.arrayBuffer();
+        const wb = XLSX.read(buf, { type: "array", cellDates: true });
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: null });
+        QUEUE.push(queueEntry(f.name, rows, size));
+      } catch (e) {
+        QUEUE.push(errorEntry(f.name, e.message || "파싱 실패", size));
+        bad.push(f.name);
+      }
+    }
+    applyQueue();
+    runAnalysis(t0);
+    return { files: QUEUE.length, bad: bad };
+  }
+
   function analyzeAoa(payload, opts) {
     opts = opts || {};
     const t0 = performance.now();
-    STATE.raw = []; STATE.maps = {}; STATE.auditAlerts = []; STATE.files = []; STATE.activeFile = null;
+    QUEUE = [];
     (payload || []).forEach((item) => {
-      try {
-        const rows = item.rows || [];
-        const h = findHeader(rows);
-        const cols = (rows[h] || []).map((x) => String(x == null ? "" : x).trim());
-        const sig = auditSignature(cols);
-        if (sig) {
-          const found = auditAlerts(sig, rows);
-          STATE.auditAlerts = STATE.auditAlerts.concat(found);
-          STATE.files.push({ name: item.name, profile: sig === "ctr" ? "CTR 보고대장" : "CDD 고객확인대장",
-            rows: rows.length - h - 1, inflow: 0, outflow: 0, size: opts.sizeLabel || "", audit: found.length });
-          return;
-        }
-        const map = guessMapping(cols, rows, h, item.name);
-        STATE.raw.push({ name: item.name, rows, cols, h });
-        STATE.maps[item.name] = map;
-        STATE.files.push({ name: item.name, profile: map.name, rows: rows.length - h - 1,
-          inflow: 0, outflow: 0, size: opts.sizeLabel || "" });
-      } catch (e) {
-        STATE.files.push({ name: item.name, error: e.message || "파싱 실패", size: opts.sizeLabel || "" });
-      }
+      try { QUEUE.push(queueEntry(item.name, item.rows || [], opts.sizeLabel || "")); }
+      catch (e) { QUEUE.push(errorEntry(item.name, e.message || "파싱 실패", opts.sizeLabel || "")); }
     });
-    if (!STATE.activeFile || !STATE.raw.some((r) => r.name === STATE.activeFile)) {
-      STATE.activeFile = STATE.raw.length ? STATE.raw[0].name : null;
-    }
+    applyQueue();
     runAnalysis(t0);
     return { tx: STATE.tx.length, alerts: STATE.alerts.length, files: STATE.files.length,
              ms: Math.round(performance.now() - t0) };
   }
 
-  async function analyzeFiles(fileList) {
-    const t0 = performance.now();
-    showSixOut(false);
-    STATE.raw = []; STATE.maps = {}; STATE.auditAlerts = []; STATE.files = [];
-    const files = [...fileList];
-    for (const f of files) {
-      try {
-        const buf = await f.arrayBuffer();
-        const wb = XLSX.read(buf, { type: "array", cellDates: true });
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: null });
-        const h = findHeader(rows);
-        const cols = (rows[h] || []).map((x) => String(x == null ? "" : x).trim());
-        const sig = auditSignature(cols);
-        if (sig) {
-          const found = auditAlerts(sig, rows);
-          STATE.auditAlerts = STATE.auditAlerts.concat(found);
-          STATE.files.push({ name: f.name, profile: sig === "ctr" ? "CTR 보고대장" : "CDD 고객확인대장",
-            rows: rows.length - h - 1, inflow: 0, outflow: 0,
-            size: (f.size / 1024).toFixed(0) + "KB", audit: found.length });
-          continue;
-        }
-        const map = guessMapping(cols, rows, h, f.name);
-        STATE.raw.push({ name: f.name, rows, cols, h });
-        STATE.maps[f.name] = map;
-        STATE.files.push({ name: f.name, profile: map.name, rows: rows.length - h - 1,
-          inflow: 0, outflow: 0, size: (f.size / 1024).toFixed(0) + "KB" });
-      } catch (e) {
-        STATE.files.push({ name: f.name, error: e.message || "파싱 실패", size: (f.size / 1024).toFixed(0) + "KB" });
-      }
-    }
-    if (!STATE.activeFile || !STATE.raw.some((r) => r.name === STATE.activeFile)) {
-      STATE.activeFile = STATE.raw.length ? STATE.raw[0].name : null;
-    }
-    runAnalysis(t0);
+  // 병합 목록에서 파일 하나 빼기 — 남은 파일로 다시 계산한다.
+  function queueRemove(key) {
+    if (!QUEUE.some((e) => e.key === key)) return false;
+    QUEUE = QUEUE.filter((e) => e.key !== key);
+    applyQueue();
+    runAnalysis();
+    return true;
   }
 
-  // 현재 열 매핑으로 전체 파일을 다시 계산한다(파일을 새로 읽지 않는다).
+  function queueClear() {
+    QUEUE = [];
+    applyQueue();
+    runAnalysis();
+  }
+
+  // 기관 태그 수정 — 이 파일의 모든 거래가 새 기관명으로 다시 묶인다(R1b 복수기관 판정 포함).
+  function queueRename(key, agency) {
+    const e = QUEUE.find((x) => x.key === key);
+    if (!e || e.kind === "audit" || !e.map) return false;
+    const v = String(agency == null ? "" : agency).trim();
+    if (!v || v === e.map.name) return false;
+    e.map.name = v;
+    e.agency = v;
+    applyQueue();
+    runAnalysis();
+    return true;
+  }
+
+  // 현재 병합 큐·열 매핑으로 전체 파일을 다시 계산한다(파일을 새로 읽지 않는다).
   function runAnalysis(t0) {
     t0 = t0 || performance.now();
     STATE.tx = [];
     for (const item of STATE.raw || []) {
-      const fe = STATE.files.find((f) => f.name === item.name);
+      const fe = STATE.files.find((f) => f.key === item.key);
       try {
-        const res = normalize(item.rows, item.name, STATE.maps[item.name]);
+        const res = normalize(item.rows, item.name, STATE.maps[item.key]);
         STATE.tx = STATE.tx.concat(res.tx);
-        if (fe) Object.assign(fe, { profile: res.profile, rows: res.tx.length,
+        if (fe) Object.assign(fe, { profile: res.profile, agency: res.profile, rows: res.tx.length,
           inflow: res.inflow, outflow: res.outflow, error: null, skipped: res.skipped });
       } catch (e) {
         if (fe) Object.assign(fe, { error: e.message || "분석 실패", rows: 0, inflow: 0, outflow: 0 });
@@ -2316,6 +2410,20 @@
     const dm = $("#anDocMsg"); if (dm) dm.textContent = "";
     const csv = $("#anCsv"); if (csv) csv.disabled = !STATE.alerts.length;
     const pr = $("#anPrint"); if (pr) pr.disabled = !(STATE.tx.length || STATE.alerts.length);
+    recordMonitor();
+  }
+
+  // 「🛡️ 0B 무전송 실증 모니터」에 이번 분석의 실측값을 넘긴다.
+  function recordMonitor() {
+    const api = window.KOFIU_0B;
+    if (!api || !api.recordAnalyzer) return;
+    const files = (STATE.files || []).filter((f) => !f.error)
+      .map((f) => ({ name: f.file || f.name, agency: f.agency, rows: f.rows || 0 }));
+    api.recordAnalyzer({
+      caseKey: QUEUE.map((e) => e.key).join("|") + "#" + QUEUE.reduce((s, e) => s + (e.rows || 0), 0),
+      files: files, rows: STATE.tx.length, ms: STATE.elapsed,
+      tx: STATE.tx.length, alerts: STATE.alerts.length,
+    });
   }
 
   async function loadSamples(which) {
@@ -2398,16 +2506,56 @@
     ["dragenter", "dragover", "dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, prevent));
     drop.addEventListener("dragover", () => drop.classList.add("over"));
     drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+    // 이미 병합 목록에 파일이 있으면 ‘추가’(add), 비어 있으면 새 사건으로 시작한다.
+    const addMode = () => !!(QUEUE && QUEUE.length);
     drop.addEventListener("drop", (e) => {
       drop.classList.remove("over");
       const files = e.dataTransfer.files;
-      if (files && files.length) analyzeFiles(files);
+      if (files && files.length) analyzeFiles(files, { add: addMode() });
     });
     drop.addEventListener("click", (e) => { if (!e.target.closest("button")) input.click(); });
-    input.addEventListener("change", () => { if (input.files.length) analyzeFiles(input.files); });
+    input.addEventListener("change", () => {
+      if (!input.files.length) return;
+      const add = addMode();
+      analyzeFiles(input.files, { add: add });
+      input.value = "";
+    });
     const pick = $("#anPick"); if (pick) pick.addEventListener("click", (e) => { e.stopPropagation(); input.click(); });
     const sample = $("#anSample");
     if (sample) sample.addEventListener("click", (e) => { e.stopPropagation(); loadSamples(); });
+    // 병합 목록 — 파일 추가 · 전체 비우기 · 개별 제거 · 기관 태그 수정 · 열 매핑 이동
+    const more = $("#anMergeAdd");
+    if (more) more.addEventListener("click", (e) => { e.stopPropagation(); input.click(); });
+    const clear = $("#anMergeClear");
+    if (clear) clear.addEventListener("click", (e) => {
+      e.stopPropagation();
+      input.value = "";
+      showSixOut(false);
+      queueClear();
+    });
+    const filesBox = $("#anFiles");
+    if (filesBox) {
+      filesBox.addEventListener("click", (e) => {
+        const del = e.target.closest("[data-qdel]");
+        if (del) { e.preventDefault(); queueRemove(del.dataset.qdel); return; }
+        const map = e.target.closest("[data-qmap]");
+        if (map) {
+          e.preventDefault();
+          STATE.activeFile = map.dataset.qmap;
+          renderMapper();
+          const box = $("#anMap");
+          if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+      filesBox.addEventListener("change", (e) => {
+        const ag = e.target.closest("[data-qag]");
+        if (ag) queueRename(ag.dataset.qag, ag.value);
+      });
+      filesBox.addEventListener("keydown", (e) => {
+        const ag = e.target.closest("[data-qag]");
+        if (ag && e.key === "Enter") { e.preventDefault(); queueRename(ag.dataset.qag, ag.value); }
+      });
+    }
     // 6개 기관 통합 시연(1클릭) + 기관별 1클릭
     const six = $("#anSix");
     if (six) six.addEventListener("click", (e) => { e.stopPropagation(); loadSixDemo(); });
@@ -2459,6 +2607,7 @@
     initSynth();
     const reset = $("#anReset");
     if (reset) reset.addEventListener("click", () => {
+      QUEUE = [];
       STATE = { tx: [], alerts: [], risk: null, files: [], raw: [], maps: {}, activeFile: null,
         elapsed: 0, preset: "standard", tuned: false, tuneOpen: STATE.tuneOpen, legalOpen: null,
         selFilter: null, counts: null, ruleFilter: null, filter: "ALL" };
@@ -2481,6 +2630,7 @@
   window.KOFIU_ANALYZER = { init, analyzeFiles, analyzeAoa, loadSamples, loadSixDemo, showSixOut,
     SIX_EXPECT, detect, riskScore, normalize,
     auditAlerts, auditSignature, sidebar: byInstitution, state: () => STATE, strDraft,
+    queue: () => QUEUE, queueRemove, queueClear, queueRename,
     alertsCsv, ruleSummary, reportHtml, openPrintReport, closePrintReport,
     docTables, copyDocTables,
     guessMapping, profileFromMap, profileJson, runAnalysis, renderMapper, refreshPreview,

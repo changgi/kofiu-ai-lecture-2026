@@ -535,6 +535,30 @@ footer a{color:var(--muted)}
   .an-file i{color:var(--soft);font-style:normal;font-size:11.5px;grid-column:2;grid-row:1/3;align-self:center}
   .an-file.err{border-color:rgba(251,113,133,.4)}
   .an-file.err span{color:var(--crit)}
+  /* ── 병합 목록(여러 기관 파일 → 단일 사건) ── */
+  .an-merge{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;
+    border:1px solid rgba(212,175,55,.3);border-left:3px solid var(--gold);border-radius:9px;
+    background:linear-gradient(100deg,rgba(212,175,55,.09),rgba(13,21,36,.25));padding:9px 14px}
+  .an-merge[hidden]{display:none}
+  .an-merge>b{font-size:12.5px;color:var(--gold2);letter-spacing:.3px;font-weight:700;white-space:nowrap}
+  .an-merge .an-merge-sum{font-size:11.5px;color:var(--muted);line-height:1.5}
+  .an-merge .an-merge-sum b{color:var(--ink);font-weight:700}
+  .an-merge .an-merge-acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .an-merge .an-merge-acts button{appearance:none;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
+    border:1px solid var(--line2);background:#0A101C;color:var(--body);border-radius:6px;padding:4px 10px}
+  .an-merge .an-merge-acts button:hover{border-color:var(--gold);color:var(--gold2);background:rgba(212,175,55,.1)}
+  .an-file.an-q{row-gap:0}
+  .an-q-ag{grid-column:1/3;display:flex;align-items:center;gap:7px;margin-top:7px;min-width:0}
+  .an-q-ag>span{font-size:10.5px;color:var(--soft);letter-spacing:.5px;font-weight:700;flex:none}
+  .an-q-ag input{font:inherit;font-size:11.5px;color:var(--ink);background:#0A101C;border:1px solid var(--line2);
+    border-radius:5px;padding:4px 8px;flex:1;min-width:0;font-weight:600}
+  .an-q-ag input:focus{outline:none;border-color:var(--gold)}
+  .an-q-ag input:disabled{color:var(--soft);background:#080D17}
+  .an-q-acts{grid-column:1/3;display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+  .an-q-acts button{appearance:none;font:inherit;font-size:11px;font-weight:700;cursor:pointer;color:var(--muted);
+    background:none;border:1px solid var(--line2);border-radius:5px;padding:3px 9px}
+  .an-q-acts button:hover{border-color:var(--cyan);color:var(--cyan)}
+  .an-q-acts button.del:hover{border-color:rgba(251,113,133,.6);color:var(--crit)}
   /* ── 대화형 열 매핑 ── */
   .an-map{border:1px solid rgba(212,175,55,.28);border-radius:10px;
     background:linear-gradient(180deg,rgba(212,175,55,.05),rgba(13,21,36,.4));margin-top:14px;padding:14px 16px 12px}
@@ -980,7 +1004,11 @@ footer a{color:var(--muted)}
         실습할 파일이 없으면 <b>🧪 가상 엑셀 생성</b>으로 500·5,000·20,000건을 브라우저 메모리에서 즉시 만들어 넣고,
         생성된 파일의 경보를 CLI와 1:1로 대조하는 교차검증(<code>tests/test_browser_cli_parity.py</code>)까지 들어 있습니다.</p>
     </div>
-    <div class="an-priv"><b>● 무전송</b> 업로드 없음 · 분석 중 네트워크 요청 0건 · SheetJS 로컬 번들 · 탭을 닫으면 메모리에서 사라집니다</div>
+    <div class="an-priv zb-wrap"><b>● 무전송</b> 업로드 없음 · 분석 중 네트워크 요청 0건 · SheetJS 로컬 번들 · 탭을 닫으면 메모리에서 사라집니다
+      <button class="zb-btn" id="zbAnBtn" type="button" data-zb-kind="an" aria-expanded="false" aria-controls="zbAnPanel">
+        <b>🛡️ 0B 무전송 실증 모니터</b><span data-zb-sum>0파일 · 0행 · 0B</span></button>
+      <div class="zb-panel" id="zbAnPanel" role="region" aria-label="0바이트 무전송 실증 모니터" hidden></div>
+    </div>
     <div class="an-demo" id="anDemo" role="region" aria-label="6개 기관 통합 시연">
       <div class="tx">
         <b>🔥 6개 기관 통합 시연 — 한 번에 52건 → 23경보</b>
@@ -1013,11 +1041,19 @@ footer a{color:var(--muted)}
       <input type="file" id="anFile" multiple accept=".xlsx,.xls,.csv" hidden>
       <div class="ic">⇪</div>
       <b>거래내역 엑셀·CSV를 여기로 끌어다 놓으세요</b>
-      <span>여러 기관 파일 동시 선택 · .xlsx .xls .csv · 열 이름이 달라도 자동 추측 후 드롭다운 조정 · CTR·CDD 대장도 함께 투입 가능</span>
+      <span><em>여러 기관 파일을 한 번에</em> 선택하거나 끌어다 놓으면 <em>병합 목록</em>에 쌓여 단일 사건으로 분석됩니다 · .xlsx .xls .csv · 열 이름이 달라도 자동 추측 후 드롭다운 조정 · CTR·CDD 대장도 함께 투입 가능</span>
       <div class="row">
         <button class="btn primary" id="anPick" type="button">파일 선택</button>
         <button class="btn" id="anSample" type="button">샘플 6종 원클릭</button>
         <button class="btn ghost" id="anReset" type="button">초기화</button>
+      </div>
+    </div>
+    <div class="an-merge" id="anMerge" hidden>
+      <b>📂 병합 목록</b>
+      <span class="an-merge-sum" id="anMergeSum">—</span>
+      <div class="an-merge-acts">
+        <button type="button" id="anMergeAdd">+ 파일 추가</button>
+        <button type="button" id="anMergeClear">전체 비우기</button>
       </div>
     </div>
     <div class="an-files" id="anFiles"></div>
@@ -1070,7 +1106,9 @@ footer a{color:var(--muted)}
       <div class="an-sub">생애주기 4단계</div>
       <div id="anFlow"><div class="an-empty">—</div></div>
     </div>
-    <p class="an-note">보고대장(CTR)·고객확인대장(CDD)을 함께 넣으면 <b>R12·R13 자체감사</b>까지 즉시 실행됩니다.
+    <p class="an-note">여러 기관에서 받은 엑셀은 <b>한 번에 선택·드래그</b>하면 <b>병합 목록</b>에 쌓여 하나의 사건으로 분석되고, 파일별 <b>기관명은 자동 추론</b>됩니다(눌러서 수정 — R1b 복수기관 연계 판정에 바로 반영).
+      보고대장(CTR)·고객확인대장(CDD)을 함께 넣으면 <b>R12·R13 자체감사</b>까지 즉시 실행됩니다.
+      상단 <b>「🛡️ 0B 무전송 실증 모니터」</b>를 누르면 이 탭에서 처리한 파일 수·행 수·소요시간과 <b>밖으로 나간 바이트(0 B)</b>를 실측값으로 보여 줍니다.
       모든 계산은 <code>scripts/kofiu_core.py</code>와 같은 임계값·가중치를 쓰며, <b>샘플 52건·가상 500건(기본열·타 부서열)·영문 CSV</b>에서 경보가 1:1로 일치함을
       교차검증 20검사로 확인했습니다(<code>bash scripts/run_all_tests.sh</code>).</p>
   </div>
@@ -1212,7 +1250,11 @@ footer a{color:var(--muted)}
         <b>실무 표준 엑셀</b>을 그대로 넣으면 <b>모든 시트</b>를 마스킹해 <code>&lt;원본명&gt;_비식별화.xlsx</code>로 바로 내려받고,
         결과 표는 클릭 한 번에 <b>무전송 분석기(#analyzer)</b>로 넘겨 R1~R13까지 바로 계산합니다. 강의 중 시연용 가상 샘플도 1클릭입니다.</p>
     </div>
-    <div class="mk-priv"><b>● 0바이트</b> 업로드 없음 · 마스킹·복원 중 네트워크 요청 0건 · SheetJS 로컬 번들 · 탭을 닫으면 메모리에서 사라집니다</div>
+    <div class="mk-priv zb-wrap"><b>● 0바이트</b> 업로드 없음 · 마스킹·복원 중 네트워크 요청 0건 · SheetJS 로컬 번들 · 탭을 닫으면 메모리에서 사라집니다
+      <button class="zb-btn" id="zbMkBtn" type="button" data-zb-kind="mk" aria-expanded="false" aria-controls="zbMkPanel">
+        <b>🛡️ 0B 무전송 실증 모니터</b><span data-zb-sum>0파일 · 0행 · 0B</span></button>
+      <div class="zb-panel" id="zbMkPanel" role="region" aria-label="0바이트 무전송 실증 모니터" hidden></div>
+    </div>
     <span class="mk-fontwarm" aria-hidden="true">○ #A01 #R01 #P01 #E01 #C01 010-****-5678 110-***-****** ho***@example.com</span>
 
     <div class="mk-grid">
@@ -1923,10 +1965,11 @@ v.addEventListener("error",()=>{
 <script src="assets/vendor/xlsx.full.min.js?v=6"></script>
 <script src="assets/legal-notes.js?v=1"></script>
 <script src="assets/kofiu_search.js?v=6"></script>
-<script src="assets/analyzer.js?v=17"></script>
+<script src="assets/audit-monitor.js?v=1"></script>
+<script src="assets/analyzer.js?v=18"></script>
 <script src="assets/agency-lenses.js?v=1"></script>
 <script src="../assets/prompts-data.js?v=1"></script>
-<script src="assets/masker.js?v=4"></script>
+<script src="assets/masker.js?v=5"></script>
 <script src="assets/search.js?v=6"></script>
 </body>
 </html>
