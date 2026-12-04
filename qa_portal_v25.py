@@ -322,6 +322,38 @@ async def browser_checks(base):
         check("기관명 복원 → R1b 1건 복귀", await r1b_count() == 1, await r1b_count())
         check("기관명 복원 → 「기관 2곳」", "기관 2곳" in (await page.inner_text("#anMerge")))
 
+        # CSV 도 같은 병합 목록으로(.xlsx + .csv 혼합)
+        csv_path = OUT / "테스트은행_거래내역.csv"
+        csv_path.write_text(
+            "거래일시,입금액,출금액,상대성명,거래채널\n"
+            "2026-11-05 10:00,0,120000,김테스트,ATM\n"
+            "2026-11-06 11:00,300000,0,이테스트,인터넷뱅킹\n"
+            "2026-11-07 12:00,0,45000,박테스트,모바일\n", encoding="utf-8-sig")
+        await page.click("#anMergeClear")
+        await page.wait_for_timeout(400)
+        await page.set_input_files("#anFile", [str(P2), str(csv_path)])
+        await page.wait_for_timeout(1400)
+        mix = await page.evaluate("() => { const s = window.KOFIU_ANALYZER.state(); return {files: s.files.map(f=>({a:f.agency,n:f.rows,e:f.error})), tx: s.tx.length}; }")
+        check("xlsx+CSV 혼합 → 카드 2장", len(mix["files"]) == 2, mix["files"])
+        check("CSV 파싱 오류 0", all(not f["e"] for f in mix["files"]), mix["files"])
+        check("CSV 파일명에서 기관명 추론(테스트은행)", any("테스트은행" in (f["a"] or "") for f in mix["files"]),
+              [f["a"] for f in mix["files"]])
+        check("xlsx 9건 + CSV 3건 = 12건", mix["tx"] == 12, mix["tx"])
+
+        # 은행권 CSV 는 CP949(EUC-KR)가 흔하다 — 같은 병합 목록에서 글자가 깨지지 않아야 한다
+        cp_path = OUT / "제일은행_거래내역.csv"
+        cp_path.write_bytes(("거래일시,입금액,출금액,상대성명,거래채널\n"
+                             "2026-11-08 09:00,0,70000,최테스트,ATM\n"
+                             "2026-11-09 10:00,150000,0,정테스트,모바일\n").encode("cp949"))
+        await page.click("#anMergeClear")
+        await page.wait_for_timeout(400)
+        await page.set_input_files("#anFile", [str(P2), str(cp_path)])
+        await page.wait_for_timeout(1400)
+        cp = await page.evaluate("() => { const s = window.KOFIU_ANALYZER.state(); return {files: s.files.map(f=>({a:f.agency,n:f.rows,e:f.error})), tx: s.tx.length}; }")
+        check("CP949 CSV 파싱 오류 0", all(not f["e"] for f in cp["files"]), cp["files"])
+        check("CP949 CSV 2행 인식", any(f["n"] == 2 for f in cp["files"]), cp["files"])
+        check("CP949 CSV 매핑(일시·금액 인식)", cp["tx"] == 11, cp["tx"])
+
         # 전체 비우기
         await page.click("#anMergeClear")
         await page.wait_for_timeout(600)

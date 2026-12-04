@@ -628,16 +628,55 @@
       headerRow: null, guessed: false };
   }
 
+  // 기관명처럼 보이는 파일명 조각인지 판단할 때 쓰는 목록
+  const STRONG_AGENCY = /은행|증권|카드|보험|캐피탈|저축|금고|거래소|핀테크|신협|농협|수협|조합|공단|공사|우체국/;
+  const GENERIC_NAME = /^(20\d{2}|\d{1,2}월?|\d{4}년?|거래|내역|거래내역|계좌|계좌내역|명세|자료|현황|보고서|data|export|output|sheet\d*|test|테스트|sample|샘플\d*)$/i;
+
   function agencyNameFromFile(name) {
     let b = String(name || "").replace(/\.[^.]+$/, "").replace(/^샘플\s*\d+\s*[_-]\s*/, "");
     b = b.replace(/\s*[_-]?\s*20\d{2}[-.]?\d{0,2}$/, "").trim();
     return b || String(name || "우리기관");
   }
 
+  // 파일명에서 기관명 같은 조각만 뽑는다("테스트은행_거래내역.csv" → "테스트은행").
+  // 열 모양이 기관 프로파일과 똑같은 파일의 기관 태그를 덮어쓸 때만 쓴다 —
+  // 그 밖의 파일은 CLI 와 같은 이름(파일 줄기/프로파일)을 그대로 유지해 화면↔CLI 1:1 을 지킨다.
+  function hintAgencyFromFile(name) {
+    let b = String(name || "").replace(/\.[^.]+$/, "").trim().replace(/^샘플\s*\d+\s*[_-]\s*/, "");
+    const parts = b.split(/[_\-\s]+/).map((x) => x.trim()).filter(Boolean);
+    const pick = parts.find((x) => !GENERIC_NAME.test(x));
+    if (pick) b = pick;
+    return b.replace(/\s*[_-]?\s*20\d{2}[-.]?\d{0,2}$/, "").trim() || agencyNameFromFile(name);
+  }
+
+  // 열 모양이 기관 프로파일과 똑같아도, 파일명에 그 기관명이 없으면(예: 다른 은행 파일이
+  // 같은 양식) 파일명에서 읽은 기관명을 쓴다 — 기관 태그는 언제든 눌러서 고칠 수 있다.
+  function nameInFile(profileName, fileName) {
+    const STOP = { "은행": 1, "거래": 1, "내역": 1, "계좌": 1, "금융": 1, "증권": 1, "카드": 1 };
+    const p = String(profileName || "").replace(/[^가-힣A-Za-z0-9]/g, "").toLowerCase();
+    const f = String(fileName || "").replace(/[^가-힣A-Za-z0-9]/g, "").toLowerCase();
+    if (!p || !f) return false;
+    for (let len = Math.min(p.length, 6); len >= 2; len--) {
+      for (let i = 0; i + len <= p.length; i++) {
+        const piece = p.slice(i, i + len);
+        if (STOP[piece]) continue;
+        if (f.indexOf(piece) >= 0) return true;
+      }
+    }
+    return false;
+  }
+
   // 다른 기관·타 부서 엑셀: 열 이름과 값 분포로 표준 7필드를 추측한다.
   function guessMapping(cols, rows, h, fileName) {
     const prof = matchProfile(cols);
-    if (prof) return mapFromProfile(prof);
+    if (prof) {
+      const m = mapFromProfile(prof);
+      const guess = hintAgencyFromFile(fileName);
+      // 파일명에 금융기관 표지(은행·증권·카드·거래소…)가 있을 때만 프로파일 이름을 파일명 쪽으로 바꾼다.
+      // 그렇지 않은 파일(가상거래내역·en 등)은 CLI 와 같은 프로파일 이름을 그대로 써서 화면↔CLI 1:1 을 지킨다.
+      if (!nameInFile(prof.name, fileName) && guess && STRONG_AGENCY.test(guess)) m.name = guess;
+      return m;
+    }
     const used = new Set();
     let date = pick(cols, used, RX.date);
     let time = pick(cols, used, RX.time);
@@ -2313,6 +2352,25 @@
     }
   }
 
+  // 엑셀은 바이트로, CSV·TXT 는 글자로 읽는다 — 은행권 CSV 는 UTF-8(BOM)과 CP949(EUC-KR)가 섞여 있다.
+  // (CLI scripts/kofiu_core.py 의 _read_raw_table 과 같은 순서: utf-8 → cp949)
+  async function rowsFromFile(f) {
+    const buf = await f.arrayBuffer();
+    if (/\.(csv|txt)$/i.test(f.name)) {
+      let text = "";
+      try { text = new TextDecoder("utf-8", { fatal: true }).decode(buf); }
+      catch (e) {
+        try { text = new TextDecoder("euc-kr").decode(buf); }
+        catch (e2) { text = new TextDecoder("utf-8").decode(buf); }
+      }
+      if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+      const wb = XLSX.read(text, { type: "string", cellDates: true, raw: true });
+      return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: null });
+    }
+    const wb = XLSX.read(buf, { type: "array", cellDates: true });
+    return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: null });
+  }
+
   // 파일을 읽어 병합 큐에 넣는다. opts.add=false(기본) 면 기존 목록을 비우고 새 사건으로 시작한다.
   async function analyzeFiles(fileList, opts) {
     opts = opts || {};
@@ -2324,9 +2382,7 @@
     for (const f of files) {
       const size = (f.size / 1024).toFixed(0) + "KB";
       try {
-        const buf = await f.arrayBuffer();
-        const wb = XLSX.read(buf, { type: "array", cellDates: true });
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: null });
+        const rows = await rowsFromFile(f);
         QUEUE.push(queueEntry(f.name, rows, size));
       } catch (e) {
         QUEUE.push(errorEntry(f.name, e.message || "파싱 실패", size));
