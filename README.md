@@ -208,7 +208,7 @@ python3 repos/kofiu-ai-lecture-2026/qa_portal_v23.py
 # ②-4 규칙 임계치 직접 조정 · 부서 AI 도입 1쪽 실행 카드 — 126검사 (downloads/kofiu-v24-tune/ — A4 PDF 포함)
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v24.py
 
-# ②-5 다중 엑셀 일괄 병합 · 0B 무전송 실증 모니터 — 132검사 (downloads/kofiu-v25/ — A4 PDF 포함)
+# ②-5 다중 엑셀 일괄 병합(CSV UTF-8/CP949) · 0B 무전송 실증 모니터 — 139검사 (downloads/kofiu-v25/ — A4 PDF 포함)
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v25.py
 
 # ②-4 덱 기하 검사 — slides 24 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0
