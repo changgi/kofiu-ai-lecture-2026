@@ -112,6 +112,73 @@
   .launch a:hover{border-color:var(--blue);background:var(--blue-t);color:var(--blue-d)}
   .launch a:hover em{color:var(--blue)}
 
+  /* ── 현장 Q&A 15선 ────────────────────────────────────── */
+  .qa-card{padding:12px 13px 13px}
+  .qa-search{position:relative;display:flex;align-items:center}
+  .qa-search input{flex:1;min-width:0;font:inherit;font-size:13px;color:var(--ink);
+    background:var(--surf);border:1px solid var(--line2);border-radius:9px;padding:9px 30px 9px 11px}
+  .qa-search input::placeholder{color:var(--soft)}
+  .qa-search input:focus{outline:none;border-color:var(--blue);background:#fff;
+    box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  .qa-search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:21px;height:21px;
+    border-radius:50%;font-size:10.5px;color:var(--muted);background:var(--surf2)}
+  .qa-search button:hover{background:var(--line);color:var(--ink2)}
+  .qa-cats{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .qa-cats[hidden],.qa-list[hidden]{display:none}
+  .qa-cats button{font-size:11px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line2);
+    border-radius:999px;padding:4px 9px;line-height:1.2;transition:.12s}
+  .qa-cats button i{font-style:normal;color:var(--soft);margin-left:3px;font-size:10px}
+  .qa-cats button:hover{border-color:var(--blue);color:var(--blue-d)}
+  .qa-cats button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .qa-cats button.on i{color:rgba(255,255,255,.78)}
+  .qa-list{margin-top:8px;max-height:266px;overflow:auto;display:flex;flex-direction:column;gap:3px}
+  .qa-item{display:grid;grid-template-columns:32px 1fr;gap:1px 8px;text-align:left;padding:6px 8px;
+    border-radius:8px;border:1px solid transparent;border-left:3px solid var(--line)}
+  .qa-item:hover{background:var(--blue-t);border-color:var(--blue-t2);border-left-color:var(--blue)}
+  .qa-item i{grid-row:1/3;font-style:normal;font-size:10.5px;font-weight:800;color:var(--blue-d);
+    font-variant-numeric:tabular-nums;padding-top:2px}
+  .qa-item b{font-size:12.5px;line-height:1.42;color:var(--ink2);font-weight:700;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .qa-item span{font-size:10.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qa-item.on,.qa-item:focus-visible{background:var(--blue-t);border-color:var(--blue-t2);border-left-color:var(--blue);outline:none}
+  .qa-item mark{background:rgba(37,99,235,.2);color:var(--blue-d);border-radius:2px;padding:0 1px}
+  .qa-empty{font-size:11.5px;color:var(--soft);padding:14px 4px;line-height:1.6;text-align:center}
+  .qa-detail{margin-top:9px}
+  .qa-dtop{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+  .qa-back{font-size:11px;font-weight:700;color:var(--blue-d);border:1px solid var(--blue-t2);
+    background:var(--blue-t);border-radius:7px;padding:3px 8px}
+  .qa-back:hover{background:var(--blue-t2)}
+  .qa-badge{font-size:10.5px;font-weight:800;color:var(--teal-d);border:1px solid var(--teal-t2);
+    background:var(--teal-t);border-radius:999px;padding:2px 8px}
+  .qa-dtop em{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:800;color:var(--soft)}
+  .qa-q{font-size:13.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em;color:var(--ink)}
+  .qa-a{margin-top:8px;border-left:3px solid var(--blue);background:var(--blue-t);
+    border-radius:0 8px 8px 0;padding:8px 11px}
+  .qa-a b{display:block;font-size:10px;letter-spacing:.6px;color:var(--blue-d);margin-bottom:3px}
+  .qa-a p{font-size:13px;line-height:1.62;color:var(--ink2);font-weight:600}
+  .qa-a.long{background:var(--surf);border-left-color:var(--line2)}
+  .qa-a.long b{color:var(--muted)}
+  .qa-a.long p{font-size:12px;line-height:1.7;color:var(--body);font-weight:400}
+  .qa-ev{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .qa-ev span{font-size:10.5px;color:var(--muted);border:1px solid var(--line);background:var(--surf);
+    border-radius:6px;padding:2px 7px}
+  .qa-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+  .qa-acts button{border:1px solid var(--line2);border-radius:8px;padding:8px 6px;font-size:11.5px;
+    font-weight:700;background:#fff;color:var(--ink2);transition:.12s}
+  .qa-acts button:hover:not(:disabled){border-color:var(--blue);color:var(--blue-d);background:var(--blue-t)}
+  .qa-acts button:disabled{opacity:.42;cursor:default}
+  .qa-acts button.cast{background:var(--blue);border-color:var(--blue);color:#fff}
+  .qa-acts button.cast:hover:not(:disabled){background:var(--blue-d);color:#fff}
+  .qa-acts button.cast.on{background:var(--teal);border-color:var(--teal)}
+  .qa-acts button.drop{color:var(--red);border-color:#FECDD3;background:#FFF1F2}
+  .qa-acts button.drop:hover:not(:disabled){background:#FFE4E6;border-color:var(--red);color:var(--red)}
+  .qa-status{margin-top:8px;font-size:10.5px;line-height:1.55;color:var(--soft)}
+  .qa-status b{color:var(--teal-d)}
+  .qa-foot{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+  .qa-foot a{font-size:10.5px;font-weight:700;color:var(--blue-d)}
+  .qa-foot a:hover{text-decoration:underline}
+  .qa-foot span{margin-left:auto;font-size:10.5px;color:var(--soft);white-space:nowrap}
+
   /* ── 기관 전환 시연 · 오프라인 비상 ─────────────────── */
   .agq{display:flex;flex-direction:column;gap:7px}
   .agq a{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:baseline;
@@ -215,6 +282,40 @@
             <div class="bd"><b id="nextBdT">—</b></div>
           </div>
           <div class="nxt"><i>다음 장표</i><b id="nextTitle">—</b><span id="nextRec">권장 0분</span></div>
+        </div>
+      </section>
+
+      <!-- 현장 Q&A 15선 — 검색 · 15초/60초 답변 · 청중 창 송출 -->
+      <section class="card qa-card" aria-label="현장 Q&A 15선 빠른 검색">
+        <div class="card-h"><b>🎙️ 현장 Q&amp;A 15선</b><span id="qaCount">15문항 · 15초/60초</span></div>
+        <div class="qa-search">
+          <input id="qaInput" type="search" autocomplete="off" spellcheck="false"
+            placeholder="키워드 — 망분리 · 0바이트 · 오탐 · 비용" aria-label="Q&amp;A 검색 (슬래시 키)">
+          <button id="qaClear" type="button" aria-label="검색어 지우기">✕</button>
+        </div>
+        <div class="qa-cats" id="qaCats" role="group" aria-label="질문 갈래"></div>
+        <div class="qa-list" id="qaList" role="list"></div>
+        <div class="qa-detail" id="qaDetail" hidden>
+          <div class="qa-dtop">
+            <button class="qa-back" id="qaBack" type="button">← 목록</button>
+            <span class="qa-badge" id="qaCat">—</span>
+            <em id="qaNo">Q00</em>
+          </div>
+          <p class="qa-q" id="qaQ">—</p>
+          <div class="qa-a"><b>15초 답변 — 결론부터</b><p id="qaA15">—</p></div>
+          <div class="qa-a long"><b>60초 답변 — 근거·수치까지</b><p id="qaA60">—</p></div>
+          <div class="qa-ev" id="qaEv"></div>
+          <div class="qa-acts">
+            <button type="button" id="qaCopy">📋 답변 복사</button>
+            <button type="button" class="cast" id="qaCast">📤 참고 카드 송출</button>
+            <button type="button" class="drop" id="qaDrop" disabled>내리기</button>
+            <button type="button" id="qaClose">닫기</button>
+          </div>
+          <p class="qa-status" id="qaStatus">참고 카드를 송출하면 공유 창(청중 화면) 오른쪽 아래에 요약 카드가 뜹니다.</p>
+        </div>
+        <div class="qa-foot">
+          <a href="../assets/docs/KoFIU_현장_QnA_예상답변집.pdf" target="_blank" rel="noopener">📄 예상답변집 PDF 8쪽 ↗</a>
+          <span>/ 로 검색</span>
         </div>
       </section>
 
@@ -325,6 +426,7 @@
 </footer>
 
 <script src="deck-data.js"></script>
+<script src="qa-data.js"></script>
 <script>
 (function(){
   "use strict";
@@ -433,6 +535,7 @@
     stat.classList.add('on');
     statText.textContent = '공유 창과 동기화됨';
     if (typeof m.n === 'number' && m.n - 1 !== cur) apply(m.n - 1);
+    try { qaRecast(); } catch (e) {}   // 새로 연 공유 창에도 송출 중인 Q&A 카드를 다시 보낸다
   }
   if (bc) {
     bc.onmessage = (e) => { const m = e.data; if (m && m.src === 'deck') onDeck(m); };
@@ -534,6 +637,160 @@
     agPaint();
   });
   agPaint();
+
+  /* ── 현장 Q&A 15선 — 검색 · 답변 · 청중 창 송출 ─────────── */
+  const QA = window.KOFIU_QA15 || { items: [], cats: [] };
+  const QI = QA.items || [], QC = QA.cats || [];
+  const qaSt = { q: "", cat: "all", open: null, onAir: null, sentAt: 0 };
+  const qEsc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const qCat = (k) => (QC.find((c) => c.k === k) || {}).label || "기타";
+  function qHl(text, q) {
+    const src = String(text == null ? "" : text);
+    const toks = String(q || "").trim().split(/\s+/).filter(Boolean);
+    if (!toks.length) return qEsc(src);
+    const rx = new RegExp("(" + toks.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+    let out = "", last = 0, m;
+    while ((m = rx.exec(src))) {
+      out += qEsc(src.slice(last, m.index)) + "<mark>" + qEsc(m[0]) + "</mark>";
+      last = m.index + m[0].length;
+      if (!m[0].length) rx.lastIndex++;
+    }
+    return out + qEsc(src.slice(last));
+  }
+  const qHit = (it) => {
+    if (qaSt.cat !== "all" && it.cat !== qaSt.cat) return false;
+    const toks = qaSt.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!toks.length) return true;
+    const hay = [it.q, it.kw, it.a15, it.a60, qCat(it.cat), (it.ev || []).join(" ")].join(" ").toLowerCase();
+    return toks.every((t) => hay.indexOf(t) >= 0);
+  };
+  const qaCatsEl = $("qaCats"), qaListEl = $("qaList"), qaDetailEl = $("qaDetail");
+  function qaPaintCats() {
+    qaCatsEl.innerHTML = '<button type="button" data-cat="all" class="' + (qaSt.cat === "all" ? "on" : "") +
+      '">전체<i>' + QI.length + "</i></button>" + QC.map((c) => {
+        const n = QI.filter((it) => it.cat === c.k).length;
+        return '<button type="button" data-cat="' + c.k + '" class="' + (qaSt.cat === c.k ? "on" : "") +
+          '" title="' + qEsc(c.hint || "") + '">' + qEsc(c.label) + "<i>" + n + "</i></button>";
+      }).join("");
+    qaCatsEl.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => {
+      qaSt.cat = b.dataset.cat; qaPaintCats(); qaPaintList();
+    }));
+  }
+  function qaPaintList() {
+    const list = QI.filter(qHit);
+    $("qaCount").textContent = list.length === QI.length ? QI.length + "문항 · 15초/60초"
+      : list.length + " / " + QI.length + "문항";
+    qaListEl.innerHTML = list.length ? list.map((it) =>
+      '<button type="button" class="qa-item' + (qaSt.open === it.no ? " on" : "") + '" role="listitem" data-no="' + it.no + '">' +
+      "<i>Q" + String(it.no).padStart(2, "0") + "</i><b>" + qHl(it.q, qaSt.q) + "</b>" +
+      "<span>" + qEsc(qCat(it.cat)) + " · " + qEsc((it.ev || [])[0] || "") + "</span></button>").join("")
+      : '<div class="qa-empty">해당하는 질문이 없습니다.<br>「망분리 · 오탐 · 비용」처럼 한 단어로 다시 찾아보세요.</div>';
+    qaListEl.querySelectorAll("[data-no]").forEach((b) => b.addEventListener("click", () => qaOpen(+b.dataset.no)));
+  }
+  function qaStatus() {
+    const el = $("qaStatus");
+    if (qaSt.onAir) {
+      const it = QI.find((x) => x.no === qaSt.onAir);
+      el.innerHTML = "<b>● 송출 중</b> — 공유 창에 Q" + String(qaSt.onAir).padStart(2, "0") +
+        " 참고 카드가 떠 있습니다" + (it ? " · " + qEsc(it.card.h) : "");
+    } else {
+      el.textContent = "참고 카드를 송출하면 공유 창(청중 화면) 오른쪽 아래에 요약 카드가 뜹니다.";
+    }
+    $("qaDrop").disabled = !qaSt.onAir;
+    const cast = $("qaCast");
+    const it = qaSt.open ? QI.find((x) => x.no === qaSt.open) : null;
+    const on = it && qaSt.onAir === it.no;
+    cast.classList.toggle("on", !!on);
+    cast.textContent = on ? "📤 다시 송출" : "📤 참고 카드 송출";
+  }
+  function qaOpen(no) {
+    const it = QI.find((x) => x.no === no);
+    if (!it) return;
+    qaSt.open = no;
+    $("qaNo").textContent = "Q" + String(it.no).padStart(2, "0");
+    $("qaCat").textContent = qCat(it.cat);
+    $("qaQ").textContent = it.q;
+    $("qaA15").textContent = it.a15;
+    $("qaA60").textContent = it.a60;
+    $("qaEv").innerHTML = (it.ev || []).map((e) => "<span>" + qEsc(e) + "</span>").join("");
+    qaListEl.hidden = true; qaCatsEl.hidden = true;
+    qaDetailEl.hidden = false;
+    qaPaintList();
+    qaStatus();
+  }
+  function qaClose() {
+    qaSt.open = null;
+    qaDetailEl.hidden = true;
+    qaListEl.hidden = false; qaCatsEl.hidden = false;
+    qaPaintList();
+  }
+  function qaPayload(no) {
+    const it = QI.find((x) => x.no === no);
+    if (!it) return null;
+    return { no: it.no, cat: it.cat, catLabel: qCat(it.cat), q: it.q, card: it.card, ev: it.ev };
+  }
+  function qaCast() {
+    if (!qaSt.open) return;
+    const qa = qaPayload(qaSt.open);
+    if (!qa) return;
+    send({ type: "qa", qa });
+    qaSt.onAir = qaSt.open; qaSt.sentAt = Date.now();
+    qaStatus(); flash($("qaCast"));
+  }
+  function qaRecast() {
+    if (!qaSt.onAir || Date.now() - qaSt.sentAt < 400) return;
+    const qa = qaPayload(qaSt.onAir);
+    if (!qa) return;
+    send({ type: "qa", qa });
+    qaSt.sentAt = Date.now();
+  }
+  function qaDropCard() {
+    if (!qaSt.onAir) return;
+    send({ type: "qa-clear" });
+    qaSt.onAir = null;
+    qaStatus();
+  }
+  $("qaInput").addEventListener("input", (e) => { qaSt.q = e.target.value; qaPaintList(); });
+  $("qaInput").addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { e.target.value = ""; qaSt.q = ""; qaPaintList(); e.stopPropagation(); }
+    if (e.key === "Enter") {
+      const first = QI.filter(qHit)[0];
+      if (first) { e.preventDefault(); e.target.blur(); qaOpen(first.no); }
+    }
+  });
+  $("qaClear").addEventListener("click", () => {
+    $("qaInput").value = ""; qaSt.q = ""; qaPaintList(); $("qaInput").focus();
+  });
+  $("qaBack").addEventListener("click", qaClose);
+  $("qaClose").addEventListener("click", qaClose);
+  $("qaCast").addEventListener("click", qaCast);
+  $("qaDrop").addEventListener("click", qaDropCard);
+  $("qaCopy").addEventListener("click", () => {
+    const it = QI.find((x) => x.no === qaSt.open);
+    if (!it) return;
+    const txt = "[Q" + String(it.no).padStart(2, "0") + "] " + it.q + "\n\n" +
+      "· 15초: " + it.a15 + "\n\n· 60초: " + it.a60 + "\n\n· 근거: " + (it.ev || []).join(" · ");
+    const done = () => { const b = $("qaCopy"); const o = b.textContent; b.textContent = "✓ 복사됨";
+      setTimeout(() => { b.textContent = o; }, 1200); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(() => qaCopyFallback(txt, done));
+    } else { qaCopyFallback(txt, done); }
+  });
+  function qaCopyFallback(txt, done) {
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  addEventListener("keydown", (e) => {
+    const tg = e.target && e.target.tagName;
+    if (tg === "INPUT" || tg === "SELECT" || tg === "TEXTAREA") return;
+    if (e.key === "/") { e.preventDefault(); $("qaInput").focus(); $("qaInput").select(); }
+    else if (e.key === "Escape" && !qaDetailEl.hidden) { e.preventDefault(); qaClose(); }
+  });
+  qaPaintCats(); qaPaintList(); qaStatus();
 
   apply(0);
   tkSync();

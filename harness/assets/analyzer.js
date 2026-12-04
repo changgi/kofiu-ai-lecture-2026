@@ -2852,6 +2852,8 @@
     const csv = $("#anCsv"); if (csv) csv.disabled = !STATE.alerts.length;
     const pr = $("#anPrint"); if (pr) pr.disabled = !(STATE.tx.length || STATE.alerts.length);
     recordMonitor();
+    // 개인정보 비식별화 전/후 비교 패널(pii-compare.js) — 분석 결과가 바뀌면 다시 그린다
+    if (window.KOFIU_PII_COMPARE) { try { window.KOFIU_PII_COMPARE.refresh(); } catch (e) {} }
   }
 
   // 「🛡️ 0B 무전송 실증 모니터」에 이번 분석의 실측값을 넘긴다.

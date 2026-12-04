@@ -1147,6 +1147,8 @@ footer a{color:var(--muted)}
     <div class="an-map" id="anMap"></div>
     <div class="an-sixout" id="anSixOut" hidden></div>
     <div class="an-kpis" id="anKpis"></div>
+    <!-- 개인정보 비식별화 전/후 비교 — assets/pii-compare.js 가 이 자리에 그린다 -->
+    <div id="anPiiMount"></div>
     <div class="an-cols">
       <div class="an-card">
         <div class="hd"><h4>탐지 경보</h4><span>규칙 코드 · 심각도 · 판단 근거</span></div>
@@ -2035,11 +2037,12 @@ v.addEventListener("error",()=>{
 <script src="assets/legal-notes.js?v=1"></script>
 <script src="assets/kofiu_search.js?v=6"></script>
 <script src="assets/audit-monitor.js?v=1"></script>
-<script src="assets/analyzer.js?v=20"></script>
+<script src="assets/analyzer.js?v=21"></script>
 <script src="assets/agency-presets.js?v=1"></script>
 <script src="assets/agency-lenses.js?v=2"></script>
 <script src="../assets/prompts-data.js?v=1"></script>
 <script src="assets/masker.js?v=5"></script>
+<script src="assets/pii-compare.js?v=1"></script>
 <script src="assets/tour.js?v=1"></script>
 <script src="assets/search.js?v=6"></script>
 </body>

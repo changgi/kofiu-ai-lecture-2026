@@ -84,9 +84,9 @@ def static_checks():
     check("Esc 닫기 · ←/→ 이동", 'e.key === "Escape"' in tj and '"ArrowRight"' in tj)
     check("?tour=1 딥링크", "tour=1" in tj)
     check("소요 시간 표시(1분 약속)", "총 \" + sec + \"초" in tj or "총 " in tj and "초" in tj)
-    check("투어 스크립트 마지막 로드(analyzer·masker 뒤)", html.index("assets/analyzer.js?v=20") <
+    check("투어 스크립트 마지막 로드(analyzer·masker 뒤)", html.index("assets/analyzer.js?v=21") <
           html.index("assets/masker.js?v=5") < html.index("assets/tour.js?v=1"))
-    check("analyzer 버전 갱신(v20)", "assets/analyzer.js?v=20" in html)
+    check("analyzer 버전 갱신(v21)", "assets/analyzer.js?v=21" in html)
 
     check("「📄 공문서 보고서(.doc) 저장」 버튼", 'id="anDocExport"' in html and "공문서 보고서(.doc) 저장" in html)
     check("버튼이 「공문서·한글 표 복사」 바로 옆(같은 사이드 카드)", html.index('id="anDocCopy"') < html.index('id="anDocExport"') < html.index('id="anCsv"'))

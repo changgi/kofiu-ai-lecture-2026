@@ -615,6 +615,37 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
 .takeaway span{font-size:13px;font-weight:700;letter-spacing:.9px;color:var(--blue);white-space:nowrap}
 .takeaway p{font-size:19px;font-weight:500}
 
+/* 질문 참고 카드 — 발표자 콘솔이 BroadcastChannel로 송출 (청중 화면 우하단) */
+.deck-qa{position:fixed;right:20px;bottom:58px;z-index:85;width:min(540px,calc(100vw - 40px));
+  border:1px solid #D9E0EA;border-left:4px solid #2563EB;border-radius:14px;background:rgba(255,255,255,.985);
+  box-shadow:0 26px 60px -24px rgba(15,23,42,.45);padding:14px 16px 13px;color:#0F172A;
+  text-align:left;animation:dkQaIn .22s ease-out}
+.deck-qa[hidden]{display:none}
+@keyframes dkQaIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.deck-qa-hd{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.deck-qa-no{font-size:11px;font-weight:800;letter-spacing:.5px;color:#1D4ED8;background:#EFF6FF;
+  border:1px solid #DBEAFE;border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}
+.deck-qa-cat{font-size:11px;font-weight:700;color:#0F766E;background:#F0FDFA;border:1px solid #CCFBF1;
+  border-radius:999px;padding:2px 8px}
+.deck-qa-x{margin-left:auto;appearance:none;border:0;background:none;font:inherit;font-size:13px;line-height:1;
+  color:#94A3B8;padding:4px 5px;border-radius:6px;cursor:pointer}
+.deck-qa-x:hover{color:#334155;background:#F1F5F9}
+.deck-qa h3{font-size:17px;line-height:1.4;letter-spacing:-.01em;color:#0F172A;margin:0}
+.deck-qa .dk-h{font-size:14px;font-weight:700;color:#1D4ED8;margin-top:5px;line-height:1.45}
+.deck-qa ul{list-style:none;margin:9px 0 0;display:flex;flex-direction:column;gap:5px}
+.deck-qa li{display:grid;grid-template-columns:13px 1fr;gap:6px;font-size:13px;line-height:1.5;color:#334155}
+.deck-qa li::before{content:"✓";color:#0D9488;font-weight:800;font-size:11px;line-height:1.7}
+.deck-qa .dk-f{margin-top:9px;padding-top:8px;border-top:1px dashed #E2E8F0;font-size:11.5px;color:#64748B;line-height:1.5}
+.deck-qa .dk-f kbd{font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#F8FAFC;
+  border:1px solid #E2E8F0;border-radius:4px;padding:0 4px;margin-left:4px}
+@media(max-width:900px){
+  .deck-qa{left:10px;right:10px;bottom:calc(var(--mnav-h,56px) + 12px);width:auto;padding:12px 13px 11px}
+  .deck-qa h3{font-size:15px}
+  .deck-qa .dk-h{font-size:13px}
+  .deck-qa li{font-size:12.5px}
+}
+@media print{.deck-qa{display:none!important}}
+
 /* hud */
 .hud{position:fixed;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;gap:18px;
   padding:0 22px;font-size:12px;color:#64748B;background:linear-gradient(to top,rgba(233,238,245,.96),rgba(233,238,245,0))}
@@ -3054,7 +3085,8 @@ addEventListener('keydown',e=>{
   else if(e.key==='g'||e.key==='G'){e.preventDefault();toggleOverview();}
   else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}
   else if(e.key==='p'||e.key==='P'){e.preventDefault();openPresenter();}
-  else if(e.key==='Escape'){notes.classList.remove('open');syncNotesBtn();if(tocSheet)tocSheet.classList.remove('open');if(ov&&ov.classList.contains('open'))closeOverview();}
+  else if(e.key==='q'||e.key==='Q'){e.preventDefault();if(window.KOFIU_DECK_QA)window.KOFIU_DECK_QA.toggle();}
+  else if(e.key==='Escape'){notes.classList.remove('open');syncNotesBtn();if(tocSheet)tocSheet.classList.remove('open');if(ov&&ov.classList.contains('open'))closeOverview();if(window.KOFIU_DECK_QA)window.KOFIU_DECK_QA.hide();}
 });
 /* ---------------- presenter console: dual window, 0 bytes (BroadcastChannel → localStorage) ---------------- */
 const DECK_CH='kofiu-deck-sync';
@@ -3074,6 +3106,8 @@ function deckOnMsg(m){
   if(!m||m.src!=='presenter') return;
   if(m.type==='goto') deckGoto(m.n);
   else if(m.type==='hello') deckBroadcast();
+  else if(m.type==='qa'){ if(window.KOFIU_DECK_QA) window.KOFIU_DECK_QA.show(m.qa); }
+  else if(m.type==='qa-clear'){ if(window.KOFIU_DECK_QA) window.KOFIU_DECK_QA.hide(); }
 }
 if(deckBC) deckBC.onmessage=e=>deckOnMsg(e.data);
 addEventListener('storage',e=>{
@@ -3167,6 +3201,52 @@ addEventListener('touchend',e=>{
 },{passive:true});
 addEventListener('resize',()=>{ if(ov&&ov.classList.contains('open')) scaleOverview(); });
 addEventListener('resize',fitSpots);
+</script>
+
+<!-- 현장 질문 참고 카드 — 발표자 콘솔(/presenter/)에서 BroadcastChannel로 송출
+     발표자가 카드를 송출하면 이 공유 창(청중 화면) 우하단에 요약 카드가 뜬다. Q 키로 숨기기/다시 보기. -->
+<div class="deck-qa" id="deckQa" hidden role="region" aria-label="질문 참고 카드">
+  <div class="deck-qa-hd">
+    <span class="deck-qa-no" id="deckQaNo">Q00</span>
+    <span class="deck-qa-cat" id="deckQaCat">—</span>
+    <button class="deck-qa-x" id="deckQaClose" type="button" aria-label="참고 카드 닫기 (Q)">✕</button>
+  </div>
+  <h3 id="deckQaQ">—</h3>
+  <p class="dk-h" id="deckQaH"></p>
+  <ul id="deckQaB"></ul>
+  <p class="dk-f"><span id="deckQaF"></span><kbd>Q</kbd></p>
+</div>
+<script>
+/* 질문 참고 카드 — 발표자 콘솔이 보낸 메시지를 그리는 부분만 따로 둔다(덱 본체와 분리). */
+(function () {
+  "use strict";
+  var box = document.getElementById("deckQa");
+  if (!box) return;
+  var last = null;
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function show(qa) {
+    if (!qa || !qa.card) return;
+    last = qa;
+    document.getElementById("deckQaNo").textContent = "Q" + String(qa.no || 0).padStart(2, "0");
+    document.getElementById("deckQaCat").textContent = qa.catLabel || "";
+    document.getElementById("deckQaQ").textContent = qa.q || "";
+    document.getElementById("deckQaH").textContent = qa.card.h || "";
+    document.getElementById("deckQaB").innerHTML = (qa.card.b || []).map(function (b) {
+      return "<li>" + esc(b) + "</li>";
+    }).join("");
+    document.getElementById("deckQaF").textContent = qa.card.f || (qa.ev || []).join(" · ");
+    box.hidden = false;
+  }
+  function hide() { box.hidden = true; }
+  function toggle() { if (box.hidden) { if (last) show(last); } else hide(); }
+  document.getElementById("deckQaClose").addEventListener("click", hide);
+  window.KOFIU_DECK_QA = { show: show, hide: hide, toggle: toggle, last: function () { return last; },
+    visible: function () { return !box.hidden; } };
+})();
 </script>
 </body>
 </html>
