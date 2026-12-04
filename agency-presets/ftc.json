@@ -1,0 +1,269 @@
+{
+  "key": "ftc",
+  "agency": "공정거래위원회",
+  "sub": "하도급 · 자금",
+  "tag": "분할 발주·지급 지연",
+  "summary": "하도급법 제11조(부당 감액)·제13조(대금 지급) 위반 신호를 지급·수령 내역으로 봅니다. R2를 '같은 원사업자가 30일 내 여러 수급사업자에게 쪼개 지급'으로, R3를 '대금 받은 직후 하위 업체로 유용', R10을 '신규 계좌로 받아 분산'으로 읽습니다.",
+  "headline": "하도급 지급·수령 내역 3개 파일 · 10건 → 경보 3건 (R2 · R3 · R10)",
+  "map_rows": [
+    [
+      "거래일시",
+      "지급일",
+      "2026-11-05 10:00"
+    ],
+    [
+      "계좌",
+      "사업자등록번호 (주체 구분)",
+      "214-88-40125"
+    ],
+    [
+      "방향",
+      "지급구분 (지급/수령)",
+      "지급"
+    ],
+    [
+      "금액",
+      "지급액 (공급가액)",
+      "10,500,000"
+    ],
+    [
+      "상대방",
+      "수급사업자",
+      "(주)한빛금속"
+    ],
+    [
+      "상대계좌",
+      "하도급계약번호",
+      "2026-하도급-118"
+    ],
+    [
+      "채널",
+      "결제수단 · 품목",
+      "계좌이체 · 자동차 브래킷"
+    ]
+  ],
+  "th_notes": [
+    [
+      "R2 분할 지급",
+      "30일 · 3건 · 합계 1,000만원"
+    ],
+    [
+      "R3 급속 통과",
+      "60분 · 80% (대금 받은 직후 유용)"
+    ],
+    [
+      "R10 신규 계좌 분산",
+      "720시간(30일) · 500만원 유입 · 3회 · 80%"
+    ],
+    [
+      "R11·R4·R5",
+      "외환·현금 거래가 없는 대장이라 걸리지 않음"
+    ]
+  ],
+  "files": [
+    "practice/agency_presets/ftc/공정위_원사업자_지급내역_2026-11.xlsx",
+    "practice/agency_presets/ftc/공정위_수급사업자A_계좌내역_2026-11.xlsx",
+    "practice/agency_presets/ftc/공정위_수급사업자B_계좌내역_2026-11.xlsx"
+  ],
+  "maps": {
+    "공정위_원사업자_지급내역_2026-11.xlsx": {
+      "mode": "single",
+      "name": "공정거래위원회",
+      "date": "지급일",
+      "time": null,
+      "amount": "지급액",
+      "dir": "지급구분",
+      "inCol": null,
+      "outCol": null,
+      "cp": "수급사업자",
+      "cpAcct": "하도급계약번호",
+      "channel": "결제수단",
+      "memo": "품목",
+      "own": "사업자등록번호",
+      "dirInPat": "수령|입금"
+    },
+    "공정위_수급사업자A_계좌내역_2026-11.xlsx": {
+      "mode": "single",
+      "name": "공정거래위원회",
+      "date": "지급일",
+      "time": null,
+      "amount": "지급액",
+      "dir": "지급구분",
+      "inCol": null,
+      "outCol": null,
+      "cp": "수급사업자",
+      "cpAcct": "하도급계약번호",
+      "channel": "결제수단",
+      "memo": "품목",
+      "own": "사업자등록번호",
+      "dirInPat": "수령|입금"
+    },
+    "공정위_수급사업자B_계좌내역_2026-11.xlsx": {
+      "mode": "single",
+      "name": "공정거래위원회",
+      "date": "지급일",
+      "time": null,
+      "amount": "지급액",
+      "dir": "지급구분",
+      "inCol": null,
+      "outCol": null,
+      "cp": "수급사업자",
+      "cpAcct": "하도급계약번호",
+      "channel": "결제수단",
+      "memo": "품목",
+      "own": "사업자등록번호",
+      "dirInPat": "수령|입금"
+    }
+  },
+  "th": {
+    "r1": [
+      43200,
+      3,
+      0
+    ],
+    "r1b": [
+      43200,
+      3,
+      2
+    ],
+    "r2": [
+      43200,
+      3,
+      10000000
+    ],
+    "r3": [
+      60,
+      0.8
+    ],
+    "r4": [
+      0.9,
+      2
+    ],
+    "r5": [
+      0.9
+    ],
+    "r6": [
+      22,
+      6,
+      0
+    ],
+    "r7": 3,
+    "r8": [
+      0.95,
+      3
+    ],
+    "r9": [
+      60,
+      3,
+      3,
+      2
+    ],
+    "r10": [
+      720,
+      5000000,
+      3,
+      0.8
+    ],
+    "r11": [
+      7,
+      2,
+      1300,
+      10000
+    ]
+  },
+  "thresholds": {
+    "window_min": 43200,
+    "min_split_count": 3,
+    "r1_min_amount": 0,
+    "r1b_window_min": 0,
+    "r1b_min_banks": 2,
+    "fanout_min_amount": 10000000,
+    "pass_through_minutes": 60,
+    "pass_through_ratio": 0.8,
+    "near_ctr_ratio": 0.9,
+    "r6_night_only": false,
+    "r6_night_start": 22,
+    "r6_night_end": 6,
+    "va_hop_minutes": 60,
+    "va_min_count": 3,
+    "va_min_counterparties": 3,
+    "va_min_channels": 2,
+    "new_account_window_h": 720,
+    "new_account_min_inflow": 5000000,
+    "new_account_min_outs": 3,
+    "new_account_burst_ratio": 0.8,
+    "fx_report_usd": 10000,
+    "fx_krw_per_usd": 1300,
+    "fx_min_count": 2,
+    "fx_window_days": 7,
+    "ctr_threshold": 10000000
+  },
+  "profile": {
+    "_설명": "공정거래위원회 하도급 대금 지급·수령 내역 프로파일 — 열 이름과 임계치를 함께 넘깁니다.",
+    "name": "공정거래위원회",
+    "base": null,
+    "required": [
+      "지급일",
+      "지급구분",
+      "지급액"
+    ],
+    "date_cols": [
+      "지급일"
+    ],
+    "time_col": null,
+    "amount_col": "지급액",
+    "dir_col": "지급구분",
+    "in_col": null,
+    "out_col": null,
+    "cp_name_col": "수급사업자",
+    "cp_acct_col": "하도급계약번호",
+    "channel_col": "결제수단",
+    "memo_col": "품목",
+    "own_acct_col": "사업자등록번호",
+    "dir_in_pat": "수령|입금"
+  },
+  "expected": {
+    "tx": 10,
+    "alerts": 3,
+    "score": 28,
+    "by_rule": {
+      "R10_NEW_ACCOUNT_BURST": 1,
+      "R2_FAN_OUT": 1,
+      "R3_RAPID_PASS_THROUGH": 1
+    }
+  },
+  "rules_ko": [
+    [
+      "R2_FAN_OUT",
+      "원사업자가 같은 품목 계약을 3건으로 쪼개 30일 내 분할 지급 — 분할 발주·부당 감액 정황",
+      "하도급법 제11조(부당 감액)·제13조(대금 지급)"
+    ],
+    [
+      "R3_RAPID_PASS_THROUGH",
+      "수급사업자가 대금 받은 60분 내 하위 업체로 80% 이상 유출 — 재하도급·자금 유용",
+      "하도급법 제13조, 민사상 출금 제한"
+    ],
+    [
+      "R10_NEW_ACCOUNT_BURST",
+      "대금 수령 직전 개설된 신규 계좌로 받은 뒤 30일 내 3곳에 분산",
+      "하도급법 제13조, 실소유자·계좌 명의 확인"
+    ],
+    [
+      "(참고) 지연이자",
+      "지급기일(60일) 초과 여부와 지연이자는 계약서·세금계산서로 계산",
+      "하도급법 제13조의2"
+    ]
+  ],
+  "changes": [
+    "R2 시간창 30분 → 30일 (한 달 단위 분할 발주·지급을 잡도록)",
+    "R2 금액 500만 → 1,000만원, R10 창 24시간 → 720시간(30일)",
+    "법령 근거 — 하도급법 제11조·제13조·제13조의2"
+  ],
+  "steps": [
+    "① 파일 3개(원사업자 지급내역 + 수급사업자 계좌내역 2개)를 함께 넣습니다",
+    "② R2(분할 지급) → R3(즉시 유용) → R10(신규 계좌 분산) 순서로 확인",
+    "③ 지급기일 초과·지연이자는 계약서·세금계산서로 따로 계산합니다"
+  ],
+  "warn": "하도급법 조문·기준은 예시입니다. 실제 사건은 공정위 사건 처리 절차와 계약서로 확인하세요.",
+  "cli": "KOFIU_AGENCY_PROFILE=agency-presets/ftc.profile.json python3 scripts/run_full_audit.py --input practice/agency_presets/ftc --rules agency-presets/ftc.profile.json --agency 공정거래위원회"
+}

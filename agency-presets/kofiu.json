@@ -1,0 +1,239 @@
+{
+  "key": "kofiu",
+  "agency": "금융정보분석원",
+  "sub": "기본 · CTR/CDD",
+  "tag": "그대로 쓰기",
+  "summary": "특정금융정보법 기준입니다. CTR 1거래일 현금 1,000만원, CDD 8항목이 법정 기준이라 임계값을 바꾸지 않고 그대로 씁니다. 이 프리셋이 다른 두 기관의 기준선입니다.",
+  "headline": "실습 6개 기관 52건 → 경보 23건 · 위험도 100",
+  "map_rows": [
+    [
+      "거래일시",
+      "거래일시 / 거래일자 + 거래시간",
+      "2026-11-03 14:22"
+    ],
+    [
+      "계좌",
+      "계좌번호",
+      "110-***-8842"
+    ],
+    [
+      "방향",
+      "구분 (입금/출금)",
+      "출금"
+    ],
+    [
+      "금액",
+      "입금액 / 출금액 또는 금액",
+      "9,400,000"
+    ],
+    [
+      "상대방",
+      "상대성명 · 상대방",
+      "김**"
+    ],
+    [
+      "상대계좌",
+      "상대계좌번호",
+      "신한 110-***"
+    ],
+    [
+      "채널",
+      "거래채널 · 적요",
+      "ATM"
+    ]
+  ],
+  "th_notes": [
+    [
+      "R1 분할 현금 인출",
+      "30분 · 3회 · 건당 제한 없음"
+    ],
+    [
+      "R1b 다기관 ATM 연쇄",
+      "30분 · 3회 · 2개 기관"
+    ],
+    [
+      "R2 분할 이체",
+      "30분 · 3건 · 500만원"
+    ],
+    [
+      "R3 급속 통과",
+      "60분 · 80%"
+    ],
+    [
+      "R4·R5 CTR 직하",
+      "1,000만원의 90%"
+    ],
+    [
+      "R11 해외송금 분할",
+      "7일 · 2건 · 미화 1만불(1,300만원)"
+    ]
+  ],
+  "files": [
+    "practice/샘플1_국민은행_2026-11.xlsx",
+    "practice/샘플2_신한은행_2026-11.xlsx",
+    "practice/샘플3_농협_2026-11.xlsx",
+    "practice/샘플4_신협_2026-11.xlsx",
+    "practice/샘플5_가상자산거래소(VASP)_2026-11.xlsx",
+    "practice/샘플6_핀테크간편송금_2026-11.xlsx"
+  ],
+  "maps": {},
+  "th": {
+    "r1": [
+      30,
+      3,
+      0
+    ],
+    "r1b": [
+      30,
+      3,
+      2
+    ],
+    "r2": [
+      30,
+      3,
+      5000000
+    ],
+    "r3": [
+      60,
+      0.8
+    ],
+    "r4": [
+      0.9,
+      2
+    ],
+    "r5": [
+      0.9
+    ],
+    "r6": [
+      22,
+      6,
+      0
+    ],
+    "r7": 3,
+    "r8": [
+      0.95,
+      3
+    ],
+    "r9": [
+      60,
+      3,
+      3,
+      2
+    ],
+    "r10": [
+      24,
+      5000000,
+      3,
+      0.8
+    ],
+    "r11": [
+      7,
+      2,
+      1300,
+      10000
+    ]
+  },
+  "thresholds": {
+    "window_min": 30,
+    "min_split_count": 3,
+    "r1_min_amount": 0,
+    "r1b_window_min": 0,
+    "r1b_min_banks": 2,
+    "fanout_min_amount": 5000000,
+    "pass_through_minutes": 60,
+    "pass_through_ratio": 0.8,
+    "near_ctr_ratio": 0.9,
+    "r6_night_only": false,
+    "r6_night_start": 22,
+    "r6_night_end": 6,
+    "va_hop_minutes": 60,
+    "va_min_count": 3,
+    "va_min_counterparties": 3,
+    "va_min_channels": 2,
+    "new_account_window_h": 24,
+    "new_account_min_inflow": 5000000,
+    "new_account_min_outs": 3,
+    "new_account_burst_ratio": 0.8,
+    "fx_report_usd": 10000,
+    "fx_krw_per_usd": 1300,
+    "fx_min_count": 2,
+    "fx_window_days": 7,
+    "ctr_threshold": 10000000
+  },
+  "profile": {
+    "_설명": "금융정보분석원 기준선 — KB국민은행 열 체계를 그대로 쓰는 기본 프로파일입니다.",
+    "name": "KB국민은행",
+    "base": "KB국민은행",
+    "required": [
+      "거래일시",
+      "적요",
+      "입금액",
+      "출금액"
+    ],
+    "date_cols": [
+      "거래일시"
+    ],
+    "time_col": null,
+    "amount_col": null,
+    "dir_col": null,
+    "in_col": "입금액",
+    "out_col": "출금액",
+    "cp_name_col": "상대성명",
+    "cp_acct_col": "상대계좌번호",
+    "channel_col": "거래채널",
+    "memo_col": "적요",
+    "own_acct_col": "계좌번호",
+    "dir_in_pat": "입금|수입|충전|수취|매수"
+  },
+  "expected": {
+    "tx": 52,
+    "alerts": 23,
+    "score": 100,
+    "by_rule": {
+      "R10_NEW_ACCOUNT_BURST": 1,
+      "R11_FX_SPLIT": 2,
+      "R1_STRUCTURING_CASH": 2,
+      "R1b_INTERBANK_ATM_RELAY": 1,
+      "R2_FAN_OUT": 3,
+      "R3_RAPID_PASS_THROUGH": 3,
+      "R6_VASP_TERMINATION": 3,
+      "R7_NAME_MULTI_ACCOUNT": 2,
+      "R8_PASS_THROUGH_ACCOUNT": 4,
+      "R9_VA_CHANNEL_HOP": 2
+    }
+  },
+  "rules_ko": [
+    [
+      "R1·R1b",
+      "같은 계좌·여러 은행 ATM에서 30분 내 반복 현금 인출 — 스머핑·대포통장 인출",
+      "특정금융정보법 제4조, 시행령 제8조"
+    ],
+    [
+      "R2",
+      "한 계좌에서 30분 내 3개 이상 상대에게 분할 이체",
+      "특정금융정보법 제4조, 시행령 제8조"
+    ],
+    [
+      "R11",
+      "같은 상대에게 미화 1만불 직하로 반복 해외송금",
+      "외국환거래법 제16조, 특정금융정보법 제4조"
+    ],
+    [
+      "R12·R13",
+      "CTR 미보고·지연, CDD 8항목 누락 — 기관 자체감사",
+      "특정금융정보법 제4조의2·제5조의2"
+    ]
+  ],
+  "changes": [
+    "임계값 — kofiu_core.py 기본값 그대로 (R12·R13은 법정 기준 고정)",
+    "규칙 문구 — R1~R13 그대로",
+    "법령 — 특정금융정보법 [시행 2026.10.2.] 그대로"
+  ],
+  "steps": [
+    "샘플 6종을 그대로 투입 — 52건 · 경보 23건 · 위험도 100이 기준선",
+    "경보의 규칙 코드를 눌러 근거 조문과 심사 포인트 확인",
+    "같은 파일을 CLI 에 넣어 362개 검사(브라우저↔CLI 교차검증 포함) 통과 확인"
+  ],
+  "warn": "",
+  "cli": "python3 scripts/run_full_audit.py --input practice --out out/ --agency 금융정보분석원"
+}

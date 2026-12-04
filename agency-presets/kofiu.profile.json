@@ -1,0 +1,58 @@
+{
+  "_설명": "금융정보분석원 기준선 — KB국민은행 열 체계를 그대로 쓰는 기본 프로파일입니다.",
+  "name": "KB국민은행",
+  "base": "KB국민은행",
+  "required": [
+    "거래일시",
+    "적요",
+    "입금액",
+    "출금액"
+  ],
+  "date_cols": [
+    "거래일시"
+  ],
+  "time_col": null,
+  "amount_col": null,
+  "dir_col": null,
+  "in_col": "입금액",
+  "out_col": "출금액",
+  "cp_name_col": "상대성명",
+  "cp_acct_col": "상대계좌번호",
+  "channel_col": "거래채널",
+  "memo_col": "적요",
+  "own_acct_col": "계좌번호",
+  "dir_in_pat": "입금|수입|충전|수취|매수",
+  "thresholds": {
+    "window_min": 30,
+    "min_split_count": 3,
+    "r1_min_amount": 0,
+    "r1b_window_min": 0,
+    "r1b_min_banks": 2,
+    "fanout_min_amount": 5000000,
+    "pass_through_minutes": 60,
+    "pass_through_ratio": 0.8,
+    "near_ctr_ratio": 0.9,
+    "r6_night_only": false,
+    "r6_night_start": 22,
+    "r6_night_end": 6,
+    "va_hop_minutes": 60,
+    "va_min_count": 3,
+    "va_min_counterparties": 3,
+    "va_min_channels": 2,
+    "new_account_window_h": 24,
+    "new_account_min_inflow": 5000000,
+    "new_account_min_outs": 3,
+    "new_account_burst_ratio": 0.8,
+    "fx_report_usd": 10000,
+    "fx_krw_per_usd": 1300,
+    "fx_min_count": 2,
+    "fx_window_days": 7,
+    "ctr_threshold": 10000000
+  },
+  "_프리셋": {
+    "agency": "금융정보분석원",
+    "key": "kofiu",
+    "cli": "python3 scripts/run_full_audit.py --input practice --out out/ --agency 금융정보분석원",
+    "source": "kofiu.archives.ai.kr/harness/#analyzer — 타 기관 1분 체험"
+  }
+}

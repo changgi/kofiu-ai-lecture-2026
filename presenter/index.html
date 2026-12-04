@@ -112,6 +112,36 @@
   .launch a:hover{border-color:var(--blue);background:var(--blue-t);color:var(--blue-d)}
   .launch a:hover em{color:var(--blue)}
 
+  /* ── 기관 전환 시연 · 오프라인 비상 ─────────────────── */
+  .agq{display:flex;flex-direction:column;gap:7px}
+  .agq a{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:baseline;
+    border:1px solid var(--line2);border-radius:9px;padding:9px 11px;background:#fff;transition:.12s}
+  .agq a:hover{border-color:var(--blue);background:var(--blue-t)}
+  .agq a b{font-size:12.5px;color:var(--ink2)}
+  .agq a em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--teal-d);justify-self:start;
+    border:1px solid var(--teal-t2);background:var(--teal-t);border-radius:20px;padding:1px 7px;white-space:nowrap}
+  .agq a span{grid-column:1/3;font-size:11px;color:var(--muted);line-height:1.5}
+  .agq a i{font-style:normal;font-size:11px;font-weight:700;color:var(--blue-d);white-space:nowrap}
+  .agq a.on{border-color:var(--teal-t2);background:var(--teal-t)}
+  .agq a.on i::before{content:"✓ ";color:var(--teal-d)}
+  .agq-note{font-size:10.5px;color:var(--soft);line-height:1.55;margin-top:8px}
+  .agq-foot{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .agq-foot button{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line2);
+    border-radius:7px;padding:4px 9px;background:#fff}
+  .agq-foot button:hover{border-color:var(--ink2);color:var(--ink2)}
+  .agq-foot span{margin-left:auto;font-size:10.5px;color:var(--soft)}
+
+  .off{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .off li{display:grid;grid-template-columns:19px 1fr;gap:8px;font-size:12px;line-height:1.55;color:var(--body)}
+  .off li>b{display:flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;
+    background:var(--surf2);color:var(--ink2);font-size:10.5px;font-weight:800}
+  .off code{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--blue-d);
+    background:var(--surf2);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+  .off .warn{color:var(--red);font-weight:700}
+  .off-say{margin-top:10px;border-left:3px solid var(--teal);background:var(--teal-t);border-radius:0 7px 7px 0;
+    padding:8px 11px;font-size:11.5px;color:var(--ink2);line-height:1.6}
+  .off-say b{display:block;font-size:10.5px;letter-spacing:.5px;color:var(--teal-d);margin-bottom:2px}
+
   /* ── 노트 ─────────────────────────────────────────────── */
   .notes-card{padding:0;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 92px)}
   .notes-top{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);
@@ -188,6 +218,32 @@
         </div>
       </section>
 
+      <!-- 기관별 전환 시연 -->
+      <section class="card" aria-label="기관별 전환 시연">
+        <div class="card-h"><b>기관별 전환 시연</b><span>금융정보분석원 → 관세청 → 공정위</span></div>
+        <div class="agq" id="agq">
+          <a href="../harness/?agency=kofiu#analyzer" target="_blank" rel="noopener" data-ag="kofiu">
+            <b>1. 금융정보분석원</b><em>52건 → 23경보</em><i>열기 ↗</i>
+            <span>기준선 — 스머핑 · R1b 복수기관 · VASP · 해외송금이 한 화면에</span></a>
+          <a href="../harness/?agency=customs#analyzer" target="_blank" rel="noopener" data-ag="customs">
+            <b>2. 관세청</b><em>9건 → 3경보</em><i>열기 ↗</i>
+            <span>미화 1만불 직하 4건 분할 · 송금대행 CRITICAL — R11이 30일 창으로</span></a>
+          <a href="../harness/?agency=ftc#analyzer" target="_blank" rel="noopener" data-ag="ftc">
+            <b>3. 공정거래위원회</b><em>10건 → 3경보</em><i>열기 ↗</i>
+            <span>30일 분할 지급 · 대금 받은 55분 뒤 유용 · 신규 계좌 분산</span></a>
+          <a href="../harness/#analyzer" target="_blank" rel="noopener" data-ag="reset">
+            <b>↩ 기준선으로 복귀</b><em>설명용</em><i>열기 ↗</i>
+            <span>질문을 받은 뒤 다시 금융정보분석원 기준으로 돌아올 때</span></a>
+        </div>
+        <div class="agq-foot">
+          <button type="button" id="agqReset">리허설 기록 지우기</button>
+          <span id="agqCount">0 / 3 완료 · 각 60~90초</span>
+        </div>
+        <p class="agq-note">버튼을 누르면 그 기관 표본·임계치로 <b>1클릭 전환</b>됩니다. 표본이 페이지에 내장돼 있어
+          <b>네트워크 요청 0건</b> — 발표장 인터넷이 흔들려도 화면은 그대로 돕니다.</p>
+      </section>
+
+
       <!-- 이동 -->
       <section class="card" aria-label="장표 이동">
         <div class="navc">
@@ -230,9 +286,26 @@
           <a href="../faq/" target="_blank" rel="noopener">💬 현장 Q&amp;A<em>12문항 예상답변</em></a>
         </div>
       </section>
+      <!-- 네트워크 끊김 · 오프라인 비상 전환 -->
+      <section class="card" aria-label="네트워크 끊김 오프라인 비상 전환">
+        <div class="card-h"><b>네트워크 끊김 · 오프라인 비상 전환</b><span>온나라 영상회의 대비</span></div>
+        <ol class="off">
+          <li><b>1</b><div>강의 <b>30분 전</b>에 세 기관 탭을 미리 열어 둡니다 — 한 번 연 페이지는 메모리에 남아
+            표본 전환도 계속 됩니다(요청 0건).</div></li>
+          <li><b>2</b><div><span class="warn">새로고침(F5)·주소 직접 입력은 금지</span> — 서버가 필요해 빈 화면이 됩니다.
+            뒤로/앞으로·탭 전환만 쓰세요.</div></li>
+          <li><b>3</b><div>화면 공유가 끊기면 온나라를 다시 연결하고 <b>공유 창만</b> 다시 지정하세요 —
+            이 콘솔과 장표 위치는 그대로입니다(동기화 유지).</div></li>
+          <li><b>4</b><div>브라우저가 죽으면 <code>lecture_deck.html</code>을 다시 열고, 이 콘솔에서
+            <b>「이 장으로 맞추기」</b> 한 번 — 발표 위치가 복구됩니다.</div></li>
+          <li><b>5</b><div>그래도 안 되면 준비된 화면으로: 장표 이미지 <code>assets/lecture/slide_*.png</code>,
+            시연 영상 <code>harness/kofiu_harness_demo.mp4</code>, 하네스 내려받기 <code>kofiu-harness.zip</code>.</div></li>
+          <li><b>6</b><div>휴대폰 핫스팟을 켜 두면 재접속만으로 복구됩니다 — 발표 전에 테더링 이름·비밀번호를 확인하세요.</div></li>
+        </ol>
+        <p class="off-say"><b>끊겼을 때 한 줄</b>“지금 화면은 제 PC 안에서만 도는 분석기입니다. 인터넷이 끊겨도
+          파일은 밖으로 나가지 않고, 이미 불러온 표본은 그대로 계산됩니다.”</p>
+      </section>
     </div>
-
-    <!-- 발표자 노트 24장 -->
     <section class="card notes-card" aria-label="발표자 노트 전체">
       <div class="notes-top">
         <b>발표자 노트</b><span id="notesCount">24장 전체</span>
@@ -433,6 +506,34 @@
   $('tkStart').addEventListener('click', () => { if (run) return; base = Date.now(); setRun(true); });
   $('tkPause').addEventListener('click', () => { if (!run) return; accum = now(); setRun(false); });
   $('tkReset').addEventListener('click', () => { run = false; accum = 0; slideAt = 0; setRun(false); });
+
+  /* ── 기관 전환 리허설 체크 ────────────────────────────── */
+  const KEY_AG = 'kofiu.presenter.agencyq';
+  const agq = $('agq');
+  let agDone = {};
+  try { agDone = JSON.parse(localStorage.getItem(KEY_AG) || '{}') || {}; } catch (e) { agDone = {}; }
+  function agPaint() {
+    let n = 0;
+    agq.querySelectorAll('a[data-ag]').forEach((a) => {
+      const k = a.dataset.ag, on = k !== 'reset' && !!agDone[k];
+      a.classList.toggle('on', on);
+      if (on) n++;
+    });
+    $('agqCount').textContent = n + ' / 3 완료 · 각 60~90초';
+  }
+  agq.querySelectorAll('a[data-ag]').forEach((a) => a.addEventListener('click', () => {
+    const k = a.dataset.ag;
+    if (k === 'reset') return;
+    agDone[k] = true;
+    try { localStorage.setItem(KEY_AG, JSON.stringify(agDone)); } catch (e) {}
+    agPaint();
+  }));
+  $('agqReset').addEventListener('click', () => {
+    agDone = {};
+    try { localStorage.removeItem(KEY_AG); } catch (e) {}
+    agPaint();
+  });
+  agPaint();
 
   apply(0);
   tkSync();

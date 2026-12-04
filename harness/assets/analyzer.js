@@ -166,6 +166,12 @@
 
   // ---------------------------------------------------------------- 값 정규화
   const won = (n) => Math.round(Number(n) || 0).toLocaleString("ko-KR");
+  // 시간창 표기 — 30분 / 30일. 기관 프리셋(공정위 30일 등)이 분 단위로만 저장돼도
+  // 화면에는 사람이 읽는 단위로 쓴다. CLI(kofiu_core._win_label)와 같은 규칙.
+  const winLabel = (m) => {
+    const v = Math.round(Number(m) || 0);
+    return v >= 1440 && v % 1440 === 0 ? `${v / 1440}일` : `${v}분`;
+  };
   const shortMoney = (n) => {
     n = Math.round(Number(n) || 0);
     if (n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, "") + "억";
@@ -811,7 +817,7 @@
           const r = rows[bi], s = st[bi];
           push({ rule: "R1_STRUCTURING_CASH", severity: "HIGH", bank: r.bank, subject: r.subject,
             dt: r.dt, amount: r.amount, counterparty: r.counterparty, windowCount: s.n, windowSum: s.sum,
-            detail: `${th.r1[0]}분 내 현금 인출 ${s.n}회, 합계 ${won(s.sum)}원` +
+            detail: `${winLabel(th.r1[0])} 내 현금 인출 ${s.n}회, 합계 ${won(s.sum)}원` +
               (r1Min > 0 ? ` (건당 ${won(r1Min)}원 이상)` : ""),
             legal_hook: "특정금융정보법 제4조의2제2항(분할보고), 제4조(STR)", confidence: 0.9 });
         }
@@ -839,7 +845,7 @@
       if (best) push({ rule: "R1b_INTERBANK_ATM_RELAY", severity: "CRITICAL", bank: "복수기관",
         subject: "연결계좌군", dt: best.t.dt, amount: best.sum, counterparty: "ATM 복수",
         windowCount: best.n, windowSum: best.sum,
-        detail: `${th.r1b[0]}분 내 ${best.banks}개 은행 ATM에서 ${best.n}회 인출, 합계 ${won(best.sum)}원`,
+        detail: `${winLabel(th.r1b[0])} 내 ${best.banks}개 은행 ATM에서 ${best.n}회 인출, 합계 ${won(best.sum)}원`,
         legal_hook: "특정금융정보법 제4조(STR), 시행령 제8조(참고유형)", confidence: 0.95 });
     }
 
@@ -870,7 +876,7 @@
         }
         push({ rule: "R2_FAN_OUT", severity: "HIGH", bank: r.bank, subject: r.subject, dt: r.dt,
           amount: r.amount, counterparty: r.counterparty, windowCount: s.n, windowSum: s.sum,
-          detail: `${th.r2[0]}분 내 ${cps.size}개 상대에게 분할 이체 ${s.n}회, 합계 ${won(s.sum)}원`,
+          detail: `${winLabel(th.r2[0])} 내 ${cps.size}개 상대에게 분할 이체 ${s.n}회, 합계 ${won(s.sum)}원`,
           legal_hook: "특정금융정보법 제4조(STR), 시행령 제8조", confidence: 0.9 });
       });
     });
@@ -1460,7 +1466,9 @@
     `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`) : "";
 
   let STATE = { tx: [], alerts: [], risk: null, files: [], raw: [], maps: {}, activeFile: null,
-    elapsed: 0, preset: "standard", tuned: false, tuneOpen: false, selFilter: null, legalOpen: null };
+    elapsed: 0, preset: "standard", tuned: false, tuneOpen: false, selFilter: null, legalOpen: null,
+    // 타 기관 프리셋(금융정보분석원·관세청·공정위) — agency-presets.js 데이터로 전환된다.
+    agency: null, baseTh: null };
 
   function sortAlerts(alerts) {
     alerts.sort((a, b) => (SEV_ORDER[a.severity] - SEV_ORDER[b.severity]) ||
@@ -1471,6 +1479,9 @@
 
   // ---------------------------------------------------------------- 민감도 프리셋 UI
   function presetCounts() {
+    // 기관 프리셋이 적용된 자료에는 민감도 프리셋 건수를 내지 않는다 — 임계치가 기관 기준이라
+    // 표준/정밀/광역으로 센 숫자를 나란히 보여 주면 오해를 만든다.
+    if (STATE.agency) return null;
     if (!STATE.tx.length || STATE.tx.length > 8000) return null;
     const out = {};
     Object.keys(PRESETS).forEach((k) => {
@@ -1493,7 +1504,9 @@
       }).join("") +
       (STATE.tuned ? `<button type="button" class="an-preset tuned" data-preset-open="1" aria-pressed="true" title="규칙 임계치 직접 조정 — 누르면 패널을 엽니다">
           <b>⚙️ 직접 조정</b><i>${changedTune().length}개 항목</i><em>${STATE.alerts.length}건</em></button>` : "") +
-      `<span class="an-ph">${esc(presetInfo().note)}</span>`;
+      `<span class="an-ph">${STATE.agency
+        ? esc((agencyInfo() || {}).agency + " 기관 기준 적용 중 · 민감도 프리셋을 누르면 기본 임계치로 돌아갑니다")
+        : esc(presetInfo().note)}</span>`;
     const openBtn = el.querySelector("[data-preset-open]");
     if (openBtn) openBtn.addEventListener("click", () => { STATE.tuneOpen = true; renderTune(); const b = $("#anThBody"); if (b) b.scrollIntoView({ behavior: "smooth", block: "center" }); });
     el.querySelectorAll("[data-preset]").forEach((b) => {
@@ -1503,9 +1516,13 @@
 
   function applyPreset(k) {
     if (!PRESETS[k]) return;
-    if (k === STATE.preset && !STATE.tuned) return;
+    if (k === STATE.preset && !STATE.tuned && !STATE.agency) return;
     STATE.preset = k;
     STATE.tuned = false;
+    STATE.agency = null;
+    STATE.baseTh = null;
+    showAgencyOut(false);
+    dispatchAgency(null);
     TH = PRESETS[k].th;
     TUNE = tuneFromTh(TH);
     STATE.selFilter = null;
@@ -1518,6 +1535,143 @@
     }
     renderPresets();
     renderTune();
+  }
+
+  // ---------------------------------------------------------------- 타 기관 프리셋 (1클릭 전환)
+  // agency-presets.js 의 데이터(표본 파일·열 매핑·임계치·기대 경보)로 한 번에 바꾼다.
+  // 파일은 이 브라우저 메모리에서만 읽고 서버로 보내지 않는다(전송 0바이트).
+  const AGENCY = () => window.KOFIU_AGENCY_PRESETS || {};
+
+  function agencyInfo() {
+    return STATE.agency ? (AGENCY()[STATE.agency] || null) : null;
+  }
+
+  function dispatchAgency(key) {
+    try { window.dispatchEvent(new CustomEvent("kofiu:agency", { detail: { key: key } })); } catch (e) { /* 구형 브라우저 */ }
+  }
+
+  async function applyAgencyPreset(key) {
+    const P = AGENCY()[key];
+    if (!P) return { ok: false, error: "프리셋 데이터를 찾지 못했습니다" };
+    const missing = [];
+    // 1) 표본이 페이지에 내장돼 있으면 네트워크 없이 그대로 쓴다(오프라인·망분리·0요청).
+    //    없으면 같은 경로에서 파일을 받아 읽는다(표본을 바꿔 끼울 때).
+    if (P.data && P.data.length) {
+      showSixOut(false);
+      STATE.agency = null;
+      analyzeAoa(P.data.map((d) => ({ name: d.name, rows: d.rows })), { sizeLabel: "내장 표본" });
+    } else {
+      const files = [];
+      for (const path of (P.files || [])) {
+        const name = path.split("/").pop();
+        try {
+          const url = "../" + path.split("/").map((s) => encodeURIComponent(s)).join("/");
+          const r = await fetch(url, { cache: "no-store" });
+          if (!r.ok) throw new Error(String(r.status));
+          const blob = await r.blob();
+          files.push(new File([blob], name, { type: blob.type || "application/octet-stream" }));
+        } catch (e) { missing.push(name); }
+      }
+      if (!files.length) {
+        return { ok: false, error: `표본을 불러오지 못했습니다 — GitHub Pages 주소에서 다시 시도하세요 (${missing.join(", ")})` };
+      }
+      showSixOut(false);
+      STATE.agency = null;            // 매핑·정규화 단계에서는 기관 플래그를 끄고
+      await analyzeFiles(files);
+    }
+    // 열 매핑 — 기관 서식 그대로 고정한다(자동 추측이 틀려도 표준 열로 바로 붙는다).
+    Object.keys(P.maps || {}).forEach((name) => {
+      if (STATE.maps[name]) {
+        Object.assign(STATE.maps[name], P.maps[name]);
+        STATE.maps[name].guessed = false;
+      }
+    });
+    STATE.agency = key;
+    STATE.baseTh = JSON.parse(JSON.stringify(P.th));
+    STATE.preset = "standard";
+    STATE.tuned = false;
+    TH = JSON.parse(JSON.stringify(P.th));
+    TUNE = tuneFromTh(P.th);
+    runAnalysis();
+    showAgencyOut(true);
+    dispatchAgency(key);
+    return { ok: true, tx: STATE.tx.length, alerts: STATE.alerts.length,
+      score: STATE.risk ? STATE.risk.score : 0, missing: missing };
+  }
+
+  function agencyOutHtml(P) {
+    const tx = STATE.tx.length, al = STATE.alerts.length;
+    const score = STATE.risk ? STATE.risk.score : 0;
+    const ex = P.expected || {};
+    const same = tx === ex.tx && al === ex.alerts && score === ex.score;
+    const per = {};
+    STATE.alerts.forEach((a) => { per[a.rule] = (per[a.rule] || 0) + 1; });
+    const rules = Object.keys(per).sort((a, b) => per[b] - per[a]);
+    const top = STATE.alerts.find((a) => a.severity === "CRITICAL") || STATE.alerts[0];
+    return `
+      <div class="hd"><b>${same ? "✅" : "⚠"} ${esc(P.agency)} 프리셋 적용 — ${esc(P.sub)}</b>
+        <span>${same ? `CLI 기대값과 1:1 일치 · ${ex.tx}건 · ${ex.alerts}경보 · 위험도 ${ex.score}`
+                     : `기대 ${ex.tx}건·${ex.alerts}경보·${ex.score} — 지금 ${tx}건·${al}경보·${score}`}</span></div>
+      <div class="kpis">
+        <span><b>${tx}</b>거래</span><span><b>${al}</b>경보</span>
+        <span><b>${score}<i>/100</i></b>위험도</span>
+        <span><b>${STATE.elapsed}<i>ms</i></b>처리</span>
+        <span class="zero"><b>0</b>B 전송</span>
+      </div>
+      <div class="rules">${rules.map((r) => `<code>${esc(r)}</code><em>${per[r]}건</em>`).join("") || "<em>경보 없음</em>"}</div>
+      ${top ? `<div class="lead"><span class="sev ${esc(top.severity)}">${esc(top.severity)}</span>
+        <code>${esc(top.rule)}</code> ${esc(top.detail)}</div>` : ""}
+      ${P.headline ? `<p class="note">${esc(P.headline)}</p>` : ""}
+      <div class="acts">
+        <button type="button" data-ag="profile">⬇ agency_profile.json</button>
+        <button type="button" data-ag="cli">CLI 명령 복사</button>
+        <button type="button" data-ag="doc">공문서·한글 표 복사</button>
+        <button type="button" data-ag="graph">자금 흐름 보기 ↓</button>
+      </div>`;
+  }
+
+  function showAgencyOut(on) {
+    const el = $("#anAgencyOut");
+    if (!el) return;
+    const P = agencyInfo();
+    if (!on || !P) { el.hidden = true; el.innerHTML = ""; el.classList.remove("bad"); return; }
+    el.hidden = false;
+    el.innerHTML = agencyOutHtml(P);
+    const ex = P.expected || {};
+    el.classList.toggle("bad", !(STATE.tx.length === ex.tx && STATE.alerts.length === ex.alerts
+      && (STATE.risk ? STATE.risk.score : 0) === ex.score));
+    el.querySelectorAll("[data-ag]").forEach((b) => b.addEventListener("click", () => {
+      const a = b.dataset.ag;
+      if (a === "profile") downloadAgencyPreset(P.key);
+      else if (a === "cli") copyAgencyCli(P);
+      else if (a === "doc") copyDocTables();
+      else {
+        const g = $("#anGraph");
+        if (g) { g.scrollIntoView({ behavior: "smooth", block: "center" });
+          g.classList.remove("flash"); void g.offsetWidth; g.classList.add("flash"); }
+      }
+    }));
+  }
+
+  // 프리셋의 agency_profile.json — 화면에서 바로 받아 CLI 에 넘길 수 있게 저장한다(네트워크 0).
+  function downloadAgencyPreset(key) {
+    const P = AGENCY()[key];
+    if (!P) return;
+    const obj = JSON.parse(JSON.stringify(P.profile));
+    obj.thresholds = P.thresholds;
+    obj._프리셋 = { agency: P.agency, key: P.key, cli: P.cli,
+      source: "kofiu.archives.ai.kr/harness/#analyzer — 타 기관 1분 체험" };
+    downloadText(`agency_profile.${key}.json`, JSON.stringify(obj, null, 2), "application/json;charset=utf-8");
+  }
+
+  async function copyAgencyCli(P) {
+    const msg = $("#anThMsg");
+    try {
+      await navigator.clipboard.writeText(P.cli);
+      if (msg) msg.textContent = "CLI 명령을 복사했습니다 — agency_profile 파일을 두고 실행하세요.";
+    } catch (e) {
+      if (msg) msg.textContent = "복사가 차단되었습니다 — 기관 패널의 명령을 직접 선택해 복사하세요.";
+    }
   }
 
   // ---------------------------------------------------------------- 규칙 임계치 직접 조정 UI
@@ -1604,6 +1758,9 @@
     });
     const nk = el.querySelector("#anThNight");
     if (nk) nk.checked = !!TUNE.r6Only;
+    const cmdBox = el.querySelector("#anThCmdText");
+    if (cmdBox) { const P = agencyInfo(); cmdBox.textContent = P ? P.cli
+      : "python3 scripts/run_full_audit.py --input practice --out out/ --rules data/agency_profile.json"; }
     const nh = el.querySelector("#anThNightHint");
     if (nh) nh.textContent = `${String(TUNE.r6Start).padStart(2, "0")}시–${String(TUNE.r6End).padStart(2, "0")}시 이체만 R6 경보`;
   }
@@ -1618,7 +1775,7 @@
       TUNE[k] = v;
     }
     STATE.tuned = true;
-    TH = thFromTune(PRESETS[STATE.preset || "standard"].th);
+    TH = thFromTune(STATE.agency && STATE.baseTh ? STATE.baseTh : PRESETS[STATE.preset || "standard"].th);
     STATE.selFilter = null;
     if (STATE.tx.length) {
       const t0 = performance.now();
@@ -1636,6 +1793,10 @@
   function resetTune() {
     STATE.preset = "standard";
     STATE.tuned = false;
+    STATE.agency = null;
+    STATE.baseTh = null;
+    showAgencyOut(false);
+    dispatchAgency(null);
     TUNE = Object.assign({}, TUNE_DEFAULT);
     TH = PRESETS.standard.th;
     STATE.selFilter = null;
@@ -1673,6 +1834,15 @@
   }
 
   function agencyProfileJson() {
+    const P = agencyInfo();
+    if (P) {
+      const obj = JSON.parse(JSON.stringify(P.profile));
+      obj.thresholds = P.thresholds;
+      obj._프리셋 = { agency: P.agency, key: P.key, cli: P.cli,
+        source: "kofiu.archives.ai.kr/harness/#analyzer — 타 기관 1분 체험" };
+      obj.exported_at = new Date().toISOString().slice(0, 16).replace("T", " ") + " (KST 기준 브라우저 시각)";
+      return obj;
+    }
     const map = activeMap();
     const base = map ? profileJson(map) : {
       name: "우리기관", base: null, required: [], date_cols: [], time_col: null, amount_col: null,
@@ -1707,10 +1877,15 @@
   }
 
   async function copyCliCmd() {
-    const cmd = "python3 scripts/run_full_audit.py --input practice --out out/ --rules data/agency_profile.json";
+    const P = agencyInfo();
+    const cmd = P ? P.cli : "python3 scripts/run_full_audit.py --input practice --out out/ --rules data/agency_profile.json";
     const msg = $("#anThMsg");
-    try { await navigator.clipboard.writeText(cmd); if (msg) msg.textContent = "CLI 명령을 복사했습니다 — data/agency_profile.json 을 두고 실행하세요."; }
-    catch (e) { if (msg) msg.textContent = "복사가 차단되었습니다 — 아래 명령을 직접 선택해 복사하세요."; }
+    try {
+      await navigator.clipboard.writeText(cmd);
+      if (msg) msg.textContent = P
+        ? `CLI 명령을 복사했습니다 — ${P.agency} 기준(agency-presets/${P.key}.profile.json)으로 그대로 실행됩니다.`
+        : "CLI 명령을 복사했습니다 — data/agency_profile.json 을 두고 실행하세요.";
+    } catch (e) { if (msg) msg.textContent = "복사가 차단되었습니다 — 아래 명령을 직접 선택해 복사하세요."; }
   }
 
   function toggleFilter(f) {
@@ -1832,7 +2007,8 @@
     splits.forEach((n, i) => { n.g.y = sTop + i * 74; });
     if (terms.length === 1) terms[0].g.y = (H - terms[0].g.h) / 2;
     else if (terms.length === 2) { terms[0].g.y = 76; terms[1].g.y = 240; }
-    else { terms[0].g.y = 24; terms[1].g.y = 158; terms[2].g.y = 292; }
+    else if (terms.length >= 3) { terms[0].g.y = 24; terms[1].g.y = 158; terms[2].g.y = 292; }
+    // 종착 후보가 하나도 없는 자료(예: 계좌이체만 있는 하도급 대장)는 여기서 끝 — 이전에는 빈 배열에서 멈췄다.
 
     const cy = (n) => n.g.y + n.g.h / 2;
     const oy = cy(origin), ox = origin.g.x + origin.g.w;
@@ -2376,6 +2552,9 @@
     opts = opts || {};
     const t0 = performance.now();
     showSixOut(false);
+    // 기관 프리셋으로 들어온 표본이 아니라 직접 올린 파일이면, 프리셋 결과 띠는 지운다.
+    // 다만 지금 적용된 **임계치**는 그대로 쓴다(관세청 담당이 자기 신고대장을 넣는 경우).
+    if (STATE.agency) showAgencyOut(false);
     if (!opts.add) QUEUE = [];
     const files = [...fileList];
     const bad = [];
@@ -2483,6 +2662,18 @@
   }
 
   async function loadSamples(which) {
+    // 샘플/통합 시연은 항상 기준선(표준 임계치)으로 돌려 놓고 시작한다 —
+    // 기관 프리셋으로 바꿔 둔 임계치가 남아 있으면 52건·23경보 기준선이 흔들린다.
+    STATE.agency = null;
+    STATE.baseTh = null;
+    STATE.preset = "standard";
+    STATE.tuned = false;
+    TH = PRESETS.standard.th;
+    TUNE = Object.assign({}, TUNE_DEFAULT);
+    showAgencyOut(false);
+    dispatchAgency(null);
+    renderPresets();
+    renderTune();
     const picks = (which && which.length) ? which : SAMPLES.map((_, k) => k);
     const files = [];
     for (const k of picks) {
@@ -2625,6 +2816,12 @@
     });
     // 체험 코스용: ?sample=1 로 열면 샘플 6종을 바로 분석해 둔다(비개발자·발표장에서 클릭 한 번 줄이기)
     if (/[?&]sample=1(?:&|$)/.test(location.search)) setTimeout(() => { loadSamples(); }, 150);
+    // 기관 프리셋 바로 열기: ?agency=customs|ftc|kofiu — 발표자 콘솔·QR 링크가 이 주소를 쓴다.
+    const agParam = /[?&]agency=(kofiu|customs|ftc)(?:&|$)/.exec(location.search);
+    if (agParam) setTimeout(() => {
+      if (window.KOFIU_LENSES && window.KOFIU_LENSES.select) window.KOFIU_LENSES.select(agParam[1]);
+      else applyAgencyPreset(agParam[1]);
+    }, 250);
     const str = $("#anStr");
     if (str) str.addEventListener("click", () => {
       if (!STATE.tx.length) return;
@@ -2669,6 +2866,10 @@
         selFilter: null, counts: null, ruleFilter: null, filter: "ALL" };
       TH = PRESETS.standard.th;
       TUNE = Object.assign({}, TUNE_DEFAULT);
+      STATE.agency = null;
+      STATE.baseTh = null;
+      showAgencyOut(false);
+      dispatchAgency(null);
       input.value = ""; showSixOut(false); renderFiles(); renderResult(); renderPresets(); renderTune(); renderMapper();
       $("#anKpis").innerHTML = ""; $("#anBars").innerHTML = ""; $("#anDrivers").innerHTML = "";
       $("#anStr").disabled = true;
@@ -2691,6 +2892,7 @@
     docTables, copyDocTables,
     guessMapping, profileFromMap, profileJson, runAnalysis, renderMapper, refreshPreview,
     synthFile, synthAoa, synthTransactions,
+    applyAgencyPreset, agencyInfo, agencyOutHtml, showAgencyOut, downloadAgencyPreset, copyAgencyCli,
     agencyProfileJson, cliThresholds, tuneState: () => ({ tune: Object.assign({}, TUNE), tuned: STATE.tuned,
       preset: STATE.preset, changed: changedTune().map((c) => c.k) }),
     setTune, resetTune, renderTune, presetInfo, TUNE_FIELDS, TUNE_DEFAULT };

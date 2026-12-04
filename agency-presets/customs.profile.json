@@ -1,0 +1,57 @@
+{
+  "_설명": "관세청 외국환거래 신고대장 프로파일 — 열 이름을 코드 수정 없이 등록하고, 같은 임계치를 thresholds 블록으로 함께 넘깁니다.",
+  "name": "관세청",
+  "base": null,
+  "required": [
+    "신고일시",
+    "거래구분",
+    "원화환산액"
+  ],
+  "date_cols": [
+    "신고일시"
+  ],
+  "time_col": null,
+  "amount_col": "원화환산액",
+  "dir_col": "거래구분",
+  "in_col": null,
+  "out_col": null,
+  "cp_name_col": "거래상대방",
+  "cp_acct_col": null,
+  "channel_col": "결제방법",
+  "memo_col": "품명",
+  "own_acct_col": "신고인",
+  "dir_in_pat": "수취|입금",
+  "thresholds": {
+    "window_min": 30,
+    "min_split_count": 3,
+    "r1_min_amount": 0,
+    "r1b_window_min": 0,
+    "r1b_min_banks": 2,
+    "fanout_min_amount": 13000000,
+    "pass_through_minutes": 60,
+    "pass_through_ratio": 0.8,
+    "near_ctr_ratio": 0.9,
+    "r6_night_only": false,
+    "r6_night_start": 22,
+    "r6_night_end": 6,
+    "va_hop_minutes": 60,
+    "va_min_count": 3,
+    "va_min_counterparties": 3,
+    "va_min_channels": 2,
+    "new_account_window_h": 24,
+    "new_account_min_inflow": 5000000,
+    "new_account_min_outs": 3,
+    "new_account_burst_ratio": 0.8,
+    "fx_report_usd": 10000,
+    "fx_krw_per_usd": 1300,
+    "fx_min_count": 3,
+    "fx_window_days": 30,
+    "ctr_threshold": 10000000
+  },
+  "_프리셋": {
+    "agency": "관세청",
+    "key": "customs",
+    "cli": "KOFIU_AGENCY_PROFILE=agency-presets/customs.profile.json python3 scripts/run_full_audit.py --input practice/agency_presets/customs --rules agency-presets/customs.profile.json --agency 관세청",
+    "source": "kofiu.archives.ai.kr/harness/#analyzer — 타 기관 1분 체험"
+  }
+}

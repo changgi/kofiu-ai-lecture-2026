@@ -1,0 +1,255 @@
+{
+  "key": "customs",
+  "agency": "관세청",
+  "sub": "외환 · 분할 신고",
+  "tag": "신고 기준금액으로",
+  "summary": "외국환거래법 제16조(지급·수령 방법 신고)·제18조(자본거래 신고) 위반 신호를 신고대장으로 봅니다. R11 해외송금 분할의 시간창을 30일로 넓히고, R2의 500만원을 신고 기준금액(미화 1만불 = 1,300만원)으로 바꿔 씁니다.",
+  "headline": "외국환거래 신고대장 2개 파일 · 9건 → 경보 3건 (R11 CRITICAL · R11 분할 · R2)",
+  "map_rows": [
+    [
+      "거래일시",
+      "신고일시",
+      "2026-11-03 10:05"
+    ],
+    [
+      "계좌",
+      "신고인 (사업자번호 — 주체 구분)",
+      "214-81-30112"
+    ],
+    [
+      "방향",
+      "거래구분 (송금/수취)",
+      "송금"
+    ],
+    [
+      "금액",
+      "원화환산액",
+      "12,380,000"
+    ],
+    [
+      "상대방",
+      "거래상대방",
+      "恒星무역"
+    ],
+    [
+      "상대계좌",
+      "(없음) — 상대국은 참고 열",
+      "HK"
+    ],
+    [
+      "채널",
+      "결제방법 · 품명",
+      "해외송금(외화)"
+    ]
+  ],
+  "th_notes": [
+    [
+      "R11 해외송금 분할",
+      "30일 · 3건 · 건당 미화 1만불(1,300만원) 미만"
+    ],
+    [
+      "R11 환치·송금대행",
+      "표기 1건부터 CRITICAL — 창·건수 무관"
+    ],
+    [
+      "R2 분할 이체",
+      "30분 · 3건 · 합계 1,300만원"
+    ],
+    [
+      "R3 급속 통과",
+      "60분 · 80%"
+    ],
+    [
+      "R1·R4·R5 현금 규칙",
+      "현금 거래가 없는 대장이라 걸리지 않음"
+    ]
+  ],
+  "files": [
+    "practice/agency_presets/customs/관세청_외국환거래신고대장_2026-11.xlsx",
+    "practice/agency_presets/customs/관세청_송금대행_신고내역_2026-11.xlsx"
+  ],
+  "maps": {
+    "관세청_외국환거래신고대장_2026-11.xlsx": {
+      "mode": "single",
+      "name": "관세청",
+      "date": "신고일시",
+      "time": null,
+      "amount": "원화환산액",
+      "dir": "거래구분",
+      "inCol": null,
+      "outCol": null,
+      "cp": "거래상대방",
+      "cpAcct": null,
+      "channel": "결제방법",
+      "memo": "품명",
+      "own": "신고인",
+      "dirInPat": "수취|입금"
+    },
+    "관세청_송금대행_신고내역_2026-11.xlsx": {
+      "mode": "single",
+      "name": "관세청",
+      "date": "신고일시",
+      "time": null,
+      "amount": "원화환산액",
+      "dir": "거래구분",
+      "inCol": null,
+      "outCol": null,
+      "cp": "거래상대방",
+      "cpAcct": null,
+      "channel": "결제방법",
+      "memo": "품명",
+      "own": "신고인",
+      "dirInPat": "수취|입금"
+    }
+  },
+  "th": {
+    "r1": [
+      30,
+      3,
+      0
+    ],
+    "r1b": [
+      30,
+      3,
+      2
+    ],
+    "r2": [
+      30,
+      3,
+      13000000
+    ],
+    "r3": [
+      60,
+      0.8
+    ],
+    "r4": [
+      0.9,
+      2
+    ],
+    "r5": [
+      0.9
+    ],
+    "r6": [
+      22,
+      6,
+      0
+    ],
+    "r7": 3,
+    "r8": [
+      0.95,
+      3
+    ],
+    "r9": [
+      60,
+      3,
+      3,
+      2
+    ],
+    "r10": [
+      24,
+      5000000,
+      3,
+      0.8
+    ],
+    "r11": [
+      30,
+      3,
+      1300,
+      10000
+    ]
+  },
+  "thresholds": {
+    "window_min": 30,
+    "min_split_count": 3,
+    "r1_min_amount": 0,
+    "r1b_window_min": 0,
+    "r1b_min_banks": 2,
+    "fanout_min_amount": 13000000,
+    "pass_through_minutes": 60,
+    "pass_through_ratio": 0.8,
+    "near_ctr_ratio": 0.9,
+    "r6_night_only": false,
+    "r6_night_start": 22,
+    "r6_night_end": 6,
+    "va_hop_minutes": 60,
+    "va_min_count": 3,
+    "va_min_counterparties": 3,
+    "va_min_channels": 2,
+    "new_account_window_h": 24,
+    "new_account_min_inflow": 5000000,
+    "new_account_min_outs": 3,
+    "new_account_burst_ratio": 0.8,
+    "fx_report_usd": 10000,
+    "fx_krw_per_usd": 1300,
+    "fx_min_count": 3,
+    "fx_window_days": 30,
+    "ctr_threshold": 10000000
+  },
+  "profile": {
+    "_설명": "관세청 외국환거래 신고대장 프로파일 — 열 이름을 코드 수정 없이 등록하고, 같은 임계치를 thresholds 블록으로 함께 넘깁니다.",
+    "name": "관세청",
+    "base": null,
+    "required": [
+      "신고일시",
+      "거래구분",
+      "원화환산액"
+    ],
+    "date_cols": [
+      "신고일시"
+    ],
+    "time_col": null,
+    "amount_col": "원화환산액",
+    "dir_col": "거래구분",
+    "in_col": null,
+    "out_col": null,
+    "cp_name_col": "거래상대방",
+    "cp_acct_col": null,
+    "channel_col": "결제방법",
+    "memo_col": "품명",
+    "own_acct_col": "신고인",
+    "dir_in_pat": "수취|입금"
+  },
+  "expected": {
+    "tx": 9,
+    "alerts": 3,
+    "score": 24,
+    "by_rule": {
+      "R11_FX_SPLIT": 2,
+      "R2_FAN_OUT": 1
+    }
+  },
+  "rules_ko": [
+    [
+      "R11_FX_SPLIT · CRITICAL",
+      "'송금대행' 표기 송금 — 무등록 외국환업무·차명송금 의심(1건부터)",
+      "외국환거래법 제8조(등록)·제27조의2(벌칙)"
+    ],
+    [
+      "R11_FX_SPLIT · HIGH",
+      "미화 1만불 직하로 30일 내 3건 이상 분할 송금 — 신고 기준 회피",
+      "외국환거래법 제16조·제18조(신고)"
+    ],
+    [
+      "R2_FAN_OUT",
+      "같은 신고인이 30분 내 3건 이상 분할 송금 — 같은 상대국·같은 품목 반복",
+      "외국환거래법 제16조, 관세법 제38조(과세가격)"
+    ],
+    [
+      "(참고) 과세가격",
+      "같은 품목·같은 단가가 반복되면 과세가격 조정 검토",
+      "관세법 제30조~제38조"
+    ]
+  ],
+  "changes": [
+    "R11 시간창 7일 → 30일 · 최소 3건 (한 달 단위 분할 신고를 잡도록)",
+    "R2 분할 이체 기준 500만 → 1,300만원 (신고 기준 미화 1만불의 원화환산액)",
+    "법령 근거 — 외국환거래법 제16조·제18조, 관세법 제38조(과세가격)"
+  ],
+  "steps": [
+    "① 신고대장 2개를 함께 넣으면 신고인별로 주체가 나뉩니다 (파일 1개 = 신고인 1곳)",
+    "② R11 CRITICAL(송금대행) → R11 분할(4건 · 4,973만원) → R2(30분 3건) 순으로 확인",
+    "③ 같은 기준을 agency_profile.json 으로 CLI에 넘겨 1:1로 재현"
+  ],
+  "warn": "외국환거래법·관세법 조문과 기준금액은 실무 참고치입니다. 실제 적용 전 관세청 고시·신고 서식으로 확인하세요.",
+  "cli": "KOFIU_AGENCY_PROFILE=agency-presets/customs.profile.json python3 scripts/run_full_audit.py --input practice/agency_presets/customs --rules agency-presets/customs.profile.json --agency 관세청"
+}

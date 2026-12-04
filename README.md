@@ -18,7 +18,7 @@
 | 실무 프롬프트 | 12종 (4분류) | `prompts/` — 변수 치환 · 마스킹 슬롯 · 출력 형식 고정 · 원클릭 복사 |
 | 통합 검색 인덱스 | 156항목 | 장표 24 · 페이지 절 57 · 자료 10 · 도구·용어 65 (`assets/search-index.js`) |
 | 도구 추천 조합 | 18가지 (3×3×2) | 포털 `#tool-finder` |
-| 하네스 검사 | 362/362 | `kofiu-harness` — 브라우저↔CLI 교차검증 포함 |
+| 하네스 검사 | 417/417 | `kofiu-harness` — 브라우저↔CLI 교차검증·타 기관 프리셋 3종 포함 |
 | 배포 PDF | 8종 | 계획서 · 소문기 · 실행 가이드 · 실무 매뉴얼 · Q&A · 큐시트 · 치트시트 · 전체 강의안 |
 
 ## 실행 — OS별로 하나만
@@ -40,13 +40,13 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | `index.html` | 특강 포털 — 개요, **통합 검색(Ctrl K)**, **우리 부서 AI 도구 1분 추천기**, 12·21 3단계 체험 코스, 5개 모듈 커리큘럼, 바로가기, 자료실(붙임 PDF 미리보기) |
 | `assets/search-index.js` | **정적 검색 인덱스 156항목** — 장표 제목·키워드, 페이지 절, PDF·ZIP, 도구·용어. 생성기 `tools/build_search_index.py` |
 | `lecture_deck.html` | **24장 웹 덱**(단일 HTML) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면, `G` 24장 전체 보기, **`P` 발표자 콘솔**, 프롬프트·명령 원클릭 복사, 모바일 하단 고정 내비·스와이프 |
-| `presenter/` | **발표자 콘솔(듀얼 창)** — 공유 창은 덱 하나만 두고 보조 모니터에서 현재·다음 장표 미리보기 · 발표자 노트 24장(A-/A+) · 120분 타임키퍼 · 1클릭 시연 런처. 덱과 `BroadcastChannel`(미지원 시 `localStorage`) **0바이트 양방향 동기화** — 콘솔에서 넘기면 공유 화면이 따라오고, 덱에서 넘겨도 콘솔이 따라온다 |
+| `presenter/` | **발표자 콘솔(듀얼 창)** — 공유 창은 덱 하나만 두고 보조 모니터에서 현재·다음 장표 미리보기 · 발표자 노트 24장(A-/A+) · 120분 타임키퍼 · 1클릭 시연 런처 · **🏛️ 기관별 전환 시연(KoFIU→관세청→공정위 · 리허설 체크 저장)** · **네트워크 끊김·오프라인 비상 전환 6단계**. 덱과 `BroadcastChannel`(미지원 시 `localStorage`) **0바이트 양방향 동기화** — 콘솔에서 넘기면 공유 화면이 따라오고, 덱에서 넘겨도 콘솔이 따라온다 |
 | `presenter/deck-data.js` | 콘솔 데이터(장표 24장 노트·권장 시간) — 원본은 덱의 `data-notes`, 생성기 `tools/build_presenter.py --check` |
 | `assets/lecture/` | 전체 강의안 **100% 네이티브 PPTX**(24장, MP4 2편 내장) + **24쪽 PDF**(16:9, 인쇄용) + 고화질 PNG 24장(1920×1080) |
 | `assets/lecture/previews/` | 장표에 삽입된 실제 사이트·앱 캡처 34종 + 시각 가이드 도해 3종 |
 | `assets/plan/` | 공식 교육계획서 — PDF · HWPX · MD, 페이지 미리보기 |
 | `assets/docs/` | ANA 스탠드얼론 실행 가이드(10쪽) · 실무 매뉴얼(8쪽) · **120분 실강연 큐시트**(A4 9쪽) · **수강생 1쪽 치트시트** · **현장 Q&A 예상답변집**(8쪽) + 1쪽 미리보기 |
-| `harness/` | **KoFIU 전용 하네스** — 무전송 분석기(R1~R13 · 탐지 민감도 3단 · **⚙️ 규칙 임계치 직접 조정(15항목 즉시 재분석 · `agency_profile.json` → CLI `--rules`)** · **📂 다중 엑셀 일괄 병합(기관명 자동 추론·개별 제거)** · **🛡️ 0B 무전송 실증 모니터** · 열 매핑 · 타 기관 1분 체험 · SVG 자금 흐름 · CSV · STR 초안 · A4 리포트 인쇄) · **0바이트 개인정보 마스킹·비식별화(`#masker`)** · 법령 탐색기 · 시각적 아키텍처 가이드, 에이전트 4 · 스킬 5 · **검사 362개**, ZIP 배포 |
+| `harness/` | **KoFIU 전용 하네스** — 무전송 분석기(R1~R13 · 탐지 민감도 3단 · **⚙️ 규칙 임계치 직접 조정(15항목 즉시 재분석 · `agency_profile.json` → CLI `--rules`)** · **📂 다중 엑셀 일괄 병합(기관명 자동 추론·개별 제거)** · **🛡️ 0B 무전송 실증 모니터** · 열 매핑 · 타 기관 1분 체험 · SVG 자금 흐름 · CSV · STR 초안 · A4 리포트 인쇄) · **0바이트 개인정보 마스킹·비식별화(`#masker`)** · 법령 탐색기 · **🏛️ 타 기관 3종 프리셋 1클릭 전환(금융정보분석원·관세청·공정위 · 표본 내장 · 네트워크 0)** · 시각적 아키텍처 가이드, 에이전트 4 · 스킬 5 · **검사 417개**, ZIP 배포 |
 | `harness/visual-guide.html` | 시각적 아키텍처 가이드 — Maarten 6축 · 7개 SVG 도해 · 그림마다 `SVG 저장`/`PNG 저장 ×2` · `PDF 저장 / 인쇄`(A4 약 14쪽) |
 | `browser-agents/` | **AI 에이전트용 브라우저 도구 6종 비교** — 컴퓨터 유즈 vs 브라우저 유즈 3계층, 인라인 SVG 두 축, 6종 카드·비교표, **빅테크 크롬 에디션 3사**(Claude in Chrome · Gemini in Chrome · ChatGPT 확장), 상황별 선택, 보안 8체크, 용어 8개 (S18 상세판) |
 | `practice/` | 다중 기관 엑셀 실습 — 샘플 거래내역 6종(XLSX), 열 매핑표, 4단계 가이드, 프롬프트, 라이브 3클릭 |
@@ -60,6 +60,8 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | `qa_portal_v22.py` | QR 인라인 디코딩 · 공문서·한글 표 복사 · 3단 파이프라인 (48검사) |
 | `qa_portal_v23.py` | **발표자 콘솔 동기화**(덱↔콘솔·P키 새 창·점프·폴백) · **#analyzer 6개 기관 통합 시연**(52·23·100·R1b) · CLI 1:1 · 1920/390 넘침 0 · 오류 0 (106검사) |
 | `qa_portal_v24.py` | **⚙️ 규칙 임계치 직접 조정**(기본 접힘·15항목·값 변경 즉시 재분석·네트워크 0건·JSON 내려받기·화면↔CLI 1:1·기본값 복원) · **부서 AI 도입 1쪽 실행 카드**(부서×등급·점수·체크 결합·A4 1쪽 인쇄·텍스트 복사) · 1920/390 넘침 0 · 오류 0 (126검사) |
+| `qa_portal_v26.py` | **🏛️ 타 기관 3종 프리셋 1클릭 전환** — 관세청 9건·3경보 / 공정위 10건·3경보 · 전환 중 네트워크 0건(표본 내장) · 기관 프로파일 내려받기 · CLI 명령 복사 · `?agency=` 딥링크 · 전환 뒤 통합 시연 복귀(52·23·100) · 1920/390 넘침 0 · 오류 0 (185검사) |
+| `agency-presets/` | 기관 프리셋 원본 3종(`kofiu`·`customs`·`ftc`) + CLI용 `agency_profile.json` — 생성기 `tools/build_agency_presets.py`(화면용 JS·표본 내장·기대값 재계산), 표본 생성기 `tools/make_agency_samples.py` |
 | `tools/build_presenter.py` | 콘솔 데이터 생성기 — `--check`로 덱 노트와 일치 여부 확인 |
 | `tools/check_deck.py` | **덱 기하 검사** — 24장을 실제로 띄워 장표 밖 요소(OUT OF BOUNDS)·잘린 글자(TEXT OVERFLOW) 0 확인 |
 | `tools/build_search_index.py` | 검색 인덱스 생성기 — `--check`로 저장본과 일치 여부 확인 |
@@ -93,6 +95,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | 기능 | 하는 일 |
 |---|---|
 | 무전송 분석기 `#analyzer` | 6개 기관 엑셀을 브라우저 메모리에서 통합·탐지·추적 — 경보 23건 · 위험도 100 · 0.31초 |
+| **🏛️ 타 기관 3종 프리셋(1클릭)** | 「타 기관 1분 체험」에서 **금융정보분석원 → 관세청 → 공정거래위원회**를 한 번에 전환 — **표본·열 매핑·임계치·기관 프로파일**이 같이 바뀐다. 관세청(외국환 신고대장 2개) **9건 → 3경보(R11 CRITICAL 송금대행 · R11 30일 분할 · R2)**, 공정위(하도급 지급·수령 3개) **10건 → 3경보(R2 분할 지급 · R3 즉시 유용 · R10 신규 계좌)**. 표본이 페이지에 내장돼 **전환 중 네트워크 요청 0건**, 같은 기준의 `agency_profile.json`·CLI 1줄을 그 자리에서 내려받는다 |
 | **🔥 6개 기관 통합 시연(1클릭)** | 샘플 6종을 한 번에 병합 분석 → **52건 · 23경보 · 위험도 100 · R1b CRITICAL(신한·농협 복수기관 연계)** 과 자금 흐름 SVG가 바로 뜬다. 화면이 CLI `run_full_audit.py` 결과와 1:1인지 스스로 대조해 표시. 기관별 1클릭 버튼도 유지 |
 | **📂 다중 엑셀 일괄 병합** | 여러 금융기관 `.xlsx/.csv`(2~6개)를 **한 번에 선택·드래그**하면 **병합 목록**에 쌓여 단일 사건으로 분석. 파일명에서 **기관명 자동 추론**(눌러서 수정 → R1b 복수기관 판정에 즉시 반영) · 파일별 건수·크기 · **개별 제거/추가** · 파일별 열 매핑 탭 · 실제 2개 기관(신한+농협)에서 CLI와 같은 **15건·7경보·R1b** |
 | **🛡️ 0B 무전송 실증 모니터** | `#analyzer`·`#masker` 상단 배지를 누르면 세션의 **처리 파일 수·총 행 수·소요시간·외부 API 전송 0B(fetch/XHR/Beacon 실측)·로컬 전용**을 한 장으로 — 망분리·보안 질문에 클릭 한 번으로 답한다 |
@@ -193,7 +196,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 ## 검증
 
 ```bash
-# ① 하네스 통합 테스트 — 362/362
+# ① 하네스 통합 테스트 — 417/417
 cd repos/kofiu-harness && bash scripts/run_all_tests.sh
 
 # ② 포털 검색·추천기 브라우저 점검 — 42검사 (데스크톱 1920×1080 · 모바일 390×844)
@@ -211,6 +214,9 @@ python3 repos/kofiu-ai-lecture-2026/qa_portal_v24.py
 # ②-5 다중 엑셀 일괄 병합(CSV UTF-8/CP949) · 0B 무전송 실증 모니터 — 139검사 (downloads/kofiu-v25/ — A4 PDF 포함)
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v25.py
 
+# ②-6 타 기관 3종 프리셋 1클릭 전환(관세청·공정위) · 네트워크 0건 · 딥링크 — 185검사 (downloads/kofiu-v26/)
+python3 repos/kofiu-ai-lecture-2026/qa_portal_v26.py
+
 # ②-4 덱 기하 검사 — slides 24 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0
 python3 repos/kofiu-ai-lecture-2026/tools/check_deck.py
 
@@ -220,7 +226,7 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 
 `check_rehearsal.py`가 보는 것:
 
-1. `run_all_tests.sh` — **362/362**
+1. `run_all_tests.sh` — **417/417**
 2. 라이브 **11개 페이지 + 5개 PDF + 4개 ZIP** (`https://kofiu.archives.ai.kr`) — HTTP 200 · 최신 문구 · **로컬 파일과 SHA 일치**
 3. `kofiu-ana-standalone.zip` — `testzip` 무결성 · 필수 구성원 12종 · 금지 항목(`__pycache__`·`.git`) 0
 4. 로컬 산출물 — 포털·검색 인덱스·웹 덱·PDF·ZIP·퀴즈·슬라이드 PNG 24장
@@ -232,7 +238,7 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 ## ANA 스탠드얼론 올인원 패키지
 
 구글 드라이브 배포 폴더: <https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK>
-`start.bat`(Windows)·`start.sh`(macOS/Linux), KoFIU 하네스(에이전트 4·스킬 5·검사 362개), revfactory harness + harness-100,
+`start.bat`(Windows)·`start.sh`(macOS/Linux), KoFIU 하네스(에이전트 4·스킬 5·타 기관 프리셋 3종·검사 417개), revfactory harness + harness-100,
 6개 기관 실습 데이터, 실행 가이드·실무 매뉴얼·현장 Q&A, 타 기관 확장 가이드가 한 묶음입니다.
 
 ```bash

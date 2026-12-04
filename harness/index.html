@@ -393,7 +393,7 @@ footer a{color:var(--muted)}
     <div><b>4</b><span>전문 에이전트</span></div>
     <div><b>5</b><span>실행형 스킬</span></div>
     <div><b>13</b><span>탐지 규칙(R1~R13)</span></div>
-    <div><b>362/362</b><span>회귀·교차검증 통과</span></div>
+    <div><b>417/417</b><span>회귀·교차검증 통과</span></div>
   </div>
 </div>
 
@@ -516,6 +516,42 @@ footer a{color:var(--muted)}
   .an-sixout .acts button{appearance:none;font:inherit;font-size:11.5px;font-weight:700;color:var(--gold2);
     background:none;border:1px solid rgba(212,175,55,.4);border-radius:6px;padding:4px 11px;cursor:pointer}
   .an-sixout .acts button:hover{background:rgba(212,175,55,.12)}
+  /* ── 기관 프리셋(1클릭 전환) 결과 띠 ── */
+  .an-sixout .kpis{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 6px;font-size:11.5px;color:var(--soft)}
+  .an-sixout .kpis span{display:flex;align-items:baseline;gap:5px}
+  .an-sixout .kpis b{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .an-sixout .kpis b i{font-style:normal;font-size:11px;color:var(--soft)}
+  .an-sixout .kpis .zero b{color:#34D399}
+  .an-sixout .rules{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:6px 0}
+  .an-sixout .rules code{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--cyan);
+    border:1px solid rgba(34,211,238,.3);border-radius:4px;padding:1px 6px}
+  .an-sixout .rules em{font-style:normal;font-size:11px;color:var(--soft);margin-right:8px}
+  .an-sixout .lead{font-size:12px;color:var(--body);line-height:1.6}
+  .an-sixout .lead .sev{margin-right:5px}
+  .an-sixout .lead code{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--gold2);margin-right:4px}
+  .an-sixout .note{font-size:11px;color:var(--soft);margin-top:6px}
+  /* ── 타 기관 프리셋 패널 ── */
+  .lens-run{font:inherit;font-size:11.5px;font-weight:700;border-radius:6px;padding:7px 12px;cursor:pointer;
+    border:1px solid var(--gold);background:rgba(212,175,55,.14);color:var(--gold2)}
+  .lens-run:hover{background:var(--gold);color:#0A101C}
+  .lens-run.on{border-color:rgba(34,211,238,.5);background:rgba(6,182,212,.14);color:var(--cyan)}
+  .lens-run:disabled{opacity:.5;cursor:default}
+  .lens-expect{margin-top:8px!important;font-size:11.5px!important;color:var(--body)!important;
+    border-left:2px solid rgba(34,211,238,.45);padding-left:9px}
+  .lens-expect b{color:var(--ink)}
+  .lens-th{list-style:none;margin-top:4px}
+  .lens-th li{display:flex;gap:8px;font-size:11.5px;line-height:1.6;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+  .lens-th b{color:var(--gold2);white-space:nowrap;font-weight:600;flex:none;min-width:132px}
+  .lens-th span{color:var(--body)}
+  .lens-rules td:first-child{white-space:normal}
+  .lens-rules i{display:block;font-style:normal;font-size:10.5px;color:var(--soft);margin-top:2px}
+  .lens-cli{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2)}
+  .lens-cli>span{font-size:11px;letter-spacing:.4px;color:var(--soft);font-weight:700;flex:none}
+  .lens-cli code{flex:1 1 320px;min-width:0;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--cyan);
+    background:#0A101C;border:1px solid var(--line2);border-radius:6px;padding:7px 9px;overflow-wrap:anywhere}
+  .lens-msg{font-size:11.5px;color:var(--soft);margin:-4px 0 12px;line-height:1.6}
+  .lens-msg.ok{color:var(--cyan)}
+  .lens-msg.bad{color:#F87171}
   .an-graph.flash{animation:anFlash 1.2s ease-out 2}
   @keyframes anFlash{0%{box-shadow:0 0 0 2px rgba(212,175,55,.9) inset}100%{box-shadow:0 0 0 2px rgba(212,175,55,0) inset}}
   .an-table tr.r1b td{background:rgba(251,113,133,.09)}
@@ -996,6 +1032,8 @@ footer a{color:var(--muted)}
       <div><p class="sec-k">ZERO-UPLOAD ANALYZER · 100% CLIENT-SIDE</p><h2>파일은 내 PC를<br>떠나지 않습니다</h2></div>
       <p>은행 4개에 가상자산거래소·핀테크를 더한 <b>6개 기관</b> 엑셀을 그대로 끌어다 놓으세요.
         서버 전송 없이 이 브라우저 안에서 R1~R13을 계산해 위험도·경보·자금 흐름·STR 초안을 만듭니다. 망분리 PC에서도 그대로 동작합니다.
+        아래 「<b>타 기관 1분 체험</b>」에서 <b>금융정보분석원 → 관세청 → 공정거래위원회</b>를 1클릭으로 바꾸면
+        <b>표본 파일·열 매핑·임계치·기관 프로파일</b>이 함께 바뀌고, 그 기관 기준 경보가 같은 화면에 바로 나옵니다(파일은 여전히 전송 0바이트).
         같은 자료를 <b>표준·정밀·광역</b> 3단 민감도로 다시 돌려 보거나, 노드·기관을 눌러 해당 경보만 추려 볼 수 있습니다.
         <b>⚙️ 규칙 임계치 직접 조정</b>을 펼치면 R1·R1b·R3·R6·R11의 핵심 임계치를 숫자·슬라이더로 바꿔 <b>서버 전송 0회</b>로 즉시 재분석하고,
         그 기준을 담은 <code>agency_profile.json</code>을 내려받아 CLI에서도 같은 임계치로 돌릴 수 있습니다.
@@ -1036,6 +1074,8 @@ footer a{color:var(--muted)}
       <button class="an-preset" type="button" data-lens="ftc" aria-pressed="false"><b>공정위</b><i>하도급 · 자금</i></button>
       <button class="lens-toggle" type="button" data-lens="toggle" aria-expanded="true" aria-controls="anLensPanel">열 매핑·규칙 접기 ▴</button>
     </div>
+    <div class="an-sixout" id="anAgencyOut" role="status" hidden></div>
+    <p class="lens-msg" id="lensMsg" aria-live="polite"></p>
     <div class="lens-panel open" id="anLensPanel" aria-live="polite"></div>
     <div class="an-drop" id="anDrop" role="button" tabindex="0" aria-label="거래내역 파일을 끌어다 놓는 곳">
       <input type="file" id="anFile" multiple accept=".xlsx,.xls,.csv" hidden>
@@ -1568,7 +1608,7 @@ footer a{color:var(--muted)}
       <li><b>원문 판독·교차검증</b><span>스캔본은 페이지 이미지로 읽고, STR 1,084,143건·10개 기관 등 수치를 페이지 단위로 확인</span></li>
       <li><b>지식베이스 구조화</b><span>조문 원문·통계·유형·제재 사례를 JSON으로. 추측은 quote:false로 구분</span></li>
       <li><b>엔진 구현</b><span>pandas 벡터 연산으로 13개 규칙·생애주기·위험도. 5만건 2.6초</span></li>
-      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 362개 테스트(브라우저↔CLI 교차검증 20 · PII 마스킹 121 · 마스킹 교차검증 46 포함). 오차 0 확인</span></li>
+      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 417개 테스트(브라우저↔CLI 교차검증 28 · 타 기관 프리셋 47 · PII 마스킹 121 · 마스킹 교차검증 46 포함). 오차 0 확인</span></li>
       <li><b>문서·배포</b><span>STR 서식, 가이드, 웹 포털, 카드뉴스, 시연 영상</span></li>
     </ul>
   </div>
@@ -1621,7 +1661,7 @@ footer a{color:var(--muted)}
         <div class="fmt">ZIP</div><a href="visual-harness-guide-skill.zip" download>스킬·스크립트 ZIP 받기 ↓</a>
       </div>
       <div class="res-row">
-        <div><b>kofiu-harness.zip (통합본)</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 362개 — Windows·macOS/Linux 실행기 모두 포함 · <code>run_full_audit.py --rules</code> 로 화면에서 조정한 임계치 그대로 실행</small></div>
+        <div><b>kofiu-harness.zip (통합본)</b><small>엔진·에이전트 4·스킬 5·법령 DB·서식·테스트 417개 — Windows·macOS/Linux 실행기 모두 포함 · <code>run_full_audit.py --rules</code> 로 화면에서 조정한 임계치 그대로 실행</small></div>
         <div class="fmt">ZIP</div><a href="kofiu-harness.zip" download>내려받기 ↓</a>
       </div>
       <div class="res-row">
@@ -1736,7 +1776,7 @@ const SKILLS = [
   {name:"kofiu-regulations", cmd:'query_law.py --article "SFIA 제4조의2"', desc:"조문·실무 포인트 조회", out:"CTR 30일·1천만원·분할보고"},
   {name:"aml-lifecycle-tracer", cmd:"trace_lifecycle.py --input ./practice", desc:"유입→분할→종결 추적", out:"4계좌 · 현금 7.89M · VASP 6.25M"},
   {name:"fiu-annual-report-insights", cmd:"match_typology.py --input ./practice", desc:"공식 통계·유형 대조", out:"스머핑 65.7 · VASP 84.0"},
-  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 362개 테스트"}
+  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 417개 테스트"}
 ];
 
 const SCENARIOS = [
@@ -1966,8 +2006,9 @@ v.addEventListener("error",()=>{
 <script src="assets/legal-notes.js?v=1"></script>
 <script src="assets/kofiu_search.js?v=6"></script>
 <script src="assets/audit-monitor.js?v=1"></script>
-<script src="assets/analyzer.js?v=18"></script>
-<script src="assets/agency-lenses.js?v=1"></script>
+<script src="assets/analyzer.js?v=19"></script>
+<script src="assets/agency-presets.js?v=1"></script>
+<script src="assets/agency-lenses.js?v=2"></script>
 <script src="../assets/prompts-data.js?v=1"></script>
 <script src="assets/masker.js?v=5"></script>
 <script src="assets/search.js?v=6"></script>

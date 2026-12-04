@@ -1,145 +1,72 @@
 /*!
- * agency-lenses.js — 타 기관 1분 체험 (열 매핑 · 규칙 · 근거 바꾸기)
+ * agency-lenses.js — 타 기관 1분 체험 (금융정보분석원 · 관세청 · 공정거래위원회)
  * ---------------------------------------------------------------
- * 무전송 분석기 위에 "우리 기관이면 이렇게 읽는다"를 얹는 패널.
- * 서버 호출 0건 · 모든 문구는 kofiu-harness 의 EXTENDING_FOR_YOUR_AGENCY.md 와
- * data/agency_profile.example.json 을 화면용으로 옮긴 것이다.
- * 숫자·조문은 예시이며, 실제 적용 전 기관 서식·고시로 확인해야 한다.
+ * "우리 기관이면 이렇게 읽는다"를 1클릭으로 보여 주는 패널.
+ * 데이터는 agency-presets.js(자동 생성: agency-presets/<key>.json)에서 온다.
+ * 버튼을 누르면 표본 파일·열 매핑·임계치가 한 번에 바뀌고, 같은 브라우저 안에서
+ * R1~R13이 다시 계산된다 — 서버 전송 0바이트.
+ * 숫자·조문은 실무 참고치이며, 실제 적용 전 기관 서식·고시로 확인해야 한다.
  */
 (function () {
   "use strict";
 
-  const LENSES = {
-    kofiu: {
-      label: "금융정보분석원",
-      sub: "기본 · CTR/CDD",
-      tag: "그대로 쓰기",
-      summary: "특금법 CTR 1거래일 현금 1,000만원, CDD 8항목이 법정 기준입니다. 임계값을 바꾸지 않고 그대로 쓰는 것이 기본값입니다.",
-      map: [
-        ["거래일시", "거래일시 / 거래일자 + 거래시간", "2026-11-03 14:22"],
-        ["계좌", "계좌번호", "110-***-8842"],
-        ["방향", "구분 (입금/출금)", "출금"],
-        ["금액", "입금액 / 출금액 또는 금액", "9,400,000"],
-        ["상대방", "상대성명 · 상대방", "김**"],
-        ["상대계좌", "상대계좌번호", "신한 110-***"],
-        ["채널", "거래채널 · 적요", "ATM"],
-      ],
-      changes: [
-        "임계값 — kofiu_core.py 기본값 그대로 (R12·R13은 법정 기준 고정)",
-        "규칙 문구 — R1~R13 그대로",
-        "법령 — 특정금융정보법 [시행 2026.10.2.] 그대로",
-      ],
-      steps: [
-        "샘플 6종을 그대로 투입 — 52건 · 경보 23건 · 위험도 100이 기준선",
-        "경보의 규칙 코드를 눌러 근거 조문과 심사 포인트 확인",
-        "run_all_tests.sh 로 362개 검사(브라우저↔CLI 교차검증 포함) 통과 확인",
-      ],
-      profile: {
-        name: "금융정보분석원", base: "KB국민은행",
-        required: ["거래일시", "적요", "입금액", "출금액"], date_cols: ["거래일시"],
-        amount_col: "금액", dir_col: "구분", cp_name_col: "상대성명",
-        cp_acct_col: "상대계좌번호", memo_col: "적요", dir_in_pat: "입금|수입|충전|수취|매수",
-      },
-    },
-    customs: {
-      label: "관세청",
-      sub: "외환 · 분할 신고",
-      tag: "신고 기준금액으로",
-      summary: "외국환거래법 제16조(지급·수령 방법 신고)·제18조(자본거래 신고) 위반 신호를 봅니다. R11 해외송금 분할을 중심으로, R4·R5의 1,000만원을 '신고 기준금액'으로 바꿔 씁니다.",
-      map: [
-        ["거래일시", "신고일시 · 처리일시", "2026-11-03 09:12"],
-        ["계좌", "신고번호 · 거래ID", "F2026-11-0031"],
-        ["방향", "수출/수입 · 송금/수취", "수입"],
-        ["금액", "신고금액(USD) · 원화환산액", "USD 9,800"],
-        ["상대방", "거래상대방 · 수출입업체", "H** Trading"],
-        ["상대계좌", "상대국 · 상대계좌", "HK · ***"],
-        ["채널", "통관채널 · 결제방법", "전자결제"],
-      ],
-      changes: [
-        "R11 — 창 7일 → 30일, 동일 상대국·동일 단가 3건 반복",
-        "R4·R5 — 1,000만원 → 신고 기준 USD 1만(원화 1,300만)",
-        "legal_hook — 외국환거래법 제16조·제18조, 관세법 제38조(과세가격)",
-      ],
-      steps: [
-        "신고 1건씩은 적법 — 같은 상대·같은 단가가 반복되는지를 봅니다",
-        "R11 경보의 금액·시각을 신고번호와 대조",
-        "과세가격 조정은 관세평가 담당자 검토로 넘깁니다",
-      ],
-      warn: "관세법 조문·기준은 예시입니다. 실제 적용 전 관세청 고시와 신고 서식으로 확인하세요.",
-      profile: {
-        name: "관세청", base: "KB국민은행",
-        required: ["신고일시", "신고번호", "수출입구분", "신고금액"],
-        date_cols: ["신고일시"], amount_col: "신고금액", dir_col: "수출입구분",
-        cp_name_col: "거래상대방", cp_acct_col: "상대국", memo_col: "품명",
-        dir_in_pat: "수입|수취|입금",
-      },
-    },
-    ftc: {
-      label: "공정거래위원회",
-      sub: "하도급 · 자금",
-      tag: "분할 발주·지급 지연",
-      summary: "하도급법 제13조(대금 지급)·제13조의2(지연이자) 위반 신호를 거래내역으로 봅니다. R2(다계좌 분산)를 '동일 원사업자 → 다수 수급사업자 분할 지급', R3(신속 통과)를 '지급 직후 유용'으로 읽습니다.",
-      map: [
-        ["거래일시", "지급일 · 세금계산서 발행일", "2026-11-03"],
-        ["계좌", "사업자등록번호", "123-45-67890"],
-        ["방향", "지급/수령 · 지급수단", "지급"],
-        ["금액", "지급액(공급가액)", "48,000,000"],
-        ["상대방", "수급사업자 상호", "**정밀"],
-        ["상대계좌", "하도급계약번호", "2026-하도급-118"],
-        ["채널", "결제수단 · 어음만기", "현금 / 어음 90일"],
-      ],
-      changes: [
-        "R2 — 30분 3건 → 30일 3건, 금액 500만 → 1,000만(분할 발주)",
-        "R3 — 60분 80% → 7일 80%(대금 지급 후 즉시 유용)",
-        "R10 — 신규 수급사업자 24시간 급증 → 30일 3곳 이상",
-      ],
-      steps: [
-        "목적물·품목이 같은데 계약만 쪼개졌는지 확인",
-        "지급일이 법정 지급기일(60일)을 넘겼는지 계산",
-        "지연이자·감액 정황은 하도급법 제11조·제13조의2로 검토",
-      ],
-      warn: "하도급법 조문·기준은 예시입니다. 실제 사건은 공정위 사건 처리 절차와 계약서로 확인하세요.",
-      profile: {
-        name: "공정거래위원회", base: "KB국민은행",
-        required: ["지급일", "사업자등록번호", "지급구분", "지급액"],
-        date_cols: ["지급일"], amount_col: "지급액", dir_col: "지급구분",
-        cp_name_col: "수급사업자", cp_acct_col: "하도급계약번호", memo_col: "품목",
-        dir_in_pat: "수령|수취|입금",
-      },
-    },
-  };
+  const PRESETS = () => window.KOFIU_AGENCY_PRESETS || {};
+  const ORDER = ["kofiu", "customs", "ftc"];
+  let current = "kofiu";
+  let busy = false;
 
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  let current = "kofiu";
+  function activeKey() {
+    const A = window.KOFIU_ANALYZER;
+    const s = A && A.state ? A.state() : null;
+    return (s && s.agency) || null;
+  }
 
   function panelHtml(key) {
-    const L = LENSES[key];
+    const P = PRESETS()[key];
+    if (!P) return `<div class="lens-lead"><p>프리셋 데이터를 불러오지 못했습니다 — 페이지를 새로 고쳐 주세요.</p></div>`;
+    const on = activeKey() === key;
+    const ex = P.expected || {};
+    const by = P.expected && P.expected.by_rule ? Object.keys(P.expected.by_rule) : [];
     return `
       <div class="lens-top">
         <div class="lens-lead">
-          <div class="lens-tag">${esc(L.label)} <em>${esc(L.tag)}</em></div>
-          <p>${esc(L.summary)}</p>
+          <div class="lens-tag">${esc(P.agency)} <em>${esc(P.tag)}</em></div>
+          <p>${esc(P.summary)}</p>
+          <p class="lens-expect"><b>${esc(P.headline)}</b>${by.length ? ` · 규칙 ${by.map(esc).join(" · ")}` : ""}</p>
         </div>
         <div class="lens-acts">
-          <button type="button" class="lens-copy" data-lens-copy="${key}">열 매핑 JSON 복사</button>
-          <a class="lens-guide" href="docs-EXTENDING_FOR_YOUR_AGENCY.html" target="_blank" rel="noopener">확장 가이드 열기 ↗</a>
+          <button type="button" class="lens-run${on ? " on" : ""}" data-run="${key}"${busy ? " disabled" : ""}>
+            ${on ? "↻ 이 기관으로 다시 분석" : "▶ 이 기관으로 1클릭 전환"}</button>
+          <button type="button" class="lens-copy" data-profile="${key}">⬇ agency_profile.json</button>
+          <a class="lens-guide" href="docs-EXTENDING_FOR_YOUR_AGENCY.html" target="_blank" rel="noopener">확장 가이드 ↗</a>
         </div>
       </div>
       <div class="lens-grid">
         <div class="lens-col">
           <h5>엑셀 열 → 표준 7필드</h5>
-          <table class="lens-map"><thead><tr><th>표준 필드</th><th>${esc(L.label)}의 열</th><th>예시</th></tr></thead>
-            <tbody>${L.map.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td></tr>`).join("")}</tbody></table>
+          <table class="lens-map"><thead><tr><th>표준 필드</th><th>${esc(P.agency)}의 열</th><th>예시</th></tr></thead>
+            <tbody>${(P.map_rows || []).map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td></tr>`).join("")}</tbody></table>
+          <h5>이 기관에서는 이렇게 읽습니다</h5>
+          <table class="lens-map lens-rules"><tbody>${(P.rules_ko || []).map((r) => `<tr>
+            <td><code>${esc(r[0])}</code></td><td>${esc(r[1])}<i>${esc(r[2])}</i></td></tr>`).join("")}</tbody></table>
         </div>
         <div class="lens-col">
+          <h5>바꾸는 임계치 (R1~R13 중)</h5>
+          <ul class="lens-th">${(P.th_notes || []).map((t) => `<li><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join("")}</ul>
           <h5>바꾸는 것 3가지</h5>
-          <ul class="lens-changes">${L.changes.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+          <ul class="lens-changes">${(P.changes || []).map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
           <h5>1분 체험 순서</h5>
-          <ol class="lens-steps">${L.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
-          ${L.warn ? `<p class="lens-warn">${esc(L.warn)}</p>` : ""}
+          <ol class="lens-steps">${(P.steps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+          ${P.warn ? `<p class="lens-warn">${esc(P.warn)}</p>` : ""}
         </div>
+      </div>
+      <div class="lens-cli">
+        <span>CLI 1줄 — 같은 기준으로 다시 계산</span>
+        <code id="lensCli">${esc(P.cli)}</code>
+        <button type="button" class="lens-copy" data-cli="${key}">명령 복사</button>
       </div>`;
   }
 
@@ -154,18 +81,64 @@
       b.classList.toggle("on", on);
       b.setAttribute("aria-pressed", String(on));
     });
-    panel.querySelectorAll("[data-lens-copy]").forEach((b) => b.addEventListener("click", async () => {
-      const L = LENSES[b.dataset.lensCopy];
-      const text = JSON.stringify(L.profile, null, 2);
-      try {
-        await navigator.clipboard.writeText(text);
-        b.textContent = "복사됨 ✓  data/agency_profile.json";
-        setTimeout(() => { b.textContent = "열 매핑 JSON 복사"; }, 2200);
-      } catch (e) {
-        b.textContent = "복사 실패 — 브라우저 권한 확인";
-        setTimeout(() => { b.textContent = "열 매핑 JSON 복사"; }, 2600);
-      }
+    const P = PRESETS()[key];
+    const run = panel.querySelector("[data-run]");
+    if (run) run.addEventListener("click", () => select(key));
+    panel.querySelectorAll("[data-profile]").forEach((b) => b.addEventListener("click", () => {
+      const A = window.KOFIU_ANALYZER;
+      if (A && A.downloadAgencyPreset) A.downloadAgencyPreset(b.dataset.profile);
     }));
+    panel.querySelectorAll("[data-cli]").forEach((b) => b.addEventListener("click", async () => {
+      const p = PRESETS()[b.dataset.cli];
+      if (!p) return;
+      const before = b.textContent;
+      try { await navigator.clipboard.writeText(p.cli); b.textContent = "복사됨 ✓"; }
+      catch (e) { b.textContent = "복사 실패 — 명령을 직접 선택하세요"; }
+      setTimeout(() => { b.textContent = before; }, 2200);
+    }));
+  }
+
+  function setPanelOpen(open) {
+    const panel = document.getElementById("anLensPanel");
+    const t = document.querySelector('#anLens [data-lens="toggle"]');
+    if (!panel) return;
+    panel.classList.toggle("open", open);
+    if (t) { t.setAttribute("aria-expanded", String(open));
+      t.textContent = open ? "열 매핑·규칙 접기 ▴" : "열 매핑·규칙 바꾸기 ▾"; }
+  }
+
+  function note(text, bad) {
+    const el = document.getElementById("lensMsg");
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "lens-msg" + (bad ? " bad" : text ? " ok" : "");
+  }
+
+  async function select(key) {
+    const A = window.KOFIU_ANALYZER;
+    if (!A || !A.applyAgencyPreset) { note("분석기를 먼저 불러와야 합니다 — 페이지를 새로 고쳐 주세요.", true); return; }
+    if (busy) return;
+    busy = true;
+    render(key);
+    note(`${PRESETS()[key] ? PRESETS()[key].agency : key} 표본을 불러와 분석하는 중…`);
+    try {
+      const r = await A.applyAgencyPreset(key);
+      if (r && r.ok) {
+        note(`${PRESETS()[key].agency} · ${r.tx}건 → 경보 ${r.alerts}건 · 위험도 ${r.score}/100`
+          + (r.missing && r.missing.length ? ` (파일 ${r.missing.length}개 누락)` : " · 서버 전송 0B"), false);
+        // 결과가 먼저 보이도록 설명 패널은 접는다 — 버튼 한 번으로 다시 펼칠 수 있다.
+        setPanelOpen(false);
+        const box = document.getElementById("anAgencyOut");
+        if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        note((r && r.error) || "전환하지 못했습니다", true);
+      }
+    } catch (e) {
+      note("전환 중 오류: " + (e && e.message ? e.message : e), true);
+    } finally {
+      busy = false;
+      render(key);
+    }
   }
 
   function init() {
@@ -174,15 +147,21 @@
     if (!bar || !panel) return;
     bar.querySelectorAll("[data-lens]").forEach((b) => b.addEventListener("click", () => {
       if (b.dataset.lens === "toggle") {
-        const open = panel.classList.toggle("open");
-        b.setAttribute("aria-expanded", String(open));
-        b.textContent = open ? "열 매핑·규칙 접기 ▴" : "열 매핑·규칙 바꾸기 ▾";
+        setPanelOpen(!panel.classList.contains("open"));
         return;
       }
       render(b.dataset.lens);
+      select(b.dataset.lens);   // 기관 버튼 하나로 바로 전환된다(1클릭 체험)
     }));
+    // 분석기 안에서 기관이 바뀌면(민감도 프리셋·초기화·샘플) 버튼 상태를 다시 그린다.
+    window.addEventListener("kofiu:agency", (e) => {
+      const k = e.detail && e.detail.key;
+      render(k || current);
+    });
     render(current);
   }
+
+  window.KOFIU_LENSES = { select, render, presets: PRESETS, order: ORDER };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
