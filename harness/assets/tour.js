@@ -205,6 +205,8 @@
       var name = { customs: "관세청", ftc: "공정위", kofiu: "금융정보분석원" }[key] || key;
       metrics(ok ? (name + " " + c.tx.length + "건 · " + c.alerts.length + "경보 · 위험도 " + (c.risk ? c.risk.score : 0))
                  : name + " 전환 중…");
+      var alt = el("tourAlt");
+      if (alt && key === "ftc") { alt.dataset.act = "customs"; alt.textContent = "관세청으로 되돌리기"; }
       scrollTo("#anAgencyOut", "center");
       flash($("#anAgencyOut"));
       return ok;
@@ -240,9 +242,20 @@
     metrics("실행 중…");
     var fn = [step1, step2, step3][i];
     state.busy = true;
+    var nx = el("tourNext"), pv = el("tourPrev"), al = el("tourAlt");
+    var label = nx ? nx.textContent : "";
+    if (nx) { nx.disabled = true; nx.textContent = "실행 중…"; }
+    if (pv) pv.disabled = true;
+    if (al) al.disabled = true;
+    var done = function () {
+      state.busy = false;
+      if (nx) { nx.disabled = false; nx.textContent = label; }
+      if (pv) pv.disabled = false;
+      if (al) al.disabled = false;
+      return true;
+    };
     var p = fn ? fn() : Promise.resolve(true);
-    return p.then(function () { state.busy = false; return true; },
-                  function () { state.busy = false; return false; });
+    return p.then(done, function () { return done(); });
   }
 
   function finish() {
@@ -286,6 +299,7 @@
     var btn = el("tourAlt");
     var act = btn && btn.dataset.act;
     if (act === "ftc") { switchAgency("ftc"); return; }
+    if (act === "customs") { switchAgency("customs"); return; }
     if (act === "copy") {
       var c = el("mkCopy");
       if (c) c.click();
