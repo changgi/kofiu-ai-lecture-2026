@@ -49,6 +49,10 @@ header.nav{position:sticky;top:0;z-index:60;background:rgba(7,11,20,.82);
 nav.links{margin-left:auto;display:flex;gap:22px;font-size:13px;color:var(--muted)}
 nav.links a{padding:3px 0;border-bottom:1px solid transparent;transition:.18s;white-space:nowrap}
 nav.links a:hover,nav.links a.on{color:var(--ink);border-bottom-color:var(--gold)}
+.nav-tour{display:none;font-size:12.5px;font-weight:700;color:var(--gold2);border:1px solid rgba(212,175,55,.5);
+  padding:7px 12px;border-radius:4px;white-space:nowrap;cursor:pointer;transition:.18s;background:rgba(212,175,55,.06)}
+.nav-tour:hover{background:rgba(212,175,55,.16);border-color:var(--gold)}
+@media(min-width:1500px){.nav-tour{display:inline-flex;align-items:center;gap:6px}}
 .nav-cta{font-size:12.5px;font-weight:700;color:#0A101C;background:var(--gold);padding:8px 14px;border-radius:4px;
   white-space:nowrap;transition:.18s}
 .nav-cta:hover{background:var(--gold2)}
@@ -84,6 +88,8 @@ h1 em{font-style:normal;color:var(--gold2)}
 .btn.primary{background:var(--gold);border-color:var(--gold);color:#0A101C}
 .btn.primary:hover{background:var(--gold2);border-color:var(--gold2)}
 .btn.ghost{border-color:transparent;color:var(--cyan);padding-left:6px;padding-right:6px}
+.btn.tour-cta{box-shadow:0 0 0 1px rgba(240,215,122,.35) inset,0 8px 22px rgba(212,175,55,.18)}
+.btn em{font-style:normal;font-size:11px;font-weight:700;opacity:.72;margin-left:2px}
 .hero-card{border:1px solid var(--line);background:linear-gradient(160deg,rgba(212,175,55,.07),rgba(13,21,36,.6));
   border-radius:8px;padding:26px 26px 22px;position:relative;margin-bottom:6px}
 .hero-card::before{content:"";position:absolute;left:0;top:0;width:54px;height:2px;background:var(--gold)}
@@ -343,6 +349,7 @@ footer a{color:var(--muted)}
       <a href="../faq/">현장 Q&amp;A</a>
       <a href="#resources">자료</a>
     </nav>
+    <button class="nav-tour" id="tourStartNav" type="button">🎯 1분 투어</button>
     <a class="nav-cta" href="kofiu-harness.zip" download>하네스 내려받기</a>
   </div>
   <nav class="mnav" aria-label="모바일 메뉴">
@@ -358,6 +365,25 @@ footer a{color:var(--muted)}
   </nav>
 </header>
 
+<!-- 🎯 1분 핵심 시연 투어 바 (tour.js 가 제어 · 기본 숨김) -->
+<div class="tour-bar" id="tourBar" role="region" aria-label="1분 핵심 시연 투어" hidden>
+  <div class="tour-in">
+    <div class="tour-no" id="tourNo" aria-hidden="true">1</div>
+    <div class="tour-copy">
+      <b id="tourTitle">6개 기관 52건 → 23경보</b>
+      <span id="tourWhy" aria-live="polite">투어를 시작하면 이 자리에서 바로 실행합니다.</span>
+    </div>
+    <div class="tour-live" id="tourLive" aria-live="polite">대기</div>
+    <div class="tour-acts">
+      <button type="button" id="tourAlt" hidden>공정위도 1클릭 →</button>
+      <button type="button" id="tourPrev">이전</button>
+      <button type="button" class="primary" id="tourNext">다음 단계 →</button>
+      <button type="button" class="x" id="tourClose" aria-label="투어 닫기">✕</button>
+    </div>
+  </div>
+  <div class="tour-prog"><i id="tourProg"></i></div>
+</div>
+
 <!-- HERO -->
 <section class="hero" style="border-bottom:1px solid var(--line)">
   <div class="wrap hero-grid">
@@ -369,7 +395,8 @@ footer a{color:var(--muted)}
         4대 에이전트와 5대 스킬이 R1~R13으로 스머핑을 찾고, 7개 법령 조문을 붙이고,
         법집행기관 통보용 공문 초안까지 씁니다.</p>
       <div class="actions">
-        <a class="btn primary" href="kofiu-harness.zip" download>kofiu-harness.zip 내려받기</a>
+        <button class="btn primary tour-cta" id="tourStart" type="button">🎯 1분 핵심 시연 투어 <em>3단계 · 클릭 3번</em></button>
+        <a class="btn" href="kofiu-harness.zip" download>kofiu-harness.zip 내려받기</a>
         <a class="btn" href="#demo">3분 시연 보기</a>
         <a class="btn ghost" href="visual-guide.html">시각적 아키텍처 가이드 →</a>
       </div>
@@ -1133,10 +1160,12 @@ footer a{color:var(--muted)}
           <button class="btn primary w" id="anStr" type="button" disabled>심사분석서 초안 (.md) 내려받기</button>
           <button class="btn w" id="anToMasker" type="button" disabled style="margin-top:8px">STR 초안 0바이트 마스킹(#masker)으로 보내기</button>
           <button class="btn w" id="anDocCopy" type="button" disabled style="margin-top:8px">공문서·한글 표 복사 <em class="an-docv">보고서 3표</em></button>
+          <button class="btn w" id="anDocExport" type="button" disabled style="margin-top:8px">📄 공문서 보고서(.doc) 저장 <em class="an-docv">원클릭 · 0B</em></button>
           <p class="an-docmsg" id="anDocMsg" aria-live="polite"></p>
           <button class="btn w" id="anCsv" type="button" disabled style="margin-top:8px">탐지 결과 CSV 내려받기</button>
           <button class="btn w" id="anPrint" type="button" disabled style="margin-top:8px">분석 리포트 인쇄 / PDF</button>
           <p class="an-small"><b>공문서·한글 표 복사</b> — 기관별 위험도·R1~R13 요약·경보 내역 3표를 <b>서식 있는 표</b>로 복사합니다. 한글(HWP)·워드·메일 본문에 Ctrl+V, 엑셀에는 탭 구분으로 붙습니다.<br>
+            <b>공문서 보고서(.doc) 저장</b> — 같은 결과를 <b>[붙임] AI 기반 거래·규정 자동 탐지 분석 보고서</b> 한 장으로 만들어 워드에서 바로 열고, 한글에서는 [파일 → 불러오기]로 엽니다(HTML 기반 .doc). 문서번호·분석 개요·R1~R13 적발 요약·핵심 이상거래·기관별 위험도·조치 사항·<b>0B 무전송 실증 서명</b>·결재란이 들어가고, 파일은 브라우저에서만 만들어집니다(네트워크 0건).<br>
             <b>STR 초안 → #masker로 보내기</b> — 초안을 마스킹 화면에 채워 원문 없이 AI에 붙여넣습니다. 비밀유지(제12조) 문구 포함 · 제출 전 보고책임자 검토 필수 · 리포트는 A4 2~3장으로 인쇄됩니다.</p></div>
       </aside>
     </div>
@@ -2006,11 +2035,12 @@ v.addEventListener("error",()=>{
 <script src="assets/legal-notes.js?v=1"></script>
 <script src="assets/kofiu_search.js?v=6"></script>
 <script src="assets/audit-monitor.js?v=1"></script>
-<script src="assets/analyzer.js?v=19"></script>
+<script src="assets/analyzer.js?v=20"></script>
 <script src="assets/agency-presets.js?v=1"></script>
 <script src="assets/agency-lenses.js?v=2"></script>
 <script src="../assets/prompts-data.js?v=1"></script>
 <script src="assets/masker.js?v=5"></script>
+<script src="assets/tour.js?v=1"></script>
 <script src="assets/search.js?v=6"></script>
 </body>
 </html>
