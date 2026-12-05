@@ -349,7 +349,7 @@
       "· 점수는 다섯 문항의 자기기입 응답을 그대로 합산한 값입니다. 실제 업무 성과·보안 수준을 측정한 것이 아닙니다.<br>" +
       "· 같은 화면에서 다시 진단하면 그 시점의 응답으로 새로 만들어집니다(기존 파일은 바뀌지 않음).</p>" +
       "<table class='sign'><tbody><tr><th>부서 담당</th><th>부서장 확인</th></tr>" +
-      "<tr><td class='sig'>" + esc(d.author || "") + "</td><td class='sig'>" + esc(d.code) + "</td></tr></tbody></table>" +
+      "<tr><td class='sig'>" + esc(d.author || "") + "</td><td class='sig'></td></tr></tbody></table>" +
       "<p class='foot'>KoFIU 실무 하네스 · https://kofiu.archives.ai.kr/harness/ · 진단 코드 " + esc(d.code) +
       " · 브라우저 로컬 생성(UTF-8) · 외부 전송 " + num(d.zeroBytes) + "B</p>";
   }
@@ -359,7 +359,8 @@
     "body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;color:#111;line-height:1.5;margin:0}" +
     "h1{font-size:19pt;text-align:center;letter-spacing:-.02em;margin:0 0 3pt}" +
     ".sub{font-size:9pt;text-align:center;color:#374151;margin:0 0 12pt}" +
-    "h2{font-size:10.5pt;margin:13pt 0 4pt;padding-top:6pt;border-top:.6pt solid #9CA3AF}" +
+    "h2{font-size:10.5pt;margin:13pt 0 4pt;padding-top:6pt;border-top:.6pt solid #9CA3AF;break-after:avoid;page-break-after:avoid}" +
+    "tr{break-inside:avoid;page-break-inside:avoid}" +
     "table{width:100%;border-collapse:collapse;font-size:8.6pt;table-layout:fixed}" +
     "th,td{border:.6pt solid #6B7280;padding:3.4pt 5pt;vertical-align:top;word-break:break-all}" +
     ".meta th{background:#F3F4F6;font-weight:700;text-align:left;width:14%}" +
@@ -409,6 +410,7 @@
     o = o || {};
     /* WordML pPr 순서: pBdr → spacing → jc */
     var pp = "<w:pPr>";
+    if (o.keep) pp += "<w:keepNext/><w:keepLines/>";
     if (o.border) pp += "<w:pBdr><w:top w:val='single' w:sz='4' w:space='1' w:color='9CA3AF'/></w:pBdr>";
     pp += '<w:spacing w:before="' + (o.before || 0) + '" w:after="' + (o.after == null ? 60 : o.after) +
       '" w:line="' + (o.line || 252) + '" w:lineRule="auto"/>';
@@ -468,7 +470,7 @@
 
     /* 1. 종합 준비도 */
     bodyRows.push(para(run("1. 종합 준비도 — " + stxt + " · " + gtxt + " (" + d.answered + " / " + d.total + " 응답)", { b: 1, sz: 20 }),
-      { before: 220, after: 60, border: true }));
+      { before: 220, after: 60, border: true, keep: true }));
     bodyRows.push(tbl([1800, W_TW - 1800], [
       tr([cell("준비도 점수", 1800, { fill: "F3F4F6", b: 1 }),
         cell((d.score == null ? "—" : String(d.score)) + " / 100 점  ·  등급 " + gtxt, W_TW - 1800, { sz: 22, b: 1 })]),
@@ -480,7 +482,7 @@
     ]));
 
     /* 2. 문항별 응답 */
-    bodyRows.push(para(run("2. 문항별 응답", { b: 1, sz: 20 }), { before: 180, after: 60, border: true }));
+    bodyRows.push(para(run("2. 문항별 응답", { b: 1, sz: 20 }), { before: 180, after: 60, border: true, keep: true }));
     var arows = [tr([
       cell("No", 500, { fill: "F3F4F6", b: 1, align: "center", valign: "center" }),
       cell("진단 항목", 1800, { fill: "F3F4F6", b: 1, align: "center", valign: "center" }),
@@ -501,7 +503,7 @@
     bodyRows.push(para(run("배점은 선택지마다 고정되어 있습니다 — 점수를 올리려 답을 바꾸기보다, 낮은 항목이 무엇을 뜻하는지 보세요.", { sz: 15, color: "4B5563" }), { before: 60, after: 40 }));
 
     /* 3. 추천 */
-    bodyRows.push(para(run("3. 추천 하네스 기능과 실행 순서", { b: 1, sz: 20 }), { before: 180, after: 60, border: true }));
+    bodyRows.push(para(run("3. 추천 하네스 기능과 실행 순서", { b: 1, sz: 20 }), { before: 180, after: 60, border: true, keep: true }));
     var rrows = [tr([
       cell("순위", 600, { fill: "F3F4F6", b: 1, align: "center", valign: "center" }),
       cell("추천 기능", 2300, { fill: "F3F4F6", b: 1, align: "center", valign: "center" }),
@@ -519,7 +521,7 @@
     bodyRows.push(tbl([600, 2300, 3200, W_TW - 6100], rrows));
 
     /* 4. 4주 */
-    bodyRows.push(para(run("4. 4주 실행 계획 (제안)", { b: 1, sz: 20 }), { before: 180, after: 60, border: true }));
+    bodyRows.push(para(run("4. 4주 실행 계획 (제안)", { b: 1, sz: 20 }), { before: 180, after: 60, border: true, keep: true }));
     var wrows = [tr([
       cell("주차", 800, { fill: "F3F4F6", b: 1, align: "center", valign: "center" }),
       cell("할 일", W_TW - 3300, { fill: "F3F4F6", b: 1, align: "center", valign: "center" }),
@@ -535,7 +537,7 @@
     bodyRows.push(tbl([800, W_TW - 3300, 2500], wrows));
 
     /* 5. 보안·환경 */
-    bodyRows.push(para(run("5. 보안·환경 확인", { b: 1, sz: 20 }), { before: 180, after: 60, border: true }));
+    bodyRows.push(para(run("5. 보안·환경 확인", { b: 1, sz: 20 }), { before: 180, after: 60, border: true, keep: true }));
     bodyRows.push(tbl([1500, 2400, 1500, W_TW - 5400], [
       tr([cell("처리 위치", 1500, { fill: "F3F4F6", b: 1 }),
         cell("이 브라우저(클라이언트) — 파일 업로드 0건 · 서버 전송 0B. 진단·발급 과정에서 외부로 나간 데이터가 없습니다.", W_TW - 1500, { span: 3, sz: 16 })]),
@@ -546,7 +548,7 @@
     ]));
 
     /* 6. 안내 */
-    bodyRows.push(para(run("6. 안내", { b: 1, sz: 20 }), { before: 180, after: 50, border: true }));
+    bodyRows.push(para(run("6. 안내", { b: 1, sz: 20 }), { before: 180, after: 50, border: true, keep: true }));
     bodyRows.push(para(run("· 이 결과서는 부서가 스스로 점검한 참고 자료입니다 — 공식 평가·인증·감사 결과가 아니며, 제출용 증빙으로 쓸 수 없습니다.", { sz: 15, color: "1F2937" }), { after: 20 }));
     bodyRows.push(para(run("· 점수는 다섯 문항의 자기기입 응답을 그대로 합산한 값입니다. 실제 업무 성과·보안 수준을 측정한 것이 아닙니다.", { sz: 15, color: "1F2937" }), { after: 20 }));
     bodyRows.push(para(run("· 같은 화면에서 다시 진단하면 그 시점의 응답으로 새로 만들어집니다(기존 파일은 바뀌지 않음).", { sz: 15, color: "1F2937" }), { after: 120 }));
@@ -556,7 +558,7 @@
       tr([cell("부서 담당", W_TW / 2, { fill: "F3F4F6", b: 1, align: "center" }),
         cell("부서장 확인", W_TW / 2, { fill: "F3F4F6", b: 1, align: "center" })], { header: true }),
       tr([cell(d.author || "", W_TW / 2, { align: "center" }),
-        cell(d.code, W_TW / 2, { align: "center" })])
+        cell("", W_TW / 2, { align: "center" })])
     ]));
     bodyRows.push(para(run("KoFIU 실무 하네스 · https://kofiu.archives.ai.kr/harness/ · 진단 코드 " + d.code +
       " · 브라우저 로컬 생성(UTF-8) · 외부 전송 " + num(d.zeroBytes) + "B", { sz: 14, color: "374151" }), { before: 160, after: 0 }));
