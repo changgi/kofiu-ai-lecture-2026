@@ -338,7 +338,7 @@
       ". 목표는 " + d.dept.focus + "입니다. 4주 뒤 같은 1건으로 전/후를 비교해 계속 쓸지 판단합니다.";
   }
   /* ─────────────────────────────── 미리보기·인쇄·한글용 .doc 공용 HTML ─────────────────────────────── */
-  function planBody(d) {
+  function planBody(d, forPreview) {
     var trs = d.tasks.map(function (t) {
       return "<tr><td class='c'>" + t.no + "</td><td><b>" + esc(t.name) + "</b></td>" +
         "<td>" + esc(t.tool) + "</td><td>" + esc(t.io) + "</td><td>" + esc(t.effect) + "</td></tr>";
@@ -356,7 +356,7 @@
       return "<tr><td><b>" + esc(m[0]) + "</b></td><td>" + esc(m[1]) + "</td><td class='c'>" + esc(m[2]) + "</td></tr>";
     }).join("");
 
-    return "<h1>현업 AI 적용 계획서</h1>" +
+    return (forPreview ? "<h2 class='doc-t'>" : "<h1>") + "현업 AI 적용 계획서" + (forPreview ? "</h2>" : "</h1>") +
       "<p class='sub'>2026년도 FIU 전직원 기록물관리 기본 교육 — 「생성형 인공지능(AI) 활용 역량 강화」</p>" +
       "<table class='meta'><tbody>" +
         "<tr><th>문서번호</th><td>" + esc("KF-AI-PLAN-" + ymdOf(d.issuedAt) + "-" + d.code.replace(/[^A-Za-z0-9]/g, "").slice(-4)) + "</td>" +
@@ -742,7 +742,7 @@
         "<span><b>외부 전송</b> " + num(d.zeroBytes) + " B</span>";
     }
     var p = $("#plPaper");
-    if (p) p.innerHTML = planBody(d);
+    if (p) p.innerHTML = planBody(d, true);
   }
 
   function init() {

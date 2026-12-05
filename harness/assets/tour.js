@@ -63,7 +63,7 @@
       ".tour-acts button.x{border:0;padding:6px 8px;font-size:13px;color:var(--soft,#6F7D95)}",
       ".tour-acts button[disabled]{opacity:.45;cursor:progress}",
       ".tour-prog{height:2px;background:rgba(212,175,55,.16)}",
-      ".tour-prog i{display:block;height:100%;width:0;background:var(--gold,#D4AF37);transition:width .45s ease}",
+      ".tour-prog i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:var(--gold,#D4AF37);transition:transform .28s cubic-bezier(.4,0,.2,1)}",
       ".tour-flash{outline:2px solid var(--gold,#D4AF37);outline-offset:4px;border-radius:6px;transition:outline-color .2s}",
       "@media(max-width:860px){",
       "body.tour-on{padding-bottom:168px}",
@@ -95,7 +95,9 @@
     el("tourWhy").textContent = state.finished
       ? "세 단계를 모두 마쳤습니다. 같은 화면에서 공문서 보고서(.doc)까지 바로 받을 수 있습니다."
       : s.lead;
-    el("tourProg").style.width = state.finished ? "100%" : ((state.i) / STEPS.length * 100 + 8) + "%";
+    var progEl = el("tourProg");
+    if (progEl) progEl.style.transform = state.finished ? "scaleX(1)"
+      : "scaleX(" + Math.min(1, state.i / STEPS.length + 0.08).toFixed(3) + ")";
     var next = el("tourNext"), prev = el("tourPrev"), alt = el("tourAlt");
     next.textContent = state.finished ? "다시 시작 ↺" : (state.i === STEPS.length - 1 ? "투어 마치기 ✓" : "다음 단계 →");
     next.disabled = false;

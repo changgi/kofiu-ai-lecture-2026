@@ -178,7 +178,7 @@
     var n = doneCount();
     items().forEach(function (li) { paintItem(BY[+li.dataset.ms]); });
     var bar = $("#msBar"), cnt = $("#msCount"), hint = $("#msHint");
-    if (bar) bar.style.width = (n / TOTAL * 100).toFixed(1) + "%";
+    if (bar) bar.style.transform = "scaleX(" + (n / TOTAL).toFixed(4) + ")";
     if (cnt) cnt.textContent = n + " / " + TOTAL;
     if (hint) hint.textContent = n === 0 ? "미션을 하나씩 눌러 시작하세요 — 순서는 상관없습니다."
       : n === TOTAL ? "다섯 개를 모두 마쳤습니다 — 수료 배지와 리포트를 확인하세요."

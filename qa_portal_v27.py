@@ -140,7 +140,7 @@ async def tour_checks(browser, base):
     check("① 52건 · 23경보 · 위험도 100", st["tx"] == 52 and st["al"] == 23 and st["sc"] == 100, st)
     check("① 실시간 수치(건·경보·ms·0B)", all(s in live1 for s in ("52건", "23경보", "위험도 100", "ms", "0B")), live1)
     check("① 결과 배너로 이동(6개 기관 배너)", "6개 기관 병합 분석 완료" in (await page.inner_text("#anSixOut")))
-    prog1 = await page.eval_on_selector("#tourProg", "e=>parseFloat(e.style.width)")
+    prog1 = await page.eval_on_selector("#tourProg", "e=>{const t=getComputedStyle(e).transform; if(!t||t==='none')return 0; const m=t.match(/matrix\\(([-\\d.]+),/); return m?parseFloat(m[1]):0;}")
     check("진행 바 표시", prog1 > 0, prog1)
 
     # ② 관세청 → 공정위
@@ -175,7 +175,7 @@ async def tour_checks(browser, base):
     check("완료 — 총 소요 시간 표시", "총" in fin and "초" in fin and "클릭 3번" in fin, fin)
     check("완료 — 다시 시작 버튼", "다시 시작" in (await page.inner_text("#tourNext")))
     check("완료 — .doc 바로 받기", "보고서(.doc)" in (await page.inner_text("#tourAlt")))
-    check("완료 — 진행 바 100%", await page.eval_on_selector("#tourProg", "e=>e.style.width") == "100%")
+    check("완료 — 진행 바 100%", round(await page.eval_on_selector("#tourProg", "e=>{const t=getComputedStyle(e).transform; if(!t||t==='none')return 0; const m=t.match(/matrix\\(([-\\d.]+),/); return m?parseFloat(m[1]):0;}"), 3) >= 0.999)
     await page.screenshot(path=str(OUT / "v27-tour-finish-1920.png"))
 
     await page.keyboard.press("Escape")

@@ -145,7 +145,7 @@
   function paintQuiz() {
     var answered = quizAnswered(), correct = quizCorrect();
     var bar = $("#q60Bar"), cnt = $("#q60Count"), sc = $("#q60Score"), msg = $("#q60Msg");
-    if (bar) bar.style.width = (answered / QUIZ.length * 100).toFixed(1) + "%";
+    if (bar) bar.style.transform = "scaleX(" + (answered / QUIZ.length).toFixed(4) + ")";
     if (cnt) cnt.textContent = answered + " / 5 응답";
     if (sc) sc.textContent = correct + " / 5";
     if (msg) {
@@ -305,7 +305,7 @@
     var head = forDoc ? "" :
       "<div class='stamp'>연습용</div>";
     return head +
-      "<h1>특강 이수 확인서 · 실습 결과 요약서</h1>" +
+      (forDoc ? "<h1" : "<h2 class='doc-t'") + ">특강 이수 확인서 · 실습 결과 요약서" + (forDoc ? "</h1>" : "</h2>") +
       "<p class='sub'>2026년도 FIU 전직원 기록물관리 기본 교육 — 「생성형 인공지능(AI) 활용 역량 강화」</p>" +
       "<table class='meta'><tbody>" +
       "<tr><th>발급번호</th><td>" + esc("KF-AI-" + ymdOf(d.issuedAt) + "-" + d.code.replace(/[^A-Za-z0-9]/g, "").slice(-6)) + "</td>" +

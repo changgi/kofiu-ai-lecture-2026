@@ -75,7 +75,7 @@
 
   function bar(pct) {
     var b = el("srBar");
-    if (b) b.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    if (b) b.style.transform = "scaleX(" + (Math.max(0, Math.min(100, pct)) / 100).toFixed(4) + ")";
   }
 
   /* ── 스크롤·대기 ───────────────────────────────────────────── */

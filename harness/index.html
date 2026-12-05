@@ -22,7 +22,7 @@
   --bg:#070B14; --bg2:#0A101C; --panel:#0D1524; --panel2:#111B2E;
   --line:rgba(201,162,39,.16); --line2:rgba(255,255,255,.08);
   --gold:#D4AF37; --gold2:#F0D98C; --cyan:#5EEAD4; --cyan-d:#2DD4BF;
-  --ink:#F4F6FA; --body:#C3CBD9; --muted:#8C99AD; --soft:#5D6A7E;
+  --ink:#F4F6FA; --body:#C3CBD9; --muted:#A3B0C2; --soft:#939FB2;
   --ok:#34D399; --warn:#FBBF24; --crit:#FB7185;
   --sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   --serif:'Noto Serif KR',serif;
@@ -146,7 +146,7 @@ section.alt{background:var(--bg2)}
 /* 3W */
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2)}
 .three article{background:var(--panel);padding:34px 30px;position:relative}
-.three .n{font-family:var(--serif);font-size:44px;color:rgba(212,175,55,.22);line-height:1}
+.three .n{font-family:var(--serif);font-size:44px;color:rgba(212,175,55,.72);line-height:1}
 .three h3{font-size:17px;color:var(--ink);margin-top:14px;letter-spacing:-.02em}
 .three h3 span{font-size:11px;letter-spacing:1.6px;color:var(--gold);display:block;margin-bottom:6px;font-weight:700}
 .three p{font-size:13.5px;color:var(--muted);margin-top:12px;line-height:1.85}
@@ -297,7 +297,7 @@ section.alt{background:var(--bg2)}
 
 /* card news */
 .slider{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#080D17;aspect-ratio:1/1}
-.track{display:flex;height:100%;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.track{display:flex;height:100%;transition:transform .28s cubic-bezier(.4,0,.2,1)}
 .track img{width:100%;height:100%;flex:0 0 100%;object-fit:cover;background:#0A101C}
 .snav{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 12px;pointer-events:none}
 .snav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(7,11,20,.72);
@@ -327,7 +327,7 @@ footer{padding:46px 0 60px;font-size:12.5px;color:var(--soft)}
 .foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-end}
 footer b{color:var(--body);font-size:13px}
 footer a{color:var(--muted)}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .28s ease,transform .28s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.track{transition:none}}
 
@@ -339,7 +339,7 @@ footer a{color:var(--muted)}
 .crit-card:hover{background:var(--panel2)}
 .crit-card:hover::before{background:var(--gold)}
 .crit-card header{display:flex;align-items:baseline;gap:9px}
-.crit-card .cn{font-family:var(--serif);font-size:25px;line-height:1;color:rgba(212,175,55,.38);letter-spacing:-.02em}
+.crit-card .cn{font-family:var(--serif);font-size:25px;line-height:1;color:rgba(212,175,55,.68);letter-spacing:-.02em}
 .crit-card header b{font-size:15px;color:var(--ink);letter-spacing:-.02em}
 .crit-card header i{font-style:normal;font-size:10px;color:var(--soft);margin-left:auto;letter-spacing:.06em;white-space:nowrap}
 .crit-card p{font-size:12.5px;color:var(--muted);line-height:1.78;margin-top:11px}
@@ -404,7 +404,7 @@ footer a{color:var(--muted)}
   border:1px solid rgba(212,175,55,.45);border-radius:4px;padding:5px 10px;cursor:pointer}
 .sr-ft button[hidden]{display:none}
 .sr-bar{height:2px;background:rgba(212,175,55,.15)}
-.sr-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1.2s linear}
+.sr-bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:transform .28s cubic-bezier(.4,0,.2,1)}
 .btn.sr-cta{box-shadow:0 0 0 1px rgba(240,215,122,.4) inset,0 10px 26px rgba(212,175,55,.24)}
 body.sr-on .ms-dock{display:none}
 body.sr-on .ms-toast{display:none}
@@ -721,7 +721,7 @@ body.sr-on .ms-toast{display:none}
   .ms-prog b{font-size:20px;color:var(--gold2);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .ms-prog .row span{font-size:11.5px;color:var(--muted);line-height:1.5}
   .ms-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:8px}
-  .ms-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .45s ease}
+  .ms-bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:transform .28s cubic-bezier(.4,0,.2,1)}
   .ms-reset{flex:none;font-size:11.5px;font-weight:700;color:var(--muted);border:1px solid var(--line2);
     background:none;border-radius:6px;padding:7px 11px;cursor:pointer}
   .ms-reset:hover{color:var(--ink);border-color:var(--soft)}
@@ -950,7 +950,7 @@ body.sr-on .ms-toast{display:none}
   .q60-meter b{font-size:19px;color:var(--gold2);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .q60-meter .row span{font-size:11.5px;color:var(--muted)}
   .q60-track{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:8px}
-  .q60-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan-d),var(--gold2));transition:width .4s ease}
+  .q60-track i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--cyan-d),var(--gold2));transition:transform .28s cubic-bezier(.4,0,.2,1)}
   .q60-reset{flex:none;font:inherit;font-size:11.5px;font-weight:700;color:var(--muted);border:1px solid var(--line2);
     background:none;border-radius:6px;padding:7px 11px;cursor:pointer}
   .q60-reset:hover{color:var(--ink);border-color:var(--soft)}
@@ -1058,7 +1058,7 @@ body.sr-on .ms-toast{display:none}
   .ct-paper{position:relative;background:#fff;color:#111;padding:22px 24px;border-radius:2px;
     font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;line-height:1.5;letter-spacing:0;
     min-height:560px;max-height:760px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-  .ct-paper h1{font-size:15.5px;text-align:center;letter-spacing:-.02em;margin:0 0 3px;color:#111}
+  .ct-paper h1,.ct-paper .doc-t{font-size:15.5px;text-align:center;letter-spacing:-.02em;margin:0 0 3px;color:#111}
   .ct-paper .sub{font-size:8.2px;text-align:center;color:#374151;margin:0 0 9px}
   .ct-paper h2{font-size:9.4px;margin:10px 0 3px;padding-top:5px;border-top:.6px solid #9CA3AF;color:#111;letter-spacing:-.01em;line-height:1.45}
   .ct-paper table{width:100%;border-collapse:collapse;font-size:7.4px;table-layout:fixed}
@@ -1166,7 +1166,7 @@ body.sr-on .ms-toast{display:none}
   .pl-paper{background:#fff;color:#111;padding:20px 20px 16px;border-radius:2px;
     font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;line-height:1.45;letter-spacing:0;
     font-size:8.6px;max-height:880px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-  .pl-paper h1{font-size:15px;text-align:center;letter-spacing:-.02em;margin:0 0 2px;color:#111;font-weight:700}
+  .pl-paper h1,.pl-paper .doc-t{font-size:15px;text-align:center;letter-spacing:-.02em;margin:0 0 2px;color:#111;font-weight:700}
   .pl-paper .sub{font-size:7.6px;text-align:center;color:#374151;margin:0 0 8px;line-height:1.4}
   .pl-paper h2{font-size:9px;margin:9px 0 3px;padding-top:4px;border-top:.6px solid #9CA3AF;color:#111;line-height:1.4;font-weight:700}
   .pl-paper table{width:100%;border-collapse:collapse;font-size:7.1px;table-layout:fixed}
@@ -2524,15 +2524,35 @@ body.sr-on .ms-toast{display:none}
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <div>
-      <b>KoFIU 실무 하네스 v1.0.0</b>
-      <p>송창기 · 국가기록원 기록관리교육센터 &nbsp;|&nbsp; 2026년도 FIU 전직원 특강<br>
-      법령 기준 2026.10.2. 시행 특정금융정보법 + 연관 4법 · 통계 출처 자금세탁방지 2019~2024 연차보고서</p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <b>KoFIU 실무 하네스 v1.1.0</b>
+        <p>송창기 · 국가기록원 기록관리교육센터 &nbsp;|&nbsp; 2026년도 FIU 전직원 특강<br>
+        법령 기준 2026.10.2. 시행 특정금융정보법 + 연관 4법<br>
+        통계 출처 — 자금세탁방지 연차보고서 2019~2024 · 금융정보분석원 공개자료 75건</p>
+      </div>
+      <nav class="foot-col" aria-label="하네스 문서">
+        <h4>하네스</h4>
+        <ul>
+          <li><a href="#analyzer">무전송 분석기</a></li>
+          <li><a href="#masker">PII 마스킹</a></li>
+          <li><a href="#missions">실습 미션 5종</a></li>
+          <li><a href="KOFIU_HARNESS_GUIDE.md">하네스 가이드</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="바로가기">
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="../">특강 포털</a></li>
+          <li><a href="visual-guide.html">시각적 아키텍처 가이드</a></li>
+          <li><a href="https://github.com/changgi/kofiu-ai-lecture-2026" target="_blank" rel="noopener">GitHub 저장소 ↗</a></li>
+        </ul>
+      </nav>
     </div>
-    <div style="text-align:right">
-      <p><a href="../">특강 포털로</a> · <a href="https://github.com/changgi/kofiu-ai-lecture-2026" target="_blank" rel="noopener">저장소</a><br>
-      분석 보조 도구이며, 최종 판단은 보고책임자에게 있습니다.</p>
+    <div class="foot-base">
+      <p><strong>© 2026 송창기</strong> · 국가기록원 기록관리교육센터 · <span class="foot-mail">문의 <a href="mailto:warpies@gmail.com">warpies@gmail.com</a></span></p>
+      <p>v1.1.0 · 최종 갱신 2026. 12. 05. · 분석 보조 도구이며 최종 판단은 보고책임자에게 있습니다.</p>
     </div>
   </div>
 </footer>
@@ -2811,11 +2831,60 @@ v.addEventListener("error",()=>{
 <script src="assets/masker.js?v=6"></script>
 <script src="assets/disident.js?v=1"></script>
 <script src="assets/pii-compare.js?v=1"></script>
-<script src="assets/tour.js?v=1"></script>
-<script src="assets/missions.js?v=2"></script>
-<script src="assets/cert.js?v=3"></script>
-<script src="assets/plan.js?v=1"></script>
-<script src="assets/showreel.js?v=1"></script>
+<script src="assets/tour.js?v=2"></script>
+<script src="assets/missions.js?v=3"></script>
+<script src="assets/cert.js?v=4"></script>
+<script src="assets/plan.js?v=2"></script>
+<script src="assets/showreel.js?v=2"></script>
 <script src="assets/search.js?v=6"></script>
+<style id="a11y-2026-12-05">
+  /* ── 2026-12-05 AI 디자인 17선 감사 반영 (다른 스타일 뒤에 와서 우선한다) ── */
+  /* ① 대비 — 금색 버튼 위 청록 배지를 어두운 글자로 */
+  .btn.primary .an-docv{color:#0A101C;border-color:rgba(10,16,28,.28)}
+  /* ② 본문 가독성 — 11~12.5px 본문을 14px 이상으로 */
+  .ms-do,.ms-exp,.ms-need,.mk-warn,.mk-hint,.mk-doc-note,.ct-note,.ct-ready,.ct-form .hint,
+  .pl-step,.pl-note,.pii-note,.an-note,.an-small,.an-empty,.lens-expect,.tr-card .sub{font-size:14px}
+  #missions p,#missions li,#masker p,#masker li,#masker td,#cert p,#cert li,#plan p,#plan li,
+  #what li,#what p,#demo li,#demo p,#matrix td,#matrix p,#matrix li,
+  #anLensPanel p,#anLensPanel li,#anLensPanel td,#piiTw td,#piiTw th,
+  #analyzer p,#analyzer li,#analyzer td{font-size:14px}
+  /* ③ 푸터 — 링크·출처·저작권·버전 3열 */
+  footer{padding:52px 0 40px;font-size:14px;color:var(--soft)}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;align-items:start}
+  .foot-grid b{font-size:15px;color:var(--ink)}
+  .foot-grid p{font-size:14px;color:var(--muted);line-height:1.8;margin-top:8px}
+  .foot-col h4{font-size:11.5px;font-weight:800;letter-spacing:1.2px;color:var(--soft);padding-bottom:4px}
+  .foot-col ul{list-style:none}
+  .foot-col li a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--body);
+    border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+  .foot-col li a:hover{color:var(--gold2);border-bottom-color:var(--gold)}
+  .foot-base{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:baseline;
+    margin-top:34px;padding-top:18px;border-top:1px solid var(--line2)}
+  .foot-base p{font-size:13px;color:var(--soft);margin:0}
+  .foot-base strong{color:var(--ink);font-size:13.5px}
+  .foot-mail{white-space:nowrap}
+  .foot-base a{color:var(--gold2)}
+  /* ④ 터치 타겟 44px (모바일) */
+  @media(max-width:900px){
+    button,select{min-height:44px}
+    nav.links a,.nav-cta,.btn,.tab,.ms-reset,.q60-reset,.sr-acts button{
+      min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+    .mnav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px}
+    .crit-links a,.ms-side button,.lens-acts button,.lens-acts a,.an-preset,.lens-toggle,.an-synth-row button,
+    #anSixList button,#anLens button,.pl-chip,.copyline button,#prev,#next,.res-row a,.q60-opt,.q60-opt button,
+    .ct-actions a,.ct-actions button,.pl-actions a,.pl-actions button,.mk-acts button,.mk-acts a{
+      min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+    #prev,#next,.copyline button,.res-row a{min-width:44px}
+    .mk-rules input[type=checkbox],#mkRules input[type=checkbox],input[type=checkbox],
+    input[type=radio]{width:24px;height:24px;min-width:24px;min-height:24px}
+    .foot-grid{grid-template-columns:1fr;gap:24px}
+    .foot-base{flex-direction:column;gap:6px}
+  }
+  /* ⑤ 모션 최소화 */
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
 </body>
 </html>
