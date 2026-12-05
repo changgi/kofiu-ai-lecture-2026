@@ -170,7 +170,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 - **문서번호**(`KF-PII-YYYYMMDD-XXXX`)와 **확인 코드**(마스킹된 결과·건수·규칙에서만 만든 8-4자리) — 같은 원자료·같은 규칙이면 같은 코드가 나오므로 산출물과 나중에 대조할 수 있습니다.
 - 형식은 **WordprocessingML · UTF-8 BOM `.doc`** + 같은 조판의 **「한글용 .doc」** + **인쇄/PDF**. 소속·담당자·확인자·처리 목적은 `localStorage(kofiu.disident.form.v1)`에만 남고, 생성 과정의 외부 전송은 **0B**입니다.
 - 마스킹 규칙을 바꿔 다시 돌리면 문서의 「적용/미선택」과 건수도 그 실행에 맞춰 바뀝니다. 엑셀·CSV뿐 아니라 붙여넣은 텍스트 경로에서도 발급됩니다.
-- 검사 `tools/qa_disident.py` — **101검사**: 배선 · 두 뷰포트 가로 넘침·콘솔 오류 0 · 마스킹 전 발급 차단 · 건수 합계 일치 · `.doc` BOM·XML 파싱·표 6개·폭 합 9638·6절 문구 · **원문 개인정보 0건** · 규칙 변경 반영·확인 코드 재현성 · 한글용 `.doc` · 인쇄 팝업 · 생성 중 fetch·XHR·POST 0건.
+- 검사 `tools/qa_disident.py` — **103검사**: 배선 · 두 뷰포트 가로 넘침·콘솔 오류 0 · 마스킹 전 발급 차단 · 건수 합계 일치 · `.doc` BOM·XML 파싱·표 6개·폭 합 9638·6절 문구 · **원문 개인정보 0건** · 규칙 변경 반영·확인 코드 재현성 · 한글용 `.doc` · 인쇄 팝업 · 브라우저 시간대와 무관한 KST · 생성 중 fetch·XHR·POST 0건.
 
 ### ⏱️ 120분 라이브 큐시트 (`/presenter/`)
 
@@ -305,7 +305,7 @@ python3 repos/kofiu-ai-lecture-2026/qa_portal_v31.py
 # ②-12 📝 현업 AI 적용 계획서(.doc) — 62검사 (downloads/kofiu-plan/ — .doc 원본·A4 PDF·스크린샷)
 python3 repos/kofiu-ai-lecture-2026/tools/qa_plan.py
 
-# ②-13 📄 개인정보 비식별 처리 확인서(.doc) — 101검사 (downloads/kofiu-disident/ — .doc 원본·A4 PDF·스크린샷)
+# ②-13 📄 개인정보 비식별 처리 확인서(.doc) — 103검사 (downloads/kofiu-disident/ — .doc 원본·A4 PDF·스크린샷)
 python3 repos/kofiu-ai-lecture-2026/tools/qa_disident.py
 
 # ②-9 Q&A 15선 데이터 형식 검사 — 148검사 (15문항 · 갈래 · 답변 길이 · 카드 3줄)

@@ -13,7 +13,7 @@
   5. 확인서 .doc — 항목 6종 + 사업자등록번호 참고 · 건수 일치 · 처리 일시(KST) · 담당자·확인자
   6. 확인서 .doc — 원문 개인정보 0건(샘플 원문 7종 부재) · 0바이트 실측 문구
   7. 규칙을 빼고 다시 마스킹 → 문서의 적용/미선택·건수가 따라 바뀜
-  8. 한글용 .doc · 인쇄/PDF 팝업 · 생성 중 fetch·XHR 0건
+  8. 한글용 .doc · 인쇄/PDF 팝업 · 생성 중 fetch·XHR 0건 · 브라우저 시간대와 무관한 KST 표기
   9. A4 PDF 조판 산출물(보고용) · 스크린샷 저장
 """
 from __future__ import annotations
@@ -25,6 +25,7 @@ import re
 import sys
 import threading
 import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -289,6 +290,24 @@ async def run(base):
             await ctx.close()
 
         check("두 뷰포트 확인 코드 동일(같은 원자료·같은 규칙)", codes.get("데스크톱") == codes.get("모바일"), codes)
+
+        # 브라우저 시간대와 무관하게 처리 일시는 KST — 뉴욕 시간대로 열어 실제 KST와 대조
+        ctx = await browser.new_context(viewport={"width": 1280, "height": 900}, timezone_id="America/New_York")
+        page = await ctx.new_page()
+        await page.goto(base + "/harness/#masker", wait_until="load")
+        await page.wait_for_timeout(600)
+        await page.click("#mkSample")
+        await page.wait_for_timeout(200)
+        await page.click("#mkRun")
+        await page.wait_for_timeout(500)
+        stamp = await page.evaluate("window.KOFIU_DISIDENT.kst(window.KOFIU_DISIDENT.data().at)")
+        tz = await page.evaluate("Intl.DateTimeFormat().resolvedOptions().timeZone")
+        want = (datetime.now(timezone(timedelta(hours=9)))).strftime("%Y-%m-%d %H")
+        check("브라우저 시간대(뉴욕)에서도 처리 일시 KST", stamp.startswith(want) and stamp.endswith("(KST)"),
+              f"{tz} → {stamp} (KST 기준 {want})")
+        h = await page.evaluate("window.KOFIU_DISIDENT.bodyHtml()")
+        check("뉴욕 브라우저 — 문서 본문도 KST", "(KST)" in h and "America/New_York" not in h)
+        await ctx.close()
 
         # 섹션 상단 뷰포트 캡처
         ctx = await browser.new_context(viewport={"width": 1920, "height": 1080})
