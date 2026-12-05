@@ -458,6 +458,13 @@ async def mobile_checks(browser, base):
     await page.locator("#quiz60").scroll_into_view_if_needed()
     await page.wait_for_timeout(300)
     box = await page.locator('#q60List .q60[data-q="1"] .q60-opt[data-i="2"]').bounding_box()
+    navq = await page.evaluate("""() => {
+      const q = [...document.querySelectorAll('.mnav a')].find(a => a.getAttribute('href') === '#quiz60');
+      const c = [...document.querySelectorAll('.mnav a')].find(a => a.getAttribute('href') === '#cert');
+      const vis = el => el && el.getBoundingClientRect().left >= 0 && el.getBoundingClientRect().right <= innerWidth + 1;
+      return {quiz: vis(q), cert: vis(c)};
+    }""")
+    check("390 — 모바일 메뉴에 퀴즈·확인서가 첫 화면에 보임", navq["quiz"] and navq["cert"], navq)
     check("390 — 보기 버튼이 화면 폭 안", box and box["x"] >= 0 and box["x"] + box["width"] <= 391,
           box)
     await page.locator('#q60List .q60[data-q="1"] .q60-opt[data-i="2"]').tap()
