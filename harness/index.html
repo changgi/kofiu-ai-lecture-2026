@@ -52,15 +52,16 @@ nav.links a:hover,nav.links a.on{color:var(--ink);border-bottom-color:var(--gold
 .nav-tour{display:none;font-size:12.5px;font-weight:700;color:var(--gold2);border:1px solid rgba(212,175,55,.5);
   padding:7px 12px;border-radius:4px;white-space:nowrap;cursor:pointer;transition:.18s;background:rgba(212,175,55,.06)}
 .nav-tour:hover{background:rgba(212,175,55,.16);border-color:var(--gold)}
-@media(min-width:1500px){.nav-tour{display:inline-flex;align-items:center;gap:6px}}
+@media(min-width:1840px){.nav-tour{display:inline-flex;align-items:center;gap:6px}}
 .nav-cta{font-size:12.5px;font-weight:700;color:#0A101C;background:var(--gold);padding:8px 14px;border-radius:4px;
   white-space:nowrap;transition:.18s}
 .nav-cta:hover{background:var(--gold2)}
 @media(max-width:1320px){nav.links{gap:14px;font-size:12.5px}.nav-in{gap:18px}}
-@media(max-width:920px){nav.links{display:none}}
+@media(max-width:1240px){nav.links{gap:11px;font-size:12px}.nav-in{gap:14px}}
+@media(max-width:1080px){nav.links{display:none}}
 /* 모바일 메뉴 — 390px에서도 같은 링크가 닿는다 */
 .mnav{display:none}
-@media(max-width:920px){
+@media(max-width:1080px){
   header.nav .nav-in{padding:12px 18px 0;gap:12px}
   .mnav{display:flex;gap:6px;overflow-x:auto;padding:8px 18px 9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .mnav::-webkit-scrollbar{display:none}
@@ -440,6 +441,8 @@ body.sr-on .ms-toast{display:none}
       <a href="#agents">에이전트</a>
       <a href="#skills">스킬</a>
       <a href="#matrix">취약점</a>
+      <a href="#quiz60">60초 퀴즈</a>
+      <a href="#cert">확인서</a>
       <a href="#sim">시뮬레이터</a>
       <a href="visual-guide.html">시각 가이드</a>
       <a href="../faq/">현장 Q&amp;A</a>
@@ -457,6 +460,8 @@ body.sr-on .ms-toast{display:none}
     <a href="#explorer">탐색기</a>
     <a href="#agents">에이전트</a>
     <a href="#skills">스킬</a>
+    <a href="#quiz60">⚡ 60초 퀴즈</a>
+    <a href="#cert">🎓 이수 확인서</a>
     <a href="#sim">시뮬레이터</a>
     <a href="../faq/">현장 Q&amp;A</a>
     <a href="kofiu-harness.zip" download>ZIP 내려받기</a>
@@ -768,6 +773,11 @@ body.sr-on .ms-toast{display:none}
   .ms-bd .acts button:hover{border-color:var(--gold);color:var(--gold2)}
   .ms-bd .acts button.pri{background:var(--gold);border-color:var(--gold);color:#0A101C}
   .ms-bd .acts button.pri:hover{background:var(--gold2);color:#0A101C}
+  .ms-bd .acts a{font-size:11.5px;font-weight:700;color:var(--ink);border:1px solid var(--line2);
+    background:rgba(255,255,255,.04);border-radius:6px;padding:7px 11px}
+  .ms-bd .acts a:hover{border-color:var(--gold);color:var(--gold2)}
+  .ms-bd .acts a.pri{background:var(--gold);border-color:var(--gold);color:#0A101C}
+  .ms-bd .acts a.pri:hover{background:var(--gold2);color:#0A101C}
   .ms-report{margin-top:12px;max-height:240px;overflow:auto;font-family:ui-monospace,Menlo,monospace;
     font-size:11px;line-height:1.65;color:var(--body);background:rgba(0,0,0,.32);border:1px solid var(--line2);
     border-radius:8px;padding:12px 14px;white-space:pre-wrap;word-break:break-all}
@@ -908,6 +918,7 @@ body.sr-on .ms-toast{display:none}
             <button type="button" id="msBdMd">.md 내려받기</button>
             <button type="button" id="msBdDoc">.doc 내려받기</button>
             <button type="button" id="msBdPrint">인쇄 / PDF</button>
+            <a class="pri" href="#cert" style="display:inline-flex;align-items:center;text-decoration:none">🎓 이수 확인서로</a>
           </div>
           <p class="ms-fine">12·21 특강 실습 체험용입니다 — 실제 수료증이 아닙니다. 인증 코드는 채팅에 올려 주세요.</p>
         </div>
@@ -923,6 +934,183 @@ body.sr-on .ms-toast{display:none}
   <span class="ms-dock-n">0/5</span><em>실습 미션</em>
 </button>
 <div class="ms-toast" id="msToast" role="status" aria-live="polite"></div>
+
+<!-- ⚡ 60초 핵심 퀴즈 -->
+<section id="quiz60">
+  <style>
+  .q60-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid rgba(212,175,55,.38);
+    border-radius:10px;padding:12px 16px;background:linear-gradient(100deg,rgba(212,175,55,.12),rgba(13,21,36,0) 70%)}
+  .q60-meter{flex:1;min-width:200px}
+  .q60-meter .row{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .q60-meter b{font-size:19px;color:var(--gold2);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .q60-meter .row span{font-size:11.5px;color:var(--muted)}
+  .q60-track{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:8px}
+  .q60-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan-d),var(--gold2));transition:width .4s ease}
+  .q60-reset{flex:none;font:inherit;font-size:11.5px;font-weight:700;color:var(--muted);border:1px solid var(--line2);
+    background:none;border-radius:6px;padding:7px 11px;cursor:pointer}
+  .q60-reset:hover{color:var(--ink);border-color:var(--soft)}
+  .q60-list{margin:16px 0 0;display:grid;gap:10px}
+  .q60{border:1px solid var(--line2);border-left:3px solid var(--line2);border-radius:10px;padding:15px 17px;
+    background:rgba(255,255,255,.015);transition:border-color .2s,background .2s}
+  .q60:hover{border-color:rgba(212,175,55,.26)}
+  .q60.done.ok{border-left-color:var(--ok);background:rgba(52,211,153,.05)}
+  .q60.done.ng{border-left-color:var(--crit);background:rgba(251,113,133,.05)}
+  .q60-hd{display:flex;gap:12px;align-items:flex-start}
+  .q60-no{width:30px;height:30px;flex:none;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;
+    font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:1px}
+  .q60-k{font-size:11px;font-weight:700;letter-spacing:.9px;color:var(--gold)}
+  .q60-qt{font-size:14px;color:var(--ink);margin-top:3px;line-height:1.62;letter-spacing:-.01em}
+  .q60-qt b{color:var(--gold2)}
+  .q60-opts{display:grid;gap:6px;margin-top:11px}
+  .q60-opt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;font-size:12.5px;line-height:1.6;
+    color:var(--body);background:rgba(255,255,255,.02);border:1px solid var(--line2);border-radius:7px;
+    padding:9px 12px;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+  .q60-opt:hover:not(:disabled){border-color:rgba(212,175,55,.55);color:var(--ink);background:rgba(212,175,55,.05)}
+  .q60-opt:disabled{cursor:default}
+  .q60-mk{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--soft);display:grid;place-items:center;
+    font-size:10.5px;font-weight:800;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
+  .q60-opt.right{border-color:var(--ok);background:rgba(52,211,153,.1);color:var(--ink)}
+  .q60-opt.right .q60-mk{border-color:var(--ok);background:var(--ok);color:#08120c}
+  .q60-opt.wrong{border-color:var(--crit);background:rgba(251,113,133,.1);color:var(--ink)}
+  .q60-opt.wrong .q60-mk{border-color:var(--crit);background:var(--crit);color:#1a0709}
+  .q60-opt.dim{opacity:.5}
+  .q60-fb{display:none;margin-top:11px;border-top:1px dashed var(--line2);padding-top:10px}
+  .q60-fb.show{display:block}
+  .q60-r{font-size:12px;font-weight:800;display:flex;gap:7px;align-items:center;color:var(--muted)}
+  .q60-fb.ok .q60-r{color:var(--ok)} .q60-fb.ng .q60-r{color:var(--crit)}
+  .q60-ck{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:10px;color:#08120c;flex:none}
+  .q60-ck.ok{background:var(--ok)} .q60-ck.ng{background:var(--crit)}
+  .q60-why{font-size:12.3px;color:var(--body);line-height:1.72;margin-top:6px;word-break:keep-all}
+  .q60-why b{color:var(--ink)}
+  .q60-why code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--gold2);background:rgba(0,0,0,.3);padding:1px 5px;border-radius:3px}
+  .q60-ln{display:flex;gap:11px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:11.5px}
+  .q60-ln span{color:var(--soft);font-weight:700;letter-spacing:.5px}
+  .q60-ln a{color:var(--cyan);border-bottom:1px solid rgba(94,234,212,.4)}
+  .q60-score{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px;border:1px solid rgba(212,175,55,.35);
+    border-radius:10px;padding:14px 18px;background:var(--panel)}
+  .q60-big{font-family:var(--serif);font-size:34px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1.1}
+  .q60-big small{font-size:14px;color:var(--muted);margin-left:2px}
+  .q60-score p{flex:1;min-width:240px;font-size:12.5px;color:var(--body);line-height:1.68}
+  .q60-score p b{color:var(--gold2)}
+  .q60-score .btn{flex:none}
+  @media(max-width:760px){
+    .q60{padding:13px 14px}
+    .q60-hd{gap:9px}
+    .q60-no{width:26px;height:26px;font-size:11px}
+    .q60-qt{font-size:13px}
+    .q60-opt{font-size:12px;padding:8px 10px}
+    .q60-score{gap:10px;padding:12px 14px}
+    .q60-big{font-size:28px}
+    .q60-score p{min-width:0;flex:1 1 100%;order:2}
+  }
+  </style>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">60-SECOND CHECK · 5 QUESTIONS</p><h2>60초면 끝나는<br>보안·실무 핵심 5문항</h2></div>
+      <p>망분리 · 0바이트 마스킹 · R1~R13 · 특금법 조문 · 결재 전 검증. 보기를 누르면 <b>바로 채점</b>하고
+        해설과 다시 해볼 화면을 폅니다. 결과는 이 브라우저에만 남고, 아래 <a href="#cert" style="color:var(--cyan)">이수 확인서</a>에 그대로 담깁니다.</p>
+    </div>
+    <div class="q60-bar">
+      <div class="q60-meter">
+        <div class="row"><b id="q60Count">0 / 5 응답</b><span>보기를 누르면 즉시 채점 · 해설</span></div>
+        <div class="q60-track"><i id="q60Bar"></i></div>
+      </div>
+      <button class="q60-reset" type="button" id="q60Reset">처음부터 다시 풀기</button>
+    </div>
+    <div class="q60-list" id="q60List"></div>
+    <div class="q60-score">
+      <div class="q60-big"><span id="q60Score">0 / 5</span></div>
+      <p id="q60Msg">다섯 문항 · 약 60초. 보기를 누르면 <b>바로 채점</b>하고 해설을 폅니다.</p>
+      <a class="btn" href="#cert">🎓 결과를 확인서에 담기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 🎓 이수 확인서 -->
+<section id="cert" class="alt">
+  <style>
+  .ct-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:22px;align-items:start}
+  .ct-form{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:20px 20px 18px}
+  .ct-form .lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.9px;color:var(--gold);margin:0 0 5px}
+  .ct-form input{width:100%;font:inherit;font-size:13.5px;color:var(--ink);background:rgba(0,0,0,.28);
+    border:1px solid var(--line2);border-radius:6px;padding:10px 12px;margin-bottom:12px}
+  .ct-form input::placeholder{color:var(--soft)}
+  .ct-form input:focus{outline:none;border-color:var(--gold)}
+  .ct-form .hint{font-size:11px;color:var(--soft);line-height:1.55;margin:-6px 0 14px}
+  .ct-state{display:grid;gap:5px;margin:0 0 16px;font-size:12px;color:var(--body)}
+  .ct-state span{display:flex;gap:10px;justify-content:space-between;border-bottom:1px dotted var(--line2);padding-bottom:4px}
+  .ct-state b{color:var(--muted);font-weight:500;font-size:11.5px;flex:none}
+  .ct-acts{display:flex;gap:8px;flex-wrap:wrap}
+  .ct-acts .btn{padding:10px 15px;font-size:12.5px}
+  .ct-note{font-size:11px;color:var(--soft);line-height:1.6;margin-top:10px}
+  .ct-msg{display:none;margin-top:11px;border-radius:7px;padding:9px 12px;font-size:11.5px;line-height:1.6}
+  .ct-msg.show{display:block;border:1px solid rgba(52,211,153,.5);background:rgba(52,211,153,.08);color:var(--body)}
+  .ct-msg.show.warn{border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.08)}
+  .ct-ready{font-size:11.5px;color:var(--cyan);margin-top:11px;line-height:1.55}
+  .ct-paperwrap{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);padding:13px}
+  .ct-paperwrap .lbl{display:flex;justify-content:space-between;align-items:baseline;font-size:10.5px;letter-spacing:.7px;
+    color:var(--soft);margin:0 2px 10px}
+  .ct-paper{position:relative;background:#fff;color:#111;padding:22px 24px;border-radius:2px;
+    font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;line-height:1.5;letter-spacing:0;
+    min-height:560px;max-height:760px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .ct-paper h1{font-size:15.5px;text-align:center;letter-spacing:-.02em;margin:0 0 3px;color:#111}
+  .ct-paper .sub{font-size:8.2px;text-align:center;color:#374151;margin:0 0 9px}
+  .ct-paper h2{font-size:9.4px;margin:10px 0 3px;padding-top:5px;border-top:.6px solid #9CA3AF;color:#111;letter-spacing:-.01em;line-height:1.45}
+  .ct-paper table{width:100%;border-collapse:collapse;font-size:7.4px;table-layout:fixed}
+  .ct-paper th,.ct-paper td{border:.6px solid #9CA3AF;padding:2.6px 4px;vertical-align:top;word-break:break-all;line-height:1.45}
+  .ct-paper .meta th{background:#F3F4F6;font-weight:700;text-align:left;width:14%}
+  .ct-paper .grid th{background:#F3F4F6;font-weight:700;text-align:center}
+  .ct-paper .c{text-align:center}
+  .ct-paper .ok{color:#047857;font-weight:700}.ct-paper .ng{color:#B91C1C;font-weight:700}
+  .ct-paper .ev{font-size:6.9px;color:#1F2937}
+  .ct-paper .note{font-size:6.9px;color:#4B5563;margin:2px 0 0;line-height:1.5}
+  .ct-paper .note2{font-size:6.9px;color:#1F2937;margin:2px 0 0;line-height:1.55}
+  .ct-paper .sign th{background:#F3F4F6;font-size:7.2px;font-weight:700;text-align:center}
+  .ct-paper .sign td{height:24px;font-size:7.2px;text-align:center;vertical-align:bottom}
+  .ct-paper .foot{border-top:1px solid #111;margin-top:9px;padding-top:4px;font-size:6.7px;color:#374151}
+  .ct-paper .stamp{position:absolute;right:18px;top:13px;font-size:7.5px;letter-spacing:2.6px;color:#B91C1C;
+    border:.8px solid #B91C1C;padding:1px 6px;transform:rotate(-8deg);background:#fff}
+  .ct-badge{display:inline-flex;gap:6px;align-items:center;font-size:10.5px;color:var(--gold2);
+    border:1px solid rgba(212,175,55,.4);border-radius:20px;padding:2px 9px;margin-bottom:9px}
+  @media(max-width:980px){.ct-grid{grid-template-columns:1fr}}
+  @media(max-width:760px){
+    .ct-form{padding:16px}
+    .ct-paper{padding:16px 15px;max-height:none}
+    .ct-acts .btn{flex:1 1 100%;justify-content:center}
+  }
+  </style>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">CERTIFICATE · LOCAL ONLY · 0 BYTE</p><h2>실습을 마쳤다면,<br>확인서까지 한 번에</h2></div>
+      <p>소속(부서)과 성명(선택)을 적고 버튼 한 번이면, <b>미션 5종 완료 현황</b>과 <b>60초 퀴즈 자가진단</b>이 담긴
+        A4 <b>.doc</b>이 이 브라우저에서 만들어집니다. 서버로 나가는 데이터는 <b class="gold">0바이트</b>입니다.</p>
+    </div>
+    <div class="ct-grid">
+      <div class="ct-form reveal">
+        <span class="ct-badge">🎓 A4 1장 · WordprocessingML · UTF-8</span>
+        <label class="lbl" for="ctDept">소속(부서)</label>
+        <input type="text" id="ctDept" maxlength="60" autocomplete="off" spellcheck="false" placeholder="예: 기획조정실 기록물관리팀">
+        <label class="lbl" for="ctName">성명 <span style="color:var(--soft);font-weight:500;letter-spacing:0">(선택)</span></label>
+        <input type="text" id="ctName" maxlength="30" autocomplete="off" spellcheck="false" placeholder="비우면 「미기재」로 인쇄됩니다">
+        <p class="hint">두 값은 이 브라우저에만 저장되고 문서에만 인쇄됩니다 — 서버 전송·수집 없음.</p>
+        <div class="ct-state" id="ctState" aria-live="polite"></div>
+        <div class="ct-acts">
+          <button class="btn primary" type="button" id="certDoc">🎓 확인서 발급 (.doc)</button>
+          <button class="btn" type="button" id="certHwp">📄 한글용 .doc</button>
+          <button class="btn" type="button" id="certPrint">🖨 인쇄 / PDF</button>
+        </div>
+        <p class="ct-ready" id="ctReady"></p>
+        <div class="ct-msg" id="ctMsg" role="status" aria-live="polite"></div>
+        <p class="ct-note">· .doc은 워드 2003 이상에서 바로 열립니다. 형식 경고가 뜨면 [예]를 누르거나 <b>한글용 .doc</b>을 받으세요(한글은 [파일 → 불러오기]).<br>
+          · <b>연습용</b> 요약서입니다 — 공식 수료증이 아니며 제출·증빙용으로 쓸 수 없습니다.</p>
+      </div>
+      <div class="ct-paperwrap reveal">
+        <div class="lbl"><span>A4 미리보기 — 지금 발급하면 이 내용</span><span id="ctPvTag">축소 표시 · 실제 A4</span></div>
+        <div class="ct-paper" id="ctPaper" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ANALYZER -->
 <section id="analyzer">
@@ -2465,6 +2653,7 @@ v.addEventListener("error",()=>{
 <script src="assets/pii-compare.js?v=1"></script>
 <script src="assets/tour.js?v=1"></script>
 <script src="assets/missions.js?v=2"></script>
+<script src="assets/cert.js?v=1"></script>
 <script src="assets/showreel.js?v=1"></script>
 <script src="assets/search.js?v=6"></script>
 </body>
