@@ -2841,21 +2841,26 @@ v.addEventListener("error",()=>{
   /* ── 2026-12-05 AI 디자인 17선 감사 반영 (다른 스타일 뒤에 와서 우선한다) ── */
   /* ① 대비 — 금색 버튼 위 청록 배지를 어두운 글자로 */
   .btn.primary .an-docv{color:#0A101C;border-color:rgba(10,16,28,.28)}
-  /* ② 본문 가독성 — 11~12.5px 본문을 14px 이상으로 */
+  /* ② 본문 가독성 — 한국어 본문 기준 15px (A4 축소 미리보기·인쇄 리포트는 실제 용지 축척이라 제외) */
   .ms-do,.ms-exp,.ms-need,.mk-warn,.mk-hint,.mk-doc-note,.ct-note,.ct-ready,.ct-form .hint,
-  .pl-step,.pl-note,.pii-note,.an-note,.an-small,.an-empty,.lens-expect,.tr-card .sub{font-size:14px}
-  #missions p,#missions li,#masker p,#masker li,#masker td,#cert p,#cert li,#plan p,#plan li,
+  .pl-step,.pl-note,.pii-note,.an-note,.an-small,.an-empty,.lens-expect,.tr-card .sub,
+  .sec-head p,.situation,.q60-qt,.ms-item,.ms-t b,.an-card .hd h4,.mp-title b,.mk-hd h4,
+  .three p,.three li,.sheet .desc,.sheet li,.steps li,.kv li,.story p,.story .quote,
+  .law-view .txt,.sim-out p,.ex-detail .txt,.ba,.lens-th li,.lens-steps li,.lens-changes li,
+  td.who,td.orig,td.after{font-size:15px}
+  #missions p,#missions li,#masker p,#masker li,#masker td,#cert p:not(.ct-paper *),#cert li:not(.ct-paper *),
+  #plan p:not(.pl-paper *),#plan li:not(.pl-paper *),
   #what li,#what p,#demo li,#demo p,#matrix td,#matrix p,#matrix li,
   #anLensPanel p,#anLensPanel li,#anLensPanel td,#piiTw td,#piiTw th,
-  #analyzer p,#analyzer li,#analyzer td{font-size:14px}
+  #analyzer p,#analyzer li,#analyzer td{font-size:15px}
   /* ③ 푸터 — 링크·출처·저작권·버전 3열 */
-  footer{padding:52px 0 40px;font-size:14px;color:var(--soft)}
+  footer{padding:52px 0 40px;font-size:15px;color:var(--soft)}
   .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;align-items:start}
   .foot-grid b{font-size:15px;color:var(--ink)}
-  .foot-grid p{font-size:14px;color:var(--muted);line-height:1.8;margin-top:8px}
+  .foot-grid p{font-size:15px;color:var(--muted);line-height:1.8;margin-top:8px}
   .foot-col h4{font-size:11.5px;font-weight:800;letter-spacing:1.2px;color:var(--soft);padding-bottom:4px}
   .foot-col ul{list-style:none}
-  .foot-col li a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--body);
+  .foot-col li a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--body);
     border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
   .foot-col li a:hover{color:var(--gold2);border-bottom-color:var(--gold)}
   .foot-base{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:baseline;
@@ -2867,6 +2872,10 @@ v.addEventListener("error",()=>{
   /* ④ 터치 타겟 44px (모바일) */
   @media(max-width:900px){
     button,select{min-height:44px}
+    .brand{min-height:44px}
+    .pl-form input,.mk-doc-f input,.mk-doc-f select,#exQ{min-height:44px}
+    #exChips .chip{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+    #mkTplBox a.all{display:inline-flex;align-items:center;min-height:44px}
     nav.links a,.nav-cta,.btn,.tab,.ms-reset,.q60-reset,.sr-acts button{
       min-height:44px;display:inline-flex;align-items:center;justify-content:center}
     .mnav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px}
@@ -2875,8 +2884,17 @@ v.addEventListener("error",()=>{
     .ct-actions a,.ct-actions button,.pl-actions a,.pl-actions button,.mk-acts button,.mk-acts a{
       min-height:44px;display:inline-flex;align-items:center;justify-content:center}
     #prev,#next,.copyline button,.res-row a{min-width:44px}
-    .mk-rules input[type=checkbox],#mkRules input[type=checkbox],input[type=checkbox],
-    input[type=radio]{width:24px;height:24px;min-width:24px;min-height:24px}
+    /* 체크박스·라디오 — 44×44 히트 영역, 보이는 상자는 SVG 배경으로 18px 유지 */
+    input[type=checkbox],input[type=radio]{
+      -webkit-appearance:none;appearance:none;
+      width:44px;height:44px;min-width:44px;min-height:44px;border:0;
+      background:transparent center/18px 18px no-repeat;
+      margin:-13px -8px;cursor:pointer}
+    input[type=checkbox]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Crect x='1.5' y='1.5' width='15' height='15' rx='3' fill='none' stroke='%2378879C' stroke-width='1.4'/%3E%3C/svg%3E")}
+    input[type=checkbox]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Crect x='1.5' y='1.5' width='15' height='15' rx='3' fill='%23D4AF37'/%3E%3Cpath d='M5 9.2l2.6 2.6L13 6.4' fill='none' stroke='%230A101C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+    input[type=radio]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='9' cy='9' r='7.2' fill='none' stroke='%2378879C' stroke-width='1.4'/%3E%3C/svg%3E")}
+    input[type=radio]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='9' cy='9' r='7.2' fill='none' stroke='%235EEAD4' stroke-width='1.6'/%3E%3Ccircle cx='9' cy='9' r='3.6' fill='%235EEAD4'/%3E%3C/svg%3E")}
+    input[type=checkbox]:focus-visible,input[type=radio]:focus-visible{outline:2px solid var(--gold);outline-offset:-11px;border-radius:4px}
     .foot-grid{grid-template-columns:1fr;gap:24px}
     .foot-base{flex-direction:column;gap:6px}
   }

@@ -460,6 +460,15 @@
   @media(max-width:900px){.bl-grid{grid-template-columns:1fr}.bl-five{grid-template-columns:1fr 1fr}
     .bl-card{padding:22px 20px}.bl-src{width:100%}}
 
+  /* ---------- 상단 내비 컴팩트 모드 (1024~1320px) — 링크 10개가 한 줄에 못 들어가므로 두 줄로 ---------- */
+  @media(max-width:1320px){
+    .top-in{flex-wrap:wrap;row-gap:6px}
+    .top-in .search{margin-left:auto}
+    nav.main{order:3;flex:1 0 100%;margin-left:0;gap:8px 18px;flex-wrap:wrap;font-size:12.5px;
+      padding-top:2px;padding-bottom:2px}
+    nav.main a{padding:2px 0;font-size:12.5px}
+  }
+
   /* ---------- 접근성 — 터치 타겟 44px · 모션 최소화 (2026-12-05) ---------- */
   @media(max-width:900px){
     .mnav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;font-size:12.5px}
