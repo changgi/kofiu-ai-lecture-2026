@@ -56,11 +56,12 @@ nav.links a:hover,nav.links a.on{color:var(--ink);border-bottom-color:var(--gold
 .nav-cta{font-size:12.5px;font-weight:700;color:#0A101C;background:var(--gold);padding:8px 14px;border-radius:4px;
   white-space:nowrap;transition:.18s}
 .nav-cta:hover{background:var(--gold2)}
-@media(max-width:1320px){nav.links{gap:14px;font-size:12.5px}.nav-in{gap:18px}}
-/* 1321~1839px — 링크 16개가 1920 화면에서도 한 줄에 들어오도록 간격을 좁혀 둔다(가로 넘침 0) */
-@media(min-width:1321px) and (max-width:1839px){nav.links{gap:14px}}
+@media(max-width:1320px){nav.links{gap:11px;font-size:12.5px}.nav-in{gap:16px}}
+/* 1321~1839px — 링크 17개가 1920 화면에서도 한 줄에 들어오도록 간격을 좁혀 둔다(가로 넘침 0) */
+@media(min-width:1321px) and (max-width:1839px){nav.links{gap:12px}}
 @media(min-width:1840px){nav.links{gap:12px}.nav-in{gap:20px}}
 @media(max-width:1240px){nav.links{gap:11px;font-size:12px}.nav-in{gap:14px}}
+@media(min-width:1081px) and (max-width:1190px){nav.links a[href="visual-guide.html"]{display:none}}
 @media(max-width:1080px){nav.links{display:none}}
 /* 모바일 메뉴 — 390px에서도 같은 링크가 닿는다 */
 .mnav{display:none}
@@ -446,6 +447,7 @@ body.sr-on .ms-toast{display:none}
       <a href="#matrix">취약점</a>
       <a href="#quiz60">60초 퀴즈</a>
       <a href="#cert">확인서</a>
+      <a href="#diagnose">자가진단</a>
       <a href="#plan">적용 계획서</a>
       <a href="#sim">시뮬레이터</a>
       <a href="visual-guide.html">시각 가이드</a>
@@ -460,6 +462,7 @@ body.sr-on .ms-toast{display:none}
     <a href="#missions">🎯 실습 미션</a>
     <a href="#quiz60">⚡ 60초 퀴즈</a>
     <a href="#cert">🎓 이수 확인서</a>
+    <a href="#diagnose">🧭 자가진단</a>
     <a href="#plan">📝 적용 계획서</a>
     <a href="#analyzer">엑셀 분석기</a>
     <a href="#masker">PII 마스킹</a>
@@ -1112,6 +1115,130 @@ body.sr-on .ms-toast{display:none}
       <div class="ct-paperwrap reveal">
         <div class="lbl"><span>A4 미리보기 — 지금 발급하면 이 내용</span><span id="ctPvTag">축소 표시 · 실제 A4</span></div>
         <div class="ct-paper" id="ctPaper" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🧭 현업 AI 도입 자가진단 -->
+<section id="diagnose" class="alt">
+  <style>
+  .dg-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:22px;align-items:start}
+  .dg-form{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:20px 20px 18px}
+  .dg-badge{display:inline-flex;gap:6px;align-items:center;font-size:11px;color:var(--gold2);
+    border:1px solid rgba(212,175,55,.4);border-radius:20px;padding:2px 9px;margin-bottom:13px}
+  .dg-list{display:grid;gap:11px}
+  .dg-q{border:1px solid var(--line2);border-radius:9px;padding:12px 13px 13px;background:rgba(255,255,255,.015)}
+  .dg-qt{display:flex;gap:9px;align-items:flex-start;font-size:12.8px;color:var(--ink);line-height:1.6;letter-spacing:-.01em}
+  .dg-qt b{color:var(--gold2);font-weight:700}
+  .dg-no{width:22px;height:22px;flex:none;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;
+    font-size:11px;font-weight:800;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
+  .dg-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+  .dg-opt{display:flex;flex-direction:column;gap:1px;text-align:left;font:inherit;color:var(--body);
+    background:rgba(255,255,255,.02);border:1px solid var(--line2);border-radius:7px;padding:9px 11px;cursor:pointer;
+    min-height:44px;transition:border-color .15s,background .15s,box-shadow .15s}
+  .dg-opt b{font-size:12.2px;font-weight:700;color:var(--ink);line-height:1.4;letter-spacing:-.01em}
+  .dg-opt i{font-style:normal;font-size:11px;color:var(--soft);line-height:1.4}
+  .dg-opt:hover{border-color:rgba(212,175,55,.5);background:rgba(212,175,55,.05)}
+  .dg-opt.on{border-color:var(--gold);background:rgba(212,175,55,.14);box-shadow:0 0 0 1px rgba(212,175,55,.3) inset}
+  .dg-opt.on b{color:var(--gold2)}
+  .dg-opt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .dg-form .lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.7px;color:var(--gold);margin:14px 0 4px}
+  .dg-form .lbl span{color:var(--soft);font-weight:500;letter-spacing:0}
+  .dg-form input{width:100%;min-height:44px;font:inherit;font-size:13px;color:var(--ink);background:rgba(0,0,0,.28);
+    border:1px solid var(--line2);border-radius:6px;padding:9px 11px}
+  .dg-form input::placeholder{color:var(--soft)}
+  .dg-form input:focus{outline:none;border-color:var(--gold)}
+  .dg-hint{font-size:11px;color:var(--soft);line-height:1.55;margin:7px 0 0}
+  .dg-result{margin-top:14px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:13px 15px 12px;
+    background:linear-gradient(100deg,rgba(212,175,55,.1),rgba(13,21,36,0) 70%)}
+  .dg-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .dg-big{font-family:var(--serif);font-size:36px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+  .dg-big small{font-size:13px;color:var(--muted);margin-left:2px;font-family:var(--sans);letter-spacing:0}
+  .dg-grade{font-size:12.3px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+  .dg-grade.gA{color:var(--ok)} .dg-grade.gB{color:var(--cyan)} .dg-grade.gC{color:var(--warn)} .dg-grade.gD{color:var(--crit)}
+  .dg-who{margin-left:auto;font-size:11px;color:var(--soft);font-variant-numeric:tabular-nums}
+  .dg-track{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 8px}
+  .dg-track i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;
+    background:linear-gradient(90deg,var(--cyan-d),var(--gold2));transition:transform .3s cubic-bezier(.4,0,.2,1)}
+  .dg-sum{font-size:11.9px;color:var(--body);line-height:1.65;word-break:keep-all}
+  .dg-recs{display:grid;gap:7px;margin-top:12px}
+  .dg-rec{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"rk name" "rk why" "rk go";
+    gap:1px 10px;border:1px solid var(--line2);border-radius:8px;padding:9px 11px;background:rgba(255,255,255,.02);
+    transition:border-color .15s,background .15s}
+  .dg-rec:hover{border-color:rgba(212,175,55,.5);background:rgba(212,175,55,.05)}
+  .dg-rec:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .dg-rk{grid-area:rk;align-self:center;font-size:11px;font-weight:800;color:#0A101C;background:var(--gold);
+    border-radius:20px;padding:3px 8px;white-space:nowrap;letter-spacing:-.01em}
+  .dg-rec b{grid-area:name;font-size:12.3px;color:var(--ink);line-height:1.45}
+  .dg-rec i{grid-area:why;font-style:normal;font-size:11px;color:var(--soft);line-height:1.55;word-break:keep-all}
+  .dg-go{grid-area:go;font-size:11px;font-weight:700;color:var(--cyan);margin-top:2px}
+  .dg-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .dg-acts .btn{padding:10px 14px;font-size:12.4px}
+  .dg-msg{display:none;margin-top:11px;border-radius:7px;padding:9px 12px;font-size:11.4px;line-height:1.6}
+  .dg-msg.show{display:block;border:1px solid rgba(52,211,153,.5);background:rgba(52,211,153,.08);color:var(--body)}
+  .dg-msg.show.warn{border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.08)}
+  .dg-note{font-size:11px;color:var(--soft);line-height:1.6;margin-top:11px}
+  .dg-note b{color:var(--muted)}
+  .dg-paperwrap{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);padding:13px}
+  .dg-paplbl{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:.7px;
+    color:var(--soft);margin:0 2px 10px;gap:10px}
+  #dgPaper .scorebox{display:flex;gap:10px;align-items:center;border:.8px solid #374151;border-radius:3px;padding:7px 9px;margin:3px 0 4px}
+  #dgPaper td.c,#dgPaper th{word-break:keep-all}
+  #dgPaper .scorebox .big{font-size:21px;font-weight:700;line-height:1;min-width:52px}
+  #dgPaper .scorebox .big small{font-size:7.6px;color:#374151;font-weight:400;margin-left:1px}
+  #dgPaper .scorebox .txt{font-size:7.3px;line-height:1.5}
+  @media(max-width:980px){.dg-grid{grid-template-columns:1fr}}
+  @media(max-width:760px){
+    .dg-form{padding:16px}
+    .dg-opts{grid-template-columns:1fr}
+    .dg-opt{min-height:48px}
+    .dg-big{font-size:30px}
+    .dg-acts .btn{flex:1 1 100%;justify-content:center}
+    .dg-paperwrap{padding:10px}
+    #dgPaper{padding:16px 14px}
+  }
+  </style>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">FIELD DIAGNOSIS · 5 QUESTIONS · 0 BYTE</p><h2>우리 부서는 어디서부터<br>시작해야 할까</h2></div>
+      <p>업무 유형 · 데이터 민감도 · 망분리 환경 · 반복 보고서 · 팀 AI 경험 다섯 문항이면
+        <b>100점 환산 준비도</b>와 <b>추천 하네스 기능 3종</b>이 나옵니다. 결과는 A4
+        「우리 부서 AI 현업 도입 자가진단 결과서」(.doc)로 이 브라우저에서 만들어집니다 — 서버 전송 <b class="gold">0바이트</b>.</p>
+    </div>
+    <div class="dg-grid">
+      <div class="dg-form reveal">
+        <span class="dg-badge">🧭 A4 1장 · WordprocessingML · UTF-8 BOM</span>
+        <div class="dg-list" id="dgList"></div>
+        <label class="lbl" for="dgDept">부서명 <span>(선택)</span></label>
+        <input type="text" id="dgDept" maxlength="60" autocomplete="off" spellcheck="false" placeholder="예: 심사분석과">
+        <label class="lbl" for="dgAuthor">작성자 <span>(선택)</span></label>
+        <input type="text" id="dgAuthor" maxlength="30" autocomplete="off" spellcheck="false" placeholder="비우면 「미기재」로 인쇄됩니다">
+        <p class="dg-hint">두 값은 이 브라우저에만 저장되고 문서에만 인쇄됩니다 — 서버 전송·수집 없음.</p>
+        <div class="dg-result">
+          <div class="dg-row">
+            <div class="dg-big"><span id="dgScore">—</span><small>/ 100</small></div>
+            <div class="dg-grade" id="dgGrade">5문항 중 0문항 응답 — 점수 확정 전</div>
+            <div class="dg-who" id="dgCount">0 / 5 응답</div>
+          </div>
+          <div class="dg-track partial"><i id="dgBar"></i></div>
+          <p class="dg-sum" id="dgWhy">보기를 고르면 그 자리에서 점수와 등급, 추천 기능 순위가 갱신됩니다.</p>
+        </div>
+        <div class="dg-recs" id="dgRecs"></div>
+        <div class="dg-acts">
+          <button class="btn primary" type="button" id="dgDoc">🧭 결과서 받기 (.doc)</button>
+          <button class="btn" type="button" id="dgHwp">📄 한글용 .doc</button>
+          <button class="btn" type="button" id="dgPrint">🖨 인쇄 / PDF</button>
+          <button class="btn ghost" type="button" id="dgReset">↺ 다시 진단</button>
+        </div>
+        <div class="dg-msg" id="dgMsg" role="status" aria-live="polite"></div>
+        <p class="dg-note">· 응답은 이 브라우저(localStorage)에만 남습니다 — 다른 탭·서버로 보내지 않습니다.<br>
+          · 배점은 선택지마다 고정입니다. 점수보다 <b>낮은 항목이 무엇을 뜻하는지</b>를 보세요.<br>
+          · 부서 자체 점검용 참고 자료입니다 — 공식 평가·인증이 아닙니다.</p>
+      </div>
+      <div class="dg-paperwrap reveal">
+        <div class="dg-paplbl"><span>A4 미리보기 — 지금 받으면 이 내용</span><span>축소 표시 · 실제 A4</span></div>
+        <div class="ct-paper" id="dgPaper" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -2834,6 +2961,7 @@ v.addEventListener("error",()=>{
 <script src="assets/tour.js?v=2"></script>
 <script src="assets/missions.js?v=3"></script>
 <script src="assets/cert.js?v=4"></script>
+<script src="assets/diagnose.js?v=1"></script>
 <script src="assets/plan.js?v=2"></script>
 <script src="assets/showreel.js?v=2"></script>
 <script src="assets/search.js?v=6"></script>
