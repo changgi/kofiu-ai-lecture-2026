@@ -22,6 +22,7 @@
   var QUIZ_KEY = "kofiu.quiz60.v1";
   var FORM_KEY = "kofiu.cert.form.v1";
   var MS_KEY = "kofiu.missions.v2";
+  var CODE_KEY = "kofiu.cert.code.v1";
 
   /* ─────────────────────────────── ⚡ 60초 퀴즈 데이터 ─────────────────────────────── */
   var QUIZ = [
@@ -241,6 +242,14 @@
     var o = loadJSON(MS_KEY, {});
     return (o && o.code) || "";
   }
+  /* 발급 코드 — 미션 기록이 없어도 하루 동안 같은 코드를 쓴다(미리보기와 내려받은 문서가 어긋나지 않게). */
+  function certCode() {
+    var today = ymdOf(), o = loadJSON(CODE_KEY, null);
+    if (o && o.code && o.day === today) return o.code;
+    var code = "C" + today.slice(2) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    saveJSON(CODE_KEY, { code: code, day: today });
+    return code;
+  }
 
   /* ─────────────────────────────── 확인서 데이터 ─────────────────────────────── */
   function collect() {
@@ -251,7 +260,7 @@
       return { no: q.no, key: q.key, pick: st ? st.pick : 0, a: q.a, ok: !!(st && st.ok), answered: !!st };
     });
     var issued = new Date();
-    var code = missionCode() || ("C" + ymdOf(issued).slice(2) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase());
+    var code = missionCode() || certCode();
     var dept = ($("#ctDept") || {}).value || "";
     var name = ($("#ctName") || {}).value || "";
     return {

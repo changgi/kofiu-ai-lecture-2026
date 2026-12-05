@@ -435,8 +435,12 @@ async def empty_state_checks(browser, base):
     check("빈 상태 — 실습 0 / 5", "0 / 5" in st, st)
     check("빈 상태 — 안내 문구", "미완료" in await page.locator("#ctReady").inner_text())
     data = json_of(await page.evaluate("() => JSON.stringify(window.KOFIU_CERT.data())"))
+    xml_preview = await page.evaluate("() => window.KOFIU_CERT.wordml()")
     check("API — 미션 5행·퀴즈 5행", len(data["missions"]) == 5 and len(data["quiz"]) == 5)
     check("API — 성명 미기재 기본값", data["name"] == "")
+    code2 = json_of(await page.evaluate("() => JSON.stringify(window.KOFIU_CERT.data())"))["code"]
+    check("발급 코드 — 다시 읽어도 같음(하루 고정)", data["code"] == code2, (data["code"], code2))
+    check("발급 코드 — 미리보기와 .doc이 같은 코드", data["code"] in xml_preview)
     xml = await page.evaluate("() => window.KOFIU_CERT.wordml()")
     check("빈 상태 .doc — 미기재·미응답·0 B", "미기재" in xml and "미응답" in xml and "0 B" in xml)
     check("빈 상태 콘솔 오류 0", not errs, errs[:3])
