@@ -314,12 +314,14 @@ python3 repos/kofiu-ai-lecture-2026/tools/check_qa15.py
 # ②-4 덱 기하 검사 — slides 24 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0
 python3 repos/kofiu-ai-lecture-2026/tools/check_deck.py
 
+# ②-14 AI 디자인 17선 자동 감사 — 100.0/100 A+ (대비 100% · 터치 100% · 모션 15/15)
+python3 scripts/design_17_audit.py https://kofiu.archives.ai.kr/ --shots
+
 # ③ 12·21 D-Day 1커맨드 자가진단 — 테스트 + 라이브 + 패키지 + 산출물 (JSON·Markdown 요약)
 python3 repos/kofiu-harness/scripts/check_rehearsal.py
 ```
 
 `check_rehearsal.py`가 보는 것:
-
 1. `run_all_tests.sh` — **417/417**
 2. 라이브 **11개 페이지 + 5개 PDF + 4개 ZIP** (`https://kofiu.archives.ai.kr`) — HTTP 200 · 최신 문구 · **로컬 파일과 SHA 일치**
 3. `kofiu-ana-standalone.zip` — `testzip` 무결성 · 필수 구성원 12종 · 금지 항목(`__pycache__`·`.git`) 0
@@ -328,6 +330,23 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 
 점검 결과는 `downloads/kofiu-rehearsal/latest.json` · `latest.md` 에 남습니다.
 빠른 확인: `--skip-tests`(라이브만) · `--offline`(로컬만) · `--skip-ui`.
+
+## 디자인 · 접근성 — AI 디자인 17선 감사
+
+포털 첫 화면을 「AI 디자인 · UI/UX 레퍼런스 17선」 자동 감사(`scripts/design_17_audit.py`)로 재측정했습니다.
+**67.1점(D) → 100.0점(A+)** — 7개 채점 항목 전부 통과.
+
+| 항목 | 이전 | 이후 | 어떻게 고쳤나 |
+|---|---|---|---|
+| ⑦ 명도 대비 (WCAG AA) | 80.7% · 2.0/10 | **100% · 10/10** | `--muted #64748B→#475569`(7.6:1) · `--soft #94A3B8→#5B6879`(5.7:1) · 단계번호 `#CBD5E1→--soft` · 틸 텍스트 `--teal→--teal-d`(5.5:1) · OS 카드에 정의되지 않았던 `--gold`·`--cyan`을 실색(`#8A5A00`·`#0F766E`)으로 |
+| ⑤ 60fps · reduced-motion | 6.0/15 | **15/15** | `@media (prefers-reduced-motion: reduce)` — 애니메이션·트랜지션 0(109개→0개) · 진행바 `#courseFill`의 `width` 트랜지션을 `transform:scaleX()`로 전환(레이아웃 트랜지션 0) |
+| ⑥ 터치 타겟 44px | 22.6% · 5.1/10 | **100% · 10/10** | 390px에서 내비 칩·버튼·칩·다운로드 링크·푸터 링크를 `min-height:44px`(+아이콘 버튼 44×44)로 |
+| ④ 푸터 구조 | 7.0/15 | **15/15** | 3열(강의 자료 4 · 문서·저장소 3) · `© 2026 송창기` · `v1.1.0 · 최종 갱신` · 출처 표기 |
+| ③ 타이포 위계 | 본문 13.3px · 12/15 | **본문 15.5px · 15/15** | 카드·목록·PDF 설명 본문을 15~15.5px로, 라벨·각주만 12~13px 유지 |
+| ① 가로 넘침 · ② 오류 | 20/20 · 15/15 | **20/20 · 15/15** | 1920·390 넘침 0px · 콘솔 오류 0 유지 |
+
+재현: `python3 scripts/design_17_audit.py https://kofiu.archives.ai.kr/ --shots`
+(스크린샷 `reports/design-17/shots/` · JSON `reports/design-17/latest-audit.json`)
 
 ## ANA 스탠드얼론 올인원 패키지
 
