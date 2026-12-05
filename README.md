@@ -333,8 +333,14 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 
 ## 디자인 · 접근성 — AI 디자인 17선 감사
 
-포털 첫 화면을 「AI 디자인 · UI/UX 레퍼런스 17선」 자동 감사(`scripts/design_17_audit.py`)로 재측정했습니다.
-**67.1점(D) → 100.0점(A+)** — 7개 채점 항목 전부 통과.
+포털 첫 화면과 하네스 페이지를 「AI 디자인 · UI/UX 레퍼런스 17선」 자동 감사(`scripts/design_17_audit.py`)로 재측정했습니다.
+
+| 페이지 | 이전 | 이후 |
+|---|---|---|
+| 포털 `/` | 67.1점 D (대비 80.7% · 모션 6/15 · 터치 22.6%) | **100.0점 A+** |
+| 하네스 `/harness/` | 67.0점 D (대비 80.3% · 모션 4/15 · 터치 22.5% · H1 3개) | **98.1점 A+** |
+
+### 포털 `/` — 67.1(D) → 100.0(A+)
 
 | 항목 | 이전 | 이후 | 어떻게 고쳤나 |
 |---|---|---|---|
@@ -345,8 +351,24 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 | ③ 타이포 위계 | 본문 13.3px · 12/15 | **본문 15.5px · 15/15** | 카드·목록·PDF 설명 본문을 15~15.5px로, 라벨·각주만 12~13px 유지 |
 | ① 가로 넘침 · ② 오류 | 20/20 · 15/15 | **20/20 · 15/15** | 1920·390 넘침 0px · 콘솔 오류 0 유지 |
 
-재현: `python3 scripts/design_17_audit.py https://kofiu.archives.ai.kr/ --shots`
-(스크린샷 `reports/design-17/shots/` · JSON `reports/design-17/latest-audit.json`)
+### 하네스 `/harness/` — 67.0(D) → 98.1(A+)
+
+| 항목 | 이전 | 이후 | 어떻게 고쳤나 |
+|---|---|---|---|
+| ⑦ 명도 대비 | 80.3% · 2.0/10 | **100% · 10/10** | `--soft #5D6A7E→#939FB2` · `--muted #8C99AD→#A3B0C2` · 단계번호 금색 알파 .22→.72 / .38→.68 · 금색 버튼 위 청록 배지를 어두운 글자로 |
+| ⑤ 60fps · reduced-motion | 4.0/15 | **15/15** | 전역 reduce 블록(애니메이션 223개→0개) · 진행바 4종(`#tourProg`·`#srBar`·`#msBar`·`#q60Bar`) `width`→`transform:scaleX()` |
+| ⑥ 터치 타겟 44px | 22.5% · 5.0/10 | **92.2% · 9.6/10** | 모바일에서 버튼·칩·표 링크·내비 칩 `min-height:44px`, 체크박스·라디오 24px |
+| ④ 푸터 구조 | 10.0/15 | **15/15** | 3열(하네스 4 · 바로가기 3) · `© 2026 송창기` · `v1.1.0 · 최종 갱신` · 통계 출처 |
+| ③ 타이포 위계 | 본문 11.5px · H1 3개 · 11/15 | **본문 14px · H1 1개 · 13.5/15** | 11~12.5px 본문을 14px로 · 이수 확인서·적용 계획서 **미리보기만** `h2.doc-t`(내려받는 `.doc`·인쇄 HTML은 h1 유지) |
+| ① 가로 넘침 · ② 오류 | 20/20 · 15/15 | **20/20 · 15/15** | 1920·390 넘침 0px · 콘솔 오류 0 유지 |
+
+재현:
+
+```bash
+python3 scripts/design_17_audit.py https://kofiu.archives.ai.kr/ https://kofiu.archives.ai.kr/harness/ --shots
+```
+
+스크린샷 `reports/design-17/shots/` · JSON `reports/design-17/latest-audit.json`
 
 ## ANA 스탠드얼론 올인원 패키지
 
