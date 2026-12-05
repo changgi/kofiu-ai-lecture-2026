@@ -1804,7 +1804,9 @@
 
   const STR_CSS = [
     "@page{size:A4;margin:18mm 17mm 15mm}",
-    `body{font-family:${DOC_FONT};font-size:10.2pt;color:#000;line-height:1.5;margin:0}`,
+    `body{font-family:${DOC_FONT};font-size:10.2pt;color:#000;line-height:1.5;margin:0;word-break:keep-all}`,
+    "table.t.fixed{table-layout:fixed}",
+    "table.t tr{page-break-inside:avoid}",
     ".doc-no{width:100%;border-collapse:collapse;margin:0 0 12pt}",
     ".doc-no td{border:1px solid #6B7280;padding:3.5pt 6pt;font-size:9pt;vertical-align:top}",
     ".doc-no td.k{background:#F3F4F6;font-weight:bold;width:70pt;white-space:nowrap}",
@@ -1812,8 +1814,8 @@
     ".doc-sub{text-align:center;font-size:8.8pt;color:#374151;margin:0 0 6pt}",
     ".badge{border:1pt solid #0F766E;background:#ECFDF5;color:#0F766E;font-size:8.8pt;font-weight:bold;" +
       "text-align:center;padding:4pt 6pt;margin:0 0 12pt}",
-    "h2{font-size:11pt;margin:13pt 0 5pt;padding-bottom:2.5pt;border-bottom:1.2pt solid #111}",
-    "table.t{width:100%;border-collapse:collapse;margin:0 0 8pt}",
+    "h2{font-size:11pt;margin:11pt 0 4pt;padding-bottom:2.5pt;border-bottom:1.2pt solid #111}",
+    "table.t{width:100%;border-collapse:collapse;margin:0 0 7pt}",
     "table.t th{border:1px solid #6B7280;background:#F3F4F6;padding:3.5pt 5pt;font-size:8.8pt;text-align:left}",
     "table.t td{border:1px solid #6B7280;padding:3.5pt 5pt;font-size:8.8pt;vertical-align:top}",
     "table.t td.k{background:#FAFAFA;font-weight:bold;width:88pt;white-space:nowrap}",
@@ -1825,12 +1827,12 @@
     ".doc-ol li{margin:0 0 2.5pt}",
     ".doc-note{font-size:8.2pt;color:#374151;margin:3pt 0 9pt}",
     ".caution{border:1pt solid #B91C1C;background:#FEF2F2;color:#7F1D1D;font-size:9.2pt;font-weight:bold;" +
-      "text-align:center;padding:5pt;margin:10pt 0 8pt}",
+      "text-align:center;padding:5pt;margin:8pt 0 6pt}",
     ".doc-sign{width:100%;border-collapse:collapse;margin:12pt 0 6pt}",
     ".doc-sign th{border:1px solid #6B7280;background:#F3F4F6;padding:4pt;font-size:9pt;text-align:center}",
     ".doc-sign td{border:1px solid #6B7280;padding:5pt;font-size:8.8pt;text-align:center;vertical-align:middle}",
-    ".doc-sign td.sig{height:42pt;color:#9CA3AF}",
-    ".doc-foot{border-top:1pt solid #111;margin-top:10pt;padding-top:6pt;font-size:8.2pt;color:#374151}",
+    ".doc-sign td.sig{height:34pt;color:#9CA3AF}",
+    ".doc-foot{border-top:1pt solid #111;margin-top:6pt;padding-top:5pt;font-size:8.2pt;color:#374151}",
   ].join("\n");
 
   /* .doc(HTML 기반 Word/한글 호환) + .md(요약 보고서)를 한 번에 만든다 — 두 출력의 값이 어긋나지 않게. */
@@ -1903,8 +1905,10 @@
 
     /* 3. 규칙별 탐지 근거 */
     H.push("<h2>3. 탐지 규칙별 상세 근거</h2>");
-    H.push('<table class="t"><tr><th style="width:38pt">규칙 ID</th><th>탐지 내용</th><th style="width:150pt">적용 법령 조항</th>' +
-      '<th style="width:52pt">관련 거래</th><th style="width:66pt">관련 금액(원)</th><th style="width:48pt">최고 심각도</th></tr>');
+    H.push('<table class="t fixed"><colgroup><col style="width:36pt"><col>' +
+      '<col style="width:118pt"><col style="width:44pt"><col style="width:64pt"><col style="width:50pt"></colgroup>' +
+      '<tr><th>규칙 ID</th><th>탐지 내용</th><th>적용 법령 조항</th>' +
+      '<th>관련 거래</th><th>관련 금액(원)</th><th>최고 심각도</th></tr>');
     if (M.rules.length) {
       M.rules.forEach((r) => {
         H.push(`<tr><td class="c"><b>R${esc(r.no)}</b></td>` +
