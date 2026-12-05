@@ -441,6 +441,11 @@ async def empty_state_checks(browser, base):
     code2 = json_of(await page.evaluate("() => JSON.stringify(window.KOFIU_CERT.data())"))["code"]
     check("발급 코드 — 다시 읽어도 같음(하루 고정)", data["code"] == code2, (data["code"], code2))
     check("발급 코드 — 미리보기와 .doc이 같은 코드", data["code"] in xml_preview)
+    # 저장소를 못 쓰는 환경(차단·사생활 모드)에서도 이 탭 안에서는 코드가 고정돼야 한다
+    await page.evaluate("() => { try { localStorage.removeItem('kofiu.cert.code.v1'); } catch(e){} }")
+    c3 = json_of(await page.evaluate("() => JSON.stringify(window.KOFIU_CERT.data())"))["code"]
+    c4 = json_of(await page.evaluate("() => JSON.stringify(window.KOFIU_CERT.data())"))["code"]
+    check("발급 코드 — 저장소가 비어도 탭 안에서 고정", c3 == c4, (c3, c4))
     xml = await page.evaluate("() => window.KOFIU_CERT.wordml()")
     check("빈 상태 .doc — 미기재·미응답·0 B", "미기재" in xml and "미응답" in xml and "0 B" in xml)
     check("빈 상태 콘솔 오류 0", not errs, errs[:3])

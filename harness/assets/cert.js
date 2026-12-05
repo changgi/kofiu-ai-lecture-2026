@@ -242,12 +242,17 @@
     var o = loadJSON(MS_KEY, {});
     return (o && o.code) || "";
   }
-  /* 발급 코드 — 미션 기록이 없어도 하루 동안 같은 코드를 쓴다(미리보기와 내려받은 문서가 어긋나지 않게). */
+  /* 발급 코드 — 미션 기록이 없어도 같은 코드를 쓴다(미리보기와 내려받은 문서가 어긋나지 않게).
+     localStorage 를 못 쓰는 환경(사생활 보호 모드·저장소 차단)에서도 이 탭 안에서는 고정되도록 메모리 값을 함께 둔다. */
+  var memCode = null;
   function certCode() {
-    var today = ymdOf(), o = loadJSON(CODE_KEY, null);
-    if (o && o.code && o.day === today) return o.code;
+    var today = ymdOf();
+    if (memCode && memCode.day === today) return memCode.code;
+    var o = loadJSON(CODE_KEY, null);
+    if (o && o.code && o.day === today) { memCode = o; return o.code; }
     var code = "C" + today.slice(2) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-    saveJSON(CODE_KEY, { code: code, day: today });
+    memCode = { code: code, day: today };
+    saveJSON(CODE_KEY, memCode);
     return code;
   }
 
