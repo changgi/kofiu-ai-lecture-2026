@@ -883,7 +883,13 @@
     });
     if (q("mkTplNote")) q("mkTplNote").textContent = "마스킹을 실행한 뒤 업무 틀을 고르면, 마스킹된 자료가 그 프롬프트의 자료 칸에 그대로 붙습니다.";
     syncJump();
+    announce();
     ["mkDlCsv", "mkDlMap", "mkCopy", "mkDlXlsx", "mkToAnalyzer"].forEach(function (id) { var el = q(id); if (el) el.disabled = true; });
+  }
+
+  /* 결과가 바뀌면 화면의 다른 모듈(개인정보 비식별 처리 확인서 등)에 알린다 */
+  function announce() {
+    try { document.dispatchEvent(new CustomEvent("kofiu:masker-state")); } catch (e) { /* noop */ }
   }
 
   function runMasking() {
@@ -924,6 +930,10 @@
       var ms = Math.round(performance.now() - t0);
       state.result.ms = ms;
       state.result.network = Math.max(0, after - before);
+      /* 확인서(#mkDocBox)가 이 실행의 규칙·일시를 그대로 받도록 남긴다 */
+      state.result.rules = rules;
+      state.result.consistent = consistent;
+      state.result.at = Date.now();
       renderResult();
       setStatus("마스킹 완료 · " + state.result.total + "건 · " + ms + "ms · 실행 중 네트워크 요청 " +
         state.result.network + "건 · 서버 전송 0바이트", "ok");
@@ -1043,6 +1053,7 @@
           function () { fallbackCopy(txt); });
       } else fallbackCopy(txt);
     };
+    announce();
   }
 
   /* ── 무전송 직결: #masker → #analyzer ─────────────────────────────── */

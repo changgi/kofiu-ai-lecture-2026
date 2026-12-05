@@ -115,6 +115,8 @@ PAGES = [
      "harness/#analyzer", "규칙 임계치 직접 조정 커스텀 튜닝 슬라이더 분할 시간창 건당 기준금액 R1b 복수기관 R3 유출 비율 R6 심야시간 R11 환전 송금대행 한도 기본값 복원 agency_profile.json --rules"),
     ("harness/#masker", "0바이트 개인정보 마스킹·비식별화 전처리기", "성명·계좌·주민번호·전화·이메일·카드를 가명으로 · .xlsx 다중 시트 · AI 답변 원클릭 복호화(역복원)",
      "harness/#masker", "마스킹 비식별화 개인정보 가명처리 복호화 역복원 unmask 엑셀 xlsx 매핑표 0바이트"),
+    ("harness/#masker", "📄 개인정보 비식별 처리 확인서(.doc) — 마스킹 실행 직후 발급", "항목별 탐지·치환 건수(성명·주민번호·계좌·연락처·이메일·카드) · 원문 0바이트 비전송 실측 · 처리 일시(KST) · 담당자·확인자 결재란 → A4 공문서형 .doc, 브라우저 로컬 생성 · 외부 전송 0B",
+     "harness/#masker", "개인정보 비식별 처리 확인서 확인증 doc 비식별 조치 결과 건수 0바이트 비전송 KST 결재란 담당자 확인자 증적 마스킹 확인"),
     ("harness/#explorer", "법령 탐색기 — 조문·제재·통계·규칙", "특정금융정보법·시행령 조문과 제재공시·연차보고서 통계를 한 화면에서 찾는다",
      "harness/#explorer", "법령 탐색기 조문 특정금융정보법 시행령 제재공시 통계 검색"),
     ("harness/#agents", "전문 에이전트 4명", "str-analyst · kofiu-legal-advisor · cdd-sanction-checker · aml-report-writer",

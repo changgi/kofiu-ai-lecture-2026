@@ -2040,6 +2040,25 @@ body.sr-on .ms-toast{display:none}
   @media(max-width:900px){.mk-um{grid-template-columns:1fr;padding:14px 13px 0}}
   @media(max-width:900px){.mk-grid{grid-template-columns:1fr}.mk-panel{padding:14px 13px}}
   @media(max-width:560px){.mk-drop{padding:20px 12px}.mk-rules label{font-size:11.5px}.mk-kpi b{font-size:17px}}
+  /* 📄 개인정보 비식별 처리 확인서 */
+  .mk-doc{margin-top:13px;border:1px solid rgba(212,175,55,.32);border-radius:9px;
+    background:linear-gradient(180deg,rgba(212,175,55,.075),rgba(10,16,28,.42));padding:11px 12px}
+  .mk-doc h5{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:12.5px;color:var(--gold2);font-weight:700;margin:0 0 6px}
+  .mk-doc h5 small{font-size:10.5px;color:var(--soft);font-weight:600;letter-spacing:.2px}
+  .mk-doc-f{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
+  .mk-doc-f label{display:flex;flex-direction:column;gap:3px;font-size:10.5px;color:var(--muted);letter-spacing:.2px;min-width:0}
+  .mk-doc-f label.full{grid-column:1 / -1}
+  .mk-doc-f input,.mk-doc-f select{width:100%;max-width:100%;background:#080D17;border:1px solid var(--line2);border-radius:6px;
+    color:var(--ink);font:inherit;font-size:12px;padding:6px 8px}
+  .mk-doc-f input:focus,.mk-doc-f select:focus{outline:none;border-color:var(--gold)}
+  .mk-doc-acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .mk-doc-acts .btn{flex:1 1 42%;justify-content:center;font-size:11.5px;padding:7px 10px;min-width:0}
+  .mk-doc-acts .btn[disabled]{opacity:.4;cursor:not-allowed}
+  .mk-doc-note{font-size:11px;color:var(--soft);line-height:1.6;margin-top:7px}
+  .mk-doc-note b{color:var(--gold2)}
+  .mk-doc-msg{font-size:11px;color:var(--cyan);line-height:1.55;margin-top:5px}
+  .mk-doc-msg.warn{color:var(--warn)}
+  @media(max-width:400px){.mk-doc-f{grid-template-columns:1fr}.mk-doc-acts .btn{flex:1 1 100%}}
   </style>
   <div class="wrap">
     <div class="sec-head">
@@ -2104,6 +2123,26 @@ body.sr-on .ms-toast{display:none}
           <button class="btn primary" id="mkDlXlsx" type="button" disabled>비식별화 XLSX 내려받기</button>
           <button class="btn" id="mkDlCsv" type="button" disabled>마스킹된 CSV 내려받기</button>
           <button class="btn" id="mkDlMap" type="button" disabled>복호화 매핑표 내려받기 (로컬 전용)</button>
+        </div>
+        <div class="mk-doc" id="mkDocBox">
+          <h5>📄 개인정보 비식별 처리 확인서 <small>A4 공문서형 .doc · WordML · UTF-8 BOM</small></h5>
+          <div class="mk-doc-f">
+            <label>소속·부서<input id="mkDocDept" type="text" placeholder="예) 심사분석과" autocomplete="off"></label>
+            <label>담당자<input id="mkDocAuthor" type="text" placeholder="예) 홍길동" autocomplete="off"></label>
+            <label>확인자<input id="mkDocReviewer" type="text" placeholder="예) 김팀장" autocomplete="off"></label>
+            <label>처리 목적<select id="mkDocPurpose">
+              <option value="ai">클라우드 AI 활용 전 비식별 처리</option>
+              <option value="share">외부 기관·부서 제공 전 처리</option>
+              <option value="demo">강의·실습용 가상자료</option>
+            </select></label>
+          </div>
+          <div class="mk-doc-acts">
+            <button class="btn primary" id="mkDocWml" type="button" disabled>확인서 .doc</button>
+            <button class="btn" id="mkDocHwp" type="button" disabled>한글용 .doc</button>
+            <button class="btn" id="mkDocPrint" type="button" disabled>인쇄·PDF</button>
+          </div>
+          <p class="mk-doc-note" id="mkDocNote">마스킹을 실행하면 <b>그 실행의 실측값</b>으로 확인서가 발급됩니다 — 항목별 건수·처리 일시(KST)·원문 0바이트 실측·담당자·확인자 결재란이 문서에 그대로 들어갑니다.</p>
+          <p class="mk-doc-msg" id="mkDocMsg" aria-live="polite"></p>
         </div>
         <div class="mk-link" id="mkToAnalyzerBox">
           <div class="row"><b>무전송 직결</b><span>넘길 표</span>
@@ -2769,7 +2808,8 @@ v.addEventListener("error",()=>{
 <script src="assets/agency-presets.js?v=1"></script>
 <script src="assets/agency-lenses.js?v=2"></script>
 <script src="../assets/prompts-data.js?v=1"></script>
-<script src="assets/masker.js?v=5"></script>
+<script src="assets/masker.js?v=6"></script>
+<script src="assets/disident.js?v=1"></script>
 <script src="assets/pii-compare.js?v=1"></script>
 <script src="assets/tour.js?v=1"></script>
 <script src="assets/missions.js?v=2"></script>

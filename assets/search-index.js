@@ -1,10 +1,10 @@
 /* KoFIU 2026 포털 통합 검색 인덱스 — 정적 파일, 네트워크 요청 0건.
    생성: python3 tools/build_search_index.py (직접 고치지 말고 생성기를 고친다)
-   갱신 2026-12-05 · 항목 161개 — 장표 24 · 페이지 절 62 · 자료 10 · 도구·용어 65
+   갱신 2026-12-05 · 항목 162개 — 장표 24 · 페이지 절 63 · 자료 10 · 도구·용어 65
    항목: c 분류 · n 장표번호 · t 제목 · d 설명 · u 이동 주소 · k 키워드 */
 window.KOFIU_SEARCH_INDEX = {
   updated: "2026-12-05",
-  count: 161,
+  count: 162,
   items: [
     {"c": "slide", "n": 1, "t": "생성형 인공지능(AI) 활용 역량 강화 — 표지", "d": "2026.12.21 14:00–16:00 · 온나라 PC 영상회의 · 강사 송창기 · 오늘의 다섯 모듈", "u": "lecture_deck.html#p1", "k": "표지 개요 일정 강사 상시학습 120분 커리큘럼"},
     {"c": "slide", "n": 2, "t": "실시간 AI 성능 리더보드", "d": "Arena Elo · Artificial Analysis · SWE-bench 세 지표로 읽는 상위권 평준화와 작업당 비용", "u": "lecture_deck.html#p2", "k": "리더보드 Arena Elo Artificial Analysis SWE-bench 벤치마크 모델 순위 비용"},
@@ -48,6 +48,7 @@ window.KOFIU_SEARCH_INDEX = {
     {"c": "page", "t": "무전송 엑셀 분석기 (6개 기관 통합·R1~R13·STR 초안)", "d": "파일이 서버를 떠나지 않고 브라우저에서 계산 · 경보 23건·위험도 100 · 열 매핑 · 민감도 3단", "u": "harness/#analyzer", "k": "무전송 분석기 엑셀 분석 R1 R13 스머핑 열 매핑 민감도 STR 초안 0바이트 0.31초 경보"},
     {"c": "page", "t": "⚙️ 규칙 임계치 직접 조정 — R1·R1b·R3·R6·R11 (즉시 재분석)", "d": "슬라이더·숫자로 바꾸면 서버 전송 0회로 경보 수·위험도가 바로 갱신 · agency_profile.json 내려받아 CLI --rules 로 같은 기준", "u": "harness/#analyzer", "k": "규칙 임계치 직접 조정 커스텀 튜닝 슬라이더 분할 시간창 건당 기준금액 R1b 복수기관 R3 유출 비율 R6 심야시간 R11 환전 송금대행 한도 기본값 복원 agency_profile.json --rules"},
     {"c": "page", "t": "0바이트 개인정보 마스킹·비식별화 전처리기", "d": "성명·계좌·주민번호·전화·이메일·카드를 가명으로 · .xlsx 다중 시트 · AI 답변 원클릭 복호화(역복원)", "u": "harness/#masker", "k": "마스킹 비식별화 개인정보 가명처리 복호화 역복원 unmask 엑셀 xlsx 매핑표 0바이트"},
+    {"c": "page", "t": "📄 개인정보 비식별 처리 확인서(.doc) — 마스킹 실행 직후 발급", "d": "항목별 탐지·치환 건수(성명·주민번호·계좌·연락처·이메일·카드) · 원문 0바이트 비전송 실측 · 처리 일시(KST) · 담당자·확인자 결재란 → A4 공문서형 .doc, 브라우저 로컬 생성 · 외부 전송 0B", "u": "harness/#masker", "k": "개인정보 비식별 처리 확인서 확인증 doc 비식별 조치 결과 건수 0바이트 비전송 KST 결재란 담당자 확인자 증적 마스킹 확인"},
     {"c": "page", "t": "법령 탐색기 — 조문·제재·통계·규칙", "d": "특정금융정보법·시행령 조문과 제재공시·연차보고서 통계를 한 화면에서 찾는다", "u": "harness/#explorer", "k": "법령 탐색기 조문 특정금융정보법 시행령 제재공시 통계 검색"},
     {"c": "page", "t": "전문 에이전트 4명", "d": "str-analyst · kofiu-legal-advisor · cdd-sanction-checker · aml-report-writer", "u": "harness/#agents", "k": "에이전트 str-analyst kofiu-legal-advisor cdd-sanction-checker aml-report-writer 교차 검증"},
     {"c": "page", "t": "실행형 스킬 5종", "d": "str-pattern-detection · kofiu-regulations · aml-lifecycle-tracer · fiu-annual-report-insights · harness-setup", "u": "harness/#skills", "k": "스킬 detect_smurfing query_law trace_lifecycle match_typology harness-setup 설치"},
