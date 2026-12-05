@@ -1612,6 +1612,520 @@
     return true;
   }
 
+  /* ---------------------------------------------------------------- 결재용 STR 검토 의견서(.doc) · 요약 보고서(.md)
+   * R1~R13 분석이 끝난 화면에서 결재에 바로 올릴 수 있는 「STR 심사 검토 의견서 초안」을 조립한다.
+   *   · .doc — HTML 기반 Word/한글 호환(A4 · UTF-8 BOM). 문서 제목·작성 일시(KST)·0바이트 로컬 생성 배지·
+   *            분석 요약·규칙별 근거표(규칙 ID·탐지 내용·적용 법령 조항·관련 거래 건수/금액)·비식별화 원칙·
+   *            담당·팀장·과장 결재란.
+   *   · .md  — 같은 결과를 회의록·메신저·보고 메일에 바로 붙이는 요약 보고서(클립보드 복사).
+   * 식별자는 문서로 나가는 순간 마스킹된다 — 성명은 가운데 글자(김가상 → 김*상), 계좌는 앞 3자리만 남기고
+   * 같은 계좌는 문서 안에서 같은 가명(#A01)으로 묶는다. 원문 실명·계좌는 문서에 남기지 않는다.
+   * 값은 STATE(이 탭의 메모리)에서만 조립하고 파일·클립보드는 브라우저 안에서만 만든다 — 네트워크 요청 0건.
+   * 실증 서명은 결과 요약값의 로컬 FNV-1a 해시라, 같은 분석 결과에서 다시 만들면 같은 서명이 나온다. */
+  const STR_REVIEW_TITLE = "금융정보분석원 이상거래(STR) 심사 검토 의견서 초안";
+  const STR_REVIEW_CAUTION = "AI 분석 보조 초안이며 최종 판단은 담당자 확인 필수";
+
+  /* 법인·기관명은 개인 식별정보가 아니므로 마스킹하지 않는다(0바이트 마스킹기와 같은 정책). */
+  const STR_ORG_PATTERN = /(주식회사|\(주\)|㈜|유한회사|합자회사|합명회사|상사|물산|유통|무역|테크|건설|산업|기계|식품|푸드|물류|은행|거래소|증권|보험|카드|페이|저축은행|신협|농협|수협|조합|공사|공단|재단|법인|상회|상점|마트|병원|약국|호텔|커피|스튜디오|에이전시|컴퍼니)/;
+
+  function strNameMask(raw) {
+    const s = String(raw == null ? "" : raw).trim();
+    if (!s) return "";
+    if (/[*○]/.test(s)) return s.replace(/○/g, "*");
+    /* 법인·기관·기기·가맹점 라벨은 개인 식별정보가 아니다 — 성명 형태(2~5자 한글)만 마스킹한다. */
+    if (STR_ORG_PATTERN.test(s) || !/^[가-힣]{2,5}$/.test(s)) return s;
+    const ch = Array.from(s);
+    if (ch.length === 2) return ch[0] + "*";
+    if (ch.length === 3) return ch[0] + "*" + ch[2];
+    return ch[0] + "*".repeat(ch.length - 2) + ch[ch.length - 1];
+  }
+
+  /* 계좌번호 — 앞 3자리만 남기고 나머지는 고정 마스크(예: 110-***-******). */
+  function strAcctMask(raw) {
+    const s = String(raw == null ? "" : raw).trim();
+    if (!s) return "";
+    if (/\*/.test(s)) return s;
+    const d = s.replace(/[^0-9A-Za-z]/g, "");
+    if (d.length < 7) return d.replace(/./g, "*");
+    return d.slice(0, 3) + "-***-******";
+  }
+
+  /* 문서에 등장하는 모든 식별자(성명·계좌)를 한 번에 모아 원문 → 마스킹 사전을 만든다.
+   * 같은 원문은 문서 전체에서 같은 표기로 바뀌고, 계좌에는 순번 가명(#A01)이 붙는다. */
+  function strIdentifierMap() {
+    const names = new Map();
+    const accts = new Map();
+    const addName = (v) => {
+      const raw = String(v == null ? "" : v).trim();
+      if (raw.length < 2 || names.has(raw)) return;
+      names.set(raw, strNameMask(raw));
+    };
+    STATE.tx.forEach((t) => { if (t.counterparty) addName(t.counterparty); });
+    STATE.alerts.forEach((a) => {
+      if (!a.counterparty) return;
+      String(a.counterparty).split(/[,·/]/).forEach(addName);
+    });
+    const addAcct = (v) => {
+      const raw = String(v == null ? "" : v).trim();
+      if (!raw || /\*/.test(raw)) return;
+      const d = raw.replace(/[^0-9A-Za-z]/g, "");
+      if (d.length < 8 || accts.has(d)) return;
+      accts.set(d, "");
+    };
+    STATE.tx.forEach((t) => { addAcct(t.cpAcct); if (t.subject) addAcct(String(t.subject).split(":").pop()); });
+    STATE.alerts.forEach((a) => { if (a.subject) addAcct(String(a.subject).split(":").pop()); });
+    [...accts.keys()].sort().forEach((k, i) => { accts.set(k, `${strAcctMask(k)} #A${p2(i + 1)}`); });
+    return { names, accts };
+  }
+
+  /* 문서 본문에 들어가는 모든 문자열은 이 함수를 지난다 — 원문 식별자가 남지 않는다. */
+  function strScrub(text, idmap) {
+    let s = String(text == null ? "" : text);
+    if (!idmap) return s;
+    [...idmap.names.keys()].sort((a, b) => b.length - a.length).forEach((k) => {
+      if (k.length >= 2) s = s.split(k).join(idmap.names.get(k));
+    });
+    [...idmap.accts.keys()].sort((a, b) => b.length - a.length).forEach((k) => {
+      s = s.split(k).join(idmap.accts.get(k));
+    });
+    return s;
+  }
+
+  /* 규칙 번호(R1·R1b·R13) → 적용 법령 조항·확인 사항(legal-notes.js 번들에서만 읽는다). */
+  function strRuleInfo(no) {
+    const keys = Object.keys(LEGAL).filter((k) => k.indexOf("R" + no + "_") === 0);
+    const hooks = [], checks = [], names = [];
+    keys.forEach((k) => {
+      const n = LEGAL[k] || {};
+      if (n.hook && hooks.indexOf(n.hook) < 0) hooks.push(n.hook);
+      if (n.check && checks.indexOf(n.check) < 0) checks.push(n.check);
+      if (n.name && names.indexOf(n.name) < 0) names.push(n.name);
+    });
+    return { keys, hooks, checks, names };
+  }
+
+  /* KST 표기 — 브라우저 시간대와 무관하게 문서에는 항상 한국 표준시로 적는다. */
+  function strKst(d) {
+    try {
+      const p = {};
+      new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit",
+        day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+        .formatToParts(d).forEach((x) => { p[x.type] = x.value; });
+      return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} (KST)`;
+    } catch (e) {
+      return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())} (KST)`;
+    }
+  }
+
+  /* 자금 흐름 요약 — 입·출금 합계, 생애주기(최대 유입 → 분할 → 현금/종결), 주요 채널. */
+  function strFlow(tx) {
+    const ins = tx.filter((t) => t.direction === "입금");
+    const outs = tx.filter((t) => t.direction === "출금");
+    const inflow = ins.reduce((s, t) => s + t.amount, 0);
+    const outflow = outs.reduce((s, t) => s + t.amount, 0);
+    const lc = lifecycle(tx, STATE.alerts);
+    const lines = [];
+    lines.push(`입금 ${ins.length}건 ${won(inflow)}원 → 출금 ${outs.length}건 ${won(outflow)}원` +
+      (inflow ? ` (입금 대비 ${Math.round(outflow / inflow * 100)}%)` : ""));
+    if (lc) {
+      const spSum = lc.splits.reduce((s, t) => s + t.amount, 0);
+      lines.push(`최대 유입 ${won(lc.origin.amount)}원(${lc.origin.bank}) → 60분 내 분할 유출 ${lc.splits.length}건 ${won(spSum)}원`);
+      lines.push(`현금 인출 ${lc.atm.length}건 ${won(lc.atmSum)}원 · 종결 후보(가상자산·해외·현금) ${lc.terms.length}건 ${won(lc.termSum)}원`);
+    }
+    const ch = new Map();
+    tx.forEach((t) => { const k = String(t.channel || "기타").trim() || "기타"; ch.set(k, (ch.get(k) || 0) + 1); });
+    const top = [...ch.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    if (top.length) lines.push(`주요 채널: ${top.map((x) => `${x[0]} ${x[1]}건`).join(" · ")}`);
+    return { inflow, outflow, nIn: ins.length, nOut: outs.length, lines, lc };
+  }
+
+  /* 분석기 현재 모드 — 입력 자료가 이미 비식별화된 자료인지, 원문이라 문서 생성 시 마스킹하는지. */
+  function strPiiMode() {
+    const names = [];
+    STATE.tx.forEach((t) => { if (t.counterparty) names.push(String(t.counterparty).trim()); });
+    STATE.alerts.forEach((a) => {
+      if (a.counterparty) String(a.counterparty).split(/[,·/]/).forEach((v) => names.push(String(v).trim()));
+    });
+    const uniq = [...new Set(names.filter((n) => n.length >= 2))];
+    const marked = uniq.filter((n) => /[*○]/.test(n)).length;
+    const byFile = (STATE.files || []).some((f) => /비식별|마스킹|masked/i.test(String(f.file || f.name || "")));
+    const masked = byFile || (uniq.length > 0 && marked / uniq.length >= 0.5);
+    return { masked, total: uniq.length, marked };
+  }
+
+  function strReviewModel() {
+    const { tx, alerts } = STATE;
+    const now = new Date();
+    const pset = presetInfo();
+    const agency = agencyInfo();
+    const inst = byInstitution(alerts, tx);
+    const banks = [...new Set(tx.map((t) => t.bank))];
+    const crit = alerts.filter((a) => a.severity === "CRITICAL").length;
+    const high = alerts.filter((a) => a.severity === "HIGH").length;
+    const risk = STATE.risk || { score: 0, band: "—", drivers: [] };
+    const fdate = (d) => (d ? `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}` : "—");
+    const topSev = alerts.reduce((s, a) => (SEV_ORDER[a.severity] < SEV_ORDER[s] ? a.severity : s), "MEDIUM");
+    /* 규칙별 묶음 — R1 과 R1b(복수기관 연계)를 섞지 않고 실제 규칙 ID 단위로 센다. */
+    const rules = (() => {
+      const map = new Map();
+      const order = [];
+      alerts.forEach((a) => {
+        const m = String(a.rule).match(/^(R\d+b?)_/);
+        const no = m ? m[1].replace(/^R/, "") : String(a.rule);
+        if (!map.has(no)) { map.set(no, []); order.push(no); }
+        map.get(no).push(a);
+      });
+      const num = (no) => { const n = parseInt(no, 10); return isNaN(n) ? 99 : n; };
+      order.sort((x, y) => (num(x) - num(y)) || (x.length - y.length));
+      return order.map((no) => {
+        const list = map.get(no);
+        const info = strRuleInfo(no);
+        const label = RULE_LABELS[no] || info.names[0] || String(list[0].rule);
+        const sev = list.reduce((s, a) => (SEV_ORDER[a.severity] < SEV_ORDER[s] ? a.severity : s), "MEDIUM");
+        const related = list.reduce((s, a) => s + (Number(a.windowCount) || 0), 0) || list.length;
+        const amount = list.reduce((s, a) => s + (Number(a.windowSum) || Number(a.amount) || 0), 0);
+        return { no, label, names: info.names.filter((n) => n !== label), hooks: info.hooks, checks: info.checks,
+          hits: list.length, related, amount, sev,
+          details: list.slice(0, 2).map((a) => a.detail).filter(Boolean) };
+      });
+    })();
+    const snap = (window.KOFIU_0B && window.KOFIU_0B.snapshot) ? window.KOFIU_0B.snapshot() : null;
+    const bytes = snap ? Number(snap.net.bytes) || 0 : 0;
+    const extReq = snap ? Number(snap.net.ext) || 0 : 0;
+    const files = (STATE.files || []).filter((f) => !f.error).map((f) => f.file || f.name).filter(Boolean);
+    const sigPayload = [banks.slice().sort().join("+"), tx.length, alerts.length, risk.score,
+      rules.map((r) => r.no).join("+"), bytes, extReq].join("|");
+    return { now, stamp: strKst(now), pset, agency, inst, banks, crit, high,
+      mid: alerts.length - crit - high, risk, rules, topSev,
+      flow: strFlow(tx), pii: strPiiMode(), idmap: strIdentifierMap(), files, bytes, extReq,
+      dmin: tx.length ? tx[0].dt : null, dmax: tx.length ? tx[tx.length - 1].dt : null, fdate,
+      sig: `KOFIU-0B-${docHash(sigPayload)}`, txCount: tx.length, alertCount: alerts.length };
+  }
+
+  const STR_CSS = [
+    "@page{size:A4;margin:18mm 17mm 15mm}",
+    `body{font-family:${DOC_FONT};font-size:10.2pt;color:#000;line-height:1.5;margin:0}`,
+    ".doc-no{width:100%;border-collapse:collapse;margin:0 0 12pt}",
+    ".doc-no td{border:1px solid #6B7280;padding:3.5pt 6pt;font-size:9pt;vertical-align:top}",
+    ".doc-no td.k{background:#F3F4F6;font-weight:bold;width:70pt;white-space:nowrap}",
+    "h1.doc-t{font-size:15pt;text-align:center;margin:8pt 0 3pt;letter-spacing:-.02em}",
+    ".doc-sub{text-align:center;font-size:8.8pt;color:#374151;margin:0 0 6pt}",
+    ".badge{border:1pt solid #0F766E;background:#ECFDF5;color:#0F766E;font-size:8.8pt;font-weight:bold;" +
+      "text-align:center;padding:4pt 6pt;margin:0 0 12pt}",
+    "h2{font-size:11pt;margin:13pt 0 5pt;padding-bottom:2.5pt;border-bottom:1.2pt solid #111}",
+    "table.t{width:100%;border-collapse:collapse;margin:0 0 8pt}",
+    "table.t th{border:1px solid #6B7280;background:#F3F4F6;padding:3.5pt 5pt;font-size:8.8pt;text-align:left}",
+    "table.t td{border:1px solid #6B7280;padding:3.5pt 5pt;font-size:8.8pt;vertical-align:top}",
+    "table.t td.k{background:#FAFAFA;font-weight:bold;width:88pt;white-space:nowrap}",
+    "table.t td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}",
+    "table.t td.c{text-align:center;white-space:nowrap}",
+    "table.t tr.sum td{background:#F3F4F6;font-weight:bold}",
+    ".sm{font-size:7.8pt;color:#4B5563;line-height:1.4}",
+    ".doc-ol{margin:0 0 8pt;padding-left:15pt;font-size:9pt}",
+    ".doc-ol li{margin:0 0 2.5pt}",
+    ".doc-note{font-size:8.2pt;color:#374151;margin:3pt 0 9pt}",
+    ".caution{border:1pt solid #B91C1C;background:#FEF2F2;color:#7F1D1D;font-size:9.2pt;font-weight:bold;" +
+      "text-align:center;padding:5pt;margin:10pt 0 8pt}",
+    ".doc-sign{width:100%;border-collapse:collapse;margin:12pt 0 6pt}",
+    ".doc-sign th{border:1px solid #6B7280;background:#F3F4F6;padding:4pt;font-size:9pt;text-align:center}",
+    ".doc-sign td{border:1px solid #6B7280;padding:5pt;font-size:8.8pt;text-align:center;vertical-align:middle}",
+    ".doc-sign td.sig{height:42pt;color:#9CA3AF}",
+    ".doc-foot{border-top:1pt solid #111;margin-top:10pt;padding-top:6pt;font-size:8.2pt;color:#374151}",
+  ].join("\n");
+
+  /* .doc(HTML 기반 Word/한글 호환) + .md(요약 보고서)를 한 번에 만든다 — 두 출력의 값이 어긋나지 않게. */
+  function strReviewDoc() {
+    const M = strReviewModel();
+    const X = (s) => esc(strScrub(s, M.idmap));      // HTML용(치환 → 이스케이프)
+    const Y = (s) => strScrub(s == null ? "" : s, M.idmap);  // Markdown용(치환만)
+    const stamp = M.stamp;
+    const ymd = stamp.slice(0, 10).replace(/-/g, "");
+    const hm = stamp.slice(11, 13) + stamp.slice(14, 16);
+    const docNo = `KOFIU-STR-${ymd}-${hm}`;
+    const writer = M.agency ? M.agency.agency : "금융정보분석원(KoFIU)";
+    const writerNote = M.agency ? `${M.agency.agency} 프리셋 적용(타 기관 확장 예시)` : "kofiu-harness 기본";
+    const target = (() => {
+      const b = M.banks.slice().sort((x, y) => String(x).localeCompare(String(y), "ko"));
+      if (!b.length) return "—";
+      return b.length <= 2 ? b.join("·") : `${b[0]} 외 ${b.length - 1}곳`;
+    })();
+    const banksSorted = M.banks.slice().sort((x, y) => String(x).localeCompare(String(y), "ko"));
+    const instMax = M.inst.length ? `${M.inst[0].bank} ${M.inst[0].score}/100` : "—";
+    const ruleTotal = M.rules.reduce((s, r) => s + r.related, 0);
+    const amountTotal = M.rules.reduce((s, r) => s + r.amount, 0);
+    const maskedName = [...M.idmap.names.values()].find((v) => /\*/.test(v)) || "김*상";
+    const acctVals = [...M.idmap.accts.values()];
+    const maskedAcct = acctVals.find((v) => /#A01$/.test(v)) || acctVals[0] || "110-***-****** #A01";
+    const H = [];
+
+    H.push("<!DOCTYPE html>");
+    H.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    H.push('<head><meta charset="utf-8">');
+    H.push(`<meta name="ProgId" content="Word.Document"><title>${esc(STR_REVIEW_TITLE)}</title>`);
+    H.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom>' +
+      "<w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->");
+    H.push(`<style>${STR_CSS}</style></head><body>`);
+
+    /* 문서 머리 (공문서 서식) */
+    H.push('<table class="doc-no">');
+    H.push(`<tr><td class="k">문서번호</td><td>${docNo}</td><td class="k">작성 일시</td><td>${stamp}</td></tr>`);
+    H.push(`<tr><td class="k">처리과</td><td>${X(writer)}</td><td class="k">공개구분</td><td>비공개(특정금융정보법 제12조)</td></tr>`);
+    H.push(`<tr><td class="k">문서 종류</td><td>의심거래보고(STR) 심사 검토 의견서(초안)</td><td class="k">보존기간</td><td>5년</td></tr>`);
+    H.push("</table>");
+    H.push(`<h1 class="doc-t">${esc(STR_REVIEW_TITLE)}</h1>`);
+    H.push(`<p class="doc-sub">kofiu-harness 무전송 브라우저 분석기(R1~R13 · 7대 금융법) · 일괄 분석 ${M.txCount.toLocaleString("ko-KR")}건 · 경보 ${M.alertCount}건</p>`);
+    H.push(`<div class="badge">🛡️ 0바이트 로컬 생성 확인 — 외부 전송 ${M.bytes} B · 외부 요청 ${M.extReq}건 · 실증 서명 ${M.sig}</div>`);
+
+    /* 1. 검토 개요 */
+    H.push("<h2>1. 검토 개요</h2>");
+    H.push('<table class="t">');
+    H.push(`<tr><td class="k">검토 대상</td><td>${X(target)} (${M.banks.length}개 기관)</td></tr>`);
+    H.push(`<tr><td class="k">분석 대상 기관</td><td>${banksSorted.length ? banksSorted.map(X).join(" · ") : "—"}</td></tr>`);
+    H.push(`<tr><td class="k">분석 기간</td><td>${M.fdate(M.dmin)} ~ ${M.fdate(M.dmax)}</td></tr>`);
+    H.push(`<tr><td class="k">분석 자료</td><td>${M.files.length ? M.files.map(X).join(" · ") : "—"} (${M.files.length}개 파일)</td></tr>`);
+    H.push(`<tr><td class="k">적용 기준</td><td>${X(M.pset.label)}(${X(M.pset.sub)}) · R12·R13 법정 기준 고정` +
+      `${STATE.tuned ? ` · 조정 ${X(changedTune().map(tuneSummary).join(", "))}` : ""}</td></tr>`);
+    H.push(`<tr><td class="k">적용 기관 기준</td><td>${X(writer)} — ${X(writerNote)}</td></tr>`);
+    H.push('<tr><td class="k">분석 도구</td><td>kofiu-harness 무전송 브라우저 분석기(브라우저 메모리 · 업로드 없음 · 네트워크 0건)</td></tr>');
+    H.push("</table>");
+
+    /* 2. 분석 요약 */
+    H.push("<h2>2. 분석 요약</h2>");
+    H.push('<table class="t">');
+    H.push(`<tr><td class="k">총 거래 건수</td><td><b>${M.txCount.toLocaleString("ko-KR")}건</b> (입금 ${M.flow.nIn.toLocaleString("ko-KR")}건 · 출금 ${M.flow.nOut.toLocaleString("ko-KR")}건)</td></tr>`);
+    H.push(`<tr><td class="k">탐지 규칙 건수</td><td><b>${M.rules.length}종</b> / R1~R13 · 탐지 경보 <b>${M.alertCount}건</b> (CRITICAL ${M.crit} · HIGH ${M.high} · MEDIUM ${M.mid})</td></tr>`);
+    H.push(`<tr><td class="k">최고 위험도</td><td>종합 <b>${M.risk.score}/100 (${X(M.risk.band)})</b> · 최고 심각도 <b>${esc(M.topSev)}</b> · 기관별 최고 ${X(instMax)}</td></tr>`);
+    H.push(`<tr><td class="k">자금 흐름 요약</td><td>${M.flow.lines.map(Y).map(esc).join("<br>")}</td></tr>`);
+    if (M.risk.drivers && M.risk.drivers.length) {
+      H.push(`<tr><td class="k">위험도 기여</td><td>${M.risk.drivers.slice(0, 4).map((d) => `${esc(d.rule)} ${d.count}건(+${d.contribution})`).join(" · ")}</td></tr>`);
+    }
+    H.push("</table>");
+
+    /* 3. 규칙별 탐지 근거 */
+    H.push("<h2>3. 탐지 규칙별 상세 근거</h2>");
+    H.push('<table class="t"><tr><th style="width:38pt">규칙 ID</th><th>탐지 내용</th><th style="width:150pt">적용 법령 조항</th>' +
+      '<th style="width:52pt">관련 거래</th><th style="width:66pt">관련 금액(원)</th><th style="width:48pt">최고 심각도</th></tr>');
+    if (M.rules.length) {
+      M.rules.forEach((r) => {
+        H.push(`<tr><td class="c"><b>R${esc(r.no)}</b></td>` +
+          `<td>${esc(r.label)}${r.names.length ? `<br><span class="sm">${esc(r.names.join(" / "))}</span>` : ""}` +
+          `${r.details.length ? `<br><span class="sm">근거: ${r.details.map(Y).map(esc).join(" / ")}</span>` : ""}</td>` +
+          `<td class="sm">${esc(r.hooks.length ? r.hooks.join(" · ") : "—")}</td>` +
+          `<td class="n">${r.related.toLocaleString("ko-KR")}건</td>` +
+          `<td class="n">${won(r.amount)}</td>` +
+          `<td class="c">${esc(r.sev)}</td></tr>`);
+      });
+      H.push(`<tr class="sum"><td class="c">합계</td><td>${M.rules.length}개 규칙 · 경보 ${M.alertCount}건</td>` +
+        `<td class="sm">특정금융정보법·외국환거래법 등 7대 금융법</td><td class="n">${ruleTotal.toLocaleString("ko-KR")}건</td>` +
+        `<td class="n">${won(amountTotal)}</td><td class="c">${esc(M.topSev)}</td></tr>`);
+    } else {
+      H.push('<tr><td colspan="6">탐지된 경보가 없습니다 — 규칙별 근거표를 생략합니다.</td></tr>');
+    }
+    H.push("</table>");
+    H.push('<p class="doc-note">※ 관련 거래 건수·금액은 각 경보가 탐지한 구간(창)의 거래 건수·금액 합계입니다(구간이 겹치면 중복될 수 있음). ' +
+      "적용 법령 조항은 kofiu-harness 법령 DB(kofiu_legal_db.json · legal-notes.js)에서 자동 매칭한 값이며, 제출 전 원문 대조가 필요합니다.</p>");
+
+    /* 4. 기관별 위험도 */
+    H.push("<h2>4. 기관별 위험도</h2>");
+    H.push('<table class="t"><tr><th>기관</th><th style="width:60pt">위험도(0~100)</th><th style="width:44pt">경보</th><th style="width:52pt">거래</th><th>입금(원)</th><th>출금(원)</th></tr>');
+    if (M.inst.length) {
+      M.inst.forEach((i) => {
+        H.push(`<tr><td>${X(i.bank)}</td><td class="n">${i.score}</td><td class="n">${i.alerts}</td>` +
+          `<td class="n">${i.n}</td><td class="n">${won(i.inflow)}</td><td class="n">${won(i.outflow)}</td></tr>`);
+      });
+      H.push(`<tr class="sum"><td>합계</td><td class="n">—</td><td class="n">${M.alertCount}</td><td class="n">${M.txCount}</td>` +
+        `<td class="n">${won(M.inst.reduce((s, i) => s + i.inflow, 0))}</td>` +
+        `<td class="n">${won(M.inst.reduce((s, i) => s + i.outflow, 0))}</td></tr>`);
+    } else {
+      H.push('<tr><td colspan="6">거래내역 없음(보고대장만 분석)</td></tr>');
+    }
+    H.push("</table>");
+
+    /* 5. 비식별화 원칙 */
+    H.push("<h2>5. 비식별화(개인정보) 처리 원칙</h2>");
+    H.push('<table class="t">');
+    H.push(`<tr><td class="k">성명(거래 상대방·CDD 고객)</td><td>가운데 글자 마스킹 — 예: <b>${esc(maskedName)}</b></td></tr>`);
+    H.push(`<tr><td class="k">계좌번호</td><td>앞 3자리만 유지하고 나머지 마스킹 — 예: <b>${esc(maskedAcct)}</b></td></tr>`);
+    H.push('<tr><td class="k">법인·기관명</td><td>개인 식별정보가 아니므로 그대로 표기(0바이트 마스킹기와 같은 정책)</td></tr>');
+    H.push('<tr><td class="k">동일 대상 묶음</td><td>문서 안에서 같은 계좌는 같은 가명(#A01 · #A02 …)으로 표시</td></tr>');
+    H.push(`<tr><td class="k">분석기 현재 모드</td><td>${M.pii.masked
+      ? "입력 자료가 이미 비식별화된 상태(마스킹 문자 확인) — 문서에도 마스킹된 값만 사용"
+      : "원문 포함 자료 → 문서 생성 시점에 자동 마스킹(원문 실명·계좌번호는 문서에 기재하지 않음)"}</td></tr>`);
+    H.push(`<tr><td class="k">원문 식별자 잔존</td><td>없음 — 문서 생성 직전에 전량 치환·재점검(대상 식별자 성명 ${M.idmap.names.size}건 / 계좌 ${M.idmap.accts.size}개)</td></tr>`);
+    H.push("</table>");
+
+    /* 6. 검토 의견 */
+    H.push("<h2>6. 검토 의견(초안)</h2>");
+    H.push('<ol class="doc-ol">');
+    H.push(`<li>R1~R13 중 <b>${M.rules.length}개 규칙</b>에서 경보 <b>${M.alertCount}건</b>이 탐지되었고, 종합 위험도는 <b>${M.risk.score}/100(${esc(M.risk.band)})</b>, 최고 심각도는 <b>${esc(M.topSev)}</b>입니다.</li>`);
+    if (M.rules.length) {
+      H.push(`<li>STR 제출 검토 대상 규칙은 ${M.rules.map((r) => `<b>R${esc(r.no)}</b>(${r.hits}건·${esc(r.sev)})`).join(", ")}이며, CRITICAL·HIGH 규칙을 우선 검토합니다.</li>`);
+      const checks = M.rules.slice(0, 3).filter((r) => r.checks.length)
+        .map((r) => `R${r.no} — ${r.checks.map(Y).map(esc).join(" / ")}`);
+      if (checks.length) H.push(`<li>추가 확인 사항: ${checks.join(" · ")}.</li>`);
+    }
+    H.push("<li>거래 목적·자금 원천 확인서를 징구하고, 소명되지 않는 건은 의심거래보고(STR) 대상으로 확정합니다(특정금융정보법 제4조).</li>");
+    H.push("<li>1,000만원 이상 현금거래는 고액현금거래보고(CTR) 대상 여부를 확인합니다(제4조의2·시행령 제10조).</li>");
+    H.push("<li>가상자산 이체는 전신송금 정보(송수신인·지갑주소)를 대조합니다(제5조의3).</li>");
+    H.push("<li>해외송금 분할 건은 외국환거래법상 신고·등록 여부를 확인합니다(제8조·제16조·제18조).</li>");
+    H.push("<li>CDD 누락·재확인 도래 건은 8항목 확인 후 보완합니다(제5조의2·시행령 제10조의2).</li>");
+    H.push("</ol>");
+    H.push(`<div class="caution">⚠️ ${esc(STR_REVIEW_CAUTION)} — 본 문서는 자동 분석 보조 자료이며, 사실관계 확인·보고 여부 판단·서명은 담당자가 수행합니다.</div>`);
+
+    /* 결재란 */
+    H.push("<h2>7. 검토·결재</h2>");
+    H.push('<table class="doc-sign">');
+    H.push('<tr><th style="width:33%">담당</th><th style="width:33%">팀장</th><th style="width:34%">과장</th></tr>');
+    H.push('<tr><td class="sig">서명</td><td class="sig">서명</td><td class="sig">서명</td></tr>');
+    H.push(`<tr><td>${stamp.slice(0, 10)}</td><td>&nbsp;</td><td>&nbsp;</td></tr>`);
+    H.push("</table>");
+    H.push('<p class="doc-note">작성: kofiu-harness 자동 조립(초안) · 검토자·결재자는 서명란에 직접 서명합니다. 문서번호는 화면에서 자동 생성한 값으로, 시행 시 소관 부서 문서번호로 대체하십시오.</p>');
+
+    H.push(`<p class="doc-foot"><b>비밀유지(특정금융정보법 제12조)</b> — 본 의견서는 분석 보조 자료이며 목적 외 제공·누설할 수 없습니다. ` +
+      `거래 원장과 파일은 이 PC의 브라우저 메모리에서만 처리되었고 서버로 전송되지 않았습니다(외부 전송 ${M.bytes} B · 실증 서명 ${M.sig}). ` +
+      `${esc(STR_REVIEW_CAUTION)}.</p>`);
+    H.push("</body></html>");
+
+    /* 최종 안전망 — 혹시 본문에 남은 원문 식별자가 있으면 한 번 더 치환한다(마스킹 누락 방지). */
+    let html = H.join("\n");
+    const rawNames = [...M.idmap.names.keys()].filter((k) => k !== M.idmap.names.get(k));
+    const rawAccts = [...M.idmap.accts.keys()];
+    if (rawNames.some((k) => html.indexOf(k) >= 0) || rawAccts.some((k) => html.indexOf(k) >= 0)) {
+      html = strScrub(html, M.idmap);
+    }
+
+    /* ── 요약 보고서(Markdown) — 클립보드 복사용. .doc 과 같은 값·같은 마스킹을 쓴다. */
+    const md = [];
+    md.push(`# ${STR_REVIEW_TITLE}`);
+    md.push("");
+    md.push(`- 작성 일시: ${stamp}`);
+    md.push(`- 문서번호(초안): ${docNo}`);
+    md.push(`- 0바이트 로컬 생성 확인: 외부 전송 **${M.bytes} B** · 외부 요청 ${M.extReq}건 · 실증 서명 \`${M.sig}\``);
+    md.push(`- 검토 대상: ${Y(target)} (${M.banks.length}개 기관) · 분석 기간 ${M.fdate(M.dmin)} ~ ${M.fdate(M.dmax)}`);
+    md.push(`- 적용 기준: ${Y(M.pset.label)}(${Y(M.pset.sub)}) · R12·R13 법정 기준 고정`);
+    md.push("");
+    md.push("## 1. 분석 요약");
+    md.push("");
+    md.push("| 항목 | 값 |");
+    md.push("|---|---|");
+    md.push(`| 총 거래 건수 | **${M.txCount.toLocaleString("ko-KR")}건** (입금 ${M.flow.nIn} · 출금 ${M.flow.nOut}) |`);
+    md.push(`| 탐지 규칙 건수 | **${M.rules.length}종** / R1~R13 · 경보 ${M.alertCount}건 (CRITICAL ${M.crit} · HIGH ${M.high} · MEDIUM ${M.mid}) |`);
+    md.push(`| 최고 위험도 | 종합 **${M.risk.score}/100 (${Y(M.risk.band)})** · 최고 심각도 **${M.topSev}** · 기관별 최고 ${instMax} |`);
+    md.push(`| 자금 흐름 요약 | ${M.flow.lines.map(Y).join(" / ")} |`);
+    md.push("");
+    md.push("## 2. 탐지 규칙별 상세 근거");
+    md.push("");
+    md.push("| 규칙 ID | 탐지 내용 | 적용 법령 조항 | 관련 거래 | 관련 금액(원) | 최고 심각도 |");
+    md.push("|---|---|---|---|---:|---|");
+    if (M.rules.length) {
+      M.rules.forEach((r) => {
+        md.push(`| R${r.no} | ${Y(r.label)}${r.names.length ? ` (${Y(r.names.join(" / "))})` : ""} | ` +
+          `${Y(r.hooks.join(" · ") || "—")} | ${r.related}건 | ${won(r.amount)} | ${r.sev} |`);
+      });
+      md.push(`| **합계** | ${M.rules.length}개 규칙 · 경보 ${M.alertCount}건 | 7대 금융법 | ${ruleTotal}건 | ${won(amountTotal)} | ${M.topSev} |`);
+      md.push("");
+      md.push("※ 관련 거래·금액은 경보별 탐지 구간(창)의 합계입니다(구간이 겹치면 중복될 수 있음). 적용 법령은 법령 DB 자동 매칭값입니다.");
+    } else {
+      md.push("| — | 탐지된 경보 없음 | — | — | — | — |");
+    }
+    md.push("");
+    md.push("## 3. 기관별 위험도");
+    md.push("");
+    md.push("| 기관 | 위험도 | 경보 | 거래 | 입금(원) | 출금(원) |");
+    md.push("|---|---:|---:|---:|---:|---:|");
+    M.inst.forEach((i) => md.push(`| ${Y(i.bank)} | ${i.score} | ${i.alerts} | ${i.n} | ${won(i.inflow)} | ${won(i.outflow)} |`));
+    md.push("");
+    md.push("## 4. 비식별화 처리");
+    md.push("");
+    md.push(`- 성명: 가운데 글자 마스킹(예: ${maskedName}) · 계좌: 앞 3자리만 유지(예: ${maskedAcct}) · 법인명은 유지`);
+    md.push(`- 분석기 모드: ${M.pii.masked ? "입력 자료 비식별화 상태" : "원문 입력 → 문서 생성 시 자동 마스킹"} · 원문 식별자 미기재(전량 치환)`);
+    md.push("");
+    md.push("## 5. 검토 의견");
+    md.push("");
+    md.push(`- 종합 위험도 ${M.risk.score}/100(${M.risk.band}) · 최고 심각도 ${M.topSev} — ${M.rules.length}개 규칙 ${M.alertCount}건 탐지`);
+    if (M.rules.length) {
+      md.push(`- STR 제출 검토 대상: ${M.rules.map((r) => `R${r.no}(${r.hits}건·${r.sev})`).join(", ")}`);
+      const checks = M.rules.slice(0, 3).filter((r) => r.checks.length).map((r) => `R${r.no} ${Y(r.checks.join(" / "))}`);
+      if (checks.length) md.push(`- 추가 확인: ${checks.join(" · ")}`);
+    }
+    md.push("- 거래 목적·자금 원천 확인서 징구 → STR 제출 여부 확정(특정금융정보법 제4조) · CTR·CDD·Travel Rule 대조");
+    md.push("");
+    md.push(`> ⚠️ ${STR_REVIEW_CAUTION}. 본 요약은 자동 분석 보조 자료입니다.`);
+    md.push("");
+    md.push(`_비밀유지(특정금융정보법 제12조) · kofiu-harness 브라우저 로컬 생성(외부 전송 ${M.bytes} B)_`);
+
+    return { html, md: md.join("\n"), sig: M.sig,
+      filename: `결재용_STR_검토_의견서_초안_${ymd}_${hm}.doc`,
+      mdFilename: `STR_요약보고서_${ymd}_${hm}.md` };
+  }
+
+  function strMsg(text, bad) {
+    const el = $("#anStrRevMsg");
+    if (!el) return;
+    el.textContent = text;
+    el.style.color = bad ? "#F87171" : "#5EEAD4";
+  }
+
+  function exportStrReviewDoc() {
+    if (!STATE.tx.length && !STATE.alerts.length) return false;
+    const { html, filename, sig } = strReviewDoc();
+    const blob = new Blob(["\ufeff" + html], { type: "application/msword;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    const btn = $("#anStrDoc");
+    if (btn) {
+      const before = btn.innerHTML;
+      btn.textContent = "생성됨 ✓";
+      setTimeout(() => { btn.innerHTML = before; }, 1800);
+    }
+    strMsg(`결재용 STR 검토 의견서(.doc)를 만들었습니다 — 결재란·규칙별 근거표·마스킹만 포함 · 실증 서명 ${sig} · 네트워크 0건.`, false);
+    return true;
+  }
+
+  async function copyStrReviewMd() {
+    if (!STATE.tx.length && !STATE.alerts.length) return false;
+    const { md, mdFilename } = strReviewDoc();
+    const btn = $("#anStrMd");
+    const before = btn ? btn.innerHTML : "";
+    let done = "clipboard";
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("clipboard 미지원");
+      await navigator.clipboard.writeText(md);
+    } catch (e) {
+      /* 폴백 1: 숨은 편집 영역 선택 + execCommand (구형·비보안 컨텍스트) */
+      let ok = false;
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = md;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        ta.remove();
+      } catch (err) { ok = false; }
+      if (ok) done = "fallback";
+      else {
+        /* 폴백 2: 클립보드가 막힌 환경(일부 망분리 PC)은 .md 파일로 내려받는다 */
+        const blob = new Blob(["\ufeff" + md], { type: "text/markdown;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = mdFilename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        done = "download";
+      }
+    }
+    if (btn) { btn.textContent = done === "download" ? "저장됨 ✓" : "복사됨 ✓"; setTimeout(() => { btn.innerHTML = before; }, 1800); }
+    strMsg(done === "download"
+      ? "클립보드가 막혀 요약 보고서를 .md 파일로 내려받았습니다 — 메신저·회의록에 붙여넣으세요."
+      : "요약 보고서(.md)를 복사했습니다 — 메신저·회의록·보고 메일에 Ctrl+V로 붙이세요(0B · 마스킹 값만).", false);
+    return true;
+  }
+
   function download(name, text) {
     const blob = new Blob(["\ufeff" + text], { type: "text/markdown;charset=utf-8" });
     const a = document.createElement("a");
@@ -2849,6 +3363,10 @@
     const dc = $("#anDocCopy"); if (dc) dc.disabled = !(STATE.tx.length || STATE.alerts.length);
     const dx = $("#anDocExport"); if (dx) dx.disabled = !(STATE.tx.length || STATE.alerts.length);
     const dm = $("#anDocMsg"); if (dm) dm.textContent = "";
+    // 📄 결재용 STR 검토 의견서(.doc) · 📋 요약 보고서(.md) — 같은 결과에서 바로 결재·보고로
+    const sd = $("#anStrDoc"); if (sd) sd.disabled = !(STATE.tx.length || STATE.alerts.length);
+    const sm = $("#anStrMd"); if (sm) sm.disabled = !(STATE.tx.length || STATE.alerts.length);
+    const srm = $("#anStrRevMsg"); if (srm) srm.textContent = "";
     const csv = $("#anCsv"); if (csv) csv.disabled = !STATE.alerts.length;
     const pr = $("#anPrint"); if (pr) pr.disabled = !(STATE.tx.length || STATE.alerts.length);
     recordMonitor();
@@ -3061,6 +3579,11 @@
     if (doc) doc.addEventListener("click", () => { copyDocTables(); });
     const docx = $("#anDocExport");
     if (docx) docx.addEventListener("click", () => { exportDocReport(); });
+    // 결재용 STR 검토 의견서(.doc) · 요약 보고서(.md) 복사 — 이 탭의 분석 결과에서만 조립한다(0B)
+    const strDoc = $("#anStrDoc");
+    if (strDoc) strDoc.addEventListener("click", () => { exportStrReviewDoc(); });
+    const strMd = $("#anStrMd");
+    if (strMd) strMd.addEventListener("click", () => { copyStrReviewMd(); });
     const prn = $("#anPrint");
     if (prn) prn.addEventListener("click", () => {
       if (!openPrintReport()) return;
@@ -3090,6 +3613,9 @@
       const dc = $("#anDocCopy"); if (dc) dc.disabled = true;
       const dx = $("#anDocExport"); if (dx) dx.disabled = true;
       const dm = $("#anDocMsg"); if (dm) dm.textContent = "";
+      const sd = $("#anStrDoc"); if (sd) sd.disabled = true;
+      const sm = $("#anStrMd"); if (sm) sm.disabled = true;
+      const srm = $("#anStrRevMsg"); if (srm) srm.textContent = "";
       const c = $("#anCsv"); if (c) c.disabled = true;
       const pp = $("#anPrint"); if (pp) pp.disabled = true;
       const rb = $("#anRuleBar"); if (rb) rb.innerHTML = '<div class="an-empty">R1~R13 히트 요약은 분석 후 표시됩니다.</div>';
@@ -3104,6 +3630,8 @@
     queue: () => QUEUE, queueRemove, queueClear, queueRename,
     alertsCsv, ruleSummary, reportHtml, openPrintReport, closePrintReport,
     docTables, copyDocTables, docReport, exportDocReport, DOC_TITLE,
+    strReviewDoc, exportStrReviewDoc, copyStrReviewMd, strNameMask, strAcctMask,
+    STR_REVIEW_TITLE, STR_REVIEW_CAUTION,
     guessMapping, profileFromMap, profileJson, runAnalysis, renderMapper, refreshPreview,
     synthFile, synthAoa, synthTransactions,
     applyAgencyPreset, agencyInfo, agencyOutHtml, showAgencyOut, downloadAgencyPreset, copyAgencyCli,

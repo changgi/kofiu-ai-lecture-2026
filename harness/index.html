@@ -1578,11 +1578,16 @@ body.sr-on .ms-toast{display:none}
           <button class="btn w" id="anToMasker" type="button" disabled style="margin-top:8px">STR 초안 0바이트 마스킹(#masker)으로 보내기</button>
           <button class="btn w" id="anDocCopy" type="button" disabled style="margin-top:8px">공문서·한글 표 복사 <em class="an-docv">보고서 3표</em></button>
           <button class="btn w" id="anDocExport" type="button" disabled style="margin-top:8px">📄 공문서 보고서(.doc) 저장 <em class="an-docv">원클릭 · 0B</em></button>
+          <button class="btn w primary" id="anStrDoc" type="button" disabled style="margin-top:8px">📄 결재용 STR 검토 의견서(.doc) 생성 <em class="an-docv">결재란 · 비식별</em></button>
+          <button class="btn w" id="anStrMd" type="button" disabled style="margin-top:8px">📋 요약 보고서(.md) 복사 <em class="an-docv">회의록 · 메신저</em></button>
+          <p class="an-docmsg" id="anStrRevMsg" aria-live="polite"></p>
           <p class="an-docmsg" id="anDocMsg" aria-live="polite"></p>
           <button class="btn w" id="anCsv" type="button" disabled style="margin-top:8px">탐지 결과 CSV 내려받기</button>
           <button class="btn w" id="anPrint" type="button" disabled style="margin-top:8px">분석 리포트 인쇄 / PDF</button>
           <p class="an-small"><b>공문서·한글 표 복사</b> — 기관별 위험도·R1~R13 요약·경보 내역 3표를 <b>서식 있는 표</b>로 복사합니다. 한글(HWP)·워드·메일 본문에 Ctrl+V, 엑셀에는 탭 구분으로 붙습니다.<br>
             <b>공문서 보고서(.doc) 저장</b> — 같은 결과를 <b>[붙임] AI 기반 거래·규정 자동 탐지 분석 보고서</b> 한 장으로 만들어 워드에서 바로 열고, 한글에서는 [파일 → 불러오기]로 엽니다(HTML 기반 .doc). 문서번호·분석 개요·R1~R13 적발 요약·핵심 이상거래·기관별 위험도·조치 사항·<b>0B 무전송 실증 서명</b>·결재란이 들어가고, 파일은 브라우저에서만 만들어집니다(네트워크 0건).<br>
+            <b>결재용 STR 검토 의견서(.doc) 생성</b> — 분석 결과를 <b>금융정보분석원 이상거래(STR) 심사 검토 의견서 초안</b>(A4 · UTF-8)으로 조립합니다. 문서 제목·작성 일시(KST)·<b>0바이트 로컬 생성 확인 배지</b>·분석 요약(총 거래 건수·탐지 규칙 건수·최고 위험도·자금 흐름)·<b>규칙별 근거표</b>(규칙 ID·탐지 내용·적용 법령 조항·관련 거래 건수/금액)·비식별화 원칙·<b>담당·팀장·과장 결재란</b>이 들어가고, 식별자는 <b>마스킹 값(김*상 · 110-***-****** #A01)</b>만 씁니다. 원문 실명·계좌는 문서에 남기지 않으며, 파일은 브라우저에서만 만들어집니다(네트워크 0건).<br>
+            <b>요약 보고서(.md) 복사</b> — 같은 내용을 Markdown으로 클립보드에 복사합니다. 메신저·회의록·보고 메일에 바로 붙여넣고, 클립보드가 막힌 PC에서는 .md 파일로 내려받습니다.<br>
             <b>STR 초안 → #masker로 보내기</b> — 초안을 마스킹 화면에 채워 원문 없이 AI에 붙여넣습니다. 비밀유지(제12조) 문구 포함 · 제출 전 보고책임자 검토 필수 · 리포트는 A4 2~3장으로 인쇄됩니다.</p></div>
       </aside>
     </div>
@@ -2452,7 +2457,7 @@ v.addEventListener("error",()=>{
 <script src="assets/legal-notes.js?v=1"></script>
 <script src="assets/kofiu_search.js?v=6"></script>
 <script src="assets/audit-monitor.js?v=1"></script>
-<script src="assets/analyzer.js?v=21"></script>
+<script src="assets/analyzer.js?v=22"></script>
 <script src="assets/agency-presets.js?v=1"></script>
 <script src="assets/agency-lenses.js?v=2"></script>
 <script src="../assets/prompts-data.js?v=1"></script>
