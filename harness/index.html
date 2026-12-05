@@ -326,6 +326,102 @@ footer a{color:var(--muted)}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.track{transition:none}}
+
+/* ── 📊 4대 심사기준 실측 근거 패널 ───────────────────────────────── */
+#criteria{padding:62px 0 66px;background:linear-gradient(180deg,#0A101C,#070B14)}
+.crit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2)}
+.crit-card{background:var(--panel);padding:24px 22px 20px;display:flex;flex-direction:column;position:relative;transition:background .2s}
+.crit-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--line2);transition:.2s}
+.crit-card:hover{background:var(--panel2)}
+.crit-card:hover::before{background:var(--gold)}
+.crit-card header{display:flex;align-items:baseline;gap:9px}
+.crit-card .cn{font-family:var(--serif);font-size:25px;line-height:1;color:rgba(212,175,55,.38);letter-spacing:-.02em}
+.crit-card header b{font-size:15px;color:var(--ink);letter-spacing:-.02em}
+.crit-card header i{font-style:normal;font-size:10px;color:var(--soft);margin-left:auto;letter-spacing:.06em;white-space:nowrap}
+.crit-card p{font-size:12.5px;color:var(--muted);line-height:1.78;margin-top:11px}
+.crit-num{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line2);border:1px solid var(--line2);margin-top:14px}
+.crit-num div{background:#0A111D;padding:9px 10px;min-width:0}
+.crit-num b{display:block;font-size:15.5px;color:var(--gold2);letter-spacing:-.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crit-num span{display:block;font-size:10px;color:var(--soft);margin-top:2px;line-height:1.4}
+.crit-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:15px}
+.crit-links a{font-size:11px;color:var(--cyan);border:1px solid rgba(94,234,212,.28);border-radius:3px;padding:4px 8px;transition:.18s;white-space:nowrap}
+.crit-links a:hover{background:rgba(94,234,212,.1);border-color:var(--cyan)}
+.crit-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;font-size:12.5px;color:var(--soft)}
+.crit-cta .btn{padding:10px 16px;font-size:12.5px}
+@media(max-width:1040px){.crit-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.crit-grid{grid-template-columns:1fr}.crit-card{padding:20px 17px 18px}
+  #criteria{padding:46px 0 50px}.crit-num b{font-size:14.5px}}
+
+/* ── 🎬 30초 자동 시연 무대 ─────────────────────────────────────── */
+.sr-stage{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(1120px,calc(100vw - 24px));
+  z-index:78;border:1px solid rgba(212,175,55,.5);border-radius:10px;overflow:hidden;color:var(--ink);
+  background:linear-gradient(180deg,#0E1626,#080D17);box-shadow:0 26px 64px rgba(0,0,0,.62)}
+.sr-stage[hidden]{display:none}
+.sr-hd{display:flex;align-items:center;gap:12px;padding:10px 12px 9px 14px;border-bottom:1px solid var(--line2)}
+.sr-hd>b{font-size:13px;letter-spacing:-.01em;white-space:nowrap}
+.sr-live{font-size:11.5px;font-weight:700;color:var(--cyan);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-timer{flex:none;font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted);border:1px solid var(--line2);border-radius:4px;padding:2px 7px}
+.sr-zero{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--soft);white-space:nowrap}
+.sr-zero b{color:var(--ok);font-size:13px;font-variant-numeric:tabular-nums}
+.sr-zero.hit b{animation:srHit .9s ease 2}
+@keyframes srHit{0%,100%{text-shadow:none}50%{text-shadow:0 0 14px rgba(52,211,153,.95);transform:scale(1.12)}}
+.sr-x{border:0;background:none;color:var(--soft);font-size:13px;cursor:pointer;padding:4px 6px;flex:none}
+.sr-x:hover{color:var(--gold2)}
+.sr-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line2)}
+.sr-step{display:flex;gap:9px;padding:12px 13px 13px;background:#0A111D;transition:background .3s;min-width:0}
+.sr-step .n{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;
+  font-size:10.5px;font-weight:700;color:var(--soft);transition:.25s}
+.sr-step>div{min-width:0}
+.sr-step b{display:block;font-size:12px;color:var(--body);line-height:1.4;letter-spacing:-.01em}
+.sr-step em{display:block;font-style:normal;font-size:10.5px;color:var(--soft);margin-top:2px;line-height:1.45}
+.sr-step .v{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:6px;
+  font-variant-numeric:tabular-nums;line-height:1.45}
+.sr-step.run{background:#111B2E}
+.sr-step.run .n{border-color:var(--gold);color:var(--gold2);animation:srPulse 1.1s ease-in-out infinite}
+.sr-step.run b{color:var(--ink)}
+.sr-step.run .v{color:var(--cyan)}
+.sr-step.done .n{background:var(--gold);border-color:var(--gold);color:#0A101C}
+.sr-step.done .v{color:var(--ok)}
+.sr-step.fail .n{border-color:var(--crit);color:var(--crit)}
+.sr-step.fail .v{color:var(--crit)}
+@keyframes srPulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,.45)}50%{box-shadow:0 0 0 5px rgba(212,175,55,0)}}
+.sr-prev{border-top:1px solid var(--line2);background:#060A12;padding:8px 12px 10px}
+.sr-prev[hidden]{display:none}
+.sr-prev-hd{display:flex;align-items:center;gap:10px;padding:1px 0 7px;font-size:10.5px;color:var(--soft);min-width:0}
+.sr-prev-hd b{color:var(--gold2);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-prev-hd #srPvSig{flex:none;font-variant-numeric:tabular-nums}
+.sr-prev-hd button{margin-left:auto;flex:none;font-family:inherit;font-size:11px;font-weight:700;color:#0A101C;
+  background:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:5px 10px;cursor:pointer}
+.sr-prev-hd button:hover{background:var(--gold2)}
+#srPvFrame{width:100%;height:280px;border:1px solid var(--line2);border-radius:4px;background:#fff}
+.sr-ft{display:flex;align-items:center;gap:10px;padding:8px 13px 9px;font-size:10.5px;color:var(--soft);line-height:1.5}
+.sr-ft #srFoot{flex:1;min-width:0;overflow:hidden}
+.sr-ft button{flex:none;font-family:inherit;font-size:11px;font-weight:700;color:var(--gold2);background:rgba(212,175,55,.08);
+  border:1px solid rgba(212,175,55,.45);border-radius:4px;padding:5px 10px;cursor:pointer}
+.sr-ft button[hidden]{display:none}
+.sr-bar{height:2px;background:rgba(212,175,55,.15)}
+.sr-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1.2s linear}
+.btn.sr-cta{box-shadow:0 0 0 1px rgba(240,215,122,.4) inset,0 10px 26px rgba(212,175,55,.24)}
+body.sr-on .ms-dock{display:none}
+body.sr-on .ms-toast{display:none}
+@media(max-width:760px){
+  .sr-stage{left:0;right:0;bottom:0;width:100%;transform:none;border-radius:10px 10px 0 0;max-height:64vh;overflow-y:auto}
+  .sr-hd{flex-wrap:wrap;gap:5px 9px;padding:9px 10px 8px}
+  .sr-hd>b{font-size:12px}
+  .sr-live{order:5;flex:1 1 100%;font-size:10.5px;white-space:normal;line-height:1.4}
+  .sr-zero{margin-left:auto}
+  .sr-steps{grid-template-columns:repeat(2,1fr)}
+  .sr-step{padding:9px 10px 10px;gap:7px}
+  .sr-step b{font-size:11.5px}
+  .sr-step em{display:none}
+  .sr-step .v{font-size:11px;margin-top:4px}
+  #srPvFrame{height:28vh}
+  .sr-prev{padding:7px 10px 9px}
+  .sr-ft{padding:7px 10px 8px;font-size:10px;flex-wrap:wrap;gap:6px}
+  .sr-ft #srFoot{flex:1 1 100%;overflow:visible}
+  .sr-ft button{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){.sr-step.run .n{animation:none}.sr-bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -349,6 +445,7 @@ footer a{color:var(--muted)}
       <a href="../faq/">현장 Q&amp;A</a>
       <a href="#resources">자료</a>
     </nav>
+    <button class="nav-tour" id="srStartNav" type="button">🎬 30초 시연</button>
     <button class="nav-tour" id="tourStartNav" type="button">🎯 1분 투어</button>
     <a class="nav-cta" href="kofiu-harness.zip" download>하네스 내려받기</a>
   </div>
@@ -385,6 +482,39 @@ footer a{color:var(--muted)}
   <div class="tour-prog"><i id="tourProg"></i></div>
 </div>
 
+<!-- 🎬 30초 자동 시연 무대 (showreel.js 가 제어 · 기본 숨김) -->
+<div class="sr-stage" id="srStage" role="region" aria-label="30초 자동 시연" hidden>
+  <div class="sr-hd">
+    <b>🎬 30초 자동 시연</b>
+    <span class="sr-live" id="srLive" aria-live="polite">대기</span>
+    <span class="sr-timer" id="srTimer">0.0s</span>
+    <span class="sr-zero" id="srZero"><span id="srReq">외부 요청 0건</span><b id="srBytes">0 B</b> 서버 전송</span>
+    <button class="sr-x" id="srClose" type="button" aria-label="시연 닫기">✕</button>
+  </div>
+  <ol class="sr-steps" id="srSteps">
+    <li class="sr-step" id="srStep1" data-step="1"><span class="n">1</span><div>
+      <b>6개 기관 엑셀 52건 로드</b><em>국민·신한·농협·신협·VASP·핀테크</em>
+      <i class="v" id="srVal1">대기</i></div></li>
+    <li class="sr-step" id="srStep2" data-step="2"><span class="n">2</span><div>
+      <b>0바이트 개인정보 마스킹</b><em>이름·계좌·주민번호 → #1 · #A01</em>
+      <i class="v" id="srVal2">대기</i></div></li>
+    <li class="sr-step" id="srStep3" data-step="3"><span class="n">3</span><div>
+      <b>R1~R13 23건 경보 탐지</b><em>위험도 · R1b 근거 조문 펼침</em>
+      <i class="v" id="srVal3">대기</i></div></li>
+    <li class="sr-step" id="srStep4" data-step="4"><span class="n">4</span><div>
+      <b>STR 공문서(.doc) 미리보기</b><em>6개 항목 · 실증 서명</em>
+      <i class="v" id="srVal4">대기</i></div></li>
+  </ol>
+  <div class="sr-prev" id="srPrev" hidden>
+    <div class="sr-prev-hd"><b id="srPvName">—</b><span id="srPvSig"></span>
+      <button id="srPvDl" type="button">.doc 내려받기 ↓</button></div>
+    <iframe id="srPvFrame" title="STR 공문서(.doc) 미리보기" sandbox></iframe>
+  </div>
+  <div class="sr-ft"><span id="srFoot">클릭 1번으로 4단계를 실제 실행합니다 · 파일은 이 브라우저 메모리에서만 처리됩니다.</span>
+    <button id="srAgain" type="button" hidden>다시 실행 ↺</button></div>
+  <div class="sr-bar"><i id="srBar"></i></div>
+</div>
+
 <!-- HERO -->
 <section class="hero" style="border-bottom:1px solid var(--line)">
   <div class="wrap hero-grid">
@@ -396,7 +526,9 @@ footer a{color:var(--muted)}
         4대 에이전트와 5대 스킬이 R1~R13으로 스머핑을 찾고, 7개 법령 조문을 붙이고,
         법집행기관 통보용 공문 초안까지 씁니다.</p>
       <div class="actions">
-        <button class="btn primary tour-cta" id="tourStart" type="button">🎯 1분 핵심 시연 투어 <em>3단계 · 클릭 3번</em></button>
+        <button class="btn primary sr-cta" id="srStart" type="button">🎬 30초 자동 시연 <em>심사위원 원클릭 · 4단계</em></button>
+        <button class="btn tour-cta" id="tourStart" type="button">🎯 1분 핵심 시연 투어 <em>3단계 · 클릭 3번</em></button>
+        <a class="btn" href="#criteria">📊 4대 심사기준 실측 근거</a>
         <a class="btn" href="#missions">🎯 실습 미션 5종 <em>10분 · 자동 채점</em></a>
         <a class="btn" href="kofiu-harness.zip" download>kofiu-harness.zip 내려받기</a>
         <a class="btn" href="#demo">3분 시연 보기</a>
@@ -425,6 +557,64 @@ footer a{color:var(--muted)}
     <div><b>417/417</b><span>회귀·교차검증 통과</span></div>
   </div>
 </div>
+
+<!-- 📊 4대 심사기준 실측 근거 패널 -->
+<section id="criteria">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">EVALUATION · 4 CRITERIA</p><h2>4대 심사기준,<br>실측 근거로 답합니다</h2></div>
+      <p>주장이 아니라 이 페이지에서 지금 실행되는 숫자입니다. 카드의 바로가기를 누르면 그 근거 화면으로 이동하고, 🎬 버튼은 네 단계를 한 번에 실행합니다.</p>
+    </div>
+    <div class="crit-grid">
+      <article class="crit-card">
+        <header><span class="cn">01</span><b>문제인식</b><i>왜 필요한가</i></header>
+        <p>기관마다 열 이름·날짜·금액 표기가 다른 엑셀 6개를 손으로 맞추는 30분. 망분리 PC에서는 업로드형 AI 서비스를 아예 쓸 수 없고, 개인정보 원문을 클라우드로 보내면 특금법 제12조(비밀유지) 위반 소지가 남습니다.</p>
+        <div class="crit-num">
+          <div><b>1,084,143건</b><span>2024 STR 보고(연차보고서)</span></div>
+          <div><b>0 B</b><span>파일·거래원장 서버 전송</span></div>
+        </div>
+        <div class="crit-links"><a href="#what">3W 개요 →</a><a href="#analyzer">분석기 →</a><a href="#masker">PII 마스킹 →</a></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">02</span><b>구현</b><i>어떻게 만들었나</i></header>
+        <p>R1~R13 규칙과 자금 생애주기를 브라우저 JavaScript로 옮기고 Python CLI와 1:1 대조했습니다. 샘플·임의 xlsx·가상 2만 건까지 브라우저와 CLI 결과가 같습니다.</p>
+        <div class="crit-num">
+          <div><b>417/417</b><span>회귀·교차검증 통과</span></div>
+          <div><b>0.31초</b><span>6개 기관 52건 분석</span></div>
+          <div><b>13</b><span>탐지 규칙 R1~R13</span></div>
+          <div><b>7</b><span>법령 63조문 연결</span></div>
+        </div>
+        <div class="crit-links"><a href="#analyzer">무전송 엔진 →</a><a href="#skills">실행형 스킬 →</a><a href="#matrix">취약점 매트릭스 →</a></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">03</span><b>완성도</b><i>끝까지 되는가</i></header>
+        <p>웹에서 바로 쓰고, 설치가 막히는 PC는 OS별 스탠드얼론 패키지로 실행합니다. 강의는 24장 강의안·120분 큐시트로 돌아가고, 결과는 공문서(.doc)·A4 리포트·엑셀로 바로 나옵니다.</p>
+        <div class="crit-num">
+          <div><b>3종 ZIP</b><span>통합본 + OS별 2종</span></div>
+          <div><b>120분</b><span>큐시트 30구간</span></div>
+          <div><b>5종</b><span>실습 미션 자동 채점</span></div>
+          <div><b>.doc</b><span>공문서 원클릭 저장</span></div>
+        </div>
+        <div class="crit-links"><a href="#missions">실습 미션 →</a><a href="../presenter/">발표자 큐시트 →</a><a href="#resources">패키지 받기 →</a></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">04</span><b>확산</b><i>다른 기관도 쓰나</i></header>
+        <p>열 이름·임계치·근거 법령만 바꾸면 다른 기관 업무가 됩니다. 관세청(외국환 분할신고)·공정위(하도급 자금) 프리셋은 1클릭, 임의 엑셀은 컬럼 매퍼로 1분 안에 붙습니다.</p>
+        <div class="crit-num">
+          <div><b>3종</b><span>기관 프리셋(KoFIU·관세청·공정위)</span></div>
+          <div><b>9건→3경보</b><span>관세청 R11 예시</span></div>
+          <div><b>1분</b><span>임의 xlsx 컬럼 매핑</span></div>
+          <div><b>2만 건</b><span>가상 데이터 생성·분석</span></div>
+        </div>
+        <div class="crit-links"><a href="#anLens">기관 프리셋 체험 →</a><a href="docs-EXTENDING_FOR_YOUR_AGENCY.html">타 기관 확장 가이드 →</a></div>
+      </article>
+    </div>
+    <div class="crit-cta">
+      <button class="btn primary sr-cta" id="srStartPanel" type="button">🎬 30초 자동 시연 시작 <em>클릭 1번 · 4단계</em></button>
+      <span>6개 기관 52건 로드 → 0바이트 개인정보 마스킹 → R1~R13 23건 경보 → STR 공문서(.doc) 미리보기. 모두 이 브라우저 안에서 실행됩니다.</span>
+    </div>
+  </div>
+</section>
 
 <main>
 
@@ -2269,7 +2459,8 @@ v.addEventListener("error",()=>{
 <script src="assets/masker.js?v=5"></script>
 <script src="assets/pii-compare.js?v=1"></script>
 <script src="assets/tour.js?v=1"></script>
-<script src="assets/missions.js?v=1"></script>
+<script src="assets/missions.js?v=2"></script>
+<script src="assets/showreel.js?v=1"></script>
 <script src="assets/search.js?v=6"></script>
 </body>
 </html>

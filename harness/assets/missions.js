@@ -211,7 +211,13 @@
   }
 
   /* ── 검사 루프 ──────────────────────────────────────────────────── */
+  /* 자동 시연(showreel)이 도는 동안에는 잠시 멈춘다 — 무대 위에 알림이 겹치지 않게. */
+  var paused = false;
+  function pause() { paused = true; clearInterval(timer); timer = 0; }
+  function resume() { paused = false; if (!timer && !allDone()) timer = setInterval(poll, 400); }
+
   function poll() {
+    if (paused) return;
     var changed = false;
     MISSIONS.forEach(function (m) {
       if (st.done[m.id]) return;
@@ -413,7 +419,7 @@
   window.KOFIU_MISSIONS = {
     MISSION_LIST: MISSIONS,
     state: function () { return { done: Object.keys(st.done).map(Number), total: TOTAL, code: st.code }; },
-    report: reportText, reset: reset, poll: poll, go: go
+    report: reportText, reset: reset, poll: poll, go: go, pause: pause, resume: resume
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
