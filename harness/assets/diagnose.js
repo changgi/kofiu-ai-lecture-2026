@@ -221,6 +221,8 @@
     return "점수와 무관하게, 부서장 결재와 4주 일정이 있어야 도입이 남습니다.";
   }
 
+  function shortUrl(u) { return String(u || "").replace(/^https?:\/\/[^/]+\//, ""); }
+
   function envLine(a) {
     if (a[3] === "air") return "망분리 환경 — 이 하네스는 브라우저 안에서 계산해 서버 전송이 0B입니다. 업무망 원본을 밖으로 내보내지 않아도 됩니다.";
     if (a[3] === "block") return "외부 AI 차단 환경 — 클라우드 대신 브라우저 로컬 도구로 같은 분석을 할 수 있습니다.";
@@ -305,7 +307,7 @@
       return "<tr><td class='c'>" + r.rank + "순위</td>" +
         "<td><b>" + esc(r.icon + " " + r.name) + "</b><br><span class='ev'>" + esc(r.where) + "</span></td>" +
         "<td>" + esc(r.why) + "</td>" +
-        "<td>" + esc(r.first) + "<br><span class='ev'>" + esc(r.url) + "</span></td></tr>";
+        "<td>" + esc(r.first) + "<br><span class='ev'>" + esc(shortUrl(r.url)) + "</span></td></tr>";
     }).join("");
 
     var wrows = d.weeks.map(function (w) {
@@ -511,7 +513,7 @@
         cell(r.rank + "순위", 600, { align: "center", b: 1 }),
         cell(r.icon + " " + r.name + "\n" + r.where, 2300, { b: 1, sz: 16 }),
         cell(r.why, 3200, { sz: 16 }),
-        cell(r.first + "\n" + r.url, W_TW - 6100, { sz: 16 })
+        cell(r.first + "\n" + shortUrl(r.url), W_TW - 6100, { sz: 16 })
       ]));
     });
     bodyRows.push(tbl([600, 2300, 3200, W_TW - 6100], rrows));
