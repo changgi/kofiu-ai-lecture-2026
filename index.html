@@ -437,6 +437,29 @@
 .os-card .os-actions a{font-size:12.5px;font-weight:700;color:#7A4F00;border:1px solid rgba(180,131,9,.45);border-radius:999px;padding:6px 12px}
 .os-card .os-actions a.primary{background:#D4AF37;color:#241C00;border-color:#D4AF37}
 .os-card .os-meta{font-size:12.5px;color:var(--soft);margin-top:9px}
+  /* ---------- Claude × Blender 부록 (2026-12-06) ---------- */
+  .bl-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .sec-head.stack{display:block}
+  .sec-head.stack h2{max-width:960px}
+  .sec-head.stack>p{max-width:680px;margin-top:12px}
+  .bl-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:24px 26px;display:flex;flex-direction:column;
+    transition:border-color .18s,box-shadow .18s,transform .18s}
+  .bl-card:hover{border-color:var(--line2);box-shadow:0 18px 40px -30px rgba(15,23,42,.36);transform:translateY(-2px)}
+  .bl-k{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--blue-d);
+    background:var(--blue-t);border:1px solid var(--blue-t2);border-radius:20px;padding:3px 10px}
+  .bl-k.teal{color:var(--teal-d);background:var(--teal-t);border-color:var(--teal-t2)}
+  .bl-card h3{font-size:21px;margin-top:12px;letter-spacing:-.03em}
+  .bl-card p{font-size:15.5px;color:var(--muted);margin-top:7px;line-height:1.7}
+  .bl-go{margin-top:auto;padding-top:16px;font-size:13.5px;font-weight:700;color:var(--blue)}
+  .bl-five{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+  .bl-five li{font-size:14px;color:var(--body);border:1px solid var(--line);border-radius:10px;padding:11px 12px;
+    background:var(--surf);line-height:1.5}
+  .bl-five b{display:block;font-size:11px;color:var(--blue-d);letter-spacing:.6px;margin-bottom:2px;font-variant-numeric:tabular-nums}
+  .bl-cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+  .bl-src{font-size:12.5px;color:var(--soft)}
+  @media(max-width:900px){.bl-grid{grid-template-columns:1fr}.bl-five{grid-template-columns:1fr 1fr}
+    .bl-card{padding:22px 20px}.bl-src{width:100%}}
+
   /* ---------- 접근성 — 터치 타겟 44px · 모션 최소화 (2026-12-05) ---------- */
   @media(max-width:900px){
     .mnav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;font-size:12.5px}
@@ -515,6 +538,7 @@
     <a href="practice/">실습</a>
     <a href="#resources">자료실</a>
     <a href="browser-agents/">브라우저 도구</a>
+    <a href="#blender">Claude×Blender</a>
   </nav>
 </header>
 <div class="scrim" id="searchScrim" hidden></div>
@@ -798,12 +822,55 @@
     </div>
   </section>
 
+  <section class="block" id="blender" style="border-top:1px solid var(--line);background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%)">
+    <div class="wrap">
+      <div class="sec-head stack">
+        <div>
+          <p class="sec-k">NEW · APPENDIX · 3D</p>
+          <h2>Claude × Blender — 라이브·헤드리스 3D 제작</h2>
+        </div>
+        <p>프롬프트가 아니라 숫자로 짓는 3D. 연결 2방식과 숫자 5원칙, 감독·일꾼 역할 분담, 막혔을 때 처방전 4가지 —
+          5분 요약과 바로 쓰는 실습 템플릿.</p>
+      </div>
+
+      <div class="bl-grid">
+        <a class="bl-card" href="blender/#modes">
+          <span class="bl-k">LIVE</span>
+          <h3>창을 띄워 실시간으로 조종</h3>
+          <p>블렌더 창을 열어 두고 클로드가 씬·오브젝트·렌더를 직접 다룹니다. 형태를 탐색할 때 빠릅니다.</p>
+          <span class="bl-go">라이브 방식 보기 →</span>
+        </a>
+        <a class="bl-card" href="blender/#modes">
+          <span class="bl-k teal">HEADLESS</span>
+          <h3>창 없이 스크립트로 다시 짓기</h3>
+          <p>단계마다 .py 저장 · .blend 수동 수정 금지 · 매 빌드 렌더 검수. 같은 결과를 다시 만들어야 할 때.</p>
+          <span class="bl-go">헤드리스 방식 보기 →</span>
+        </a>
+      </div>
+
+      <ol class="bl-five" aria-label="숫자 5원칙">
+        <li><b>01</b>물건부터 구분 — 코드 vs 생성기</li>
+        <li><b>02</b>직무 기술서 — 단위·예산·OK 전 렌더 금지</li>
+        <li><b>03</b>직교뷰 3장 — 정면·측면·윗면</li>
+        <li><b>04</b>parts.json — 숫자로 먼저 검토</li>
+        <li><b>05</b>1 프롬프트 = 1 부품, 최대 3바퀴</li>
+      </ol>
+
+      <div class="bl-cta">
+        <a class="btn primary" href="blender/">부록 페이지 열기 — 5원칙·템플릿</a>
+        <a class="btn" href="blender/#builder">부품 프롬프트 조립기</a>
+        <a class="btn ghost" href="blender/#check">최종 검수 8항목 →</a>
+        <span class="bl-src">출처 · YouTube Robin 「Claude x Blender 5분 해부」</span>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="quick" style="background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
     <div class="wrap">
       <div class="sec-head">
         <div>
           <p class="sec-k">QUICK ACCESS</p>
-          <h2>바로 쓰는 열 가지</h2>
+          <h2>바로 쓰는 열한 가지</h2>
         </div>
         <p>발표장은 웹 덱, 배포는 PPTX, 사전 학습은 교육계획서, 실습은 하네스 명령 한 줄 — 도구 비교는 브라우저 6종 페이지에서.</p>
       </div>
@@ -886,6 +953,13 @@
           <p>교육계획서 2쪽 · 소문기 분석 2쪽 · ANA 실행 가이드 10쪽 · 실무 매뉴얼 8쪽 — 1쪽 미리보기와 바로 열리는 PDF.</p>
           <span class="go">자료실로 →</span>
         </a>
+
+        <a class="qcard" href="blender/">
+          <span class="tag">NEW · 3D APPENDIX</span>
+          <h3>Claude × Blender 3D 제작</h3>
+          <p>라이브·헤드리스 2방식 · 숫자 5원칙 · 감독·일꾼 역할 분담 · 처방전 4 · 부품 프롬프트 조립기 · 최종 검수 8항목.</p>
+          <span class="go">부록 열기 →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -950,6 +1024,12 @@
           <div class="name">하네스 시각적 아키텍처 가이드 (7개 SVG 다이어그램 · 10장)<small>LLM 경계 · 규모 스펙트럼 · 도메인 루프 · 세션 분리 · 도구/컨텍스트 · 망분리 · Freehand</small></div>
           <div class="fmt">HTML</div><div class="size mono">98K</div>
           <a class="dl" href="harness/visual-guide.html">열기</a>
+        </div>
+
+        <div class="res-row">
+          <div class="name">Claude × Blender — 라이브·헤드리스 3D 제작 부록<small>연결 2방식 · 숫자 5원칙(직무 기술서·직교뷰·parts.json) · 감독·일꾼 역할 · 처방전 4 · 부품 프롬프트 조립기 · 최종 검수 8항목 · 출처 표기</small></div>
+          <div class="fmt">HTML</div><div class="size mono">63K</div>
+          <a class="dl" href="blender/">부록 열기</a>
         </div>
 
         <div class="res-row">
@@ -1132,6 +1212,7 @@
           <li><a href="lecture_deck.html">24장 마스터 키노트 웹 덱</a></li>
           <li><a href="harness/">KoFIU 실무 하네스</a></li>
           <li><a href="practice/">실습 · 분석기</a></li>
+          <li><a href="blender/">Claude × Blender 3D</a></li>
           <li><a href="presenter/">발표자 콘솔</a></li>
         </ul>
       </nav>

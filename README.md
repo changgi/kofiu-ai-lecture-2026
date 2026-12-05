@@ -13,10 +13,10 @@
 
 | 항목 | 수 | 어디에 |
 |---|---|---|
-| 웹 페이지 | 10 | 포털 · 웹 덱 · 하네스 · 시각 가이드 · 브라우저 에이전트 · 실습 · 현장 Q&A · 소문기 사례 · **실무 프롬프트** · **실전 퀴즈/체크리스트** |
+| 웹 페이지 | 11 | 포털 · 웹 덱 · 하네스 · 시각 가이드 · 브라우저 에이전트 · 실습 · 현장 Q&A · 소문기 사례 · **실무 프롬프트** · **실전 퀴즈/체크리스트** · **Claude × Blender 3D 부록** |
 | 강의 장표 | 24장 (5개 모듈) | `lecture_deck.html` · PPTX · PDF · PNG 24장 |
 | 실무 프롬프트 | 12종 (4분류) | `prompts/` — 변수 치환 · 마스킹 슬롯 · 출력 형식 고정 · 원클릭 복사 |
-| 통합 검색 인덱스 | 158항목 | 장표 24 · 페이지 절 59 · 자료 10 · 도구·용어 65 (`assets/search-index.js`) |
+| 통합 검색 인덱스 | 181항목 | 장표 24 · 페이지 절 75 · 자료 10 · 도구·용어 72 (`assets/search-index.js`) |
 | 도구 추천 조합 | 18가지 (3×3×2) | 포털 `#tool-finder` |
 | 하네스 검사 | 417/417 | `kofiu-harness` — 브라우저↔CLI 교차검증·타 기관 프리셋 3종 포함 |
 | 배포 PDF | 8종 | 계획서 · 소문기 · 실행 가이드 · 실무 매뉴얼 · Q&A · 큐시트 · 치트시트 · 전체 강의안 |
@@ -38,7 +38,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 특강 포털 — 개요, **통합 검색(Ctrl K)**, **우리 부서 AI 도구 1분 추천기**, 12·21 3단계 체험 코스, 5개 모듈 커리큘럼, 바로가기, 자료실(붙임 PDF 미리보기) |
-| `assets/search-index.js` | **정적 검색 인덱스 158항목** — 장표 제목·키워드, 페이지 절, PDF·ZIP, 도구·용어. 생성기 `tools/build_search_index.py` |
+| `assets/search-index.js` | **정적 검색 인덱스 181항목** — 장표 제목·키워드, 페이지 절, PDF·ZIP, 도구·용어. 생성기 `tools/build_search_index.py` |
 | `lecture_deck.html` | **24장 웹 덱**(단일 HTML) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면, `G` 24장 전체 보기, **`P` 발표자 콘솔**, 프롬프트·명령 원클릭 복사, 모바일 하단 고정 내비·스와이프 |
 | `presenter/` | **발표자 콘솔(듀얼 창)** — 공유 창은 덱 하나만 두고 보조 모니터에서 현재·다음 장표 미리보기 · 발표자 노트 24장(A-/A+) · **⏱️ 120분 라이브 큐시트(30구간 · 시작/일시정지/다음 구간 · 구간을 누르면 공유 창 장표 이동 · 지연 시 컷 제안)** · 1클릭 시연 런처 · **🏛️ 기관별 전환 시연(KoFIU→관세청→공정위 · 리허설 체크 저장)** · **🎙️ 현장 Q&A 15선 빠른 검색기** · **네트워크 끊김·오프라인 비상 전환 6단계**. 덱과 `BroadcastChannel`(미지원 시 `localStorage`) **0바이트 양방향 동기화** — 콘솔에서 넘기면 공유 화면이 따라오고, 덱에서 넘겨도 콘솔이 따라온다 |
 | `presenter/deck-data.js` | 콘솔 데이터(장표 24장 노트·권장 시간) — 원본은 덱의 `data-notes`, 생성기 `tools/build_presenter.py --check` |
@@ -50,6 +50,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | `harness/` | **KoFIU 전용 하네스** — 무전송 분석기(R1~R13 · 탐지 민감도 3단 · **⚙️ 규칙 임계치 직접 조정(15항목 즉시 재분석 · `agency_profile.json` → CLI `--rules`)** · **📂 다중 엑셀 일괄 병합(기관명 자동 추론·개별 제거)** · **🛡️ 0B 무전송 실증 모니터** · 열 매핑 · 타 기관 1분 체험 · SVG 자금 흐름 · CSV · STR 초안 · A4 리포트 인쇄) · **0바이트 개인정보 마스킹·비식별화(`#masker`)** · 법령 탐색기 · **🏛️ 타 기관 3종 프리셋 1클릭 전환(금융정보분석원·관세청·공정위 · 표본 내장 · 네트워크 0)** · **🎯 1분 핵심 시연 투어(심사위원·초심자 3단계)** · **🎬 30초 원클릭 자동 시연(6개 기관 52건 → 0B 마스킹 → 23경보 → STR 공문서 .doc 미리보기 · 15초 완주)** · **📊 4대 심사기준 실측 근거 패널(문제인식·구현·완성도·확산 · 수치·바로가기)** · **📄 공문서 보고서(.doc) 원클릭(공문서 서식·0B 실증 서명)** · **🎯 실전 실습 미션 5종(직접 조작 자동 채점 · 5/5 수료 배지·인증 코드·요약 리포트)** · **⚡ 60초 KoFIU AI 보안·실무 핵심 퀴즈 5문항(망분리·0바이트·R1~R13·특금법 조문·결재 전 검증 · 즉시 채점·해설)** · **🎓 특강 이수 확인서·실습 결과 요약서(.doc · WordprocessingML·UTF-8 BOM · 소속·성명+미션 5종 현황+퀴즈 자가진단 · 브라우저 로컬 생성 0B)** · **📝 현업 AI 적용 계획서(.doc · 부서 5종+등급 A/B/C+실행 흐름·프롬프트 선택 → 적용 목표·보안 체크리스트 8항목·4주 실행 계획 · 브라우저 로컬 생성 0B)** · **📄 개인정보 비식별 처리 확인서(.doc · 마스킹 실행 직후 항목별 건수+0바이트 비전송 실측+KST+담당자·확인자 결재란 → A4 공문서형 · 브라우저 로컬 생성 0B)** · 시각적 아키텍처 가이드, 에이전트 4 · 스킬 5 · **검사 417개**, ZIP 배포 |
 | `harness/visual-guide.html` | 시각적 아키텍처 가이드 — Maarten 6축 · 7개 SVG 도해 · 그림마다 `SVG 저장`/`PNG 저장 ×2` · `PDF 저장 / 인쇄`(A4 약 14쪽) |
 | `browser-agents/` | **AI 에이전트용 브라우저 도구 6종 비교** — 컴퓨터 유즈 vs 브라우저 유즈 3계층, 인라인 SVG 두 축, 6종 카드·비교표, **빅테크 크롬 에디션 3사**(Claude in Chrome · Gemini in Chrome · ChatGPT 확장), 상황별 선택, 보안 8체크, 용어 8개 (S18 상세판) |
+| `blender/` | **Claude × Blender — 라이브·헤드리스 3D 제작 5원칙** — 연결 2방식(라이브·헤드리스, 세팅 A·B·C, 헤드리스 규칙 3), 프롬프트가 아니라 **숫자 5원칙**(물건 구분 · 직무 기술서 · 직교뷰 3장 · `parts.json` · 1 프롬프트 = 1 부품 · 최대 3바퀴), 감독·일꾼 역할 분담, 처방전 4, **부품 프롬프트 조립기**·**최종 검수 8항목**(브라우저 로컬·0B), 출처 표기 |
 | `practice/` | 다중 기관 엑셀 실습 — 샘플 거래내역 6종(XLSX), 열 매핑표, 4단계 가이드, 프롬프트, 라이브 3클릭 |
 | `faq/` | **현장 Q&A 예상답변집 12문항** — 보안·망분리 3, 법령·책임 3, 기술·성능 4, 도입·운영 2 (근거 법령·실측 수치) |
 | `quiz/` | **실전 5문항 퀴즈 & 내 업무 체크리스트 & 부서 실행 카드** — 보기 선택 즉시 정오답·해설·관련 페이지 딥링크, 5항목 체크로 내일 아침 1~2분 액션 요약·복사, **부서 유형(심사·분석/기획·법령/일반 행정)×데이터 등급(A/B/C) → 「우리 부서 AI 도입 1쪽 실행 카드」(A4 1쪽 인쇄·공문용 텍스트 복사)**, `localStorage` 저장, **외부 요청 0건**(망분리 PC에서도 동작) |
@@ -74,7 +75,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 
 ### 1. 통합 검색 — `Ctrl K` 또는 `/`
 
-- 상단 내비 오른쪽 입력창에서 **네트워크 요청 0건**으로 즉시 필터링합니다(정적 인덱스 158항목).
+- 상단 내비 오른쪽 입력창에서 **네트워크 요청 0건**으로 즉시 필터링합니다(정적 인덱스 181항목).
 - 결과를 누르면 해당 위치로 바로 이동합니다 — `lecture_deck.html#p18`, `harness/#masker`, `harness/#analyzer`, `browser-agents/#chrome`, `faq/#q3` 처럼 앵커까지 정확히 붙습니다.
 - `↑↓` 이동 · `Enter` 열기 · `Esc` 닫기. 모바일에서는 돋보기 버튼이 전체 화면 검색 시트를 엽니다.
 - 자주 찾는 검색어 칩: 마스킹 · 0바이트 · 하네스 · 브라우저 유즈 · 소문기 · 시행령 제7조 · STR · 로컬 LLM
@@ -339,6 +340,7 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 |---|---|---|
 | 포털 `/` | 67.1점 D (대비 80.7% · 모션 6/15 · 터치 22.6%) | **100.0점 A+** |
 | 하네스 `/harness/` | 67.0점 D (대비 80.3% · 모션 4/15 · 터치 22.5% · H1 3개) | **98.1점 A+** |
+| 3D 부록 `/blender/` (2026-12-06 신설) | — | **100.0점 A+** (대비 100% · 터치 100% · 모션 15/15) |
 
 ### 포털 `/` — 67.1(D) → 100.0(A+)
 
@@ -365,7 +367,7 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 재현:
 
 ```bash
-python3 scripts/design_17_audit.py https://kofiu.archives.ai.kr/ https://kofiu.archives.ai.kr/harness/ --shots
+python3 scripts/design_17_audit.py https://kofiu.archives.ai.kr/ https://kofiu.archives.ai.kr/harness/ https://kofiu.archives.ai.kr/blender/ --shots
 ```
 
 스크린샷 `reports/design-17/shots/` · JSON `reports/design-17/latest-audit.json`
@@ -392,7 +394,7 @@ python3 repos/kofiu-harness/scripts/make_standalone_zip.py      # kofiu-ana-stan
 
 ```bash
 cd repos/kofiu-ai-lecture-2026
-python3 tools/build_search_index.py     # assets/search-index.js (158항목)
+python3 tools/build_search_index.py     # assets/search-index.js (181항목)
 python3 tools/build_search_index.py --check
 ```
 
