@@ -57,6 +57,9 @@ nav.links a:hover,nav.links a.on{color:var(--ink);border-bottom-color:var(--gold
   white-space:nowrap;transition:.18s}
 .nav-cta:hover{background:var(--gold2)}
 @media(max-width:1320px){nav.links{gap:14px;font-size:12.5px}.nav-in{gap:18px}}
+/* 1321~1839px — 링크 16개가 1920 화면에서도 한 줄에 들어오도록 간격을 좁혀 둔다(가로 넘침 0) */
+@media(min-width:1321px) and (max-width:1839px){nav.links{gap:14px}}
+@media(min-width:1840px){nav.links{gap:12px}.nav-in{gap:20px}}
 @media(max-width:1240px){nav.links{gap:11px;font-size:12px}.nav-in{gap:14px}}
 @media(max-width:1080px){nav.links{display:none}}
 /* 모바일 메뉴 — 390px에서도 같은 링크가 닿는다 */
@@ -443,6 +446,7 @@ body.sr-on .ms-toast{display:none}
       <a href="#matrix">취약점</a>
       <a href="#quiz60">60초 퀴즈</a>
       <a href="#cert">확인서</a>
+      <a href="#plan">적용 계획서</a>
       <a href="#sim">시뮬레이터</a>
       <a href="visual-guide.html">시각 가이드</a>
       <a href="../faq/">현장 Q&amp;A</a>
@@ -456,6 +460,7 @@ body.sr-on .ms-toast{display:none}
     <a href="#missions">🎯 실습 미션</a>
     <a href="#quiz60">⚡ 60초 퀴즈</a>
     <a href="#cert">🎓 이수 확인서</a>
+    <a href="#plan">📝 적용 계획서</a>
     <a href="#analyzer">엑셀 분석기</a>
     <a href="#masker">PII 마스킹</a>
     <a href="../prompts/">실무 프롬프트</a>
@@ -1107,6 +1112,121 @@ body.sr-on .ms-toast{display:none}
       <div class="ct-paperwrap reveal">
         <div class="lbl"><span>A4 미리보기 — 지금 발급하면 이 내용</span><span id="ctPvTag">축소 표시 · 실제 A4</span></div>
         <div class="ct-paper" id="ctPaper" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section id="plan">
+  <style>
+  .pl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:22px;align-items:start}
+  .pl-form{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:20px 20px 18px}
+  .pl-badge{display:inline-flex;gap:6px;align-items:center;font-size:10.5px;color:var(--gold2);
+    border:1px solid rgba(212,175,55,.4);border-radius:20px;padding:2px 9px;margin-bottom:12px}
+  .pl-step{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.6px;
+    color:var(--gold);margin:0 0 8px}
+  .pl-step b{width:17px;height:17px;border-radius:50%;background:rgba(212,175,55,.14);
+    border:1px solid rgba(212,175,55,.5);display:grid;place-items:center;font-size:10px;color:var(--gold2);font-weight:800}
+  .pl-step + .pl-chips{margin-top:0}
+  .pl-step:not(:first-of-type){margin-top:16px}
+  .pl-mini{font-size:10px;font-weight:500;letter-spacing:0;color:var(--soft)}
+  .pl-sub{font-size:10.5px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+  .pl-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .pl-chip{display:flex;flex-direction:column;align-items:flex-start;gap:1px;font:inherit;text-align:left;
+    border:1px solid var(--line2);background:rgba(255,255,255,.02);border-radius:7px;padding:7px 10px;
+    cursor:pointer;transition:.15s;max-width:100%}
+  .pl-chip b{font-size:12px;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.35}
+  .pl-chip i{font-style:normal;font-size:10.5px;color:var(--soft);line-height:1.35}
+  .pl-chip:hover{border-color:rgba(212,175,55,.5);background:rgba(212,175,55,.05)}
+  .pl-chip.on{border-color:var(--gold);background:rgba(212,175,55,.14)}
+  .pl-chip.on b{color:var(--gold2)}
+  .pl-chip.on i{color:var(--body)}
+  .pl-chip.sm{padding:5px 8px}
+  .pl-chip.sm b{font-size:11px}
+  .pl-chips.pl-prompts{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:5px}
+  .pl-form .lbl{display:block;font-size:10.5px;font-weight:700;letter-spacing:.7px;color:var(--gold);margin:10px 0 4px}
+  .pl-form .lbl span{color:var(--soft);font-weight:500;letter-spacing:0}
+  .pl-form input{width:100%;font:inherit;font-size:13px;color:var(--ink);background:rgba(0,0,0,.28);
+    border:1px solid var(--line2);border-radius:6px;padding:9px 11px}
+  .pl-form input::placeholder{color:var(--soft)}
+  .pl-form input:focus{outline:none;border-color:var(--gold)}
+  .pl-state{display:grid;gap:4px;margin:12px 0 14px;font-size:11.5px;color:var(--body)}
+  .pl-state span{display:flex;gap:10px;justify-content:space-between;border-bottom:1px dotted var(--line2);padding-bottom:3px}
+  .pl-state b{color:var(--muted);font-weight:500;font-size:11px;flex:none}
+  .pl-acts{display:flex;gap:8px;flex-wrap:wrap}
+  .pl-acts .btn{padding:10px 14px;font-size:12.5px}
+  .pl-msg{display:none;margin-top:11px;border-radius:7px;padding:9px 12px;font-size:11.5px;line-height:1.6}
+  .pl-msg.show{display:block;border:1px solid rgba(52,211,153,.5);background:rgba(52,211,153,.08);color:var(--body)}
+  .pl-msg.show.warn{border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.08)}
+  .pl-note{font-size:11px;color:var(--soft);line-height:1.6;margin-top:11px}
+  .pl-paperwrap{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);padding:13px}
+  .pl-paplbl{display:flex;justify-content:space-between;align-items:baseline;font-size:10.5px;letter-spacing:.7px;
+    color:var(--soft);margin:0 2px 10px;gap:10px}
+  .pl-paper{background:#fff;color:#111;padding:20px 20px 16px;border-radius:2px;
+    font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;line-height:1.45;letter-spacing:0;
+    font-size:8.6px;max-height:880px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .pl-paper h1{font-size:15px;text-align:center;letter-spacing:-.02em;margin:0 0 2px;color:#111;font-weight:700}
+  .pl-paper .sub{font-size:7.6px;text-align:center;color:#374151;margin:0 0 8px;line-height:1.4}
+  .pl-paper h2{font-size:9px;margin:9px 0 3px;padding-top:4px;border-top:.6px solid #9CA3AF;color:#111;line-height:1.4;font-weight:700}
+  .pl-paper table{width:100%;border-collapse:collapse;font-size:7.1px;table-layout:fixed}
+  .pl-paper th,.pl-paper td{border:.6px solid #6B7280;padding:2.2px 3px;vertical-align:top;word-break:break-all;line-height:1.4}
+  .pl-paper .meta th{background:#F3F4F6;font-weight:700;text-align:left;width:14%}
+  .pl-paper .grid th{background:#F3F4F6;font-weight:700;text-align:center}
+  .pl-paper .c{text-align:center}
+  .pl-paper .box{font-size:10px;line-height:1.2}
+  .pl-paper .sm{font-size:6.4px;color:#374151}
+  .pl-paper .goal{font-size:7.6px;margin:2px 0 3px;line-height:1.6}
+  .pl-paper .goal2{font-size:7.1px;color:#1F2937;margin:1px 0 0;line-height:1.55}
+  .pl-paper .note{font-size:6.4px;color:#4B5563;margin:2px 0 0;line-height:1.5}
+  .pl-paper .note2{font-size:6.8px;color:#1F2937;margin:2px 0 0;line-height:1.6}
+  .pl-paper .sign th{background:#F3F4F6;width:33.3%;font-size:7.1px;font-weight:700;text-align:center}
+  .pl-paper .sign td{height:18px;font-size:7.2px;text-align:center;vertical-align:bottom}
+  .pl-paper .foot{border-top:1px solid #111;margin-top:7px;padding-top:3px;font-size:6.2px;color:#374151}
+  @media(max-width:980px){.pl-grid{grid-template-columns:1fr}}
+  @media(max-width:760px){
+    .pl-form{padding:16px}
+    .pl-paper{padding:14px 12px;max-height:none}
+    .pl-acts .btn{flex:1 1 100%;justify-content:center}
+    .pl-chips.pl-prompts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  </style>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">FIELD PLAN · LOCAL ONLY · 0 BYTE</p><h2>배운 것을 자리로 가져가는<br>4주 적용 계획서</h2></div>
+      <p>부서와 우선 적용 과제를 고르면 <b>적용 목표 · 보안 준수 체크리스트 · 4주 실행 계획</b>이 담긴
+        A4 <b>.doc</b>이 이 브라우저에서 만들어집니다. 서버로 나가는 데이터는 <b class="gold">0바이트</b>입니다.</p>
+    </div>
+    <div class="pl-grid">
+      <div class="pl-form reveal">
+        <span class="pl-badge">📝 A4 2~3장 · WordprocessingML · UTF-8 BOM</span>
+        <p class="pl-step"><b>1</b> 부서 · 담당업무</p>
+        <div class="pl-chips" id="plDept" role="group" aria-label="부서 유형"></div>
+        <label class="lbl" for="plDeptName">부서명 <span>(선택)</span></label>
+        <input type="text" id="plDeptName" maxlength="60" autocomplete="off" spellcheck="false" placeholder="예: 심사분석과">
+        <label class="lbl" for="plAuthor">작성자 <span>(선택)</span></label>
+        <input type="text" id="plAuthor" maxlength="30" autocomplete="off" spellcheck="false" placeholder="비우면 「미기재」로 인쇄됩니다">
+        <p class="pl-step"><b>2</b> 데이터 등급</p>
+        <div class="pl-chips" id="plGrade" role="group" aria-label="데이터 등급"></div>
+        <p class="pl-step"><b>3</b> 우선 적용 과제 <span class="pl-mini">프롬프트는 최대 4개</span></p>
+        <p class="pl-sub">실행 흐름</p>
+        <div class="pl-chips" id="plFlows" role="group" aria-label="실행 흐름"></div>
+        <p class="pl-sub">실무 프롬프트 12종</p>
+        <div class="pl-chips pl-prompts" id="plPrompts" role="group" aria-label="실무 프롬프트"></div>
+        <div class="pl-state" id="plState" aria-live="polite"></div>
+        <div class="pl-acts">
+          <button class="btn primary" type="button" id="plDoc">📝 계획서 받기 (.doc)</button>
+          <button class="btn" type="button" id="plHwp">📄 한글용 .doc</button>
+          <button class="btn" type="button" id="plPrint">🖨 인쇄 / PDF</button>
+        </div>
+        <div class="pl-msg" id="plMsg" role="status" aria-live="polite"></div>
+        <p class="pl-note">· 입력값은 이 브라우저에만 저장되고 문서에만 인쇄됩니다 — 서버 전송·수집 없음.<br>
+          · 부서를 바꾸면 그 부서의 추천 조합으로 과제가 다시 채워집니다.<br>
+          · 부서장 결재 전 초안입니다 — 4주 뒤 같은 1건으로 다시 측정하세요.</p>
+      </div>
+      <div class="pl-paperwrap reveal">
+        <div class="pl-paplbl"><span>A4 미리보기 — 지금 받으면 이 내용</span><span id="plPvTag">축소 표시 · 실제 A4</span></div>
+        <div class="pl-paper" id="plPaper" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -2654,6 +2774,7 @@ v.addEventListener("error",()=>{
 <script src="assets/tour.js?v=1"></script>
 <script src="assets/missions.js?v=2"></script>
 <script src="assets/cert.js?v=3"></script>
+<script src="assets/plan.js?v=1"></script>
 <script src="assets/showreel.js?v=1"></script>
 <script src="assets/search.js?v=6"></script>
 </body>
