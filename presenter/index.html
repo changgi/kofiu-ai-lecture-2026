@@ -688,10 +688,16 @@ footer .fbase{color:var(--soft)}
   /* ── 🎞️ 오프닝 인트로 영상(42초) — 1클릭 모달 ──────────── */
   const IV_SRC = '../assets/video/fiu-25th-intro-720p.mp4';
   const introModal = $('introModal'), introVideo = $('introVideo');
-  let introLoaded = false, introReturn = null;
+  let introLoaded = false, introReturn = null, introWant = false;
+  // 네트워크가 느려 첫 재생이 밀리면, 데이터가 준비되는 순간 한 번 더 재생을 건다.
+  introVideo.addEventListener('canplay', () => {
+    if (introWant && introModal.hidden === false && introVideo.paused) {
+      const pr = introVideo.play(); if (pr && pr.catch) pr.catch(() => {});
+    }
+  });
   function introOpen() {
     if (!introVideo.getAttribute('src')) { introVideo.setAttribute('src', IV_SRC); introVideo.load(); }
-    introLoaded = true;
+    introLoaded = true; introWant = true;
     introReturn = document.activeElement;
     introModal.hidden = false;
     document.documentElement.style.overflow = 'hidden';
@@ -702,6 +708,7 @@ footer .fbase{color:var(--soft)}
   }
   function introClose() {
     if (introModal.hidden) return;
+    introWant = false;
     try { introVideo.pause(); } catch (e) {}
     introModal.hidden = true;
     document.documentElement.style.overflow = '';
