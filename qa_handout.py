@@ -148,7 +148,7 @@ def static_checks():
     check("문서번호 접두 KF-AI-HO", "KF-AI-HO-" in js)
     check("파일명 — 핸드아웃·성명·KST시각", "KoFIU_실무프롬프트12_보안수칙_핸드아웃" in js)
     check("표 3종(12종·수칙·확인) 그리드 폭 합 10546",
-          "var G1 = [600, 2900, 3140, 3906]" in js and sum([600, 2900, 3140, 3906]) == 10546)
+          "var G1 = [560, 3080, 2950, 3956]" in js and sum([560, 3080, 2950, 3956]) == 10546)
     check("프롬프트 본문은 prompts-data 에서만 온다", "PD.templates" in js and "build(" not in js)
 
     print("\n[2] 데이터 — 수칙 9 · 확인 3 · 오늘 3분 3")
@@ -331,13 +331,15 @@ async def mobile_checks(browser, base):
     await ctx.close()
 
     print("\n[9] 폭 360·768·1024·1280 — 가로 넘침 0")
+    ctx, page, errs, reqs = await new_page(browser, base, 360, 800)
+    await page.goto(base + "/prompts/#handout", wait_until="load")
+    await page.wait_for_timeout(600)
     for w, hgt in ((360, 800), (768, 1024), (1024, 900), (1280, 900)):
-        ctx, page, errs, reqs = await new_page(browser, base, w, hgt)
-        await page.goto(base + "/prompts/#handout", wait_until="load")
-        await page.wait_for_timeout(500)
+        await page.set_viewport_size({"width": w, "height": hgt})
+        await page.wait_for_timeout(450)
         ov = await page.evaluate(OVERFLOW_JS)
         check(f"{w} 가로 넘침 0", ov["scrollW"] <= ov["clientW"] + 1 and not ov["over"], ov)
-        await ctx.close()
+    await ctx.close()
 
 
 def main():
@@ -357,11 +359,12 @@ def main():
     async def run():
         async with async_playwright() as pw:
             browser = await pw.chromium.launch()
-            await screen_checks(browser, base)
-            await doc_checks(browser, base)
-            await tz_checks(browser, base)
-            await mobile_checks(browser, base)
-            await browser.close()
+            try:
+                for phase in (screen_checks, doc_checks, tz_checks, mobile_checks):
+                    await phase(browser, base)
+                    await asyncio.sleep(0.4)
+            finally:
+                await browser.close()
 
     asyncio.run(run())
     if runner:

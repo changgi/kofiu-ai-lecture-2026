@@ -150,7 +150,7 @@
 
   function wmlDoc(d) {
     var body = [];
-    var G1 = [600, 2900, 3140, 3906];
+    var G1 = [560, 3080, 2950, 3956];
     var G2 = [5273, 5273];
     var G3 = [3515, 3515, 3516];
 
@@ -258,7 +258,7 @@
     H.push('<p class="lead">' + esc(HO.lead) + "</p>");
 
     H.push("<h2>1. 실무 프롬프트 12종 — 무엇을 넣고 무엇이 나오는가</h2>");
-    H.push("<table><colgroup><col style='width:6%'><col style='width:27%'><col style='width:30%'><col style='width:37%'></colgroup>" +
+    H.push("<table><colgroup><col style='width:5.3%'><col style='width:29.2%'><col style='width:28%'><col style='width:37.5%'></colgroup>" +
       "<tr><th>No</th><th>프롬프트 · 출력 형식</th><th>넣는 것 (슬롯)</th><th>고르는 변수 (화면에서 선택)</th></tr>");
     PD.templates.forEach(function (t) {
       H.push("<tr><td class='n'>" + esc(pcode(t)) + "</td><td class='p'><b>" + esc(t.title) + "</b> · " +
