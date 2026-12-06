@@ -61,11 +61,12 @@ nav.links a:hover,nav.links a.on{color:var(--ink);border-bottom-color:var(--gold
 @media(min-width:1321px) and (max-width:1839px){nav.links{gap:12px}}
 @media(min-width:1840px){nav.links{gap:12px}.nav-in{gap:20px}}
 @media(max-width:1240px){nav.links{gap:11px;font-size:12px}.nav-in{gap:14px}}
+@media(max-width:1400px){nav.links{gap:8px;font-size:11.5px}.nav-in{gap:14px}}
 @media(min-width:1081px) and (max-width:1190px){nav.links a[href="visual-guide.html"]{display:none}}
-@media(max-width:1080px){nav.links{display:none}}
+@media(max-width:1180px){nav.links{display:none}}
 /* 모바일 메뉴 — 390px에서도 같은 링크가 닿는다 */
 .mnav{display:none}
-@media(max-width:1080px){
+@media(max-width:1180px){
   header.nav .nav-in{padding:12px 18px 0;gap:12px}
   .mnav{display:flex;gap:6px;overflow-x:auto;padding:8px 18px 9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .mnav::-webkit-scrollbar{display:none}
@@ -427,6 +428,68 @@ body.sr-on .ms-toast{display:none}
   .sr-ft button{margin-left:auto}
 }
 @media(prefers-reduced-motion:reduce){.sr-step.run .n{animation:none}.sr-bar i{transition:none}}
+
+  /* ---------- ⚡ 1초 시연 · 3기관 샘플 ---------- */
+  #demopack{padding:64px 0;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(212,175,55,.05),rgba(13,21,36,0) 60%)}
+  .dq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .dq-card{display:flex;flex-direction:column;gap:9px;border:1px solid var(--line);border-radius:12px;
+    background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));padding:17px 17px 15px}
+  .dq-card .b{font-size:11px;letter-spacing:1px;color:var(--gold2);font-weight:700}
+  .dq-card h3{font-size:17px;color:var(--ink);letter-spacing:-.02em;line-height:1.35}
+  .dq-card p{font-size:12.5px;color:var(--muted);line-height:1.72}
+  .dq-card ul{list-style:none;display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+  .dq-card li{font-size:11px;color:var(--cyan);border:1px solid rgba(94,234,212,.28);border-radius:4px;padding:2px 6px;line-height:1.5}
+  .dq-card .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+  .dq-card button,.dq-card a{flex:1 1 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+    gap:6px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;padding:9px 12px;text-align:center}
+  .dq-card button{border:1px solid var(--gold);background:rgba(212,175,55,.12);color:var(--gold2)}
+  .dq-card button:hover,.dq-card button.on{background:var(--gold);color:#0A101C}
+  .dq-card a{border:1px solid var(--line2);color:var(--body);background:rgba(255,255,255,.02)}
+  .dq-card a:hover{border-color:var(--cyan);color:var(--cyan)}
+  .dq-out{margin-top:14px;border:1px solid rgba(94,234,212,.3);border-radius:11px;background:rgba(94,234,212,.05);padding:14px 16px}
+  .dq-out-hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+  .dq-out-hd b{font-size:14px;color:var(--ink)}
+  .dq-out-hd span{font-size:11.5px;color:var(--muted)}
+  .dq-out-hd span b{font-size:12px;color:var(--cyan);font-variant-numeric:tabular-nums}
+  .dq-out-hd .zero{color:var(--ok)}
+  .dq-kpis{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .dq-kpis span{font-size:11px;color:var(--muted);border:1px solid var(--line2);border-radius:4px;padding:3px 8px}
+  .dq-kpis span b{font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .dq-kpis span b i{font-style:normal;font-size:11px;color:var(--soft)}
+  .dq-kpis span.zero{border-color:rgba(52,211,153,.45);color:var(--ok)}
+  .dq-kpis span.zero b{color:var(--ok)}
+  .dq-rules{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .dq-rules code{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--cyan);
+    border:1px solid rgba(94,234,212,.25);border-radius:4px;padding:2px 6px}
+  .dq-rules code em{font-style:normal;font-size:11px;color:var(--soft);margin-left:4px}
+  .dq-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+  .dq-acts button,.dq-acts a{min-height:40px;display:inline-flex;align-items:center;border:1px solid var(--line2);
+    border-radius:7px;background:rgba(255,255,255,.03);color:var(--body);font-size:11.5px;padding:7px 11px;cursor:pointer}
+  .dq-acts button:hover,.dq-acts a:hover{border-color:var(--gold);color:var(--gold2)}
+  .dq-msg{font-size:12px;color:var(--muted);margin-top:10px;min-height:19px;line-height:1.6}
+  .dq-msg.ok{color:var(--ok)}
+  .dq-msg.bad{color:var(--crit)}
+  @media(max-width:900px){.dq-grid{grid-template-columns:1fr}}
+  @media(max-width:560px){#demopack .sec-k{font-size:11px;letter-spacing:.6px}}
+  /* ---------- 특강·하네스 통합 패키지 ---------- */
+  .pk-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:linear-gradient(120deg,rgba(212,175,55,.1),rgba(13,21,36,0) 70%);padding:34px 0}
+  .pk-in{display:grid;grid-template-columns:1.3fr .7fr;gap:26px;align-items:center}
+  .pk-k{font-size:11px;font-weight:700;letter-spacing:1.3px;color:var(--cyan)}
+  .pk-band h2{font-size:clamp(21px,2.3vw,28px);color:var(--ink);letter-spacing:-.03em;margin-top:7px;line-height:1.3}
+  .pk-band p{font-size:13px;color:var(--muted);line-height:1.75;margin-top:8px;max-width:640px}
+  .pk-files{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .pk-files span{font-size:11px;color:var(--body);border:1px solid var(--line2);border-radius:4px;padding:3px 8px;white-space:nowrap}
+  .pk-files span b{color:var(--gold2);margin-right:5px}
+  .pk-side{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);padding:17px}
+  .pk-side small{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.6}
+  .pk-btn{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:9px;background:var(--gold);
+    color:#0A101C;font-size:14px;font-weight:800;cursor:pointer;padding:11px 14px}
+  .pk-btn:hover{background:var(--gold2)}
+  .pk-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+  .pk-msg{font-size:11.5px;line-height:1.6;color:var(--cyan);margin-top:9px;min-height:18px}
+  .pk-msg.ok{color:var(--ok)} .pk-msg.bad{color:var(--crit)}
+  @media(max-width:860px){.pk-in{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -438,6 +501,7 @@ body.sr-on .ms-toast{display:none}
       <a href="#what">개요</a>
       <a href="#when">시나리오</a>
       <a href="#demo">시연</a>
+      <a href="#demopack">⚡ 1초 시연</a>
       <a href="#analyzer">엑셀 분석기</a>
       <a href="#masker">PII 마스킹</a>
       <a href="../prompts/">실무 프롬프트</a>
@@ -464,6 +528,7 @@ body.sr-on .ms-toast{display:none}
     <a href="#cert">🎓 이수 확인서</a>
     <a href="#diagnose">🧭 자가진단</a>
     <a href="#plan">📝 적용 계획서</a>
+    <a href="#demopack">⚡ 1초 시연</a>
     <a href="#analyzer">엑셀 분석기</a>
     <a href="#masker">PII 마스킹</a>
     <a href="../prompts/">실무 프롬프트</a>
@@ -543,6 +608,7 @@ body.sr-on .ms-toast{display:none}
         <button class="btn tour-cta" id="tourStart" type="button">🎯 1분 핵심 시연 투어 <em>3단계 · 클릭 3번</em></button>
         <a class="btn" href="#criteria">📊 4대 심사기준 실측 근거</a>
         <a class="btn" href="#missions">🎯 실습 미션 5종 <em>10분 · 자동 채점</em></a>
+        <a class="btn" href="#demopack">⚡ 3기관 샘플 1초 시연 <em>파일 없이</em></a>
         <a class="btn" href="kofiu-harness.zip" download>kofiu-harness.zip 내려받기</a>
         <a class="btn" href="#demo">3분 시연 보기</a>
         <a class="btn ghost" href="visual-guide.html">시각적 아키텍처 가이드 →</a>
@@ -1356,6 +1422,56 @@ body.sr-on .ms-toast{display:none}
         <div class="pl-paper" id="plPaper" aria-live="polite"></div>
       </div>
     </div>
+  </div>
+</section>
+
+
+<!-- ⚡ 1초 시연 — 3기관 샘플 원클릭 -->
+<section id="demopack">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">ONE-CLICK DEMO · 3 AGENCIES · 0 BYTE</p><h2>본인 파일 없이,<br>1초 만에 전체 파이프라인</h2></div>
+      <p>금융정보분석원·은행·가상자산사업자 표본을 내장했습니다. <b>[▶ 샘플 불러오기]</b> 한 번이면
+        R1~R13 탐지와 0바이트 마스킹이 같은 화면에서 함께 실행되고, 처리 시간과 외부 전송 바이트까지 실측으로 보여 줍니다.
+        표본은 실제 개인정보 0건(가명)이며 서버로 나가지 않습니다.</p>
+    </div>
+    <div class="dq-grid" id="demoGrid">
+      <article class="dq-card">
+        <span class="b">01 · FINANCIAL INTELLIGENCE UNIT</span>
+        <h3>금융정보분석원</h3>
+        <p>신한·농협 두 은행과 CTR·CDD 대장을 한 사건으로. 30분 안에 은행을 바꿔 인출하는 <b>R1b 복수기관 ATM 연쇄</b>가
+          가장 먼저 뜨고, 동명 다계좌·가상계좌 경유·해외송금 분할까지 이어집니다.</p>
+        <ul><li>R1b 복수기관</li><li>R2·R3</li><li>R7 동명 다계좌</li><li>R9·R11</li><li>R12·R13</li></ul>
+        <div class="acts">
+          <button type="button" data-demo="kofiu" aria-pressed="false">▶ 샘플 불러오기</button>
+          <a href="../practice/demo/시연샘플_금융정보분석원.csv" download>CSV ↓</a>
+        </div>
+      </article>
+      <article class="dq-card">
+        <span class="b">02 · COMMERCIAL BANK</span>
+        <h3>은행</h3>
+        <p>지점 AML 담당이 보는 한 계좌의 하루. ATM 쪼개기(R1), CTR 직하 반복(R4·R5), 입금 직후 95% 이체(R8),
+          신규계좌 24시간 유출(R10)이 한 파일에서 동시에 걸립니다.</p>
+        <ul><li>R1 분할 현금</li><li>R4·R5</li><li>R8 통과형</li><li>R10 신규계좌</li><li>R12·R13</li></ul>
+        <div class="acts">
+          <button type="button" data-demo="bank" aria-pressed="false">▶ 샘플 불러오기</button>
+          <a href="../practice/demo/시연샘플_은행.csv" download>CSV ↓</a>
+        </div>
+      </article>
+      <article class="dq-card">
+        <span class="b">03 · VIRTUAL ASSET SERVICE PROVIDER</span>
+        <h3>가상자산사업자</h3>
+        <p>가상자산사업자가 특금법상 확인해야 하는 장면. 가상자산 출금(R6), 간편송금·오픈뱅킹 경유(R9),
+          신규계좌 급유출(R10), 해외송금 분할(R11)을 같은 표본에서 재현합니다.</p>
+        <ul><li>R6 VASP 종결</li><li>R9 간편송금</li><li>R10 신규계좌</li><li>R11 해외송금</li><li>R12·R13</li></ul>
+        <div class="acts">
+          <button type="button" data-demo="vasp" aria-pressed="false">▶ 샘플 불러오기</button>
+          <a href="../practice/demo/시연샘플_가상자산사업자.csv" download>CSV ↓</a>
+        </div>
+      </article>
+    </div>
+    <div class="dq-out" id="demoOut" role="status" hidden></div>
+    <p class="dq-msg" id="demoMsg" aria-live="polite"></p>
   </div>
 </section>
 
@@ -2564,6 +2680,29 @@ body.sr-on .ms-toast{display:none}
 </section>
 
 <!-- RESOURCES -->
+
+<!-- 특강·하네스 통합 패키지 -->
+<section class="pk-band" id="package">
+  <div class="wrap pk-in">
+    <div>
+      <p class="pk-k">ONE CLICK · 5 FILES · 0 BYTE UPLOAD</p>
+      <h2>특강·하네스 통합 패키지 (.zip)</h2>
+      <p>프롬프트 12종 · R1~R13 규칙 · 자가진단 안내 · 1장 핸드아웃 · 안내문을 이 브라우저 안에서 ZIP으로 조립합니다.
+        무압축(store) · 파일명 UTF-8 플래그(0x0800) · UTF-8 BOM(01~04) · 외부 전송 <b class="cyan">0B</b>.</p>
+      <div class="pk-files">
+        <span><b>00</b>안내.txt</span><span><b>01</b>실무-프롬프트-12종.csv</span><span><b>02</b>R1-R13-탐지규칙-일람.csv</span>
+        <span><b>03</b>현업도입-자가진단-안내.doc</span><span><b>04</b>1장-요약-핸드아웃.doc</span>
+      </div>
+    </div>
+    <div class="pk-side">
+      <b class="gold">통합 패키지 .zip</b>
+      <small>브라우저에서 직접 조립 — 서버 업로드 0B</small>
+      <button class="pk-btn" id="pkDownloadH" type="button">⚡ 통합 패키지 .zip 받기</button>
+      <p class="pk-msg" id="pkMsgH" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
 <section id="resources">
   <div class="wrap">
     <div class="sec-head">
@@ -2573,6 +2712,10 @@ body.sr-on .ms-toast{display:none}
 
     <div class="res reveal">
       <div class="res-row head"><span>자료</span><span>형식</span><span></span></div>
+      <div class="res-row">
+        <div><b>⚡ 특강·하네스 통합 패키지 (.zip) — 5개 파일</b><small>00-안내.txt · 01-실무-프롬프트-12종.csv · 02-R1-R13-탐지규칙-일람.csv · 03-현업도입-자가진단-안내.doc · 04-1장-요약-핸드아웃.doc — 브라우저 내 무압축 ZIP · UTF-8 BOM · 외부 전송 0B</small></div>
+        <div class="fmt">ZIP</div><a href="#package">통합 패키지 받기 ↓</a>
+      </div>
       <div class="res-row">
         <div><b>0바이트 개인정보 마스킹·비식별화 전처리기</b><small>성명·계좌·주민번호·전화·이메일·카드 → 가명 코드 · 원문→마스킹 비교 · 마스킹 CSV·AI 프롬프트 · 서버 전송 0바이트 · 같은 규칙의 CLI <code>mask_pii.py</code></small></div>
         <div class="fmt">HTML</div><a href="#masker">바로 열기 ↗</a>
@@ -2955,6 +3098,11 @@ v.addEventListener("error",()=>{
 <script src="assets/agency-presets.js?v=1"></script>
 <script src="assets/agency-lenses.js?v=2"></script>
 <script src="../assets/prompts-data.js?v=1"></script>
+<script src="../assets/handout-data.js?v=1"></script>
+<script src="../assets/package-data.js?v=1"></script>
+<script src="../assets/package.js?v=1"></script>
+<script src="assets/demo-samples.js?v=1"></script>
+<script src="assets/demo-panel.js?v=1"></script>
 <script src="assets/masker.js?v=6"></script>
 <script src="assets/disident.js?v=1"></script>
 <script src="assets/pii-compare.js?v=1"></script>

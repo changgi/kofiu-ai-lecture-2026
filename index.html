@@ -487,6 +487,30 @@
     *,*::before,*::after{animation:none!important;transition:none!important}
   }
 
+
+  /* ---------- 특강·하네스 통합 패키지 (.zip) ---------- */
+  .pk-band{background:linear-gradient(180deg,#0A101C 0%,#0D1524 100%);color:#E8EDF5;border-bottom:1px solid #1B2436}
+  .pk-in{display:grid;grid-template-columns:1.32fr .68fr;gap:34px;align-items:center;padding:36px 0}
+  .pk-k{font-size:12px;font-weight:700;letter-spacing:1.4px;color:#5EEAD4}
+  .pk-band h2{color:#F4F6FA;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em;margin-top:8px;line-height:1.28}
+  .pk-band p{color:#A8B2C2;font-size:14.5px;line-height:1.75;margin-top:9px;max-width:640px}
+  .pk-files{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .pk-files span{font-size:11.5px;color:#CBD5E1;border:1px solid #2C3848;border-radius:5px;padding:4px 9px;
+    background:rgba(255,255,255,.03);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .pk-files span b{color:#5EEAD4;font-weight:700;margin-right:5px}
+  .pk-side{border:1px solid #2C3848;border-radius:13px;background:rgba(255,255,255,.03);padding:20px}
+  .pk-side .n{font-size:11.5px;letter-spacing:1px;color:#8FA0B5;font-weight:700}
+  .pk-side b.big{display:block;color:#F0D98C;font-size:17px;margin-top:6px;line-height:1.4}
+  .pk-side small{display:block;color:#A8B2C2;font-size:12px;margin-top:6px;line-height:1.6}
+  .pk-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:14px;
+    border:0;border-radius:10px;background:#D4AF37;color:#0A101C;font-size:14.5px;font-weight:800;cursor:pointer;
+    transition:.16s;padding:12px 16px}
+  .pk-btn:hover{background:#E6C55A;transform:translateY(-1px)}
+  .pk-btn:focus-visible{outline:3px solid #5EEAD4;outline-offset:2px}
+  .pk-msg{font-size:12px;line-height:1.6;color:#5EEAD4;margin-top:10px;min-height:19px}
+  .pk-msg.bad{color:#FCA5A5}
+  .pk-note{font-size:11.5px;color:#8FA0B5;margin-top:6px;line-height:1.6}
+  @media(max-width:860px){.pk-in{grid-template-columns:1fr;gap:20px;padding:28px 0}.pk-side{padding:16px}}
 </style>
 </head>
 <body>
@@ -608,6 +632,33 @@
         <div><b>5</b><span>실행형 스킬</span></div>
         <div><b>75</b><span>공식 PDF 분석</span></div>
         <div><b>0.31s</b><span>6개 기관 분석</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pk-band" id="package">
+    <div class="wrap pk-in">
+      <div>
+        <p class="pk-k">ONE CLICK · 5 FILES · 0 BYTE UPLOAD</p>
+        <h2>⚡ 특강·하네스 통합 패키지 (.zip)<br>다섯 개를 한 번에 받습니다</h2>
+        <p>프롬프트 12종 · R1~R13 탐지규칙 · 자가진단 안내 · 1장 핸드아웃 · 안내문을
+          이 브라우저 안에서 ZIP으로 조립해 내려받습니다. 서버로 보내는 파일은 <b style="color:#5EEAD4">0바이트</b>,
+          한글 파일명은 UTF-8 플래그(0x0800)로 Windows·macOS·Linux에서 그대로 열립니다.</p>
+        <div class="pk-files">
+          <span><b>00</b>안내.txt</span>
+          <span><b>01</b>실무-프롬프트-12종.csv</span>
+          <span><b>02</b>R1-R13-탐지규칙-일람.csv</span>
+          <span><b>03</b>현업도입-자가진단-안내.doc</span>
+          <span><b>04</b>1장-요약-핸드아웃.doc</span>
+        </div>
+      </div>
+      <div class="pk-side">
+        <span class="n">DOWNLOADS IN THIS BROWSER</span>
+        <b class="big">통합 패키지 .zip</b>
+        <small>무압축(store) · CRC-32 · UTF-8 BOM(01~04) · 외부 전송 0B</small>
+        <button class="pk-btn" id="pkDownload" type="button">⚡ 통합 패키지 .zip 받기</button>
+        <p class="pk-msg" id="pkMsg" role="status" aria-live="polite"></p>
+        <p class="pk-note">CSV는 Excel에서 바로 열리고, .doc는 Word·한글에서 [파일 → 불러오기]로 엽니다.</p>
       </div>
     </div>
   </section>
@@ -1013,6 +1064,12 @@
         <div class="res-row head"><span>자료</span><span>형식</span><span style="text-align:right">크기</span><span></span></div>
 
         <div class="res-row">
+          <div class="name">⚡ 특강·하네스 통합 패키지 (.zip) — 5개 파일 한 번에<small>00-안내.txt · 01-실무-프롬프트-12종.csv · 02-R1-R13-탐지규칙-일람.csv · 03-현업도입-자가진단-안내.doc · 04-1장-요약-핸드아웃.doc — 브라우저 안에서 무압축 ZIP으로 조립 · UTF-8 BOM · 외부 전송 0B</small></div>
+          <div class="fmt">ZIP</div><div class="size mono">0 B</div>
+          <a class="dl" href="#package">통합 패키지 받기</a>
+        </div>
+
+        <div class="res-row">
           <div class="name">실무 프롬프트 빌더 — 12종 (4분류 · 변수 치환 · 원클릭 복사)<small>STR 심사요지서(시행령 제7조 ①~⑥) · 자금흐름 요약 · 타 기관 거래 비교 · 법령 조문 비교 · 제재공시 요약 · 공문 요약 · 열 매핑 · R1~R13 검증 · 수치 검산 · 고문서 탈초·국역 · 기록물 기술 · 비식별화 감수 — 마스킹한 가명 데이터 전용</small></div>
           <div class="fmt">HTML</div><div class="size mono">0 B</div>
           <a class="dl" href="prompts/">빌더 열기</a>
@@ -1301,6 +1358,10 @@ document.getElementById('copyBtn').addEventListener('click', async (e) => {
 });
 </script>
 <script src="assets/search-index.js?v=2026-12-03"></script>
+<script src="assets/prompts-data.js?v=1"></script>
+<script src="assets/handout-data.js?v=1"></script>
+<script src="assets/package-data.js?v=1"></script>
+<script src="assets/package.js?v=1"></script>
 <script>
 /* ── 포털 통합 검색 (Ctrl K / /) ─────────────────────────────────────────── */
 (function () {

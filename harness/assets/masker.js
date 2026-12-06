@@ -1094,6 +1094,22 @@
     }
   }
 
+  /* ── 1초 시연: 내장 표본 표를 그대로 받아 마스킹까지 실행 ────────────────
+   * demo-panel.js 가 [샘플 불러오기] 한 번으로 분석과 마스킹을 함께 돌린다.
+   * 파일 선택·드래그 없이 header+rows 를 메모리에서 읽으므로 네트워크 요청은 0건이다. */
+  function loadTableForMasking(header, rows, name) {
+    if (!header || !rows || !rows.length) return null;
+    var label = name || "시연샘플.csv";
+    var t = loadTableFromRows([header].concat(rows), label);
+    acceptInput({ kind: "table", name: label, table: t, size: 0 });
+    runMasking();
+    if (!state.result) return null;
+    setStatus("내장 표본 " + rows.length + "행을 0바이트로 마스킹했습니다 · " + state.result.total +
+      "건 · " + (state.result.ms || 0) + "ms · 서버 전송 0바이트 — 분석기와 같은 표본입니다.", "ok");
+    return { total: state.result.total, ms: state.result.ms || 0, rows: rows.length,
+             counts: state.result.counts };
+  }
+
   /* ── 무전송 직결: #analyzer(STR 초안) → #masker ────────────────────── */
   function loadTextForMasking(text, name, names) {
     if (!text || !String(text).trim()) return false;
@@ -1377,7 +1393,8 @@
     shapeAcct: shapeAcct, shapeEmail: shapeEmail, personLike: personLike,
     buildUnmasker: buildUnmasker, unmaskText: unmaskText, parseMappingFile: parseMappingFile,
     exampleAnswer: exampleAnswer, workbookBytes: workbookBytes,
-    loadTextForMasking: loadTextForMasking, sendToAnalyzer: sendToAnalyzer,
+    loadTextForMasking: loadTextForMasking, loadTableForMasking: loadTableForMasking,
+    sendToAnalyzer: sendToAnalyzer,
     state: function () { return state; }
   };
 
