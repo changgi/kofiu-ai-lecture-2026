@@ -339,8 +339,8 @@
   @media(max-width:600px){.wrap{padding:0 18px}footer .in{padding:0 18px}}
 
   /* 1장 요약 핸드아웃 */
-  .hogrid{display:grid;grid-template-columns:1.04fr .96fr;gap:22px;align-items:start}
-  .hosheet{position:relative;border:1px solid var(--line2);border-radius:6px;background:#fff;
+  .hogrid{display:grid;grid-template-columns:1.04fr .96fr;gap:22px;align-items:stretch}
+  .hosheet{align-self:start;position:relative;border:1px solid var(--line2);border-radius:6px;background:#fff;
     padding:17px 17px 13px;box-shadow:0 14px 30px -24px rgba(15,23,42,.5)}
   .hosheet .tag{position:absolute;top:-10px;right:14px;font-size:11.5px;font-weight:700;letter-spacing:.4px;
     color:var(--blue-d);background:var(--blue-t);border:1px solid var(--blue-t2);border-radius:20px;padding:2px 10px}
@@ -361,7 +361,9 @@
   .horules b{color:var(--red);font-weight:700}
   .hofoot{margin-top:9px;padding-top:6px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;
     font-size:11px;color:var(--soft)}
-  .hoside{display:grid;gap:12px}
+  .hoside{display:grid;gap:12px;align-content:start}
+  @media(min-width:981px){.hoside{grid-template-rows:auto auto 1fr}.hoside>.hoblock:last-child{display:flex;flex-direction:column}}
+  .hohint{margin-top:auto;padding-top:10px;font-size:12.5px;color:var(--soft);line-height:1.6;border-top:1px dashed var(--line)}
   .hoblock{border:1px solid var(--line);border-radius:12px;background:#fff;padding:15px 16px}
   .hoblock h3{font-size:15.5px;letter-spacing:-.02em;line-height:1.4}
   .holist{list-style:none;margin:10px 0 0;display:grid;gap:7px}
@@ -635,6 +637,15 @@
             </div>
             <p class="wbmsg" id="hoMsg" role="status" aria-live="polite"></p>
             <p class="wbn"><b>망분리</b> 이 한 장에는 프롬프트의 틀과 수칙만 담습니다 — 실제 거래·심사 자료는 들어가지 않고, 문서 생성도 서버를 거치지 않습니다(외부 전송 0B).</p>
+          </div>
+          <div class="hoblock">
+            <h3>인쇄·배포 팁</h3>
+            <ul class="holist">
+              <li><b>인쇄</b> — A4 · 여백 '기본' · 흑백 가능. 한 장이라 양면 인쇄는 필요 없습니다.</li>
+              <li><b>배포</b> — 교육 당일 책상 위에 한 장씩, 또는 부서 공유 드라이브에 문서번호째로.</li>
+              <li><b>갱신</b> — 프롬프트 문구가 바뀌면 이 페이지에서 다시 받아 문서번호로 판을 구분합니다.</li>
+            </ul>
+            <p class="hohint">문의 — 강사 송창기 · 국가기록원 기록관리교육센터 · 교육 당일 현장 Q&amp;A에서 이어 받습니다.</p>
           </div>
         </div>
       </div>
