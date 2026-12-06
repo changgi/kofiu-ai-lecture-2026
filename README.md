@@ -17,10 +17,20 @@
 | 강의 장표 | 24장 (5개 모듈) | `lecture_deck.html` · PPTX · PDF · PNG 24장 |
 | 실무 프롬프트 | 12종 (4분류) | `prompts/` — 변수 치환 · 마스킹 슬롯 · 출력 형식 고정 · 원클릭 복사 |
 | 실무 프롬프트 워크북 | A4 16쪽 `.doc` | `prompts/#workbook` — 부서 6·난이도 3 필터 → 프롬프트 전문 12종 + Q&A 21문항 + 망분리 6 + 체크 8 · WordML·UTF-8 BOM·0B |
-| 통합 검색 인덱스 | 186항목 | 장표 24 · 페이지 절 80 · 자료 10 · 도구·용어 72 (`assets/search-index.js`) |
+| 통합 검색 인덱스 | 187항목 | 장표 24 · 페이지 절 81 · 자료 10 · 도구·용어 72 (`assets/search-index.js`) |
 | 도구 추천 조합 | 18가지 (3×3×2) | 포털 `#tool-finder` |
 | 하네스 검사 | 417/417 | `kofiu-harness` — 브라우저↔CLI 교차검증·타 기관 프리셋 3종 포함 |
 | 배포 PDF | 8종 | 계획서 · 소문기 · 실행 가이드 · 실무 매뉴얼 · Q&A · 큐시트 · 치트시트 · 전체 강의안 |
+
+## 2026-12-06 — 「숫자로 보는 FIU 25주년」 시네마 키네틱(51초) 탑재 · 제작 키트
+
+- **🎬 시네마 키네틱 `#intro` 두 번째 필름** — `assets/video/fiu-25th-cinema-kinetic-720p.mp4`(51초 · 1280×720 · 30fps · H.264/AAC · faststart · 23.3MB)를
+  포털 `#intro`와 `/presenter/` 발표자 콘솔에 탑재했습니다. 기존 42초 오프닝과 **탭 한 번(I · O 단축키 포함)** 으로 전환하며, 아홉 구간(25주년 0:00 · 62,055건 0:02 · 312배 0:04 · 1,333,391건 0:10 · 43명 0:13 · 평균 5개월 0:15 · 100억 원 0:18 · RBA 0:23 · 다음 25년 0:37)을 누르면 그 장면부터 재생됩니다.
+  두 영상 모두 `assets/video/` 에서 직접 서빙되어 **Range(206) 스트리밍**으로 동작합니다(로컬·라이브 실측).
+- **🧰 제작 키트 `tools/cinema-kinetic-harness/`** — 이 영상을 낳은 파이프라인을 그대로 옮겼습니다: `SKILL.md`(`cinema-kinetic-video` 스킬) · `scripts/build_cinema_kinetic.py`(JSON 스토리보드 → 1280×720 30fps) · `presets/fiu-25th.json`(51초 최종 레시피) · `tests/verify_cinema_kinetic.py`(ffprobe 6항목).
+  렌더 스크립트는 `--assets-root` 로 상대 경로를 풀고 한글 폰트를 `fonts/`·OS 기본값에서 찾도록 손봐, 다른 일정·안내 영상에도 그대로 씁니다.
+- **✅ CI·QA** — `tools/cinema-kinetic-harness/ci/verify-cinema-kinetic.yml`(CI 정의, `.github/workflows/`로 복사하면 켜짐 — GitHub App `Workflows` 권한 필요)과 `qa_package_v34.py` 정적 검사(ffprobe 6항목 포함)로 검증합니다.
+- **검증** — `verify_cinema_kinetic.py` 6/6 PASS · `design_17_audit.py` 100.0 A+(포털·발표자 콘솔) · 로컬 브라우저 점검(1920·390: 가로 넘침 0 · 콘솔 오류 0 · 탭 전환·구간 이동·모달 ESC) · Range 206 실측.
 
 ## 2026-12-06 — 설립 25주년 인트로 영상 · FIU 최신 지표
 
@@ -58,8 +68,8 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 
 | 경로 | 내용 |
 |---|---|
-| `index.html` | 특강 포털 — 개요, **설립 25주년 인트로 영상(42초·6구간·720p 스트리밍)**, **FIU 2026 최신 지표 6장**, **통합 검색(Ctrl K)**, **우리 부서 AI 도구 1분 추천기**, 12·21 3단계 체험 코스, 5개 모듈 커리큘럼, 바로가기, 자료실(붙임 PDF 미리보기) |
-| `assets/search-index.js` | **정적 검색 인덱스 186항목** — 장표 제목·키워드, 페이지 절, PDF·ZIP, 도구·용어. 생성기 `tools/build_search_index.py` |
+| `index.html` | 특강 포털 — 개요, **설립 25주년 인트로 영상(42초·6구간) + 시네마 키네틱(51초·9구간) 탭 전환·720p 스트리밍**, **FIU 2026 최신 지표 6장**, **통합 검색(Ctrl K)**, **우리 부서 AI 도구 1분 추천기**, 12·21 3단계 체험 코스, 5개 모듈 커리큘럼, 바로가기, 자료실(붙임 PDF 미리보기) |
+| `assets/search-index.js` | **정적 검색 인덱스 187항목** — 장표 제목·키워드, 페이지 절, PDF·ZIP, 도구·용어. 생성기 `tools/build_search_index.py` |
 | `lecture_deck.html` | **24장 웹 덱**(단일 HTML) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면, `G` 24장 전체 보기, **`P` 발표자 콘솔**, 프롬프트·명령 원클릭 복사, 모바일 하단 고정 내비·스와이프 |
 | `presenter/` | **발표자 콘솔(듀얼 창)** — 공유 창은 덱 하나만 두고 보조 모니터에서 현재·다음 장표 미리보기 · 발표자 노트 24장(A-/A+) · **⏱️ 120분 라이브 큐시트(30구간 · 시작/일시정지/다음 구간 · 구간을 누르면 공유 창 장표 이동 · 지연 시 컷 제안)** · 1클릭 시연 런처 · **🏛️ 기관별 전환 시연(FIU→관세청→공정위 · 리허설 체크 저장)** · **🎙️ 현장 Q&A 15선 빠른 검색기** · **네트워크 끊김·오프라인 비상 전환 6단계**. 덱과 `BroadcastChannel`(미지원 시 `localStorage`) **0바이트 양방향 동기화** — 콘솔에서 넘기면 공유 화면이 따라오고, 덱에서 넘겨도 콘솔이 따라온다 |
 | `presenter/deck-data.js` | 콘솔 데이터(장표 24장 노트·권장 시간) — 원본은 덱의 `data-notes`, 생성기 `tools/build_presenter.py --check` |
@@ -80,6 +90,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | `assets/workbook-data.js` | 워크북 표시 정보 — 부서·업무 6 · 난이도 3 · 소요 분 · 쓰는 법/주의 · 등급 3 · 망분리 6 · 체크리스트 8 · 프롬프트 사용 Q&A 6 (현장 Q&A 15선은 `presenter/qa-data.js` 재사용) |
 | `assets/workbook.js` | 워크북 화면 + `.doc` 생성기 — WordprocessingML A4 · UTF-8 BOM · 한글용 `.doc` · 인쇄, 브라우저 로컬 생성(외부 전송 0B) |
 | `case-somungi/` | 1870년 소문기(疎文記) 사례 — 보고서 PDF·HWPX·MD, 발표 PPTX, 카드뉴스 5컷, 30초 영상 |
+| `tools/cinema-kinetic-harness/` | **시네마 키네틱 영상 제작 키트** — `SKILL.md`(`cinema-kinetic-video` 스킬) · `scripts/build_cinema_kinetic.py`(JSON 스토리보드 → 1280×720 30fps · Pillow 결정적 한글 숫자 · Hyunsu 낭독 · BGM 사이드체인 덕킹 · faststart) · `presets/fiu-25th.json`(51초 최종 레시피) · `tests/verify_cinema_kinetic.py`(ffprobe 6항목) · `ci/verify-cinema-kinetic.yml` |
 | `qa_portal_v20.py` | 포털 검색·추천기 브라우저 점검(데스크톱 1920×1080 / 모바일 390×844, 42검사) |
 | `qa_portal_v21.py` | **실무 프롬프트 빌더 점검** — 12종 조립·변수·슬롯·복사·해시 딥링크·`#masker` 직결·두 뷰포트 넘침/글자/오류 (100검사) |
 | `qa_portal_v22.py` | QR 인라인 디코딩 · 공문서·한글 표 복사 · 3단 파이프라인 (48검사) |
@@ -427,6 +438,8 @@ python3 repos/kofiu-harness/scripts/make_standalone_zip.py      # kofiu-ana-stan
 | `assets/lecture/lifecycle_flow.mp4` | 12초 · 1920×1080 자금 생애주기 모션 — LIVE FLOW 배지 (Slide 19에 삽입) |
 | `case-somungi/video/joseon_finance_teaser.mp4` | 25초 · 1280×720 소문기 티저 (Slide 10 우측 하단 플레이어, PPTX에도 내장) |
 | `assets/video/fiu-25th-intro-720p.mp4` | **설립 25주년 인트로 42초 · 1280×720 H.264 CRF 26 13.6MB** — 포털 `#intro`에서 바로 재생·6구간 이동. 고지도 → 빛의 궤적 → 광화문의 밤 → 정부서울청사 → AI 분석 상황실 → 타이틀 · 단일 성우(InJoon) 내레이션 · 원본 29.2MB는 GitHub Release(`fiu-25th-intro`) |
+| `assets/video/fiu-25th-cinema-kinetic-720p.mp4` | **숫자로 보는 FIU 25주년 시네마 키네틱 51초 · 1280×720 30fps H.264/AAC 23.3MB** — 포털 `#intro` 탭·발표자 콘솔(`/presenter/`) 모달에서 1클릭 재생·9구간 이동 · 제작 레시피 `tools/cinema-kinetic-harness/presets/fiu-25th.json` · GitHub Release(`v1.0.0-media`) |
+| `assets/video/fiu-25th-cinema-kinetic-poster.jpg` | 시네마 키네틱 포스터(AI 분석 상황실 · 9.0초 프레임) — `video poster` |
 | `assets/video/fiu-25th-intro-poster.jpg` | 인트로 포스터(타이틀 카드) — `video poster` · `og:image` |
 
 ## 재생성

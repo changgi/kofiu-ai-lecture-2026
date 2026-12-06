@@ -22,6 +22,8 @@ import io
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import zipfile
 import xml.etree.ElementTree as ET
@@ -108,6 +110,32 @@ def static_checks():
 
     built = os.system(f'cd "{ROOT}" && python3 tools/build_demo_samples.py --check >/dev/null 2>&1') == 0
     check("시연 표본 — build_demo_samples.py --check", built)
+
+    # ── 시네마 키네틱 영상(51초) · 제작 키트 ──
+    kit = ROOT / "tools" / "cinema-kinetic-harness"
+    vdoc = ROOT / "assets" / "video" / "fiu-25th-cinema-kinetic-720p.mp4"
+    spec = kit / "presets" / "fiu-25th.json"
+    presenter = (ROOT / "presenter" / "index.html").read_text(encoding="utf-8")
+    for f in ("tools/cinema-kinetic-harness/SKILL.md", "tools/cinema-kinetic-harness/scripts/build_cinema_kinetic.py",
+              "tools/cinema-kinetic-harness/presets/fiu-25th.json", "tools/cinema-kinetic-harness/tests/verify_cinema_kinetic.py",
+              "tools/cinema-kinetic-harness/ci/verify-cinema-kinetic.yml",
+              "assets/video/fiu-25th-cinema-kinetic-720p.mp4", "assets/video/fiu-25th-cinema-kinetic-poster.jpg"):
+        check(f"파일 존재 — {f}", (ROOT / f).exists())
+    check("시네마 키네틱 — 스펙 51초", json.loads(spec.read_text(encoding="utf-8"))["total_duration"] == 51.0)
+    check("시네마 키네틱 — 포털 탭·필름 패널 배선",
+          all(s in portal for s in ('id="filmTabA"', 'id="filmTabB"', 'id="filmPanelB"',
+                                    "fiu-25th-cinema-kinetic-720p.mp4", 'id="fiuChaptersB"')))
+    check("시네마 키네틱 — 발표자 콘솔 모달 탭·버튼 배선",
+          all(s in presenter for s in ('id="introTabB"', 'id="introOpen3"', 'id="introOpen4"',
+                                       "fiu-25th-cinema-kinetic-720p.mp4")))
+    if shutil.which("ffprobe"):
+        r = subprocess.run([sys.executable, str(kit / "tests" / "verify_cinema_kinetic.py"),
+                            "--video", str(vdoc), "--spec", str(spec)], capture_output=True, text=True)
+        lines = [l for l in r.stdout.splitlines() if l.startswith("[PASS]") or l.startswith("[FAIL]")]
+        check("시네마 키네틱 — verify_cinema_kinetic.py 6항목", r.returncode == 0 and len(lines) == 6,
+              r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr.strip()[:120])
+    else:
+        print("  ⊘ 시네마 키네틱 — ffprobe 없음, 영상 검증 건너뜀")
 
 
 # ── ZIP 내용 ──────────────────────────────────────────────────────────────

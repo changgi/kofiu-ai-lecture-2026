@@ -530,6 +530,16 @@
   .film-k{font-size:12px;font-weight:700;letter-spacing:1.4px;color:#D4AF37}
   .film h2{color:#F4F6FA;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;line-height:1.26;margin-top:10px}
   .film .lede{color:#AFBACB;font-size:15.5px;line-height:1.78;margin-top:12px;max-width:560px}
+  .film-switch{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:14px;max-width:100%;
+    border:1px solid #26334A;border-radius:12px;background:rgba(255,255,255,.035)}
+  .film-switch button{min-height:44px;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:12.5px;
+    font-weight:700;color:#C3CEDA;background:transparent;border:1px solid transparent;border-radius:9px;
+    padding:0 14px;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+  .film-switch button b{color:#5EEAD4;font-weight:800;font-variant-numeric:tabular-nums}
+  .film-switch button:hover:not([aria-selected="true"]){background:rgba(212,175,55,.12);border-color:#3A4658;color:#fff}
+  .film-switch button[aria-selected="true"]{background:#D4AF37;border-color:#D4AF37;color:#0A101C}
+  .film-switch button[aria-selected="true"] b{color:#0A101C}
+  .film-switch button:focus-visible{outline:2px solid #5EEAD4;outline-offset:2px}
   .chapters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
   .chapters button{min-height:44px;display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:12.5px;
     font-weight:600;color:#DAE2EC;background:rgba(255,255,255,.045);border:1px solid #2C3848;border-radius:9px;
@@ -548,6 +558,7 @@
   .film-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .film-meta span{font-size:11.5px;color:#A3B1C4;border:1px solid #26334A;border-radius:5px;padding:4px 9px}
   @media(max-width:860px){.film-in{grid-template-columns:1fr;gap:26px;padding-block:40px}}
+  @media(max-width:520px){.film-switch{display:flex;width:100%}.film-switch button{flex:1 1 auto;justify-content:center;font-size:12px;padding:0 10px}}
 
   /* ---------- 2026 FIU 최신 지표 ---------- */
   .fiu{background:linear-gradient(180deg,#F8FAFC 0%,#FFFFFF 100%);border-bottom:1px solid var(--line);padding:84px 0}
@@ -647,7 +658,7 @@
         </ul>
         <div class="actions">
           <a class="btn primary" href="lecture_deck.html">24장 마스터 키노트 웹 덱 열기</a>
-          <a class="btn" href="#intro">🎞 42초 인트로 영상</a>
+          <a class="btn" href="#intro">🎞 인트로 영상 (42초 · 51초)</a>
           <a class="btn" href="assets/lecture/생성형AI_활용_역량_강화_전체강의안.pptx" download>PPTX 내려받기</a>
           <a class="btn ghost" href="assets/plan/2026_FIU_기록물관리_AI교육계획서_송창기.pdf">교육계획서 PDF ↗</a>
         </div>
@@ -671,15 +682,20 @@
   <section class="film" id="intro">
     <div class="wrap film-in">
       <figure class="film-player">
+        <div class="film-switch" role="tablist" aria-label="인트로 영상 선택 — 42초 오프닝 · 51초 시네마 키네틱">
+          <button type="button" role="tab" id="filmTabA" aria-controls="filmPanelA" aria-selected="true" data-film="a"><b>42초</b> 설립 25주년 인트로</button>
+          <button type="button" role="tab" id="filmTabB" aria-controls="filmPanelB" aria-selected="false" tabindex="-1" data-film="b"><b>51초</b> 숫자로 보는 FIU</button>
+        </div>
         <video id="fiuIntro" controls preload="metadata" playsinline
                poster="assets/video/fiu-25th-intro-poster.jpg"
                aria-label="금융정보분석원 설립 25주년 인트로 영상 — 42초">
-          <source src="assets/video/fiu-25th-intro-720p.mp4" type="video/mp4">
-          이 브라우저에서는 영상을 재생할 수 없습니다. <a href="assets/video/fiu-25th-intro-720p.mp4">MP4로 내려받기</a>
+          <source id="fiuIntroSrc" src="assets/video/fiu-25th-intro-720p.mp4" type="video/mp4">
+          이 브라우저에서는 영상을 재생할 수 없습니다. <a id="fiuIntroFallback" href="assets/video/fiu-25th-intro-720p.mp4">MP4로 내려받기</a>
         </video>
-        <figcaption>설립 25주년 인트로 · 42초 · 1280×720 · H.264/AAC · 음악과 한국어 내레이션</figcaption>
+        <figcaption id="fiuIntroCap">설립 25주년 인트로 · 42초 · 1280×720 · H.264/AAC · 음악과 한국어 내레이션</figcaption>
       </figure>
-      <div>
+      <div class="film-info">
+      <div class="film-panel" id="filmPanelA" role="tabpanel" aria-labelledby="filmTabA" tabindex="0">
         <p class="film-k">OPENING FILM · 25TH ANNIVERSARY</p>
         <h2>설립 25주년,<br>기록이 데이터가 된 42초</h2>
         <p class="lede">고지도 위로 흐르는 빛에서 시작해 광화문의 밤, 정부서울청사, AI 분석 상황실을 지나 타이틀까지.
@@ -701,6 +717,35 @@
           <span>단일 성우 전체 재녹음</span>
           <span>GitHub Pages 100MB 이내</span>
         </div>
+      </div>
+      <div class="film-panel" id="filmPanelB" role="tabpanel" aria-labelledby="filmTabB" tabindex="0" hidden>
+        <p class="film-k">CINEMA KINETIC · THE NUMBERS</p>
+        <h2>숫자로 보는 25주년,<br>51초 시네마 키네틱</h2>
+        <p class="lede">1부 “왜 지금 AI인가”의 도입 영상입니다. 계속 흐르는 시네마 B-roll 위에 62,055건 · 312배 ·
+          1,333,391건 · 43명 · 100억 원을 또렷한 글자로 얹었습니다. 생성형 AI에 한글 숫자를 맡기지 않고
+          Pillow로 결정적으로 그려 오탈자 0건, 구간을 누르면 그 장면부터 재생됩니다.</p>
+        <div class="chapters" id="fiuChaptersB" role="group" aria-label="시네마 키네틱 영상 구간 이동">
+          <button type="button" data-t="0"><b>0:00</b>25주년</button>
+          <button type="button" data-t="2"><b>0:02</b>62,055건</button>
+          <button type="button" data-t="4"><b>0:04</b>312배</button>
+          <button type="button" data-t="10"><b>0:10</b>1,333,391건</button>
+          <button type="button" data-t="13"><b>0:13</b>43명</button>
+          <button type="button" data-t="15"><b>0:15</b>평균 5개월</button>
+          <button type="button" data-t="18"><b>0:18</b>100억 원</button>
+          <button type="button" data-t="23"><b>0:23</b>RBA</button>
+          <button type="button" data-t="37"><b>0:37</b>다음 25년</button>
+        </div>
+        <div class="film-dl">
+          <a class="primary" href="assets/video/fiu-25th-cinema-kinetic-720p.mp4" download>🎞 720p 내려받기 <small>23.3MB</small></a>
+          <a href="https://github.com/changgi/kofiu-ai-lecture-2026/releases/download/v1.0.0-media/fiu-25th-cinema-kinetic-720p.mp4" download>GitHub Release <small>오프라인 사본</small></a>
+        </div>
+        <div class="film-meta">
+          <span>1280×720 · 30fps · H.264/AAC</span>
+          <span>Pillow 결정적 타이포 · 오탈자 0건</span>
+          <span>Hyunsu 낭독 · BGM 사이드체인 덕킹</span>
+          <span>제작 키트 tools/cinema-kinetic-harness</span>
+        </div>
+      </div>
       </div>
     </div>
   </section>
@@ -1216,6 +1261,12 @@
           <div class="name">FIU 설립 25주년 인트로 영상 (42초 · 오프닝)<small>고지도 → 빛의 궤적 → 광화문의 밤 → 정부서울청사 → AI 분석 상황실 → 타이틀 · 720p 13.6MB 가벼운본 + 원본 29.2MB · 한국어 내레이션</small></div>
           <div class="fmt">MP4</div><div class="size mono">13.7M</div>
           <a class="dl" href="assets/video/fiu-25th-intro-720p.mp4" download>내려받기</a>
+        </div>
+
+        <div class="res-row">
+          <div class="name">숫자로 보는 FIU 25주년 — 시네마 키네틱 영상 (51초 · 1부 도입)<small>가상자산 STR 62,055건 · 312배 · 누적 1,333,391건 · 43명 · 평균 5개월 · 2027년 100억 원 · 2028 FATF RBA — 끊이지 않는 시네마 B-roll 위에 Pillow로 그린 결정적 숫자(오탈자 0건) · 한국어 낭독·BGM 덕킹 · 제작 키트 tools/cinema-kinetic-harness</small></div>
+          <div class="fmt">MP4</div><div class="size mono">23.3M</div>
+          <a class="dl" href="assets/video/fiu-25th-cinema-kinetic-720p.mp4" download>내려받기</a>
         </div>
 
         <div class="res-row">
@@ -1864,20 +1915,82 @@ document.getElementById('copyBtn').addEventListener('click', async (e) => {
   window.KOFIU_FINDER = { render: render, tool: toolName };
 })();
 
-// 설립 25주년 인트로 영상 — 구간 버튼으로 그 장면부터 재생
+// 인트로 영상 2편 — 탭으로 전환(42초 오프닝 ↔ 51초 시네마 키네틱) · 구간 버튼으로 그 장면부터 재생
 (function () {
   const v = document.getElementById('fiuIntro');
-  const box = document.getElementById('fiuChapters');
-  if (!v || !box) return;
-  box.addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-t]');
-    if (!b) return;
-    const t = parseFloat(b.dataset.t) || 0;
-    try { v.currentTime = t; } catch (err) { /* 메타데이터 전 — 무시 */ }
-    const p = v.play();
-    if (p && p.catch) p.catch(() => {});
+  if (!v) return;
+  const srcEl = document.getElementById('fiuIntroSrc');
+  const fallback = document.getElementById('fiuIntroFallback');
+  const cap = document.getElementById('fiuIntroCap');
+  const switchEl = document.querySelector('.film-switch');
+  const tabs = Array.prototype.slice.call(document.querySelectorAll('.film-switch [role="tab"]'));
+  const FILMS = {
+    a: {
+      src: 'assets/video/fiu-25th-intro-720p.mp4',
+      poster: 'assets/video/fiu-25th-intro-poster.jpg',
+      label: '금융정보분석원 설립 25주년 인트로 영상 — 42초',
+      cap: '설립 25주년 인트로 · 42초 · 1280×720 · H.264/AAC · 음악과 한국어 내레이션'
+    },
+    b: {
+      src: 'assets/video/fiu-25th-cinema-kinetic-720p.mp4',
+      poster: 'assets/video/fiu-25th-cinema-kinetic-poster.jpg',
+      label: '숫자로 보는 FIU 25주년 — 시네마 키네틱 영상 51초',
+      cap: '숫자로 보는 FIU 25주년 · 51초 · 1280×720 · H.264/AAC · 시네마 키네틱 · 음악과 한국어 내레이션'
+    }
+  };
+  let cur = 'a';
+
+  function select(key, play) {
+    const f = FILMS[key];
+    if (!f || key === cur) {
+      if (f && play) { const p0 = v.play(); if (p0 && p0.catch) p0.catch(function () {}); }
+      return;
+    }
+    cur = key;
+    tabs.forEach(function (t) {
+      const on = t.getAttribute('data-film') === key;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    const pa = document.getElementById('filmPanelA'), pb = document.getElementById('filmPanelB');
+    if (pa) pa.hidden = key !== 'a';
+    if (pb) pb.hidden = key !== 'b';
+    v.poster = f.poster;
+    v.setAttribute('aria-label', f.label);
+    if (cap) cap.textContent = f.cap;
+    if (fallback) fallback.setAttribute('href', f.src);
+    try { v.pause(); } catch (e) { /* 재생 중 아님 */ }
+    if (srcEl) srcEl.setAttribute('src', f.src); else v.setAttribute('src', f.src);
+    v.load();
+    if (play) { const p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { select(t.getAttribute('data-film'), false); });
   });
-  window.FIU_INTRO = { video: v };
+  if (switchEl) {
+    switchEl.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const i = tabs.findIndex(function (t) { return t.getAttribute('data-film') === cur; });
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      select(next.getAttribute('data-film'), false);
+      next.focus();
+    });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('#intro .chapters')).forEach(function (box) {
+    box.addEventListener('click', function (e) {
+      const b = e.target.closest('button[data-t]');
+      if (!b) return;
+      const t = parseFloat(b.getAttribute('data-t')) || 0;
+      try { v.currentTime = t; } catch (err) { /* 메타데이터 전 — 무시 */ }
+      const p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+  });
+
+  window.FIU_INTRO = { video: v, select: select };
 })();
 </script>
 </body>
