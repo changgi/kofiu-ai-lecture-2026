@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>실전 5문항 퀴즈 &amp; 내 업무 체크리스트 | KoFIU 2026-12-21 특강 · 송창기</title>
-<meta name="description" content="KoFIU 전직원 특강 마지막 10분 — 데이터 등급 판단·0바이트 마스킹과 역복원·R1~R13 경보의 의미·Windows 네이티브 실행·브라우저 에이전트 경계를 5문항으로 확인하고, 내 업무에 바로 붙일 5항목 체크리스트로 내일 아침 1~2분 액션을 뽑습니다. 보기 선택 즉시 정오답·해설·관련 페이지 링크. 외부 요청 0건.">
-<meta property="og:title" content="실전 5문항 퀴즈 &amp; 내 업무 체크리스트 — KoFIU 2026-12-21 특강">
+<title>실전 5문항 퀴즈 &amp; 내 업무 체크리스트 | 금융정보분석원(FIU) 2026-12-21 특강 · 송창기</title>
+<meta name="description" content="금융정보분석원(FIU) 전직원 특강 마지막 10분 — 데이터 등급 판단·0바이트 마스킹과 역복원·R1~R13 경보의 의미·Windows 네이티브 실행·브라우저 에이전트 경계를 5문항으로 확인하고, 내 업무에 바로 붙일 5항목 체크리스트로 내일 아침 1~2분 액션을 뽑습니다. 보기 선택 즉시 정오답·해설·관련 페이지 링크. 외부 요청 0건.">
+<meta property="og:title" content="실전 5문항 퀴즈 &amp; 내 업무 체크리스트 — 금융정보분석원(FIU) 2026-12-21 특강">
 <meta property="og:description" content="눌러서 푸는 5문항, 바로 나오는 해설과 딥링크. 체크한 항목만으로 내일 아침 1~2분 액션 요약이 만들어집니다.">
 <meta name="og:image" content="../assets/lecture/slide_01.png">
 <link rel="canonical" href="https://kofiu.archives.ai.kr/quiz/">
@@ -297,7 +297,7 @@
 <header class="top">
   <div class="top-in">
     <a class="brand" href="../index.html">
-      <b>KoFIU 특강 · 실전 퀴즈 &amp; 체크리스트</b>
+      <b>FIU 특강 · 실전 퀴즈 &amp; 체크리스트</b>
       <span>2026-12-21 (월) 14:00–16:00 · 전 직원 온나라 PC영상회의</span>
     </a>
     <nav class="main">
@@ -482,7 +482,7 @@
           <div class="ln"><span>바로 해보기</span>
             <a href="../browser-agents/#security">보안 8체크</a>
             <a href="../browser-agents/#choose">상황별 선택 가이드</a>
-            <a href="../harness/">KoFIU 하네스</a>
+            <a href="../harness/">FIU 하네스</a>
           </div>
         </div>
       </article>
@@ -611,7 +611,7 @@
   <div class="in">
     <p><b>2026년도 FIU 전직원 기록물관리 기본 교육</b> · 「생성형 인공지능(AI) 활용 역량 강화」<br>
       2026-12-21 (월) 14:00–16:00 · 온나라 PC영상회의 · 강사 송창기(국가기록원 기록관리교육센터)</p>
-    <p>자료 · <a href="../index.html#resources">강의 자료실</a> · <a href="../harness/">KoFIU 실무 하네스</a> · <a href="../prompts/">실무 프롬프트</a></p>
+    <p>자료 · <a href="../index.html#resources">강의 자료실</a> · <a href="../harness/">FIU 실무 하네스</a> · <a href="../prompts/">실무 프롬프트</a></p>
   </div>
 </footer>
 
@@ -710,7 +710,7 @@
 
   document.getElementById("copyScore").addEventListener("click", function () {
     var n = Object.keys(doneMap).filter(function (k) { return doneMap[k].ok; }).length;
-    var txt = "KoFIU 특강 실전 5문항 — " + n + "/5 정답" +
+    var txt = "FIU 특강 실전 5문항 — " + n + "/5 정답" +
       (Object.keys(doneMap).length === 5 ? " (완료)" : " (진행 중)") + "\n" +
       "틀린 문항은 해설 링크에서 다시 확인: https://kofiu.archives.ai.kr/quiz/";
     copy(txt, "copyScore");
@@ -763,7 +763,7 @@
   document.getElementById("copyAct").addEventListener("click", function () {
     var picked = boxes.filter(function (b) { return b.checked; });
     if (!picked.length) return;
-    var lines = ["내일 아침 1~2분 액션 — KoFIU 생성형 AI 특강", ""];
+    var lines = ["내일 아침 1~2분 액션 — FIU 생성형 AI 특강", ""];
     picked.forEach(function (b, i) {
       var a = ACT[b.value];
       lines.push((i + 1) + ". " + a.t + " (" + a.m + ")");
@@ -874,7 +874,7 @@
         return a ? "<li><b>" + a.t + "</b> — 체크리스트 · " + a.m + "</li>" : "";
       }).join("");
     return '' +
-      '<div class="dc-hd"><div><div class="k">KoFIU 전 직원 특강 · 2026-12-21</div>' +
+      '<div class="dc-hd"><div><div class="k">FIU 전 직원 특강 · 2026-12-21</div>' +
         '<h3>우리 부서 AI 도입 1쪽 실행 카드</h3></div>' +
         '<div class="meta">부서 유형 <b>' + d.label + '</b> · 데이터 <b>' + g.tag + '</b><br>작성 ' + dcStamp() + ' · 송창기(국가기록원)</div></div>' +
       '<div class="dc-body">' +
