@@ -27,7 +27,7 @@ html,body{height:100%}
 body{background:#E9EEF5;color:var(--ink);font-family:var(--sans);word-break:keep-all;
   overflow:hidden;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
 img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px}
-.viewport{position:fixed;inset:0 0 44px 0;overflow:hidden}
+.viewport{position:fixed;inset:0 0 88px 0;overflow:hidden}
 .deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
 .slide{width:1920px;height:1080px;background:var(--bg);position:absolute;inset:0 auto auto 0;
   display:none;flex-direction:column;padding:56px 110px 0;overflow:hidden}
@@ -182,7 +182,7 @@ h1{font-size:50px;line-height:1.2;font-weight:700;margin-top:8px;letter-spacing:
 .mrow .mn{font-size:16px;color:var(--muted)}
 .agenda{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:32px 40px;align-self:start}
 .ag-k{font-size:14px;font-weight:700;letter-spacing:1px;color:var(--soft)}
-.ag-t{display:block;font-size:21px;margin-top:6px}
+.ag-t{display:block;font-size:21px;margin-top:6px;font-weight:700;letter-spacing:-.02em}
 .agenda ul{list-style:none;margin-top:18px}
 .agenda li{display:flex;gap:18px;padding:14px 0;border-top:1px solid var(--line)}
 .agenda li .no{font-size:15px;font-weight:700;color:var(--blue);padding-top:3px}
@@ -647,11 +647,11 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
 @media print{.deck-qa{display:none!important}}
 
 /* hud */
-.hud{position:fixed;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;gap:18px;
+.hud{position:fixed;left:0;right:0;bottom:44px;height:44px;display:flex;align-items:center;gap:18px;
   padding:0 22px;font-size:12px;color:#64748B;background:linear-gradient(to top,rgba(233,238,245,.96),rgba(233,238,245,0))}
 .hud .count{font-weight:700;color:#334155;font-variant-numeric:tabular-nums}
 .hud .bar{flex:1;height:3px;background:#D9E0EA;border-radius:2px;overflow:hidden}
-.hud .bar i{display:block;height:100%;background:#2563EB;width:6%;transition:width .25s}
+.hud .bar i{display:block;height:100%;background:#2563EB;width:100%;transform-origin:left center;transform:scaleX(.04);transition:transform .25s}
 .hud .hint{margin-left:auto;color:#94A3B8}
 .hud kbd{font:inherit;font-weight:700;background:#fff;border:1px solid #D9E0EA;border-radius:4px;padding:1px 6px;color:#334155}
 .hud .home{color:#475569;text-decoration:none;border-bottom:1px solid #CBD5E1}
@@ -681,7 +681,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
   border:0;padding:4px 6px;cursor:pointer;border-radius:6px}
 .tk-close:hover{color:#F8FAFC;background:#1E293B}
 .tk-time{display:flex;align-items:baseline;gap:9px;margin-top:6px}
-.tk-time b{font-size:33px;line-height:1.05;letter-spacing:-.02em;color:#F8FAFC;font-weight:700;transition:color .35s}
+.tk-time b{font-size:33px;line-height:1.05;letter-spacing:-.02em;color:#F8FAFC;font-weight:700;transition:color .2s}
 .tk-time span{font-size:11.5px;color:#94A3B8;font-weight:600}
 .tk.over .tk-time b{color:#FCD34D}
 .tk.over .tk-time span{color:#FCD34D}
@@ -1443,6 +1443,30 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
   .flowbox video{display:block}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
+
+/* ───────── 2026-12-06 디자인 17선(100점) 정비 — 대비·푸터·모션·터치 ───────── */
+.kicker .venue,.foot,.source,.ag-k,.mrow .ml,.cover .kick .date,.hud .hint,
+.kh-cta em,.answer .hintk,.pk-cmd span{color:#5B6472}
+.slide.dark .foot,.slide.dark .source{color:#94A3B8}
+.deck-foot{position:fixed;left:0;right:0;bottom:0;z-index:41;height:44px;display:flex;align-items:center;gap:16px;
+  padding:0 22px;background:#F1F5F9;border-top:1px solid #D9E0EA;font-size:12px;color:#475569}
+.df-links{display:flex;flex-wrap:wrap;gap:2px 16px}
+.df-links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-weight:600;color:#334155;
+  text-decoration:none}
+.df-links a:hover{color:#1D4ED8;text-decoration:underline}
+.df-cc{margin-left:auto;color:#5B6472;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media (max-width:900px){
+  .deck-foot{position:static;height:auto;flex-wrap:wrap;gap:4px 16px;background:#fff;border-top:1px solid var(--line);
+    padding:12px 16px calc(var(--mnav-h) + 18px + env(safe-area-inset-bottom))}
+  .df-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;width:100%}
+  .df-links a{font-size:13px;color:#334155;justify-content:flex-start}
+  .df-cc{margin-left:0;width:100%;white-space:normal;line-height:1.6}
+  .tkbtn{min-height:44px;min-width:44px;justify-content:center}
+}
+@media print{.deck-foot{display:none!important}}
 </style>
 </head>
 <body>
@@ -1460,7 +1484,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
         </div>
         <aside class="agenda">
           <span class="ag-k">CONTENTS</span>
-          <b class="ag-t">오늘의 다섯 모듈</b>
+          <h2 class="ag-t">오늘의 다섯 모듈</h2>
           <ul><li><span class="no">01</span><div><b>AI 지형 읽기</b><em>성능 리더보드 · 4대 Agent Tool</em></div></li><li><span class="no">02</span><div><b>환경 · 로컬 LLM</b><em>실행 환경 · 로컬/클라우드 GPU · 비서 7종</em></div></li><li><span class="no">03</span><div><b>특화 · 영상</b><em>특화 6종 · 영상 7종 · 테크트리</em></div></li><li><span class="no">04</span><div><b>기록에서 금융으로</b><em>1870년 소문기 스포트라이트 · 해제</em></div></li><li><span class="no">05</span><div><b>실전</b><em>연결 5층 · 추천 스택 · 직접 만들기 · 하네스 · ANA · FIU 하네스 · 에이전트 브라우저 · 6개 기관 추적</em></div></li></ul>
           <!-- QR:S01 — 포털 안내 영역 · https://kofiu.archives.ai.kr/ (인라인 SVG, 외부 요청 0건) -->
           <div class="ag-qr" role="group" aria-label="포털 QR코드">
@@ -2803,6 +2827,16 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
     </section>
   </div>
 </div>
+<footer class="deck-foot" aria-label="강의 자료 정보">
+  <nav class="df-links" aria-label="자료 바로가기">
+    <a href="./">강의 홈</a>
+    <a href="harness/">하네스 전용관</a>
+    <a href="prompts/">실무 프롬프트 12종</a>
+    <a href="browser-agents/">브라우저 도구 6종</a>
+    <a href="case-somungi/">소문기 해설</a>
+  </nav>
+  <span class="df-cc">© 2026 송창기 · 국가기록원 기록관리교육센터 · 웹 덱 v1.1.0 · 2026-12-06 갱신</span>
+</footer>
 <div class="hud">
   <span class="count">01 / 24</span>
   <span class="bar"><i></i></span>
@@ -3060,7 +3094,7 @@ function show(n){
   if(tocSheet) tocSheet.querySelectorAll('.toc-list li').forEach((li,k)=>li.classList.toggle('on',k===i));
   if(prevBtn) prevBtn.disabled=(i===0);
   if(nextBtn) nextBtn.disabled=(i===slides.length-1);
-  bar.style.width=((i+1)/slides.length*100).toFixed(1)+'%';
+  bar.style.transform='scaleX('+((i+1)/slides.length)+')';
   notesBody.textContent=slides[i].dataset.notes||'';
   tkSlideAt=tkNow(); tkSync();
   deckBroadcast();

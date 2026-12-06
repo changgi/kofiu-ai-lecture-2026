@@ -9,10 +9,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
 <style>
-  :root{--ink:#0F172A;--body:#334155;--muted:#64748B;--soft:#94A3B8;--line:#E2E8F0;--line2:#CBD5E1;
+  :root{--ink:#0F172A;--body:#334155;--muted:#64748B;--soft:#5B6472;--line:#E2E8F0;--line2:#CBD5E1;
     --blue:#2563EB;--blue-d:#1D4ED8;--blue-t:#EFF6FF;--blue-t2:#DBEAFE;
-    --teal:#0D9488;--teal-d:#0F766E;--teal-t:#F0FDFA;--teal-t2:#CCFBF1;--surf:#F8FAFC;
-    --gold:#E8B24A;--gold-d:#B9822A;--gold-t:#FDF3DC;
+    --teal:#0F766E;--teal-d:#0F766E;--teal-t:#F0FDFA;--teal-t2:#CCFBF1;--surf:#F8FAFC;
+    --gold:#E8B24A;--gold-d:#8A5A12;--gold-t:#FDF3DC;
     --sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
     --serif:'Noto Serif KR',serif}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -208,6 +208,35 @@
 
   .print-head{display:none}
   .videofallback{display:none;font-size:13px;color:var(--muted);margin-top:12px}
+
+  /* ───────── 2026-12-06 디자인 17선(100점) 정비 — 가독성·터치·푸터·모션 ───────── */
+  .rnote,.card p,.doc-lead,.sig,.matches p,.pbody dd,.verdict p,.rtable,
+  table.gloss,table.gloss td,.note,footer .wrap,.hero .lead{font-size:16px}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px 34px;align-items:start}
+  .foot-grid b{display:block;color:var(--body);font-size:15px;letter-spacing:-.01em}
+  .foot-grid p{line-height:1.8}
+  .foot-links{display:flex;flex-wrap:wrap;gap:4px 18px}
+  .foot-links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-weight:600;color:var(--body);
+    border-bottom:1px solid transparent}
+  .foot-links a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+  .fmeta{text-align:right}
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+  @media(max-width:900px){
+    .foot-grid{grid-template-columns:1fr;gap:10px}
+    .fmeta{text-align:left}
+  }
+  @media screen and (max-width:820px){
+    .top .back,.top .pr,.printbtn,.rtab,.allbtn,.play,.plate-zoom,.vlinks a,.decklink a,
+    .sbtn,.files a,.foot-links a{display:inline-flex;align-items:center;justify-content:center;
+      min-height:44px;min-width:44px}
+    .rtab{padding:6px 12px}
+    .allbtn,.play{padding:6px 14px}
+    .sbtn{padding:3px 12px}
+    .vlinks{gap:8px}
+    .decklink{gap:10px 14px}
+  }
 
   @media(max-width:900px){
     .phrases{grid-template-columns:1fr 1fr}
@@ -582,8 +611,20 @@
   </section>
 </main>
 
-<footer><div class="wrap">
-  송창기 · 국가기록원 기록관리교육센터 &nbsp;|&nbsp; 2026년도 FIU 전직원 기록물관리 기본 교육 &nbsp;|&nbsp; <a href="../">특강 포털로</a>
+<footer><div class="wrap foot-grid">
+  <div>
+    <b>1870년 소문기 — 고문서 한 장으로 보는 금융 대차</b>
+    <p>송창기 · 국가기록원 기록관리교육센터<br>2026년도 FIU 전직원 기록물관리 기본 교육</p>
+  </div>
+  <nav class="foot-links" aria-label="강의 자료 바로가기">
+    <a href="../">특강 포털</a>
+    <a href="../lecture_deck.html">웹 덱 24장</a>
+    <a href="../harness/">하네스 전용관</a>
+    <a href="../prompts/">실무 프롬프트 12종</a>
+  </nav>
+  <div class="fmeta">
+    <p>원문 『疎文記』 1870 · 국립중앙도서관 소장<br>© 2026 송창기 · v1.1.0 · 최종 갱신 2026-12-06</p>
+  </div>
 </div></footer>
 
 <script>
