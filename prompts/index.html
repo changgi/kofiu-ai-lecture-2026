@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
 <title>실무 프롬프트 빌더 12종 | 금융정보분석원(FIU) 2026-12-21 특강 · 송창기</title>
 <link rel="canonical" href="https://kofiu.archives.ai.kr/prompts/">
 <meta property="og:url" content="https://kofiu.archives.ai.kr/prompts/">
@@ -28,7 +29,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:86px}
   body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;
-    word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+    word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;touch-action:manipulation}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
   .mono{font-variant-numeric:tabular-nums}
@@ -123,6 +124,7 @@
   .bfilter{padding:13px 13px 10px;border-bottom:1px solid var(--line);background:var(--surf)}
   .bfilter input{width:100%;font:inherit;font-size:14px;border:1px solid var(--line2);border-radius:8px;
     padding:7px 10px;background:#fff;color:var(--ink)}
+  a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   .bfilter input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
   .cats{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
   .cats button{font:inherit;font-size:12.5px;color:var(--body);background:#fff;border:1px solid var(--line2);
@@ -693,14 +695,15 @@
   </div>
 </footer>
 
-<script src="../assets/prompts-data.js?v=1"></script>
-<script src="../presenter/qa-data.js?v=1"></script>
-<script src="../assets/workbook-data.js?v=1"></script>
-<script src="../assets/workbook.js?v=1"></script>
-<script src="../assets/handout-data.js?v=1"></script>
-<script src="../assets/handout.js?v=1"></script>
+<script src="../assets/prompts-data.js?v=1" defer></script>
+<script src="../presenter/qa-data.js?v=1" defer></script>
+<script src="../assets/workbook-data.js?v=1" defer></script>
+<script src="../assets/workbook.js?v=1" defer></script>
+<script src="../assets/handout-data.js?v=1" defer></script>
+<script src="../assets/handout.js?v=1" defer></script>
 <script>
-(function () {
+/* defer 데이터 스크립트가 실행된 뒤 시작하도록 DOMContentLoaded 로 감쌉니다. */
+document.addEventListener('DOMContentLoaded', function () {
   "use strict";
   var PD = window.KOFIU_PROMPTS;
   var detail = document.getElementById("detail");
@@ -987,7 +990,7 @@
     if (PD.byId(id) && id !== state.id) open(id);
   });
   window.KOFIU_PROMPT_BUILDER = { open: open, templates: PD.templates };
-})();
+});
 </script>
 </body>
 </html>

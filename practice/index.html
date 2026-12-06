@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
 <title>실습 — 여섯 기관 엑셀, 하나의 자금 | 금융정보분석원(FIU) 2026</title>
 <link rel="canonical" href="https://kofiu.archives.ai.kr/practice/">
 <meta property="og:url" content="https://kofiu.archives.ai.kr/practice/">
@@ -15,7 +16,7 @@
     --sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
     --mono:'D2Coding',ui-monospace,Menlo,Consolas,monospace}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:var(--sans);color:var(--ink);line-height:1.75;word-break:keep-all;letter-spacing:-.01em;
+  body{touch-action:manipulation;font-family:var(--sans);color:var(--ink);line-height:1.75;word-break:keep-all;letter-spacing:-.01em;
     -webkit-font-smoothing:antialiased;background:#fff}
   a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
@@ -171,6 +172,8 @@
     .std th,.std td{padding:10px 12px}
     .std th{font-size:11.5px}
   }
+  /* 키보드 사용자 포커스 가시성 (ui-craft E5) */
+  a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </style>
 
 <style id="d17-a11y-2026-12-06">

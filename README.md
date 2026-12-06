@@ -366,6 +366,10 @@ python3 repos/kofiu-ai-lecture-2026/tools/check_deck.py
 # ②-15 AI 디자인 17선 자동 감사 — 100.0/100 A+ (대비 100% · 터치 100% · 모션 15/15)
 python3 scripts/design_17_audit.py https://kofiu.archives.ai.kr/ --shots
 
+# ②-16 UI Craft & Anti-Slop v1.2.1 strict — 12개 화면 100.0 A+ (core 6 + extended 9)
+cd ../ui-craft-harness && python3 tests/verify_all.py --strict   # 전시장 전체
+python3 tests/verify_ui_craft.py --url https://kofiu.archives.ai.kr/ --strict
+
 # ③ 12·21 D-Day 1커맨드 자가진단 — 테스트 + 라이브 + 패키지 + 산출물 (JSON·Markdown 요약)
 python3 repos/kofiu-harness/scripts/check_rehearsal.py
 ```
@@ -412,10 +416,34 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 | ③ 타이포 위계 | 본문 11.5px · H1 3개 · 11/15 | **본문 15px · H1 1개 · 15/15** | 11~12.5px 본문을 15px로(한국어 본문 기준) · 이수 확인서·적용 계획서 **A4 축소 미리보기만** 축척(7px대) 유지하고 `:not(.ct-paper *)`·`:not(.pl-paper *)`로 제외 · 미리보기 제목 `h2.doc-t`(내려받는 `.doc`·인쇄 HTML은 h1 유지) |
 | ① 가로 넘침 · ② 오류 | 20/20 · 15/15 | **20/20 · 15/15** | 1920·390 넘침 0px · 콘솔 오류 0 유지 |
 
+### UI Craft v1.2.1 strict — 12개 화면 100.0 A+ (2026-12-07)
+
+「UI Craft & Anti-Slop」 v1.2.1(core 6 게이트 + extended 9)로 포털 12개 화면을 `--strict`로 다시 쟀습니다.
+변경 전에는 `/harness/`만 100.0이었고 나머지는 66.7~91.1이었습니다.
+
+| 화면 | 이전 | 이후 | 고친 것 |
+|---|---|---|---|
+| `/` 포털 | 82.2 B | **100.0 A+** | 이미지 7장 `width`·`height`(CLS) · 데이터 스크립트 5개 `defer` + 검색 IIFE를 `DOMContentLoaded`로 · `theme-color` · `touch-action` |
+| `/harness/` | 100.0 A+ | **100.0 A+** | (유지) 4대 심사기준 캡션 10→11.5px |
+| `/harness/visual-guide.html` | 91.1 A | **100.0 A+** | `theme-color` · `touch-action` |
+| `/harness/docs-EXTENDING_FOR_YOUR_AGENCY.html` | 66.7 C | **100.0 A+** | 푸터·`:focus-visible`·`prefers-reduced-motion`·`theme-color`·`touch-action` · 검사 362→417개 최신화 |
+| `/presenter/` | 86.7 A | **100.0 A+** | 데이터 3종 `defer` + `DOMContentLoaded` · `theme-color` · `touch-action` |
+| `/quiz/` | 91.1 A | **100.0 A+** | `theme-color` · `touch-action` |
+| `/prompts/` | 82.2 B | **100.0 A+** | 스크립트 6개 `defer` + `DOMContentLoaded` · `:focus-visible` · `theme-color` · `touch-action` |
+| `/practice/` | 86.7 A | **100.0 A+** | `:focus-visible` · `theme-color` · `touch-action` |
+| `/case-somungi/` | 72.2 C | **100.0 A+** | 인쇄용 제목 `h1`→`.ph1`(h1 1개) · 도판·카드뉴스 10장 치수 · `:focus-visible` · `theme-color` · `touch-action` |
+| `/faq/` | 86.7 A | **100.0 A+** | `:focus-visible` · `theme-color` · `touch-action` |
+| `/browser-agents/` | 91.1 A | **100.0 A+** | `:focus-visible` · `touch-action` |
+| `/lecture_deck.html` | 85.6 A | **100.0 A+** | 슬라이드 제목 23장 `h1`→`h2.slide-h`(h1 1개, 50px 유지) · 이미지 42장 치수 · 전체 보기(G) 제목 추출도 `h1, h2.slide-h`로 |
+
+실브라우저 회귀(Playwright, 1920×1080·390×844): **28/28** — 3기관 프리셋 전환(52→23 · 9→3 · 10→3, 전환 중 요청 0)·0B 마스킹 49건·Ctrl+K 검색 16건·통합 ZIP·프롬프트 12종·퀴즈 채점·덱 24장/전체 보기·인쇄 모드·모바일 넘침 0·콘솔 오류 0.
+재현: `python3 _kofiu_func.py http://127.0.0.1:8899` (저장소 루트에서 `python3 -m http.server 8899`).
+
 재현:
 
 ```bash
 python3 scripts/design_17_audit.py https://kofiu.archives.ai.kr/ https://kofiu.archives.ai.kr/harness/ https://kofiu.archives.ai.kr/blender/ --shots
+cd ../ui-craft-harness && python3 tests/verify_ui_craft.py --url https://kofiu.archives.ai.kr/case-somungi/ --strict
 ```
 
 스크린샷 `reports/design-17/shots/` · JSON `reports/design-17/latest-audit.json`

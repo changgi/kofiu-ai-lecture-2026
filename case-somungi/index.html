@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
 <title>1870년 소문기(疎文記) — 고문서 한 장으로 보는 금융 대차 | 금융정보분석원(FIU) 2026</title>
 <link rel="canonical" href="https://kofiu.archives.ai.kr/case-somungi/">
 <meta property="og:url" content="https://kofiu.archives.ai.kr/case-somungi/">
@@ -17,9 +18,9 @@
     --serif:'Noto Serif KR',serif}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:var(--sans);color:var(--ink);line-height:1.75;word-break:keep-all;letter-spacing:-.01em;
+  body{touch-action:manipulation;font-family:var(--sans);color:var(--ink);line-height:1.75;word-break:keep-all;letter-spacing:-.01em;
     -webkit-font-smoothing:antialiased;background:#fff}
-  a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:auto}
   .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
   header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.92);
     backdrop-filter:blur(10px);z-index:30}
@@ -280,7 +281,7 @@
     .wrap{max-width:none;padding:0}
     .print-head{display:block;border-bottom:2px solid #0F766E;padding-bottom:6mm;margin-bottom:6mm}
     .print-head .pk{font-size:8.5pt;letter-spacing:1.4pt;color:#0F766E;font-weight:700}
-    .print-head h1{font-size:19pt;margin-top:2mm;letter-spacing:-.02em}
+    .print-head .ph1{display:block;font-size:19pt;font-weight:700;line-height:1.3;margin-top:2mm;letter-spacing:-.02em}
     .print-head p{font-size:9pt;color:#475569;margin-top:2mm}
     .print-head .meta{font-size:8pt;color:#64748B;margin-top:2mm}
     .hero{padding:0 0 4mm}
@@ -343,6 +344,8 @@
     footer{break-before:auto;border-top:1px solid #CBD5E1;padding-top:3mm;font-size:7.5pt}
     a[href]::after{content:""}
   }
+  /* 키보드 사용자 포커스 가시성 (ui-craft E5) */
+  a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,.vocab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -356,7 +359,7 @@
 <main class="wrap">
   <div class="print-head">
     <p class="pk">MODULE 04 · BRIDGE CASE — 고문서 한 장으로 보는 조선시대 금융 대차</p>
-    <h1>1870년 소문기(疎文記)</h1>
+    <p class="ph1">1870년 소문기(疎文記)</p>
     <p>원문 · 독음 · 국역 · 오늘의 계약서 4단 읽기와 네 구절 스포트라이트 해제</p>
     <p class="meta">금융정보분석원(FIU) 전직원 특강 · 2026. 12. 21. · 송창기 · kofiu.archives.ai.kr/case-somungi/</p>
   </div>
@@ -459,11 +462,11 @@
     <div class="plate">
       <span class="plate-meta">1870 · 경오년 2월 초하루 · 疎文記</span>
       <a class="plate-zoom noprint" href="joseon_loan_contract_somungi.png" target="_blank" rel="noopener">원본 크게 보기 ↗</a>
-      <img src="joseon_loan_contract_somungi.png" alt="1870년 소문기 원문 도판">
-      <div class="spot lit" data-n="1" style="--x:0.668;--y:0.111;--w:0.049;--h:0.334;--iw:20.4082"><img src="joseon_loan_contract_somungi.png" alt=""><i>1</i></div>
-      <div class="spot" data-n="2" style="--x:0.591;--y:0.326;--w:0.062;--h:0.310;--iw:16.1290"><img src="joseon_loan_contract_somungi.png" alt=""><i>2</i></div>
-      <div class="spot" data-n="3" style="--x:0.513;--y:0.770;--w:0.062;--h:0.208;--iw:16.1290"><img src="joseon_loan_contract_somungi.png" alt=""><i>3</i></div>
-      <div class="spot" data-n="4" style="--x:0.090;--y:0.744;--w:0.228;--h:0.118;--iw:4.3860"><img src="joseon_loan_contract_somungi.png" alt=""><i>4</i></div>
+      <img src="joseon_loan_contract_somungi.png" width="1536" height="1024" alt="1870년 소문기 원문 도판">
+      <div class="spot lit" data-n="1" style="--x:0.668;--y:0.111;--w:0.049;--h:0.334;--iw:20.4082"><img src="joseon_loan_contract_somungi.png" width="1536" height="1024" alt=""><i>1</i></div>
+      <div class="spot" data-n="2" style="--x:0.591;--y:0.326;--w:0.062;--h:0.310;--iw:16.1290"><img src="joseon_loan_contract_somungi.png" width="1536" height="1024" alt=""><i>2</i></div>
+      <div class="spot" data-n="3" style="--x:0.513;--y:0.770;--w:0.062;--h:0.208;--iw:16.1290"><img src="joseon_loan_contract_somungi.png" width="1536" height="1024" alt=""><i>3</i></div>
+      <div class="spot" data-n="4" style="--x:0.090;--y:0.744;--w:0.228;--h:0.118;--iw:4.3860"><img src="joseon_loan_contract_somungi.png" width="1536" height="1024" alt=""><i>4</i></div>
       <div class="lt" id="lowerthird">
         <span class="n">01</span>
         <span class="hj">銀兩五十兩</span>
@@ -596,11 +599,11 @@
 
     <h2 style="margin-top:44px">카드뉴스 5컷</h2>
     <div class="shots">
-      <img src="carousel/card_1.png" alt="카드뉴스 1">
-      <img src="carousel/card_2.png" alt="카드뉴스 2">
-      <img src="carousel/card_3.png" alt="카드뉴스 3">
-      <img src="carousel/card_4.png" alt="카드뉴스 4">
-      <img src="carousel/card_5.png" alt="카드뉴스 5">
+      <img src="carousel/card_1.png" width="1080" height="1080" alt="카드뉴스 1">
+      <img src="carousel/card_2.png" width="1080" height="1080" alt="카드뉴스 2">
+      <img src="carousel/card_3.png" width="1080" height="1080" alt="카드뉴스 3">
+      <img src="carousel/card_4.png" width="1080" height="1080" alt="카드뉴스 4">
+      <img src="carousel/card_5.png" width="1080" height="1080" alt="카드뉴스 5">
     </div>
 
     <h2 class="noprint" style="margin-top:44px">30초 모션</h2>

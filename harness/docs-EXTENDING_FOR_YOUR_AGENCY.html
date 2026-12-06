@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFFDF8">
 <title>다른 기관에서 10분 만에 쓰기 — EXTENDING_FOR_YOUR_AGENCY</title>
 <style>
 :root{--ink:#141A24;--body:#33405A;--muted:#5B6577;--soft:#8A8478;--gold:#9A7418;--gold2:#B4881F;
   --line:#E6E0D2;--line2:#EFE9DB;--paper:#FFFDF8;--wash:#FBF7EC;--teal:#0E6E63}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#F5F1E7;color:var(--body);
+body{margin:0;touch-action:manipulation;background:#F5F1E7;color:var(--body);
   font-family:"Noto Sans KR","Apple SD Gothic Neo",-apple-system,sans-serif;font-size:15px;line-height:1.8;word-break:keep-all}
 .doc{max-width:880px;margin:0 auto;background:var(--paper);min-height:100vh;
   box-shadow:0 0 0 1px var(--line),0 30px 80px -50px rgba(20,26,36,.35)}
@@ -43,6 +44,12 @@ li{margin:4px 0}
 li.task{list-style:none;margin-left:-20px}
 hr{border:0;border-top:1px solid var(--line);margin:26px 0}
 @media(max-width:640px){main{padding:20px 18px 44px}.top{padding:12px 18px}h1{font-size:24px}h2{font-size:19px}}
+
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+footer.doc-foot{max-width:880px;margin:0 auto;padding:18px 34px 40px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+footer.doc-foot a{color:var(--teal);font-weight:600;text-decoration:none}
+footer.doc-foot a:hover{text-decoration:underline}
 </style></head>
 <body><div class="doc">
 <div class="top">
@@ -443,7 +450,11 @@ MIT 입니다. 데이터·서식은 공공 자료 기반, 실습 데이터는 �
 <p><strong>고정은 책임에만, 판단은 모델에게.</strong> 이 한 줄이 이 하네스를 다른 기관으로 옮길 때도 지켜야 할
 유일한 규칙입니다.</p>
 <hr>
-<p><em>작성 2026-12-03 · kofiu-harness v1.5 · 검사 362개(6개 기관 46 + R9~R13 41 + 원커맨드 CLI 37 + 브라우저↔CLI 20 + PII 마스킹 121(엑셀 왕복 포함) + 마스킹 교차검증 46)</em>
+<p><em>작성 2026-12-03 · kofiu-harness v1.5 · 검사 417개(6개 기관 46 + R9~R13 41 + 원커맨드 CLI 37 + 브라우저↔CLI 20 + PII 마스킹 121(엑셀 왕복 포함) + 마스킹 교차검증 46 + 실습 미션·v31 확인서 36)</em>
 <em>Freehand: Zeng·Zhao 외, 「Freehand: The Bitter Lesson Comes to Agent Harnesses」, MSRA·Xi'an Jiaotong·Zhejiang·Fudan, 2026-12, arXiv:2612.02442</em>
 <em>구조 프레임: Maarten Grootendorst, 「A Visual Guide to Agent Harnesses」, 2026-11-30</em></p></main>
+<footer class="doc-foot">
+  <span>kofiu-harness v1.5 · 다른 기관 확장 가이드 · 2026-12-07 갱신(검사 417개)</span>
+  <span><a href="index.html#analyzer">← 하네스 무전송 분석기로</a> · <a href="../">특강 포털</a></span>
+</footer>
 </div></body></html>
