@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://kofiu.archives.ai.kr/practice/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-  :root{--ink:#0F172A;--body:#334155;--muted:#64748B;--soft:#94A3B8;--line:#E2E8F0;--line2:#CBD5E1;
+  :root{--ink:#0F172A;--body:#334155;--muted:#475569;--soft:#5B6879;--line:#E2E8F0;--line2:#CBD5E1;
     --blue:#2563EB;--blue-d:#1D4ED8;--blue-t:#EFF6FF;--blue-t2:#DBEAFE;
     --teal:#0D9488;--teal-d:#0F766E;--teal-t:#F0FDFA;--teal-t2:#CCFBF1;--surf:#F8FAFC;
     --amber:#B45309;--amber-t:#FFFBEB;--rose:#BE123C;--rose-t:#FFF1F2;
@@ -171,6 +171,46 @@
     .std th,.std td{padding:10px 12px}
     .std th{font-size:11.5px}
   }
+</style>
+
+<style id="d17-a11y-2026-12-06">
+/* ── 디자인 17선 보정 (2026-12-06) ─────────────────────────────────────────
+   ③ 본문 가독성 · ⑤ prefers-reduced-motion · ⑥ 터치 44px · ⑦ 명도 대비 · ④ 푸터 */
+:root{--soft:#5B6879;--muted:#475569}
+
+/* ③ 본문 — 13~14.5px 본문을 15px 이상으로 */
+.sub{font-size:15.5px}
+ol.steps p{font-size:15.5px}
+.obs p{font-size:15px}
+.live p{font-size:15px}
+.note{font-size:15px}
+.lead{font-size:16.5px}
+
+/* ④ 푸터 3열 */
+footer{color:var(--soft)}
+footer .fcols{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+footer .fcol{flex:1 1 240px;min-width:0}
+footer .fcol>b{display:block;font-size:12px;letter-spacing:.2px;color:var(--ink);margin-bottom:4px}
+footer .fcol p{font-size:12px;color:var(--muted);line-height:1.75;margin:0 0 3px}
+footer .fcol a{color:var(--blue-d);font-weight:600}
+footer .fcol a:hover{text-decoration:underline}
+footer .fbase{color:var(--soft)}
+
+/* ⑤ 모션 — OS '동작 줄이기'를 존중 */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ⑥ 터치 타겟 44px (모바일) */
+@media(max-width:900px){
+  header a,.btn,.gatebtn,.copy,.dl,.cta a,footer a,button,summary{min-height:44px}
+  header a,.btn,.gatebtn,.copy,.dl,.cta a,footer a,button{display:inline-flex;align-items:center}
+  .top{flex-wrap:wrap;gap:10px}
+  .back{padding:8px 2px}
+  .top .an,.top .pr{margin-left:0}
+  footer .fcol a{padding:6px 0;min-height:46px;min-width:46px}
+}
+@media(max-width:640px){footer .fcols{flex-direction:column;gap:18px}}
 </style>
 </head>
 <body>
@@ -506,7 +546,24 @@
 </main>
 
 <footer><div class="wrap">
-  송창기 · 국가기록원 기록관리교육센터 &nbsp;|&nbsp; 2026년도 FIU 전직원 기록물관리 기본 교육 &nbsp;|&nbsp; <a href="../">특강 포털로</a>
+  <div class="fcols">
+    <div class="fcol">
+      <b>2026년도 FIU 전직원 기록물관리 기본 교육</b>
+      <p>「생성형 인공지능(AI) 활용 역량 강화」 · 2026-12-21 (월) 14:00–16:00<br>
+        온나라 PC영상회의 · 강사 송창기(국가기록원 기록관리교육센터)</p>
+    </div>
+    <div class="fcol">
+      <b>바로가기</b>
+      <p><a href="../">특강 포털</a> · <a href="../harness/#analyzer">무전송 분석기</a> ·
+        <a href="../prompts/">실무 프롬프트 12종</a> · <a href="../quiz/">실전 퀴즈</a> ·
+        <a href="../faq/">현장 Q&amp;A</a> · <a href="../presenter/">발표자 콘솔</a></p>
+    </div>
+    <div class="fcol">
+      <b>출처 · 버전</b>
+      <p>표본: 여섯 기관 거래내역(가상 생성·개인정보 없음) · 규칙 R1~R13 · 폰트 Pretendard(OFL)</p>
+      <p class="fbase">© 2026 송창기 · kofiu.archives.ai.kr · v1.2.0 · 최종 갱신 2026-12-06</p>
+    </div>
+  </div>
 </div></footer>
 
 <script>

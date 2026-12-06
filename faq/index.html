@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
 <style>
   :root{
-    --ink:#0F172A; --ink2:#1E293B; --body:#334155; --muted:#64748B; --soft:#94A3B8;
+    --ink:#0F172A; --ink2:#1E293B; --body:#334155; --muted:#475569; --soft:#5B6879;
     --line:#E2E8F0; --line2:#CBD5E1; --bg:#FFFFFF; --surf:#F8FAFC; --surf2:#F1F5F9;
     --blue:#2563EB; --blue-d:#1D4ED8; --blue-t:#EFF6FF; --blue-t2:#DBEAFE;
     --teal:#0D9488; --teal-d:#0F766E; --teal-t:#F0FDFA; --teal-t2:#CCFBF1;
@@ -210,6 +210,51 @@
       margin-top:8px;padding-top:5px}
   }
   .pfoot{display:none}
+</style>
+
+<style id="d17-a11y-2026-12-06">
+/* ── 디자인 17선 보정 (2026-12-06) ─────────────────────────────────────────
+   ③ 본문 가독성 · ⑤ prefers-reduced-motion · ⑥ 터치 44px · ⑦ 명도 대비 · ④ 푸터 */
+:root{--soft:#5B6879;--muted:#475569}
+
+/* ③ 본문 — 답변 본문 13.5px → 15.5px (표·각주는 조밀하게 유지) */
+.qa-b p{font-size:15.5px}
+.qa-b li{font-size:15.5px}
+.qa-b h3{font-size:16px}
+.lead{font-size:15px}
+.brief p{font-size:14.5px}
+.closing li{font-size:15px}
+table{font-size:13px}
+th{font-size:12.5px}
+
+/* ④ 푸터 3열 */
+footer .in{align-items:flex-start;gap:28px}
+footer .fcol{flex:1 1 240px;min-width:0}
+footer .fcol>b{display:block;font-size:12px;letter-spacing:.2px;color:var(--ink);margin-bottom:4px}
+footer .fcol p{font-size:12px;color:var(--muted);line-height:1.75;margin:0 0 3px}
+footer .fcol a{color:var(--blue-d);font-weight:600}
+footer .fcol a:hover{text-decoration:underline}
+footer .fbase{color:var(--soft)}
+
+/* ⑤ 모션 — OS '동작 줄이기'를 존중 */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ⑥ 터치 타겟 44px (모바일) */
+@media(max-width:900px){
+  .top-cta,.mnav a,nav.main a,.qa-h .tg,.toc li a,.toc-actions button,.toc-actions a,
+  .filters button,summary,button,.qa-b a,.top-in a{min-height:44px}
+  .top-cta,.mnav a,nav.main a,.qa-h .tg,.toc-actions button,.toc-actions a,
+  .filters button,summary,button{display:inline-flex;align-items:center}
+  .brand{justify-content:center}
+  .qa-h .tg{padding:10px 12px;align-self:flex-start}
+  .toc li a{padding:10px 0 10px 13px}
+  summary{padding:10px 2px}
+  .filters button{padding:10px 12px}
+  footer .fcol a{padding:6px 0}
+}
+@media(max-width:640px){footer .in{flex-direction:column;gap:18px}}
 </style>
 </head>
 <body>
@@ -667,9 +712,22 @@
 
 <footer>
   <div class="in">
-    <p><b>2026년도 FIU 전직원 기록물관리 기본 교육</b> · 「생성형 인공지능(AI) 활용 역량 강화」<br>
-      2026-12-21 (월) 14:00–16:00 · 온나라 PC영상회의 · 강사 송창기(국가기록원 기록관리교육센터)</p>
-    <p>자료 · <a href="../index.html#resources">강의 자료실</a> · <a href="../harness/">FIU 실무 하네스</a> · <a href="../assets/docs/KoFIU_현장_QnA_예상답변집.pdf">답변집 PDF</a></p>
+    <div class="fcol">
+      <b>2026년도 FIU 전직원 기록물관리 기본 교육</b>
+      <p>「생성형 인공지능(AI) 활용 역량 강화」 · 2026-12-21 (월) 14:00–16:00<br>
+        온나라 PC영상회의 · 강사 송창기(국가기록원 기록관리교육센터)</p>
+    </div>
+    <div class="fcol">
+      <b>바로가기</b>
+      <p><a href="../index.html#resources">강의 자료실</a> · <a href="../harness/">FIU 실무 하네스</a> ·
+        <a href="../assets/docs/KoFIU_현장_QnA_예상답변집.pdf">답변집 PDF</a> ·
+        <a href="../quiz/">실전 퀴즈</a> · <a href="../presenter/">발표자 콘솔</a></p>
+    </div>
+    <div class="fcol">
+      <b>출처 · 버전</b>
+      <p>근거 법령·수치: 「특정금융정보법」·시행령 제7조, 금융정보분석원 공개 자료(2026-12) · 폰트 Pretendard(OFL)</p>
+      <p class="fbase">© 2026 송창기 · kofiu.archives.ai.kr · v1.2.0 · 최종 갱신 2026-12-06</p>
+    </div>
   </div>
 </footer>
 
