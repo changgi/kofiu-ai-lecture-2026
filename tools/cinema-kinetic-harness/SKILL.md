@@ -24,6 +24,7 @@ Produces 16:9 (1280×720, 30fps, H.264/AAC) documentary & executive briefing vid
 | **비트싱크** | `--beat-sync` | `scripts/beat_snap.py` 가 BGM 온셋을 검출해 카드 컷을 가장 가까운 온셋에 `±0.35s` 안에서 스냅한다. 온셋은 librosa 우선, 없거나 실패하면 numpy+ffmpeg 폴백(무설치 동작). 앞 카드와 최소 0.8초·오버레이 끝 0.3초 여유를 지키고, 옮긴 컷은 `[beat-sync] onsets=… cards=… moved=…` 로 출력한다 |
 | **필름룩** (`lemo-opuscar` 영감) | `spec.look` | `cinematic-navy`(기본) · `golden-archive` · `noir-editorial` · `warm-documentary` — 색보정(`eq`/`colorbalance`/`hue`) + 비네트를 최종 영상에 한 번에 건다 |
 | **모션샷** (`video-shotcraft` 영감) | `card.motion` | `slideUp`(기본) · `easeOutExpo`(빠른 감속) · `punchScale`(작게 시작해 타이틀 팝) · `fadeSmooth`(이동 없이 알파 페이드) |
+| **자막 내보내기** | `--export-srt out.srt` | TTS로 만든 낭독 구간의 실제 길이를 재서 `{at}` 시작·정확한 종료의 `.srt`(UTF-8 BOM)를 남긴다 — 유튜브·프레젠테이션 자막용 |
 
 `presets/song-changgi.json` 이 세 기능을 모두 쓴 참고 레시피다(필름룩 + 카드별 모션 4종 + 비트싱크 44초).
 
@@ -39,10 +40,10 @@ python3 tools/cinema-kinetic-harness/scripts/build_cinema_kinetic.py \
   --assets-root . \
   --out assets/video/fiu-25th-cinema-kinetic-720p.mp4
 
-# 2b) 비트싱크까지 — 카드 컷을 BGM 온셋에 맞춘다
+# 2b) 비트싱크까지 — 카드 컷을 BGM 온셋에 맞추고 자막도 뽑는다
 python3 tools/cinema-kinetic-harness/scripts/build_cinema_kinetic.py \
   --spec tools/cinema-kinetic-harness/presets/song-changgi.json \
-  --assets-root . --beat-sync --out output_cinema.mp4
+  --assets-root . --beat-sync --export-srt output_cinema.srt --out output_cinema.mp4
 
 # 3) 검증 — 6항목 자동 검사(스트림·해상도·코덱·길이)
 python3 tools/cinema-kinetic-harness/tests/verify_cinema_kinetic.py \

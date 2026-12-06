@@ -37,6 +37,7 @@ jobs:
         run: |
           python3 -m py_compile tools/cinema-kinetic-harness/scripts/build_cinema_kinetic.py
           python3 -m py_compile tools/cinema-kinetic-harness/scripts/beat_snap.py
+          python3 -m py_compile tools/cinema-kinetic-harness/scripts/srt_export.py
 
       - name: beat_snap 자가 검증 (클릭 트랙 → 온셋·스냅)
         run: python3 tools/cinema-kinetic-harness/scripts/beat_snap.py --self-test | tee beat.log

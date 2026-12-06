@@ -14,6 +14,7 @@ tools/cinema-kinetic-harness/
 ├── fonts/                         ← (선택) NotoSansKR-700.ttf · NotoSansKR-500.ttf 를 넣어 두면 여기서 먼저 찾는다
 ├── scripts/build_cinema_kinetic.py  ← JSON 스토리보드 → 1280×720 30fps MP4
 ├── scripts/beat_snap.py           ← BGM 온셋 검출(librosa → numpy+ffmpeg 폴백) · ±0.35s 컷 스냅 · --self-test
+├── scripts/srt_export.py          ← `--export-srt` 용 — 낭독 구간 실측 길이로 .srt(UTF-8 BOM) 생성
 ├── presets/fiu-25th.json          ← FIU 25주년 51초 최종 레시피
 ├── presets/song-changgi.json      ← v2.0 참고 레시피(필름룩 + 모션 4종 + 비트싱크, 44초)
 └── tests/verify_cinema_kinetic.py ← ffprobe 6항목 검증
@@ -34,6 +35,7 @@ tools/cinema-kinetic-harness/
 | 비트싱크 | `--beat-sync` | BGM 온셋을 검출해 카드 컷을 가장 가까운 온셋에 ±0.35초 안에서 맞춘다. `[beat-sync] onsets=94 cards=5 moved=4 #2:4.5→4.29 …` 처럼 옮긴 컷을 보고한다 |
 | 필름룩 | `spec.look` | `cinematic-navy`(기본) · `golden-archive` · `noir-editorial` · `warm-documentary` — 색보정 + 비네트 |
 | 모션샷 | `card.motion` | `slideUp`(기본) · `easeOutExpo` · `punchScale` · `fadeSmooth` |
+| 자막 내보내기 | `--export-srt out.srt` | 낭독 시작(`at`)과 TTS 실측 길이로 `.srt`(UTF-8 BOM)를 만든다 — 영상과 같은 스펙에서 뽑힌다 |
 
 `librosa` 는 선택 의존성이다. 없으면 numpy+ffmpeg 폴백으로 같은 결과를 낸다(설치 없이 동작 확인).
 `python3 tools/cinema-kinetic-harness/scripts/beat_snap.py --self-test` 로 검출기와 스냅을 자가 검증할 수 있다.
