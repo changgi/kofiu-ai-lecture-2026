@@ -241,7 +241,7 @@ window.KOFIU_AGENCY_PRESETS = {
   "steps": [
    "샘플 6종을 그대로 투입 — 52건 · 경보 23건 · 위험도 100이 기준선",
    "경보의 규칙 코드를 눌러 근거 조문과 심사 포인트 확인",
-   "같은 파일을 CLI 에 넣어 362개 검사(브라우저↔CLI 교차검증 포함) 통과 확인"
+   "같은 파일을 CLI 에 넣어 417개 검사(브라우저↔CLI 교차검증 포함) 통과 확인"
   ],
   "warn": "",
   "cli": "python3 scripts/run_full_audit.py --input practice --out out/ --agency 금융정보분석원",

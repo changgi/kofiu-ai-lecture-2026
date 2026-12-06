@@ -496,7 +496,7 @@ footer .fbase{color:var(--soft)}
         </div>
         <div class="fb" role="status">
           <div class="r"></div>
-          <p>정답은 <b>②</b>입니다. 이번 배포부터 Windows는 <b>start.bat 더블클릭</b>이 기본입니다(Python 3.10+만 있으면 되고 WSL 불필요). macOS·Linux는 <code>bash start.sh</code>, WSL2를 쓰는 조직은 <code>start-wsl.ps1</code>도 그대로 남아 있습니다. 실행 뒤 <b>362/362 검사</b>가 통과하면 설치가 정상입니다.</p>
+          <p>정답은 <b>②</b>입니다. 이번 배포부터 Windows는 <b>start.bat 더블클릭</b>이 기본입니다(Python 3.10+만 있으면 되고 WSL 불필요). macOS·Linux는 <code>bash start.sh</code>, WSL2를 쓰는 조직은 <code>start-wsl.ps1</code>도 그대로 남아 있습니다. 실행 뒤 <b>417/417 검사</b>가 통과하면 설치가 정상입니다.</p>
           <div class="ln"><span>바로 해보기</span>
             <a href="../harness/#resources">하네스 ZIP · 실행 안내</a>
             <a href="../faq/#q2">FAQ Q2 폐쇄망 반입·설치</a>
@@ -576,7 +576,7 @@ footer .fbase{color:var(--soft)}
         <label class="cli">
           <input type="checkbox" value="harness">
           <span class="bx">✓</span>
-          <span class="tx"><b>내 PC에 하네스를 풀고 362/362을 확인한다</b>
+          <span class="tx"><b>내 PC에 하네스를 풀고 417/417을 확인한다</b>
             <span>Windows는 <code>start.bat</code> 더블클릭, macOS·Linux는 <code>bash start.sh</code> — 검사가 전부 통과하면 기준선(경보 23·위험도 100)이 그대로.</span></span>
           <span class="tm">2분</span>
         </label>
@@ -776,7 +776,7 @@ footer .fbase{color:var(--soft)}
     analyzer: { t: "우리 부서 엑셀 1개를 무전송 분석기에 넣기", d: "harness/#analyzer → 샘플 6종으로 1회 → 내 파일 끌어다 놓기 → 경보·위험도 확인", m: "1분" },
     masker: { t: "성명·계좌 파일 하나를 가명 처리 + 매핑표 로컬 보관", d: "harness/#masker → 마스킹 실행 → 가명 데이터만 AI에 → 3단계 역복원. 매핑표는 반출 금지", m: "2분" },
     prompts: { t: "프롬프트 12종 중 하나를 내 문서에 맞춰 저장", d: "prompts/ → 업무 선택 → 변수만 교체 → 원클릭 복사(가명 데이터 전용)", m: "1분" },
-    harness: { t: "내 PC에서 하네스 실행 + 362/362 확인", d: "Windows는 start.bat 더블클릭 · macOS/Linux는 bash start.sh → 검사 전부 통과 확인", m: "2분" },
+    harness: { t: "내 PC에서 하네스 실행 + 417/417 확인", d: "Windows는 start.bat 더블클릭 · macOS/Linux는 bash start.sh → 검사 전부 통과 확인", m: "2분" },
     share: { t: "동료 1명에게 3단계(마스킹→AI→역복원) 시연", d: "같은 화면을 두 사람이 알면 부서 밖으로 나가는 원본 경로가 하나 줄어듭니다", m: "2분" }
   };
   var clState = load(KEY_C);
@@ -946,7 +946,7 @@ footer .fbase{color:var(--soft)}
         '</ol></div>' +
         '<div class="dc-sec"><h4>3. 이번 주 체크 (체크리스트에서 고른 항목 포함)</h4><ul class="dc-week">' + week + '</ul></div>' +
         '<div class="dc-sec"><h4>4. 데이터 등급 3갈래 — 지금 우리 자료는?</h4><div class="dc-grades">' + gradeRows + '</div></div>' +
-        '<div class="dc-foot"><span><b>근거</b> 특정금융정보법 제4조(STR)·제4조의2(CTR·분할보고)·제5조의2(CDD)·제12조(비밀유지) · 외국환거래법 제16조·제18조 · 하네스 검사 362/362</span>' +
+        '<div class="dc-foot"><span><b>근거</b> 특정금융정보법 제4조(STR)·제4조의2(CTR·분할보고)·제5조의2(CDD)·제12조(비밀유지) · 외국환거래법 제16조·제18조 · 하네스 검사 417/417</span>' +
           '<span><b>도구</b> kofiu.archives.ai.kr/harness/#analyzer · #masker · /prompts/ — <b>외부 요청 0건</b></span></div>' +
       '</div>';
   }
@@ -974,7 +974,7 @@ footer .fbase{color:var(--soft)}
       if (a) L.push("   [ ] " + a.t + " (" + a.m + ") — " + a.d.replace(/<[^>]+>/g, ""));
     });
     L.push("");
-    L.push("근거: 특정금융정보법 제4조·제4조의2·제5조의2·제12조 / 외국환거래법 제16조·제18조 / 하네스 검사 362/362");
+    L.push("근거: 특정금융정보법 제4조·제4조의2·제5조의2·제12조 / 외국환거래법 제16조·제18조 / 하네스 검사 417/417");
     L.push("작성: " + dcStamp() + " · 자료: https://kofiu.archives.ai.kr/quiz/ (외부 전송 0건)");
     return L.join("\n");
   }
