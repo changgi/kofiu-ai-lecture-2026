@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
 <style>
   :root{
-    --ink:#0F172A; --ink2:#1E293B; --body:#334155; --muted:#64748B; --soft:#94A3B8;
+    --ink:#0F172A; --ink2:#1E293B; --body:#334155; --muted:#64748B; --soft:#64748B;
     --line:#E2E8F0; --line2:#CBD5E1; --bg:#FFFFFF; --surf:#F8FAFC; --surf2:#F1F5F9;
     --blue:#2563EB; --blue-d:#1D4ED8; --blue-t:#EFF6FF; --blue-t2:#DBEAFE;
     --teal:#0D9488; --teal-d:#0F766E; --teal-t:#F0FDFA; --teal-t2:#CCFBF1;
@@ -73,6 +73,9 @@
   .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
   .meta span{font-size:11.5px;color:var(--body);border:1px solid var(--line2);background:#fff;border-radius:20px;padding:4px 11px}
   .meta span b{color:var(--ink)}
+  .meta a{font-size:11.5px;font-weight:700;color:#fff;background:var(--blue);border:1px solid var(--blue);
+    border-radius:20px;padding:5px 12px;line-height:1.4;min-height:26px;display:inline-flex;align-items:center}
+  .meta a:hover{background:var(--blue-d);border-color:var(--blue-d)}
   .brief{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
   .brief div{border:1px solid var(--line);border-left:3px solid var(--blue);background:var(--surf);border-radius:8px;padding:14px 16px}
   .brief div:nth-child(2){border-left-color:var(--teal)}
@@ -236,6 +239,79 @@
     table.all td,table.all th{padding:8px 9px}
   }
 
+  /* workbook */
+  .wbstep{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  .wbstep div{border:1px solid var(--line);border-radius:10px;background:var(--surf);padding:12px 14px}
+  .wbstep b{font-size:12px;color:var(--blue-d)}
+  .wbstep p{font-size:12px;color:var(--body);line-height:1.7;margin-top:4px}
+  .wbfilter{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;margin-bottom:14px}
+  .wbrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .wbrow+.wbrow{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+  .wbrow .lb{font-size:11.5px;font-weight:700;color:var(--muted);min-width:62px;letter-spacing:.3px}
+  .wbchips{display:flex;gap:6px;flex-wrap:wrap}
+  .wbchips button{font:inherit;display:inline-flex;align-items:center;gap:5px;min-height:34px;font-size:12px;color:var(--body);
+    background:#fff;border:1px solid var(--line2);border-radius:18px;padding:5px 12px;cursor:pointer;line-height:1.4}
+  .wbchips button em{font-style:normal;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .wbchips button:hover{border-color:var(--blue)}
+  .wbchips button.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+  .wbchips button.on em{color:#CBD5E1}
+  .wbcount{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .wbcount b{color:var(--ink);font-size:12.5px}
+  .wbgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .wbcard{border:1px solid var(--line);border-radius:12px;background:#fff;padding:15px 16px;display:flex;flex-direction:column;gap:8px}
+  .wbch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .wbch .pno{font-size:11px;font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:2px 7px;letter-spacing:.4px}
+  .wbch .lv{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}
+  .lv-intro{background:var(--teal-t);color:var(--teal-d)}
+  .lv-work{background:var(--blue-t);color:var(--blue-d)}
+  .lv-deep{background:var(--amber-t);color:var(--amber)}
+  .wbch .dp{font-size:11px;color:var(--muted)}
+  .wbcard h3{font-size:15px;letter-spacing:-.02em;line-height:1.4}
+  .wbcard .wbk{font-size:12px;color:#475569;line-height:1.65}
+  .wbin{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:11.5px;margin:0}
+  .wbin dt{color:var(--muted);white-space:nowrap}
+  .wbin dd{margin:0;color:var(--body);line-height:1.55}
+  .wbtip{font-size:12px;color:var(--body);line-height:1.7;background:var(--surf);border-radius:8px;padding:8px 10px}
+  .wbtip b{color:var(--teal-d);font-size:11px;letter-spacing:.3px;margin-right:3px}
+  .wbacts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:auto}
+  .wbacts button{font:inherit;font-size:12px;font-weight:700;border-radius:8px;padding:8px 14px;min-height:38px;
+    border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;line-height:1.3}
+  .wbacts button:hover{background:var(--blue-d)}
+  .wbacts button.ok{background:var(--teal);border-color:var(--teal)}
+  .wbacts a{font-size:12px;font-weight:700;color:var(--blue-d)}
+  .wbacts a:hover{text-decoration:underline;text-underline-offset:2px}
+  .wbdl{border:1px solid var(--line2);border-radius:12px;background:linear-gradient(180deg,#fff,var(--surf));padding:16px 18px;margin-top:16px}
+  .wbdl h3{font-size:15px;letter-spacing:-.02em;line-height:1.45}
+  .wbdl p{font-size:12.5px;color:var(--muted);line-height:1.75;margin-top:5px}
+  .wbdl p b{color:var(--ink2)}
+  .wbfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+  .wbfields label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px}
+  .wbfields input{width:100%;font:inherit;font-size:12.5px;color:var(--ink);border:1px solid var(--line2);
+    border-radius:8px;padding:8px 10px;min-height:40px;background:#fff}
+  .wbfields input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+  .wbdlacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .wbdlacts button{font:inherit;font-size:12.5px;font-weight:700;border-radius:8px;padding:10px 15px;min-height:44px;cursor:pointer;
+    border:1px solid var(--line2);background:#fff;color:var(--body);line-height:1.3}
+  .wbdlacts button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .wbdlacts button.primary:hover{background:var(--blue-d)}
+  .wbdlacts button:hover{border-color:var(--ink);color:var(--ink)}
+  .wbdlacts button.primary:hover{color:#fff}
+  .wbmsg{font-size:11.5px;color:var(--teal-d);line-height:1.65;margin-top:9px;min-height:1.2em}
+  .wbn{font-size:11.5px;color:#78350F;background:var(--amber-t);border:1px solid #FDE68A;border-radius:8px;
+    padding:9px 12px;margin-top:10px;line-height:1.7}
+  .wbn b{font-size:11px;letter-spacing:.4px;color:var(--amber)}
+  @media(max-width:900px){.wbgrid{grid-template-columns:1fr}.wbstep{grid-template-columns:1fr}}
+  @media(max-width:700px){
+    .wbchips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .wbchips::-webkit-scrollbar{display:none}
+    .wbchips button{flex:none;min-height:44px}
+    .wbcount{margin-left:0;width:100%}
+    .wbacts button,.wbdlacts button,.wbfields input{min-height:44px}
+    .wbacts a{display:inline-flex;align-items:center;min-height:44px}
+    .wbin{grid-template-columns:1fr;gap:0}
+    .wbin dt{margin-top:4px}
+  }
+
   /* checks */
   .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   .chk{border:1px solid var(--line);border-radius:12px;padding:16px 17px;background:#fff}
@@ -261,6 +337,10 @@
     .top-in{gap:8px}
   }
   @media(max-width:600px){.wrap{padding:0 18px}footer .in{padding:0 18px}}
+  /* 모션 최소화 설정을 존중한다 — 스크롤·전환 애니메이션을 끈다 */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
 </style>
 </head>
 <body>
@@ -305,6 +385,7 @@
         <span><b>가명 데이터 전용</b></span>
         <span>2026-12-04 기준</span>
         <span>실행 🪟 <b>start.bat</b>(WSL 불필요) · 🍎🐧 <b>start.sh</b></span>
+        <a href="#workbook">워크북 &amp; Q&amp;A 답안집(.doc) ↓</a>
       </div>
       <div class="brief">
         <div><b>① 등급을 먼저 봅니다</b><p>공개·일반 / 사내 비공개 / 개인정보·망분리 — 세 갈래 기준(FAQ Q3)에 따라 무엇을 넣을지 정합니다.</p></div>
@@ -395,6 +476,57 @@
     </div>
   </section>
 
+  <section class="block" id="workbook">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">WORKBOOK · .DOC</p>
+          <h2>강의 당일 나눠 드리는<br>워크북 &amp; Q&amp;A 답안집</h2>
+        </div>
+        <p>부서·난이도로 12종을 좁혀 <b>전문 복사</b>하고, 그대로 <b>한 부의 .doc</b>로 내려받습니다.
+          프롬프트 전문 · 예상 Q&amp;A <b id="wbQaN">21</b>문항 · 망분리 주의 6 · 체크리스트 8 — 전부 이 브라우저 안에서 만들고, 서버로 보내지 않습니다.</p>
+      </div>
+
+      <div class="wbstep">
+        <div><b>&#9312; 등급부터</b><p>공개·일반 / 사내 비공개 / 개인정보·망분리 — 무엇을 넣을지 먼저 정합니다.</p></div>
+        <div><b>&#9313; 골라서 복사</b><p>부서·난이도로 좁히고 [전문 복사] — 변수는 기본값, [자료] 자리만 비워 둡니다.</p></div>
+        <div><b>&#9314; 한 부로</b><p>화면에 보이는 종수가 그대로 .doc에 — 워드에서 바로, 한글은 불러오기로.</p></div>
+      </div>
+
+      <div class="wbfilter">
+        <div class="wbrow">
+          <span class="lb">부서·업무</span>
+          <div class="wbchips" id="wbDept" role="tablist" aria-label="부서·업무 필터"></div>
+          <span class="wbcount" id="wbCount" role="status" aria-live="polite"></span>
+        </div>
+        <div class="wbrow">
+          <span class="lb">난이도</span>
+          <div class="wbchips" id="wbLevel" role="tablist" aria-label="난이도 필터"></div>
+        </div>
+      </div>
+
+      <div class="wbgrid" id="wbList" aria-live="polite"></div>
+
+      <div class="wbdl">
+        <h3>「KoFIU 생성형 AI 실무 프롬프트 워크북 &amp; Q&amp;A 모범답안집」</h3>
+        <p>A4 · <b>프롬프트 전문</b> · <b>예상 Q&amp;A 모범답안</b>(15초 결론 / 60초 근거) · <b>망분리 주의사항 6</b> · <b>붙이기 전 체크리스트 8</b>.
+          워드는 <b>.doc</b>, 한글은 <b>한글용 .doc</b>을 받아 [파일 → 불러오기]로 엽니다.</p>
+        <div class="wbfields">
+          <div><label for="wbAuthor">작성자 (선택)</label><input id="wbAuthor" type="text" placeholder="예: 김하나" autocomplete="off"></div>
+          <div><label for="wbDeptName">소속·부서 (선택)</label><input id="wbDeptName" type="text" placeholder="예: 심사분석실 심사1팀" autocomplete="off"></div>
+        </div>
+        <div class="wbdlacts">
+          <button type="button" class="primary" id="wbDoc">워크북 .doc 내려받기 (12종)</button>
+          <button type="button" id="wbHwp">한글용 .doc (12종)</button>
+          <button type="button" id="wbPrint">인쇄 미리보기</button>
+        </div>
+        <p class="wbmsg" id="wbMsg" role="status" aria-live="polite"></p>
+        <p class="hint" id="wbScope">지금 화면에 보이는 12종이 문서에 들어갑니다 — 12종 전체. · Q&amp;A 21문항과 체크리스트 8항목은 늘 함께 들어갑니다.</p>
+        <p class="wbn"><b>망분리</b> 이 화면과 .doc 생성은 서버를 거치지 않습니다(외부 전송 0B). 원문 개인정보 대신 #masker로 가명 처리한 본문만 넣고, 매핑표는 문서에 넣지 마세요.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="check">
     <div class="wrap">
       <div class="sec-head">
@@ -413,6 +545,7 @@
           <p>AI 답은 초안입니다. 수치·조문은 원문과 대조하고, STR·제재 관련 판단은 <b>보고책임자 검토</b>를 거칩니다. 오탐·미탐의 책임은 담당자에게 있습니다.</p></div>
       </div>
       <div class="rel">
+        <a href="#workbook">워크북 &amp; Q&amp;A 답안집(.doc) ↓</a>
         <a href="../harness/#masker">0바이트 마스킹 →</a>
         <a href="../harness/#analyzer">무전송 엑셀 분석기 →</a>
         <a href="../harness/#explorer">법령 탐색기 →</a>
@@ -428,11 +561,16 @@
     <p><b>2026년도 FIU 전직원 기록물관리 기본 교육</b> · 「생성형 인공지능(AI) 활용 역량 강화」<br>
       2026-12-21 (월) 14:00–16:00 · 온나라 PC영상회의 · 강사 송창기(국가기록원 기록관리교육센터)</p>
     <p><a href="../">강의 홈</a> · <a href="../harness/">KoFIU 실무 하네스</a> · <a href="../faq/">현장 Q&amp;A</a> · <a href="../index.html#resources">자료실</a> ·
-      프롬프트 문구는 <code>assets/prompts-data.js</code> 한 곳에서 관리합니다.</p>
+      프롬프트 문구는 <code>assets/prompts-data.js</code> · 워크북 표시는 <code>assets/workbook-data.js</code> 한 곳에서 관리합니다.<br>
+      © 2026 송창기 · 실무 프롬프트 v21 · 워크북 v1 · 최종 갱신 2026-12-06 · 브라우저 로컬 생성(외부 전송 0B)<br>
+      자료 출처: 금융정보분석원 공개 자료 · 국가법령정보센터 조문 · 문의: 강사 송창기</p>
   </div>
 </footer>
 
 <script src="../assets/prompts-data.js?v=1"></script>
+<script src="../presenter/qa-data.js?v=1"></script>
+<script src="../assets/workbook-data.js?v=1"></script>
+<script src="../assets/workbook.js?v=1"></script>
 <script>
 (function () {
   "use strict";
