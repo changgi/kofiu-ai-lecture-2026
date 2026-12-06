@@ -447,18 +447,17 @@
     var msg = document.getElementById(msgId);
     if (!btn) return;
     btn.addEventListener("click", function () {
+      // 클릭 제스처 안에서 바로 조립·다운로드한다 — iOS Safari의 비동기 다운로드 차단을 피한다.
       var before = performance.getEntriesByType("resource").length;
       flash(msg, "5개 파일을 이 브라우저 안에서 조립하는 중…");
-      setTimeout(function () {
-        try {
-          var pkg = download();
-          var net = Math.max(0, performance.getEntriesByType("resource").length - before);
-          flash(msg, "내려받았습니다 — " + pkg.name + " · " + (pkg.bytes.length / 1024).toFixed(1) +
-            "KB · 5개 파일 · 외부 전송 " + net + "B");
-        } catch (e) {
-          flash(msg, "조립하지 못했습니다: " + (e && e.message ? e.message : e), true);
-        }
-      }, 30);
+      try {
+        var pkg = download();
+        var net = Math.max(0, performance.getEntriesByType("resource").length - before);
+        flash(msg, "내려받았습니다 — " + pkg.name + " · " + (pkg.bytes.length / 1024).toFixed(1) +
+          "KB · 5개 파일 · 외부 전송 " + net + "B");
+      } catch (e) {
+        flash(msg, "조립하지 못했습니다: " + (e && e.message ? e.message : e), true);
+      }
     });
   }
 
