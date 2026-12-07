@@ -53,12 +53,12 @@ CSS = """
 }
 """
 
-S01_OLD_TAIL = '          <span class="ag-f">24 slides · 120 min · Q&amp;A</span>'
+S01_OLD_TAIL = '          <span class="ag-f">29 slides · 120 min · Q&amp;A</span>'
 S01_NEW_TAIL = f"""          <!-- QR:S01 — 포털 안내 영역 · https://kofiu.archives.ai.kr/ (인라인 SVG, 외부 요청 0건) -->
           <div class="ag-qr" role="group" aria-label="포털 QR코드">
             {qr.svg_inline(qr.PORTAL, px=118, cls="qr", title="kofiu.archives.ai.kr")}
             <div class="ql"><b>오늘 자료 전부,<br>폰으로 바로</b>
-              <span>24 slides · 120 min · Q&amp;A</span>
+              <span>29 slides · 120 min · Q&amp;A</span>
               <code>kofiu.archives.ai.kr</code>
               <em>카메라로 스캔</em></div>
           </div>
