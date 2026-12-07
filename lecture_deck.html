@@ -1723,6 +1723,11 @@ h2.slide-h small{font-size:.5em;font-weight:500;color:#64748B}
 .cover .ag-qr .ql code{display:inline-block;width:max-content;margin-top:2px;padding:0;
   background:transparent;border:0;color:#B9C6D8;font-size:12px}
 
+/* v2.8 — 화면 우상단 보조 버튼은 마우스를 올릴 때만 (본문 머리글과 겹치지 않게) */
+.ovtop{opacity:0;transition:opacity .16s}
+.ovtop:hover,.ovtop:focus-within,.ovtop:focus-visible{opacity:1}
+@media (hover:none){.ovtop{opacity:.5}}
+
 </style>
 </head>
 <body>
