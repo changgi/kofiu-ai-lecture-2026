@@ -1714,6 +1714,15 @@ h2.slide-h small{font-size:.5em;font-weight:500;color:#64748B}
 .quiz{display:flex;flex-direction:column;justify-content:center}
 .quiz .reveal{top:50%;transform:translateY(-50%)}
 
+/* v2.6 — 표지 QR 라벨이 열 폭을 다 쓰도록 */
+.cover .ag-qr .ql{flex:1 1 auto;min-width:0}
+.cover .ag-qr .ql b{font-size:16px}
+.cover .ag-qr .ql em{width:max-content}
+
+/* v2.7 — QR 라벨의 주소는 밑줄 없는 글자로 */
+.cover .ag-qr .ql code{display:inline-block;width:max-content;margin-top:2px;padding:0;
+  background:transparent;border:0;color:#B9C6D8;font-size:12px}
+
 </style>
 </head>
 <body>
