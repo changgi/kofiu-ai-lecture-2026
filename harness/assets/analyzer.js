@@ -194,28 +194,67 @@
     return neg ? -Math.abs(x) : x;
   }
 
+  /* 날짜 표기 변형 — 요일 괄호(2026-11-03(화))·요일 단어·한국어 시각(14시 05분)
+   * CLI(kofiu_core.to_datetime)와 같은 규칙이어야 두 엔진의 경보 시각이 1:1 이 된다. */
+  const DASH_VARIANTS = "\u2010\u2011\u2012\u2013\u2014\u2015\u2212\uff0d";
+  const WEEKDAY_BRACKET_RE = /\s*[([（【]\s*(?:월|화|수|목|금|토|일)\s*(?:요일)?\s*[)\]）】]/g;
+  const WEEKDAY_WORD_RE = /\s*(?:월|화|수|목|금|토|일)요일/g;
+  const KO_TIME_RE = /(?:(오전|오후|AM|PM)\s*)?(?<!\d)(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분)?(?:\s*(\d{1,2})\s*초)?/i;
+
+  function koHM(m) {
+    let hh = +m[2], mi = +(m[3] || 0);
+    const ampm = (m[1] || "").toUpperCase();
+    if ((ampm === "오후" || ampm === "PM") && hh < 12) hh += 12;
+    else if ((ampm === "오전" || ampm === "AM") && hh === 12) hh = 0;
+    if (hh > 23 || mi > 59) return "";
+    return String(hh).padStart(2, "0") + ":" + String(mi).padStart(2, "0");
+  }
+
   function toDate(d, t) {
     if (d === null || d === undefined || d === "") return null;
     let base;
+    let ts = (t === null || t === undefined) ? "" : String(t).trim();
     if (d instanceof Date) {
       base = new Date(d.getTime());
     } else if (typeof d === "number") {
       base = new Date(Date.UTC(1899, 11, 30) + d * 86400000);
       if (isNaN(base)) return null;
     } else {
-      let s = String(d).trim().replace(/년|월/g, "-").replace(/일/g, "").replace(/\./g, "-");
+      let ds = String(d).trim();
+      ds = ds.replace(WEEKDAY_BRACKET_RE, "").replace(WEEKDAY_WORD_RE, "");
+      let ko = null;
+      if (ts && ts.toLowerCase() !== "nan") {
+        ko = KO_TIME_RE.exec(ts);
+        if (ko) { const hm = koHM(ko); if (hm) ts = hm; }
+      } else if (ts.toLowerCase() !== "nan") {
+        ko = KO_TIME_RE.exec(ds);
+        if (ko) {
+          const hm = koHM(ko);
+          if (hm) ts = hm;
+          ds = (ds.slice(0, ko.index) + " " + ds.slice(ko.index + ko[0].length)).trim();
+        }
+      }
+      let s = ds.replace(/년|월/g, "-").replace(/일/g, "").replace(/\./g, "-");
+      s = s.replace(/[\u200b\u200c\u200d\u2060\ufeff]/g, "");
+      for (let i = 0; i < DASH_VARIANTS.length; i++) s = s.split(DASH_VARIANTS[i]).join("-");
+      s = s.replace(/\s*-\s*/g, "-").replace(/^[\s-]+|[\s-]+$/g, "");
       s = s.replace(/(\d{1,2})\/(\d{1,2})\/(\d{4})/, (_, a, b, c) => `${c}-${a.padStart(2, "0")}-${b.padStart(2, "0")}`);
       s = s.replace(/\//g, "-");
       if (/^\d{8}$/.test(s)) s = `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}`;
+      let m = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(s);
+      if (m) s = `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
+      m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
+      if (m) s = `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
       base = new Date(s.replace(" ", "T"));
       if (isNaN(base)) return null;
     }
     let hh = 0, mi = 0;
-    if (t !== null && t !== undefined && String(t).trim() !== "") {
+    if (ts && ts.toLowerCase() !== "nan") {
       if (t instanceof Date) { hh = t.getHours(); mi = t.getMinutes(); }
       else {
-        let ts = String(t).trim().replace(/\./g, ":");
-        if (/^\d{3,4}$/.test(ts)) ts = ts.padStart(4, "0");
+        ts = ts.replace(/\./g, ":").trim();
+        if (/^\d{3,4}$/.test(ts)) { ts = ts.padStart(4, "0"); ts = ts.slice(0, 2) + ":" + ts.slice(2); }
+        if (/^\d{1,2}:\d{2}$/.test(ts)) ts = ts.padStart(5, "0");
         const m = ts.match(/(\d{1,2}):(\d{2})/);
         if (m) { hh = +m[1]; mi = +m[2]; }
       }

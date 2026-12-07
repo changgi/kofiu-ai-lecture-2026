@@ -26,18 +26,62 @@
   var ORG_TOKENS = ["(주)", "㈜", "주식회사", "(유)", "유한회사", "(사)", "사단법인", "재단법인", "(재)"];
   var ORG_WORDS = ["은행", "거래소", "증권", "보험", "카드", "캐피탈", "저축", "신협", "농협", "수협", "핀테크", "테크", "시스템", "소프트", "정보통신", "전자", "물산", "상사", "무역", "건설", "공사", "재단", "협회", "조합", "병원", "의원", "약국", "마트", "편의점", "주유소", "카페", "커피", "식당", "호텔", "리조트", "아파트", "부동산", "학원", "학교", "대학", "연구원", "센터", "본부", "지점", "법인", "그룹", "홀딩스", "컴퍼니", "가상자산", "본인계좌", "본인", "atm", "현금", "자동화기기", "창구"];
   var NONPERSON = {};
-  ORG_WORDS.concat(["입금", "출금", "송금", "이체", "충전", "매입", "매도", "급여", "상여", "사업소득", "타행", "타행이체", "고객", "대표", "담당", "팀장", "과장", "부장", "사장", "주무관", "선생", "교수", "박사", "기타", "미상", "없음", "합계", "총계", "소계"]).forEach(function (w) { NONPERSON[w] = 1; });
+  ORG_WORDS.concat(["입금", "출금", "송금", "이체", "충전", "매입", "매도", "급여", "상여", "사업소득", "타행", "타행이체", "고객", "대표", "담당", "팀장", "과장", "부장", "사장", "주무관", "선생", "교수", "박사", "기타", "미상", "없음", "합계", "총계", "소계",
+    // 호칭 뒤 조사('김가상님께')·직함·친족·신앙 호칭은 이름이 아니다
+    "대리", "사원", "주임", "계장", "실장", "원장", "소장", "청장", "처장", "국장", "차장",
+    "팀원", "이사", "회장", "총장", "교장", "선배", "후배", "동료", "친구", "형제", "자매",
+    "목사", "전도사", "집사", "권사", "장로", "신부", "스님", "성도", "교인",
+    "부모", "가족", "이웃", "조상", "어르신", "스승", "제자", "독자", "청중", "시청자", "관객",
+    "환자", "보호자", "담당자", "관계자", "참석자", "신청인",
+    "아저", "아가", "도련", "사모", "주인",
+    "어머니", "아버지", "엄마", "아빠", "아들", "딸", "누나", "언니", "형", "오빠", "동생"]).forEach(function (w) { NONPERSON[w] = 1; });
+  // 신앙 호칭 — '하나님'·'예수님께서'는 마스킹하지 않는다. 이름이 '하나'인 사람은 성명 칸에서 그대로 가린다.
+  var HONORIFIC_WORDS = { "하나": 1, "예수": 1, "성령": 1, "부처": 1 };
   var ORG_WORDS_EN = ["inc", "corp", "ltd", "llc", "co.", "company", "bank", "exchange", "capital", "insurance", "holdings", "group", "systems", "tech"];
 
-  var RRN_RE = /(?<!\d)(\d{6})[- ]?([1-8])(\d{6})(?!\d)/g;
-  var CARD_RE = /(?<!\d)(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?(\d{4})(?!\d)/g;
-  var PHONE_RE = /(?<![\d-])(0\d{1,2})[-. ]?(\d{3,4})[-. ]?(\d{4})(?![\d-])/g;
+  /* 구분자 변형 — 하이픈 앞뒤 공백·en/em dash·전각 하이픈·zero-width space.
+   * Python(scripts/mask_pii.py)과 같은 규칙 — 두 엔진은 한 글자도 다르지 않아야 한다. */
+  var DASH_CHARS = "\u2010\u2011\u2012\u2013\u2014\u2015\u2212\uff0d";
+  var ZW_CHARS = "\u200b\u200c\u200d\u2060\ufeff";
+  var SEP_INNER = "\\-" + DASH_CHARS + ".\\u00b7";
+  var BND_INNER = "\\-" + DASH_CHARS;   // 경계 검사 — 점·가운데점은 문장부호로 본다
+  var GAP = "[\\s" + ZW_CHARS + "]";
+  var ZD = "[" + ZW_CHARS + "]?";
+  var DIG = "0-9\uff10-\uff19";            // 숫자 — 전각(１１０)도 같은 숫자로 본다(Python 과 동일)
+  var LB = "(?<![" + DIG + BND_INNER + "])";
+  var LA = "(?![" + DIG + BND_INNER + "])";
+  var ANYSEP = "(?:" + GAP + "*[" + SEP_INNER + "]" + GAP + "*|" + GAP + "+)?";
+  var DSEP = GAP + "*[" + SEP_INNER + "]" + GAP + "*";
+  var SSEP = GAP + "+";
+
+  function digits(n) { return "[" + DIG + "](?:" + ZD + "[" + DIG + "]){" + (n - 1) + "}"; }
+  function digitsRange(lo, hi) { return "[" + DIG + "](?:" + ZD + "[" + DIG + "]){" + (lo - 1) + "," + (hi - 1) + "}"; }
+
+  function digitsOnly(s) {
+    return String(s).replace(new RegExp("[^" + DIG + "]", "g"), "").replace(/[\uff10-\uff19]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+    });
+  }
+  function isDigitCh(ch) { return !!ch && (ch >= "0" && ch <= "9" || ch >= "\uff10" && ch <= "\uff19"); }
+
+  var RRN_RE = new RegExp(LB + "(" + digits(6) + ")" + ANYSEP + "([1-8])(" + digits(6) + ")" + LA, "g");
+  var CARD_RE = new RegExp(LB + "(" + digits(4) + ")" + ANYSEP + "(" + digits(4) + ")" + ANYSEP + "(" + digits(4) + ")" + ANYSEP + "(" + digits(4) + ")" + LA, "g");
+  var PHONE_RE = new RegExp(LB + "(0[" + DIG + "]{1,2})" + ANYSEP + "(" + digitsRange(3, 4) + ")" + ANYSEP + "(" + digits(4) + ")" + LA, "g");
   var EMAIL_RE = /[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g;
-  var ACCT_RE = /(?<![\d-])(\d{2,6})-(\d{1,6})-(\d{2,8})(?![\d-])/g;
-  var ACCT1_RE = /(?<![\d-])(\d{2,6})-(\d{3,10})(?![\d-])/g;
+  var ACCT_RE = new RegExp(LB + "(" + digitsRange(2, 6) + ")" + DSEP + "(" + digitsRange(1, 6) + ")" + DSEP + "(" + digitsRange(2, 8) + ")" + LA, "g");
+  var ACCT1_RE = new RegExp(LB + "(" + digitsRange(2, 6) + ")" + DSEP + "(" + digitsRange(3, 10) + ")" + LA, "g");
+  // 공백 구분 계좌(110 245 889901) — 계좌 열·'계좌' 표지어 뒤에서만(금액·날짜 오인 방지)
+  var SPACE_ACCT_RE = new RegExp(LB + "(" + digitsRange(2, 6) + ")" + SSEP + "(" + digitsRange(2, 6) + ")" + SSEP + "(" + digitsRange(4, 8) + ")" + LA, "g");
+  var ACCT_CUE_RE = /계좌|입금계좌|출금계좌|상대계좌|계좌번호|예금계좌|송금계좌|수취계좌/;
   var HANDLE_RE = /(?<![가-힣A-Za-z])(토스|카카오페이|네이버페이|페이코|머니그램)\s+([A-Za-z0-9._\-]{2,20})/g;
-  var LABELED_NAME_RE = /(성명|이름|고객명|예금주|수취인|송금인|실명|대표자)\s*[:：]?\s*([가-힣]{2,4})(?=\s|$|[,.)\]]|님|씨)/g;
-  var SUFFIX_NAME_RE = /(?<![가-힣])([가-힣]{2,4})\s*(?:씨|님)(?![가-힣])/g;
+  var LABELED_NAME_RE = /(성명|이름|고객명|예금주|수취인|송금인|실명|대표자)\s*[:：]?\s*[\[【(（]?\s*([가-힣]{2,4})(?=\s|$|[,.)\]】)（(\[]|님|씨)/g;
+  // '김가상님께'·'박정연씨에게' — 님/씨 뒤에 조사가 붙어도 성명으로 잡는다
+  var SUFFIX_NAME_RE = /(?<![가-힣])([가-힣]{2,4})\s*(?:씨|님)(?:께서|께|에게|한테|이랑|으로|부터|까지|처럼|보다|이|가|은|는|을|를|의|도|만|와|과|로|랑)?(?![가-힣])/g;
+  // 성명 칸 '김가상(대표)' — 이름만 가리고 괄호 직함은 남긴다
+  var NAME_TITLE_RE = /^([가-힣]{2,4})\s*(\([^()]{0,12}\))\s*$/;
+  var NAME_WRAP_RE = /^[\(\[（]\s*([가-힣]{2,4})\s*[\)\]）]\s*$/;
+  // 계좌 칸·계좌 옆 괄호 속 예금주 — '110-245-889901(김가상)'·'(박정연 대표)'
+  var PAREN_NAME_RE = /[(\(（]\s*([가-힣]{2,4})(?:\s+(?:대표|사장|부장|과장|팀장|차장|대리|이사|실장|원장|소장|주무관|님|씨))?\s*[)\)）]/g;
   var DATE_LIKE_RE = /^\d{4}[-.]\d{1,2}[-.]\d{1,2}$/;
 
   function normHeader(h) {
@@ -77,7 +121,7 @@
     var out = "", seen = 0;
     for (var i = 0; i < s.length; i++) {
       var ch = s[i];
-      if (/\d/.test(ch)) { seen++; out += seen <= 3 ? ch : "*"; } else out += ch;
+      if (isDigitCh(ch)) { seen++; out += seen <= 3 ? ch : "*"; } else out += ch;
     }
     return out;
   }
@@ -114,11 +158,19 @@
     return !NONPERSON[t];
   }
 
+  function squashSeps(s) {
+    var t = String(s);
+    for (var i = 0; i < ZW_CHARS.length; i++) t = t.split(ZW_CHARS[i]).join("");
+    for (var j = 0; j < DASH_CHARS.length; j++) t = t.split(DASH_CHARS[j]).join("-");
+    return t.trim().replace(/\s*-\s*/g, "-").replace(/\s*\.\s*/g, ".").replace(/\s*\/\s*/g, "/");
+  }
+
   function looksLikeDate(s) {
-    if (DATE_LIKE_RE.test(s)) return true;
-    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
+    var t = squashSeps(s);
+    var m = new RegExp("^([" + DIG + "]{4})[-./]([" + DIG + "]{1,2})[-./]([" + DIG + "]{1,2})$").exec(t);
+    if (!m) m = new RegExp("^([" + DIG + "]{4})\\s+([" + DIG + "]{1,2})\\s+([" + DIG + "]{1,2})$").exec(t);
     if (m) {
-      var y = +m[1], mo = +m[2], d = +m[3];
+      var y = +digitsOnly(m[1]), mo = +digitsOnly(m[2]), d = +digitsOnly(m[3]);
       return y >= 1900 && y <= 2100 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31;
     }
     return false;
@@ -164,13 +216,16 @@
   Masker.prototype.learn = function (value) {
     if (!this.has("name")) return;
     var v = String(value == null ? "" : value).trim();
-    if (!v || !personLike(v)) return;
+    if (!v) return;
+    var m = NAME_TITLE_RE.exec(v) || NAME_WRAP_RE.exec(v);
+    if (m) v = m[1];            // '김가상(대표)' → 김가상 만 학습
+    if (!personLike(v)) return;
     var key = v.replace(/\s+/g, "");
     if (!(key in this.gazetteer)) { this.gazetteer[key] = 1; this._nameRx = null; }
   };
 
   Masker.prototype._canon = function (typ, original) {
-    if (typ === "acct" || typ === "phone" || typ === "card" || typ === "rrn") return original.replace(/\D/g, "");
+    if (typ === "acct" || typ === "phone" || typ === "card" || typ === "rrn") return digitsOnly(original);
     if (typ === "email") return original.toLowerCase();
     return original.replace(/\s+/g, "");
   };
@@ -230,7 +285,14 @@
       });
       if (singleAcct) {
         out = out.replace(ACCT1_RE, function (m) {
-          if (looksLikeDate(m) || m.replace(/\D/g, "").length < 7) return m;
+          if (looksLikeDate(m) || digitsOnly(m).length < 7) return m;
+          return self._emit("acct", m, shapeAcct(m), where);
+        });
+        // 공백 구분 계좌 — 계좌 열에서만(금액·날짜 오인 방지)
+        out = out.replace(SPACE_ACCT_RE, function (m, g1, g2, g3, offset, whole) {
+          if (looksLikeDate(m) || digitsOnly(m).length < 9) return m;
+          var tail2 = whole.slice(offset + m.length, offset + m.length + 2);
+          if (/^\s*(?:원|₩|￦)$/.test(tail2)) return m;
           return self._emit("acct", m, shapeAcct(m), where);
         });
       }
@@ -250,7 +312,7 @@
         return label + tail + self._emit("name", cand, shapeName(cand), where);
       });
       s = s.replace(SUFFIX_NAME_RE, function (m, cand) {
-        if (!personLike(cand)) return m;
+        if (!personLike(cand) || HONORIFIC_WORDS[cand]) return m;
         var tail = m.slice(m.lastIndexOf(cand) + cand.length);
         return self._emit("name", cand, shapeName(cand), where) + tail;
       });
@@ -260,9 +322,26 @@
       order.splice(order.indexOf(priority), 1);
       order.unshift(priority);
     }
+    var hitsBefore = this._hits();
     order.forEach(function (typ) {
       if (self.has(typ)) s = self._apply(s, typ, where, priority === "acct");
     });
+    var cellHadPii = this._hits() > hitsBefore;
+    // 계좌 표지어 뒤의 공백 구분 계좌('계좌 110 245 889901')
+    if (this.has("acct") && ACCT_CUE_RE.test(s)) {
+      var beforeCue = this._hits();
+      s = this._apply(s, "acct", where, true);
+      cellHadPii = cellHadPii || this._hits() > beforeCue;
+    }
+    // 계좌·카드·주민·연락처가 잡힌 뒤 괄호 속 예금주 이름('(김가상)')도 가린다
+    if (this.has("name") && cellHadPii) {
+      s = s.replace(PAREN_NAME_RE, function (m, cand) {
+        if (!personLike(cand) || HONORIFIC_WORDS[cand]) return m;
+        var start = m.indexOf(cand);
+        var tail = m.slice(start + cand.length);
+        return m.slice(0, start) + self._emit("name", cand, shapeName(cand), where) + tail;
+      });
+    }
     if (this.has("acct")) {
       s = s.replace(HANDLE_RE, function (m, svc, id) {
         return self._emit("acct", m, svc + " " + id[0] + "***", where);
@@ -277,6 +356,12 @@
       }
     }
     return s;
+  };
+
+  Masker.prototype._hits = function () {
+    var n = 0;
+    for (var k in this.hits) n += this.hits[k];
+    return n;
   };
 
   Masker.prototype._nameRegex = function () {
@@ -294,9 +379,17 @@
     var self = this;
     if (kind === "name" && this.has("name")) {
       if (personLike(s)) return this._emit("name", s.trim(), shapeName(s), where);
+      // '김가상(대표)' — 이름만 가리고 괄호 직함은 남긴다
+      var mt = NAME_TITLE_RE.exec(s) || NAME_WRAP_RE.exec(s);
+      if (mt && personLike(mt[1])) {
+        var cs = mt[1];
+        return s.slice(0, mt.index + mt[0].indexOf(cs)) + this._emit("name", cs, shapeName(cs), where) +
+          s.slice(mt.index + mt[0].indexOf(cs) + cs.length);
+      }
       return this.maskText(s, where);
     }
     if (kind === "acct") {
+      var hitsBefore = this._hits();
       if (this.has("acct")) s = this._apply(s, "acct", where, true);
       ["card", "rrn", "phone", "email"].forEach(function (t) { if (self.has(t)) s = self._apply(s, t, where, false); });
       if (this.has("acct")) {
@@ -305,6 +398,14 @@
         });
       }
       if (this.has("name")) {
+        if (this._hits() > hitsBefore) {
+          // 계좌 옆 괄호 속 예금주 — '110-245-889901 (김가상)'
+          s = s.replace(PAREN_NAME_RE, function (m, cand) {
+            if (!personLike(cand) || HONORIFIC_WORDS[cand]) return m;
+            var start = m.indexOf(cand);
+            return m.slice(0, start) + self._emit("name", cand, shapeName(cand), where) + m.slice(start + cand.length);
+          });
+        }
         var rx = this._nameRegex();
         if (rx) s = s.replace(rx, function (m) { return self._emit("name", m, shapeName(m), where); });
       }
