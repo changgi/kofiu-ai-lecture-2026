@@ -774,6 +774,17 @@ document.addEventListener('DOMContentLoaded', function(){
     const pr = introVideo.play(); if (pr && pr.catch) pr.catch(() => {});
     t.focus();
   }));
+  // 탭 키보드 이동(←/→) — 포털 #intro 탭과 같은 동작
+  const introSw = document.querySelector('.pc-modal-sw');
+  if (introSw) introSw.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = introTabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    const next = introTabs[(i + (e.key === 'ArrowRight' ? 1 : introTabs.length - 1)) % introTabs.length];
+    next.focus();
+    next.click();
+  });
   function introOpen(film) {
     setIntroFilm(film || 'a');
     introWant = true;
