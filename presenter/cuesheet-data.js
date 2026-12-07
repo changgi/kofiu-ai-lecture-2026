@@ -6,7 +6,7 @@ window.KOFIU_CUESHEET={
  "startClock": "14:00",
  "total": 120,
  "deckMinutes": 103,
- "source": "lecture_deck.html TK_REC + 120분 큐시트 (오프닝 2분 · 휴식 10분 · S21 6+2분)",
+ "source": "lecture_deck.html TK_REC + 120분 큐시트 (오프닝 2분 · 휴식 10분 · S26 6+2분)",
  "segments": [
   {
    "id": "open",
@@ -39,11 +39,11 @@ window.KOFIU_CUESHEET={
    "end": "14:09"
   },
   {
-   "id": "s02",
+   "id": "s03",
    "min": 5,
    "kind": "slide",
-   "slide": 2,
-   "code": "S02",
+   "slide": 3,
+   "code": "S03",
    "label": "",
    "say": "리더보드는 '무엇이 가장 좋은가'가 아니라 내 작업에 무엇이 맞는가를 고르는 지도입니다.",
    "do": "2장 → 리더보드 링크는 새 탭에서 30초만.",
@@ -54,11 +54,11 @@ window.KOFIU_CUESHEET={
    "end": "14:14"
   },
   {
-   "id": "s03",
+   "id": "s04",
    "min": 7,
    "kind": "slide",
-   "slide": 3,
-   "code": "S03",
+   "slide": 4,
+   "code": "S04",
    "label": "",
    "say": "챗·검색·코딩·자동화 — 네 가지를 구분하면 무엇을 맡길지가 보입니다.",
    "do": "3장 — 네 도구의 역할 차이.",
@@ -69,11 +69,11 @@ window.KOFIU_CUESHEET={
    "end": "14:21"
   },
   {
-   "id": "s04",
+   "id": "s06",
    "min": 6,
    "kind": "slide",
-   "slide": 4,
-   "code": "S04",
+   "slide": 6,
+   "code": "S06",
    "label": "",
    "say": "같은 모델도 어디서 돌리느냐가 보안과 비용을 결정합니다.",
    "do": "4장 — 브라우저·데스크톱·터미널 권한 게이지.",
@@ -84,11 +84,11 @@ window.KOFIU_CUESHEET={
    "end": "14:27"
   },
   {
-   "id": "s05",
+   "id": "s07",
    "min": 6,
    "kind": "slide",
-   "slide": 5,
-   "code": "S05",
+   "slide": 7,
+   "code": "S07",
    "label": "",
    "say": "망분리 환경의 답은 로컬입니다. 오늘 그 실물을 보여드립니다.",
    "do": "5장 — 위쪽 로컬 3종, 아래쪽 임대 GPU.",
@@ -99,11 +99,11 @@ window.KOFIU_CUESHEET={
    "end": "14:33"
   },
   {
-   "id": "s06",
+   "id": "s08",
    "min": 7,
    "kind": "slide",
-   "slide": 6,
-   "code": "S06",
+   "slide": 8,
+   "code": "S08",
    "label": "",
    "say": "비서는 역할을 나눠야 쓸 만해집니다 — 한 명에게 다 시키면 아무것도 못 합니다.",
    "do": "6장 — 비서 7종 카드.",
@@ -114,11 +114,11 @@ window.KOFIU_CUESHEET={
    "end": "14:40"
   },
   {
-   "id": "s07",
+   "id": "s10",
    "min": 5,
    "kind": "slide",
-   "slide": 7,
-   "code": "S07",
+   "slide": 10,
+   "code": "S10",
    "label": "",
    "say": "기록에서 배포까지 — 특화 도구는 한 업무를 끝까지 봅니다.",
    "do": "7장 — 특화 AI 6종.",
@@ -129,11 +129,11 @@ window.KOFIU_CUESHEET={
    "end": "14:45"
   },
   {
-   "id": "s08",
+   "id": "s11",
    "min": 5,
    "kind": "slide",
-   "slide": 8,
-   "code": "S08",
+   "slide": 11,
+   "code": "S11",
    "label": "",
    "say": "영상은 엔진 4 + 스튜디오 3으로 나눠 봅니다. 오늘은 개념만.",
    "do": "8장 — 영상은 재생하지 않고 포스터만.",
@@ -159,11 +159,11 @@ window.KOFIU_CUESHEET={
    "end": "15:00"
   },
   {
-   "id": "s09",
+   "id": "s12",
    "min": 3,
    "kind": "slide",
-   "slide": 9,
-   "code": "S09",
+   "slide": 12,
+   "code": "S12",
    "label": "",
    "say": "도구는 바뀌고 구조는 남습니다.",
    "do": "9장 — L1 → L4 네 단계.",
@@ -174,11 +174,11 @@ window.KOFIU_CUESHEET={
    "end": "15:03"
   },
   {
-   "id": "s10",
+   "id": "s14",
    "min": 4,
    "kind": "slide",
-   "slide": 10,
-   "code": "S10",
+   "slide": 14,
+   "code": "S14",
    "label": "",
    "say": "1870년 종이 한 장에 오늘 계약서의 항목이 전부 들어 있습니다.",
    "do": "소문기 탭 → 4단 읽기(원문·독음·국역·오늘의 계약서) → 구절 ①②③④.",
@@ -189,11 +189,11 @@ window.KOFIU_CUESHEET={
    "end": "15:07"
   },
   {
-   "id": "s11",
+   "id": "s15",
    "min": 3,
    "kind": "slide",
-   "slide": 11,
-   "code": "S11",
+   "slide": 15,
+   "code": "S15",
    "label": "",
    "say": "독음만으로는 부족합니다. 뜻과 오늘의 언어를 1:1로 붙입니다.",
    "do": "같은 탭 — 어휘 표 6개 + 구절 카드 왕복 1회.",
@@ -204,14 +204,14 @@ window.KOFIU_CUESHEET={
    "end": "15:10"
   },
   {
-   "id": "s12",
+   "id": "s17",
    "min": 3,
    "kind": "slide",
-   "slide": 12,
-   "code": "S12",
+   "slide": 17,
+   "code": "S17",
    "label": "",
    "say": "다섯 단어가 자주 뒤섞입니다. 층이 다릅니다.",
-   "do": "12장 — 다섯 연결 계층.",
+   "do": "22장 — 다섯 연결 계층.",
    "target": null,
    "i": 13,
    "t": 70,
@@ -219,14 +219,14 @@ window.KOFIU_CUESHEET={
    "end": "15:13"
   },
   {
-   "id": "s13",
+   "id": "s18",
    "min": 2,
    "kind": "slide",
-   "slide": 13,
-   "code": "S13",
+   "slide": 18,
+   "code": "S18",
    "label": "",
    "say": "오늘 바로 쓸 조합 세 줄 — 그리고 넣기 전에 지우는 스킬 하나.",
-   "do": "13장 — 스킬 셋째 카드 '개인정보 마스킹' 짚고 '지운다·묻는다·되돌린다'.",
+   "do": "23장 — 스킬 셋째 카드 '개인정보 마스킹' 짚고 '지운다·묻는다·되돌린다'.",
    "target": "../prompts/",
    "i": 14,
    "t": 73,
@@ -234,11 +234,11 @@ window.KOFIU_CUESHEET={
    "end": "15:15"
   },
   {
-   "id": "s14",
+   "id": "s19",
    "min": 3,
    "kind": "slide",
-   "slide": 14,
-   "code": "S14",
+   "slide": 19,
+   "code": "S19",
    "label": "",
    "say": "말 한마디로 업무 도구가 됩니다.",
    "do": "14장 — 다섯 문장 프롬프트.",
@@ -249,11 +249,11 @@ window.KOFIU_CUESHEET={
    "end": "15:18"
   },
   {
-   "id": "s15",
+   "id": "s20",
    "min": 3,
    "kind": "slide",
-   "slide": 15,
-   "code": "S15",
+   "slide": 20,
+   "code": "S20",
    "label": "",
    "say": "에이전트 4명이면 하루 업무가 됩니다.",
    "do": "15장 — harness 마켓 → 팀 구성.",
@@ -264,14 +264,14 @@ window.KOFIU_CUESHEET={
    "end": "15:21"
   },
   {
-   "id": "s16",
+   "id": "s21",
    "min": 4,
    "kind": "slide",
-   "slide": 16,
-   "code": "S16",
+   "slide": 21,
+   "code": "S21",
    "label": "",
    "say": "이건 내 PC에서 도는 에이전트 런타임입니다.",
-   "do": "16장 — ANA 화면.",
+   "do": "21장 — ANA 화면.",
    "target": null,
    "i": 17,
    "t": 81,
@@ -279,11 +279,11 @@ window.KOFIU_CUESHEET={
    "end": "15:25"
   },
   {
-   "id": "s17",
+   "id": "s22",
    "min": 6,
    "kind": "slide",
-   "slide": 17,
-   "code": "S17",
+   "slide": 22,
+   "code": "S22",
    "label": "",
    "say": "공식 PDF 75건을 읽혀 규칙 13개로 바꿨습니다. 52건 → 경보 23건, 0.31초.",
    "do": "하네스 탭 → 에이전트 4 카드 → R9~R13 카드 → 우측 숫자.",
@@ -294,11 +294,11 @@ window.KOFIU_CUESHEET={
    "end": "15:31"
   },
   {
-   "id": "s18",
+   "id": "s23",
    "min": 2,
    "kind": "slide",
-   "slide": 18,
-   "code": "S18",
+   "slide": 23,
+   "code": "S23",
    "label": "",
    "say": "브라우저를 붙이는 건 도구 선택이 아니라 권한 선택입니다 — 컴퓨터 유즈는 화면, 브라우저 유즈는 구조.",
    "do": "browser-agents/ 상단 → 3계층 띠 → 6종 카드.",
@@ -309,11 +309,11 @@ window.KOFIU_CUESHEET={
    "end": "15:33"
   },
   {
-   "id": "s19",
+   "id": "s24",
    "min": 3,
    "kind": "slide",
-   "slide": 19,
-   "code": "S19",
+   "slide": 24,
+   "code": "S24",
    "label": "",
    "say": "은행마다 열 이름이 다릅니다. 하나의 자금으로 이어 붙입니다.",
    "do": "실습 탭 → 기관 카드 6개 스크롤.",
@@ -324,14 +324,14 @@ window.KOFIU_CUESHEET={
    "end": "15:36"
   },
   {
-   "id": "s20",
+   "id": "s25",
    "min": 1,
    "kind": "slide",
-   "slide": 20,
-   "code": "S20",
+   "slide": 25,
+   "code": "S25",
    "label": "",
    "say": "숫자 세 개만 기억하십시오.",
-   "do": "20장 — 세 숫자만.",
+   "do": "25장 — 세 숫자만.",
    "target": null,
    "i": 21,
    "t": 96,
@@ -342,7 +342,7 @@ window.KOFIU_CUESHEET={
    "id": "s21a",
    "min": 6,
    "kind": "slide",
-   "slide": 21,
+   "slide": 26,
    "code": "S21",
    "label": "6개 기관 실습 — 무전송 분석기 3단계",
    "say": "파일은 PC를 떠나지 않습니다. 0바이트.",
@@ -357,7 +357,7 @@ window.KOFIU_CUESHEET={
    "id": "s21b",
    "min": 2,
    "kind": "slide",
-   "slide": 21,
+   "slide": 26,
    "code": "S21-2",
    "label": "개인정보 — 지운다·묻는다·되돌린다",
    "say": "지운다 → 묻는다 → 되돌린다. 이 순서가 전부입니다.",
@@ -369,11 +369,11 @@ window.KOFIU_CUESHEET={
    "end": "15:45"
   },
   {
-   "id": "s22",
+   "id": "s27",
    "min": 3,
    "kind": "slide",
-   "slide": 22,
-   "code": "S22",
+   "slide": 27,
+   "code": "S27",
    "label": "",
    "say": "압축 풀고 start.sh 한 줄이면 오늘 오후에 같은 화면입니다.",
    "do": "22장 → 드라이브 ANA 스탠드얼론 폴더.",
@@ -384,14 +384,14 @@ window.KOFIU_CUESHEET={
    "end": "15:48"
   },
   {
-   "id": "s23",
+   "id": "s28",
    "min": 2,
    "kind": "slide",
-   "slide": 23,
-   "code": "S23",
+   "slide": 28,
+   "code": "S28",
    "label": "",
    "say": "배포본 네 종, 1쪽부터 그대로 보시면 됩니다.",
-   "do": "23장 — 붙임 PDF 4종.",
+   "do": "28장 — 붙임 PDF 4종.",
    "target": null,
    "i": 25,
    "t": 108,
@@ -399,14 +399,14 @@ window.KOFIU_CUESHEET={
    "end": "15:50"
   },
   {
-   "id": "s24",
+   "id": "s29",
    "min": 3,
    "kind": "slide",
-   "slide": 24,
-   "code": "S24",
+   "slide": 29,
+   "code": "S29",
    "label": "",
    "say": "오늘 가져가실 것은 세 문장입니다.",
-   "do": "24장 — 정리 3문장.",
+   "do": "29장 — 정리 3문장.",
    "target": null,
    "i": 26,
    "t": 110,
@@ -417,11 +417,11 @@ window.KOFIU_CUESHEET={
    "id": "quiz",
    "min": 3,
    "kind": "quiz",
-   "slide": 24,
+   "slide": 29,
    "code": "QUIZ",
    "label": "퀴즈 3문항",
    "say": "정답을 채팅에 먼저 올리신 두 분께 스타벅스 카드 2만원.",
-   "do": "24장 퀴즈 3문항 → 채팅 정답 확인",
+   "do": "29장 퀴즈 3문항 → 채팅 정답 확인",
    "target": "../quiz/",
    "i": 27,
    "t": 113,
@@ -432,7 +432,7 @@ window.KOFIU_CUESHEET={
    "id": "qa",
    "min": 3,
    "kind": "qa",
-   "slide": 24,
+   "slide": 29,
    "code": "Q&A",
    "label": "현장 Q&A",
    "say": "답하지 못한 질문은 자료와 함께 회신드리겠습니다.",
@@ -447,7 +447,7 @@ window.KOFIU_CUESHEET={
    "id": "close",
    "min": 1,
    "kind": "close",
-   "slide": 24,
+   "slide": 29,
    "code": "END",
    "label": "마무리",
    "say": "자료는 포털에 그대로 있습니다. 오늘 오후에 한 번만 직접 돌려 보세요.",
@@ -461,37 +461,37 @@ window.KOFIU_CUESHEET={
  ],
  "cuts": [
   {
-   "slide": 13,
+   "slide": 18,
    "min": 2,
-   "alt": "“13장에 정리해 두었습니다” 한 문장"
+   "alt": "“23장에 정리해 두었습니다” 한 문장"
   },
   {
-   "slide": 20,
+   "slide": 25,
    "min": 1,
-   "alt": "S17에서 이미 숫자를 말했으므로 생략"
+   "alt": "S22에서 이미 숫자를 말했으므로 생략"
   },
   {
-   "slide": 22,
+   "slide": 27,
    "min": 3,
-   "alt": "S23에서 “배포본은 포털에”로 통합"
+   "alt": "S28에서 “배포본은 포털에”로 통합"
   },
   {
-   "slide": 23,
+   "slide": 28,
    "min": 2,
    "alt": "채팅에 링크만"
   },
   {
-   "slide": 15,
+   "slide": 20,
    "min": 3,
-   "alt": "S16 ANA로 바로 연결"
+   "alt": "S21 ANA로 바로 연결"
   },
   {
-   "slide": 12,
+   "slide": 17,
    "min": 3,
-   "alt": "“12장 참고” 한 문장"
+   "alt": "“22장 참고” 한 문장"
   },
   {
-   "slide": 18,
+   "slide": 23,
    "min": 2,
    "alt": "“18장·포털 /browser-agents/에 정리” 한 문장"
   }
