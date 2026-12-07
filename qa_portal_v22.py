@@ -121,7 +121,7 @@ def file_checks():
     prs = Presentation(ROOT / "assets" / "lecture" / "생성형AI_활용_역량_강화_전체강의안.pptx")
     import cv2
     import numpy as np
-    for idx, want, label in ((0, PORTAL, "PPTX 1장"), (23, QUIZ, "PPTX 24장")):
+    for idx, want, label in ((0, PORTAL, "PPTX 1장"), (28, QUIZ, "PPTX 29장")):
         pics = [sh for sh in prs.slides[idx].shapes if sh.shape_type == 13]
         ok = False
         for sh in pics:
