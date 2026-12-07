@@ -411,8 +411,9 @@ footer .fbase{color:var(--soft)}
 @media(max-width:900px){
   button,a.pc-link,a.pc-hero-link,select,input[type=search],summary,
   .launch a,.launch .intro-launch,.agq a,.qa-foot a,.cs-acts a,.cs-acts button,
-  .cs-row .main,.cs-row .go,.qa-item{min-height:44px}
+  .cs-row .main,.cs-row .go,.qa-item,.pc-modal-f a,.pc-modal-f button{min-height:44px}
   .pc-modal-sw button{min-height:44px}
+  .pc-modal-h button{min-width:44px;min-height:44px}
   a.pc-link,a.pc-hero-link,.qa-foot a,.cs-acts a,.cs-btns button,.fs button,
   .navc button,.jumprow .fix,.qa-cats button,.qa-acts button,.agq-foot button,
   .launch a,.launch .intro-launch,.cs-row .go{display:inline-flex;align-items:center;justify-content:center}
@@ -602,6 +603,7 @@ footer .fbase{color:var(--soft)}
         <div class="launch">
           <button type="button" class="intro-launch" id="introOpen2">🎞️ 오프닝 인트로 영상<em>42초 · 1클릭 재생 (송출 첫 화면)</em></button>
           <button type="button" class="intro-launch" id="introOpen4">📊 숫자로 보는 FIU 25주년<em>51초 시네마 키네틱 · 1클릭 재생</em></button>
+          <button type="button" class="intro-launch" id="introOpen5">🐉 화룡진군 개조식 브리핑<em>1분 54초 · 1080p · 14카드</em></button>
           <a href="../harness/#analyzer" target="_blank" rel="noopener">🔍 무전송 분석기<em>6개 기관 · 52건 → 23경보</em></a>
           <a href="../harness/#masker" target="_blank" rel="noopener">🛡️ 개인정보 마스킹<em>0바이트 · 가명 처리</em></a>
           <a href="../prompts/" target="_blank" rel="noopener">📝 실무 프롬프트<em>12종 · 슬롯 자동 입력</em></a>
@@ -658,7 +660,7 @@ footer .fbase{color:var(--soft)}
     <div class="fcol">
       <b>출처 · 버전</b>
       <p>2026년도 FIU 전직원 기록물관리 기본 교육 · 「생성형 인공지능(AI) 활용 역량 강화」 · 2026-12-21 (월) 14:00–16:00 · 강사 송창기(국가기록원)</p>
-      <p class="fbase">© 2026 송창기 · kofiu.archives.ai.kr · v1.3.0 · 최종 갱신 2026-12-06 · 오프닝 42초 + 시네마 키네틱 51초 (1280×720)</p>
+      <p class="fbase">© 2026 송창기 · kofiu.archives.ai.kr · v1.3.1 · 최종 갱신 2026-12-07 · 오프닝 42초 + 시네마 키네틱 51초 + 화룡진군 1분 54초</p>
     </div>
   </div>
 </footer>
@@ -672,9 +674,10 @@ footer .fbase{color:var(--soft)}
       <span id="introSub">설립 25주년 · 1280×720 · 음악과 한국어 내레이션</span>
       <button type="button" id="introClose" aria-label="인트로 영상 닫기">✕</button>
     </div>
-    <div class="pc-modal-sw" role="tablist" aria-label="재생할 영상 선택">
+    <div class="pc-modal-sw" role="tablist" aria-label="재생할 영상 선택 — 42초 오프닝 · 51초 시네마 키네틱 · 1분 54초 화룡진군">
       <button type="button" role="tab" id="introTabA" aria-selected="true" data-film="a"><b>42초</b> 설립 25주년 오프닝</button>
       <button type="button" role="tab" id="introTabB" aria-selected="false" tabindex="-1" data-film="b"><b>51초</b> 숫자로 보는 FIU</button>
+      <button type="button" role="tab" id="introTabC" aria-selected="false" tabindex="-1" data-film="c"><b>1분 54초</b> 화룡진군 개조식</button>
     </div>
     <div class="pc-modal-v">
       <video id="introVideo" controls playsinline preload="none"
@@ -705,7 +708,7 @@ document.addEventListener('DOMContentLoaded', function(){
   const $ = (id) => document.getElementById(id);
   let cur = 0;
 
-  /* ── 🎞️ 인트로 영상 2편 — 42초 오프닝 · 51초 시네마 키네틱 (1클릭 모달) ── */
+  /* ── 🎞️ 인트로 영상 3편 — 42초 오프닝 · 51초 시네마 키네틱 · 1분 54초 화룡진군 (1클릭 모달) ── */
   const IV_FILMS = {
     a: {
       src: '../assets/video/fiu-25th-intro-720p.mp4',
@@ -724,6 +727,15 @@ document.addEventListener('DOMContentLoaded', function(){
       label: '숫자로 보는 FIU 25주년 — 시네마 키네틱 영상 51초',
       dl: '../assets/video/fiu-25th-cinema-kinetic-720p.mp4',
       dlText: '⬇ 720p 내려받기 · 23.3MB'
+    },
+    c: {
+      src: '../assets/video/kofiu-hualong-1080p.mp4',
+      poster: '../assets/video/kofiu-hualong-poster.jpg',
+      title: '화룡진군 에디션 · 1분 54초',
+      sub: '개조식 브리핑 · 1920×1080 · 14카드 다운비트 컷',
+      label: '화룡진군 에디션 — KoFIU 개조식 브리핑 영상 1분 54초',
+      dl: '../assets/video/kofiu-hualong-1080p.mp4',
+      dlText: '⬇ 1080p 내려받기 · 27.7MB'
     }
   };
   const introTabs = Array.prototype.slice.call(document.querySelectorAll('.pc-modal-sw [role="tab"]'));
@@ -786,6 +798,8 @@ document.addEventListener('DOMContentLoaded', function(){
   if (introOpen3) introOpen3.addEventListener('click', () => introOpen('b'));
   const introOpen4 = $('introOpen4');
   if (introOpen4) introOpen4.addEventListener('click', () => introOpen('b'));
+  const introOpen5 = $('introOpen5');
+  if (introOpen5) introOpen5.addEventListener('click', () => introOpen('c'));
   $('introClose').addEventListener('click', introClose);
   introModal.addEventListener('click', (e) => { if (e.target.hasAttribute('data-intro-close')) introClose(); });
   $('introRestart').addEventListener('click', () => {
