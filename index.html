@@ -683,9 +683,10 @@
   <section class="film" id="intro">
     <div class="wrap film-in">
       <figure class="film-player">
-        <div class="film-switch" role="tablist" aria-label="인트로 영상 선택 — 42초 오프닝 · 51초 시네마 키네틱">
+        <div class="film-switch" role="tablist" aria-label="인트로 영상 선택 — 42초 오프닝 · 51초 시네마 키네틱 · 1분 54초 화룡진군 개조식">
           <button type="button" role="tab" id="filmTabA" aria-controls="filmPanelA" aria-selected="true" data-film="a"><b>42초</b> 설립 25주년 인트로</button>
           <button type="button" role="tab" id="filmTabB" aria-controls="filmPanelB" aria-selected="false" tabindex="-1" data-film="b"><b>51초</b> 숫자로 보는 FIU</button>
+          <button type="button" role="tab" id="filmTabC" aria-controls="filmPanelC" aria-selected="false" tabindex="-1" data-film="c"><b>1분 54초</b> 화룡진군 개조식</button>
         </div>
         <video id="fiuIntro" controls preload="metadata" playsinline
                poster="assets/video/fiu-25th-intro-poster.jpg"
@@ -745,6 +746,36 @@
           <span>Pillow 결정적 타이포 · 오탈자 0건</span>
           <span>Hyunsu 낭독 · BGM 사이드체인 덕킹</span>
           <span>제작 키트 tools/cinema-kinetic-harness</span>
+        </div>
+      </div>
+      <div class="film-panel" id="filmPanelC" role="tabpanel" aria-labelledby="filmTabC" tabindex="0" hidden>
+        <p class="film-k">HUALONG EDITION · BULLET BRIEFING</p>
+        <h2>화룡진군,<br>1분 54초 개조식 브리핑</h2>
+        <p class="lede">삼국지 V 「화룡진군」 위에 긴 문장을 걷어내고 짧은 개조식만 얹었습니다.
+          일시 · 구성 · 52→23 · 0B · 417/417 · 12.21까지 14개 카드가 다운비트마다 넘어가고,
+          구간을 누르면 그 장면부터 재생됩니다. 자막(.srt)도 함께 받아 쓰실 수 있습니다.</p>
+        <div class="chapters" id="fiuChaptersC" role="group" aria-label="화룡진군 에디션 구간 이동">
+          <button type="button" data-t="0"><b>0:00</b>표지</button>
+          <button type="button" data-t="8.137"><b>0:08</b>특강 개요</button>
+          <button type="button" data-t="15.196"><b>0:15</b>오늘의 목표</button>
+          <button type="button" data-t="22.255"><b>0:22</b>120분 구성</button>
+          <button type="button" data-t="36.373"><b>0:36</b>52→23</button>
+          <button type="button" data-t="43.432"><b>0:43</b>보안 3단계</button>
+          <button type="button" data-t="50.491"><b>0:50</b>0B</button>
+          <button type="button" data-t="64.609"><b>1:04</b>기관 프리셋</button>
+          <button type="button" data-t="71.668"><b>1:11</b>1870년 소문기</button>
+          <button type="button" data-t="85.786"><b>1:25</b>417/417</button>
+          <button type="button" data-t="106.963"><b>1:46</b>12.21</button>
+        </div>
+        <div class="film-dl">
+          <a class="primary" href="assets/video/kofiu-hualong-1080p.mp4" download>🎞 1080p 내려받기 <small>27.7MB</small></a>
+          <a href="assets/video/kofiu-hualong.srt" download>자막 .srt <small>16큐 · UTF-8</small></a>
+        </div>
+        <div class="film-meta">
+          <span>1920×1080 · 30fps · H.264/AAC</span>
+          <span>102 BPM 다운비트 컷 · 14개 개조식 카드</span>
+          <span>Pillow 결정적 타이포 · 잘림 0</span>
+          <span>BGM 삼국지 V 「화룡진군」 · loudnorm −16 LUFS</span>
         </div>
       </div>
       </div>
@@ -1268,6 +1299,12 @@
           <div class="name">숫자로 보는 FIU 25주년 — 시네마 키네틱 영상 (51초 · 1부 도입)<small>가상자산 STR 62,055건 · 312배 · 누적 1,333,391건 · 43명 · 평균 5개월 · 2027년 100억 원 · 2028 FATF RBA — 끊이지 않는 시네마 B-roll 위에 Pillow로 그린 결정적 숫자(오탈자 0건) · 한국어 낭독·BGM 덕킹 · 제작 키트 tools/cinema-kinetic-harness</small></div>
           <div class="fmt">MP4</div><div class="size mono">23.3M</div>
           <a class="dl" href="assets/video/fiu-25th-cinema-kinetic-720p.mp4" download>내려받기</a>
+        </div>
+
+        <div class="res-row">
+          <div class="name">화룡진군 에디션 — 개조식 브리핑 영상 (1분 54초 · 1080p)<small>삼국지 V 「화룡진군」 102 BPM 다운비트에 맞춰 넘어가는 14개 개조식 카드 — 일시 · 120분 구성 · 52→23 · 0B · 417/417 · 12.21 · 자막 .srt 16큐 동봉 · Pillow 결정적 타이포(잘림·겸침 0) · loudnorm −16 LUFS</small></div>
+          <div class="fmt">MP4 · SRT</div><div class="size mono">27.7M</div>
+          <a class="dl" href="assets/video/kofiu-hualong-1080p.mp4" download>내려받기</a>
         </div>
 
         <div class="res-row">
@@ -1917,7 +1954,7 @@ document.addEventListener('DOMContentLoaded', function () {
   window.KOFIU_FINDER = { render: render, tool: toolName };
 })();
 
-// 인트로 영상 2편 — 탭으로 전환(42초 오프닝 ↔ 51초 시네마 키네틱) · 구간 버튼으로 그 장면부터 재생
+// 인트로 영상 3편 — 탭으로 전환(42초 오프닝 ↔ 51초 시네마 키네틱 ↔ 1분 54초 화룡진군 개조식) · 구간 버튼으로 그 장면부터 재생
 (function () {
   const v = document.getElementById('fiuIntro');
   if (!v) return;
@@ -1938,6 +1975,12 @@ document.addEventListener('DOMContentLoaded', function () {
       poster: 'assets/video/fiu-25th-cinema-kinetic-poster.jpg',
       label: '숫자로 보는 FIU 25주년 — 시네마 키네틱 영상 51초',
       cap: '숫자로 보는 FIU 25주년 · 51초 · 1280×720 · H.264/AAC · 시네마 키네틱 · 음악과 한국어 내레이션'
+    },
+    c: {
+      src: 'assets/video/kofiu-hualong-1080p.mp4',
+      poster: 'assets/video/kofiu-hualong-poster.jpg',
+      label: '화룡진군 에디션 — KoFIU 개조식 브리핑 영상 1분 54초',
+      cap: '화룡진군 에디션 · 1분 54초 · 1920×1080 · H.264/AAC · 개조식 14카드 · 다운비트 컷'
     }
   };
   let cur = 'a';
@@ -1954,9 +1997,11 @@ document.addEventListener('DOMContentLoaded', function () {
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.tabIndex = on ? 0 : -1;
     });
-    const pa = document.getElementById('filmPanelA'), pb = document.getElementById('filmPanelB');
+    const pa = document.getElementById('filmPanelA'), pb = document.getElementById('filmPanelB'),
+      pc = document.getElementById('filmPanelC');
     if (pa) pa.hidden = key !== 'a';
     if (pb) pb.hidden = key !== 'b';
+    if (pc) pc.hidden = key !== 'c';
     v.poster = f.poster;
     v.setAttribute('aria-label', f.label);
     if (cap) cap.textContent = f.cap;

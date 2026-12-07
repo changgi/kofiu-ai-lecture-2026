@@ -22,6 +22,14 @@
 | 하네스 검사 | 417/417 | `kofiu-harness` — 브라우저↔CLI 교차검증·타 기관 프리셋 3종 포함 |
 | 배포 PDF | 8종 | 계획서 · 소문기 · 실행 가이드 · 실무 매뉴얼 · Q&A · 큐시트 · 치트시트 · 전체 강의안 |
 
+## 2026-12-07 — 「화룡진군」 개조식 브리핑(1분 54초 · 1080p) 세 번째 탭
+
+- **🎬 화룡진군 에디션** — `assets/video/kofiu-hualong-1080p.mp4`(1분 54초 · 1920×1080 · 30fps · H.264/AAC · 27.7MB · 자막 `kofiu-hualong.srt` 16큐).
+  창기님이 보내주신 삼국지 V 「화룡진군」 0:00–1:54 구간을 BGM으로 쓰고, 긴 문장을 걷어낸 **개조식 14카드**(일시 → 120분 구성 → 52→23 → 보안 3단계 → 0B → 기관 프리셋 → 1870년 소문기 → 417/417 → 12.21)를 102 BPM 다운비트마다 넘깁니다.
+  기존 42초 인트로 · 51초 시네마 키네틱은 그대로 두고 `#intro` **세 번째 탭**으로 추가했습니다(구간 11개 클릭 이동 · 자막 내려받기).
+- **🧰 키트 v2.1** — `scripts/build_cinema_kinetic_v21.py`(1920×1080 · 개조식 라벨/값 2단 · 다운비트 컷 · loudnorm −16 LUFS · 구간 렌더)와 스토리보드 `presets/kofiu-hualong.json` 을 키트에 넣었습니다.
+- **검증** — ffprobe(1920×1080 · 30fps · h264/aac · 114.0초) · 제작 프레임 4~6장 육안 확인(잘림·겹침 0) · 라이브 재생·구간 이동 · ui-craft v1.2.1 strict 100.0 A+.
+
 ## 2026-12-06 — 「숫자로 보는 FIU 25주년」 시네마 키네틱(51초) 탑재 · 제작 키트
 
 - **🎬 시네마 키네틱 `#intro` 두 번째 필름** — `assets/video/fiu-25th-cinema-kinetic-720p.mp4`(51초 · 1280×720 · 30fps · H.264/AAC · faststart · 23.3MB)를
@@ -468,6 +476,9 @@ python3 repos/kofiu-harness/scripts/make_standalone_zip.py      # kofiu-ana-stan
 | `assets/video/fiu-25th-intro-720p.mp4` | **설립 25주년 인트로 42초 · 1280×720 H.264 CRF 26 13.6MB** — 포털 `#intro`에서 바로 재생·6구간 이동. 고지도 → 빛의 궤적 → 광화문의 밤 → 정부서울청사 → AI 분석 상황실 → 타이틀 · 단일 성우(InJoon) 내레이션 · 원본 29.2MB는 GitHub Release(`fiu-25th-intro`) |
 | `assets/video/fiu-25th-cinema-kinetic-720p.mp4` | **숫자로 보는 FIU 25주년 시네마 키네틱 51초 · 1280×720 30fps H.264/AAC 23.3MB** — 포털 `#intro` 탭·발표자 콘솔(`/presenter/`) 모달에서 1클릭 재생·9구간 이동 · 제작 레시피 `tools/cinema-kinetic-harness/presets/fiu-25th.json` · GitHub Release(`v1.0.0-media`) |
 | `assets/video/fiu-25th-cinema-kinetic-poster.jpg` | 시네마 키네틱 포스터(AI 분석 상황실 · 9.0초 프레임) — `video poster` |
+| `assets/video/kofiu-hualong-1080p.mp4` | **화룡진군 에디션 개조식 브리핑 1분 54초 · 1920×1080 30fps H.264/AAC 27.7MB** — 포털 `#intro` 세 번째 탭·11구간 이동 · BGM 삼국지 V 「화룡진군」(102 BPM 다운비트 컷) · 제작 `tools/cinema-kinetic-harness/scripts/build_cinema_kinetic_v21.py` + `presets/kofiu-hualong.json` |
+| `assets/video/kofiu-hualong.srt` | 화룡진군 에디션 자막 16큐(UTF-8 BOM) — 영상 구간과 1:1 |
+| `assets/video/kofiu-hualong-poster.jpg` | 화룡진군 포스터(52→23 · 42.0초 프레임) — `video poster` |
 | `assets/video/fiu-25th-intro-poster.jpg` | 인트로 포스터(타이틀 카드) — `video poster` · `og:image` |
 
 ## 재생성

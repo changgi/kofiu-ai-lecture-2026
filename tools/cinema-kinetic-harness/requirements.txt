@@ -3,3 +3,5 @@ edge-tts>=6.1.9
 Pillow>=10.0.0
 numpy>=1.24            # beat_snap.py 필수(온셋 검출·numpy+ffmpeg 폴백)
 # librosa>=0.10.0      # 선택: 정밀 온셋 검출. 없으면 numpy+ffmpeg 폴백으로 동작
+# v2.1 (build_cinema_kinetic_v21.py) — B-roll 프레임 읽기/확대·보간
+opencv-python>=4.8

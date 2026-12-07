@@ -9,6 +9,8 @@ Produces 16:9 (1280×720, 30fps, H.264/AAC) documentary & executive briefing vid
 
 이 저장소의 산출물: `assets/video/fiu-25th-cinema-kinetic-720p.mp4` — 「숫자로 보는 FIU 25주년」 51초(23.3MB, 1280×720, H.264/AAC, faststart). 스토리보드는 `presets/fiu-25th.json`.
 
+**v2.1 산출물** — `assets/video/kofiu-hualong-1080p.mp4` 「화룡진군 에디션 — 개조식 브리핑」 1분 54초(1920×1080 · 30fps · 27.7MB). 스토리보드 `presets/kofiu-hualong.json`, 렌더러 `scripts/build_cinema_kinetic_v21.py`(아래 v2.1 항목).
+
 ## Core Principles (Learned & Locked)
 
 1. **No jarring white-screen cuts**: Keep B-roll moving continuously behind a soft dark vignette scrim (`rgba(7,12,24,0.62)` + rounded glass frame) so data beats feel integrated with the opening/closing cinema.
@@ -27,6 +29,26 @@ Produces 16:9 (1280×720, 30fps, H.264/AAC) documentary & executive briefing vid
 | **자막 내보내기** | `--export-srt out.srt` | TTS로 만든 낭독 구간의 실제 길이를 재서 `{at}` 시작·정확한 종료의 `.srt`(UTF-8 BOM)를 남긴다 — 유튜브·프레젠테이션 자막용 |
 
 `presets/song-changgi.json` 이 세 기능을 모두 쓴 참고 레시피다(필름룩 + 카드별 모션 4종 + 비트싱크 44초).
+
+## v2.1 — 1080p 개조식(불릿) 브리핑
+
+| 기능 | 스펙 | 동작 |
+|---|---|---|
+| **해상도** | `--spec` 없이 스크립트 안 스토리보드 | **1920×1080 / 30fps**. B-roll(720p)을 켄번즈 1.02~1.12로 확대해 채운다(픽셀 보간은 cv2 warpAffine) |
+| **개조식 카드** | `kind:"bullets"` | 라벨 열(오른쪽 정렬) + 값 열 2단. 카드당 3~4줄 · 제목 62px · 값 38px · 라벨 31px. `fit_fonts()`가 카드 폭(1560px)을 넘으면 자동 축소 → **잘림·겹침 0** |
+| **다운비트 컷** | `bpm`·`beat_phase` | 102 BPM 마디(2.3529s)의 **3배마다** 카드 교체 = 3마디 7.06초. 온셋 위상은 `beat_snap.py` 로 검출한 1.078s |
+| **불릿 등장** | 고정 리듬 | 카드 시작 +0.30s, 이후 **8분음표 0.588s 간격**으로 한 줄씩 — 행진하는 리듬 |
+| **라이트 스윕** | 컷마다 | 골드 가우시안 밴드가 0.5초에 걸쳐 좌→우로 지나간다 |
+| **오디오** | `--bgm` | BGM 단독 + `loudnorm=I=-16:TP=-1.5:LRA=11`, 0.6s 페이드인 / 2.85s 페이드아웃 |
+| **원본 자막 가리기** | 스크림 | 좌→우 0.945→0.26 + 하단 밴드 0.97 — B-roll 에 박힌 자막·로고가 화면에 비치지 않는다 |
+| **구간 렌더** | `--from --to --mute` | 15초 단위로 나눠 렌더한 뒤 `ffmpeg -f concat -c copy` 로 합치고 오디오를 입힌다(2코어 환경 114초 → 8조각) |
+
+```bash
+# v2.1 — 화룡진군 개조식 브리핑(자산은 저장소에 없으므로 --assets-root 로 지정)
+python3 tools/cinema-kinetic-harness/scripts/build_cinema_kinetic_v21.py \
+  --assets-root /path/to/clips --bgm /path/to/hualong.wav \
+  --from 0 --to 114 --out assets/video/kofiu-hualong-1080p.mp4
+```
 
 ## Quick Usage
 
