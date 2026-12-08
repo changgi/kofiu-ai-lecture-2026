@@ -145,6 +145,8 @@
 "Core · LLM + 에이전트 팀": "Core · LLM + agent team",
 "Deployment · 배포": "Deployment · shipping",
 "EBN 뉴스센터": "EBN News Centre",
+"FIU 2026": "FIU 2026",
+"FIU 2026 지표": "FIU 2026 stats",
 "FIU 6계층 에이전트 아키텍처": "FIU six-layer agent architecture",
 "FIU 설립 25주년 인트로 영상 (42초 · 오프닝)": "FIU 25th-anniversary intro film (42 s · opening)",
 "FIU 실무 하네스": "FIU work harness",
@@ -566,6 +568,7 @@
 "회귀 417/417": "Regression 417/417",
 "🎙 발표자 콘솔": "🎙 Presenter console",
 "🎞 720p 가벼운본": "🎞 720p light copy",
+"🎞 인트로 영상": "🎞 Intro films",
 "🎞 인트로 영상 3편 (42초 · 51초 · 1분 54초)": "🎞 Three intro films (42 s · 51 s · 1 min 54 s)",
 "🎯 실습 미션 5종 — 자동 채점·수료 배지": "🎯 Five practice missions — auto-scored, with a badge",
 "🏛️ 금융정보분석원(FIU) 실무 하네스": "🏛️ The FIU work harness",
@@ -584,6 +587,9 @@
   var script = document.currentScript || document.querySelector('script[src*="i18n.js"]');
   var theme = (script && script.dataset && script.dataset.theme) || 'dark';
   var useBlocks = !(script && script.dataset && script.dataset.blocks === 'off');
+  // Server-rendered React (Next.js) hydrates on load; touching the DOM before that
+  // makes React throw removeChild errors. Sites set data-when="load" to translate after it.
+  var whenLoad = !!(script && script.dataset && script.dataset.when === 'load') || window.__I18N_WHEN__ === 'load';
 
   var params;
   try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
@@ -723,11 +729,29 @@
     var obs = new MutationObserver(function () {
       if (pending) return;
       pending = true;
-      setTimeout(function () { pending = false; applyAll(); }, 60);
+      setTimeout(function () { pending = false; applyAll(); }, 40);
     });
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    // Heavy dashboards stream panels in for several seconds after hydration; keep
+    // sweeping for a while so no panel is left in the source language.
+    var sweeps = 0;
+    var timer = setInterval(function () {
+      applyAll();
+      if (++sweeps >= 30) clearInterval(timer);
+    }, 400);
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
+  function boot() {
+    var delay = Number((script && script.dataset && script.dataset.delay) || window.__I18N_DELAY__ || 0);
+    if (delay > 0) setTimeout(start, delay);
+    else start();
+  }
+  function afterLoad() {
+    var d = Number((script && script.dataset && script.dataset.delay) || 150);
+    setTimeout(start, d > 0 ? d : 150);
+  }
+  if (document.readyState === 'complete') { whenLoad ? afterLoad() : boot(); }
+  else if (whenLoad) window.addEventListener('load', afterLoad);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
