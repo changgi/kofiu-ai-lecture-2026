@@ -1,0 +1,561 @@
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../"><i>K</i> FIU HARNESS</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#what">Overview</a>
+      <a href="#criteria">Evidence</a>
+      <a href="#when">Scenarios</a>
+      <a href="#missions">Missions</a>
+      <a href="#quiz60">60-second quiz</a>
+      <a href="#analyzer">Analyzer</a>
+      <a href="#masker">PII masking</a>
+      <a href="#agents">Agents</a>
+      <a href="#skills">Skills</a>
+      <a href="#limits">Limits</a>
+    </nav>
+    <a class="nav-cta" href="kofiu-harness.zip" download>Download the harness</a>
+  </div>
+  <nav class="mnav" aria-label="Mobile menu">
+    <a href="#criteria">📊 Evidence</a>
+    <a href="#when">🧭 Scenarios</a>
+    <a href="#missions">🎯 Missions</a>
+    <a href="#quiz60">⚡ Quiz</a>
+    <a href="#analyzer">📊 Analyzer</a>
+    <a href="#masker">🛡️ Masking</a>
+  </nav>
+</header>
+
+<section class="hero" style="border-bottom:1px solid var(--line)">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Financial Intelligence Unit · 2026 all-staff session</p>
+      <h1>Excel overtime<br><em>is over.</em></h1>
+      <p class="lead">Six files from Kookmin, Shinhan, NongHyup and Shinhyup banks plus a virtual-asset exchange and a fintech — different column names, different date formats, different amount notation.
+        Now <b class="gold">0.31 seconds</b> turns them into one money trail.
+        Four agents and five skills find smurfing with R1–R13, attach the article of the seven statutes that applies, and draft the official letter for a law-enforcement notification.</p>
+      <div class="actions">
+        <a class="btn primary" href="/harness/?lang=ko#analyzer">📊 Open the interactive analyzer <em>Korean demo · runs in your browser</em></a>
+        <a class="btn" href="/harness/?lang=ko#masker">🛡️ Zero-byte PII masking <em>Korean demo</em></a>
+        <a class="btn" href="#criteria">📊 Evidence for the four criteria</a>
+        <a class="btn" href="#missions">🎯 Five hands-on missions <em>10 minutes</em></a>
+        <a class="btn" href="#demopack">⚡ Three-agency samples <em>no files needed</em></a>
+        <a class="btn" href="kofiu-harness.zip" download>kofiu-harness.zip</a>
+        <a class="btn ghost" href="visual-guide.html">Visual architecture guide →</a>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <span class="k">LIVE RESULT · 6 INSTITUTIONS · 52 TRANSACTIONS</span>
+      <b>Risk 100 / 100 <span style="color:var(--crit);font-size:13px">● very high</span></b>
+      <p>KRW 6,440,000 withdrawn at ATMs of two banks in seven visits within 30 minutes.<br>A fintech account opened yesterday lost 82% of its inflow within 24 hours · KRW 3,000,000 moved out through a VASP.</p>
+      <div class="mini">
+        <div><b>23</b><span>alerts raised</span></div>
+        <div><b>6</b><span>institutions analysed</span></div>
+        <div><b>6,250,000</b><span>settled to virtual assets (KRW)</span></div>
+        <div><b>0.31s</b><span>processing time</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="in">
+    <div><b>4</b><span>specialist agents</span></div>
+    <div><b>5</b><span>executable skills</span></div>
+    <div><b>13</b><span>detection rules (R1–R13)</span></div>
+    <div><b>417/417</b><span>regression &amp; parity checks passed</span></div>
+  </div>
+</div>
+
+<section id="criteria">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">EVALUATION · 4 CRITERIA</p><h2>Four judging criteria,<br>answered with measured numbers</h2></div>
+      <p>These are not claims but figures this page can produce. Each card links to the screen that shows the evidence. Every number comes from running the six practice files in the browser.</p>
+    </div>
+    <div class="crit-grid">
+      <article class="crit-card">
+        <header><span class="cn">01</span><b>Problem</b><i>Why it is needed</i></header>
+        <p>Thirty minutes of hand-aligning six spreadsheets whose column names, dates and amount formats all differ. On an air-gapped PC an upload-style AI service cannot be used at all, and sending raw personal data to the cloud leaves exposure under Article 12 (confidentiality) of the Specific Financial Information Act.</p>
+        <div class="crit-num">
+          <div><b>1,084,143</b><span>STRs filed in 2024 (annual report)</span></div>
+          <div><b>0 B</b><span>files and ledgers sent to a server</span></div>
+        </div>
+        <div class="crit-links"><a href="#what">3W overview →</a><a href="#analyzer">Analyzer →</a><a href="#masker">PII masking →</a></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">02</span><b>Implementation</b><i>How it was built</i></header>
+        <p>The R1–R13 rules and the fund-lifecycle tracing were ported to browser JavaScript and compared 1:1 with the Python CLI. Samples, arbitrary xlsx files and 20,000 synthetic transactions give the same result in both.</p>
+        <div class="crit-num">
+          <div><b>417/417</b><span>regression and parity checks passed</span></div>
+          <div><b>0.31s</b><span>52 transactions across 6 institutions</span></div>
+          <div><b>13</b><span>detection rules R1–R13</span></div>
+          <div><b>7</b><span>statutes, 63 articles linked</span></div>
+        </div>
+        <div class="crit-links"><a href="#analyzer">Zero-upload engine →</a><a href="#skills">Executable skills →</a><a href="#limits">Known limits →</a></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">03</span><b>Completeness</b><i>Does it finish the job</i></header>
+        <p>It runs in the browser, and where installation is blocked the same harness runs from a standalone package per operating system. The course runs from a 29-slide web deck (24-page print PDF) and a 120-minute cue sheet, and results leave as an official document (.doc), an A4 report and a spreadsheet.</p>
+        <div class="crit-num">
+          <div><b>3 ZIPs</b><span>one bundle + one per OS</span></div>
+          <div><b>120 min</b><span>cue sheet in 30 segments</span></div>
+          <div><b>5</b><span>missions, auto-graded</span></div>
+          <div><b>.doc</b><span>official letter in one click</span></div>
+        </div>
+        <div class="crit-links"><a href="#missions">Missions →</a><a href="#limits">Completeness notes →</a></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">04</span><b>Reach</b><i>Can other agencies use it</i></header>
+        <p>Change the column names, thresholds and cited statutes and the same harness becomes another agency's work. Presets for Korea Customs (split FX declarations) and the Fair Trade Commission (subcontracting funds) are one click; an arbitrary spreadsheet maps through the column mapper in about a minute.</p>
+        <div class="crit-num">
+          <div><b>3</b><span>agency presets (FIU, Customs, FTC)</span></div>
+          <div><b>9→3</b><span>Customs R11 example: 9 rows to 3 alerts</span></div>
+          <div><b>1 min</b><span>column mapping for any xlsx</span></div>
+          <div><b>20,000</b><span>synthetic transactions generated and analysed</span></div>
+        </div>
+        <div class="crit-links"><a href="#agents">Agents →</a><a href="#limits">Extension guide →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<main>
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">3W · WHAT / HOW / WHEN</p><h2>What it is, how it is used,<br>when it is used</h2></div>
+      <p>A short description of the tool, a concrete account of the judgement. A practitioner should decide within five minutes whether it fits their work.</p>
+    </div>
+    <div class="crit-grid">
+      <article class="crit-card">
+        <header><span class="cn">01</span><b>WHAT</b><i>An AML harness for the FIU</i></header>
+        <p>A Claude Code harness specialised for the Specific Financial Information Act and anti-money laundering. Not a chatbot: it reads spreadsheets, calculates, cites articles and writes official letters.</p>
+        <ul style="margin:0;padding-left:18px;color:var(--body);line-height:1.9">
+          <li>Four agents — detection, legal, CDD/sanctions, reporting</li>
+          <li>Five skills — normalisation, detection, tracing, statutes, patterns</li>
+          <li>13 detection rules (R1–R13), fund lifecycle and a risk score</li>
+          <li>Seven statutes × a bank-service vulnerability matrix</li>
+        </ul>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">02</span><b>HOW</b><i>One minute to install, one line to ask, three seconds to answer</i></header>
+        <p>Only two options exist so that non-developers can use it. One sentence in plain language and the harness runs the rest in order.</p>
+        <ul style="margin:0;padding-left:18px;color:var(--body);line-height:1.9">
+          <li>① <code>bash install.sh</code></li>
+          <li>② “Trace split withdrawals and VASP · fintech round-trips across the six bank files”</li>
+          <li>③ merged CSV · alerts JSON · STR draft</li>
+        </ul>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">03</span><b>WHEN</b><i>Five moments at work</i></header>
+        <p>Designed against scenes that happen at a desk this morning, not against theory.</p>
+        <ul style="margin:0;padding-left:18px;color:var(--body);line-height:1.9">
+          <li>Split ATM withdrawals · voice-phishing proceeds</li>
+          <li>Structuring just under the KRW 10m CTR threshold</li>
+          <li>Virtual-account, open-banking and quick-transfer round-trips</li>
+          <li>Overseas remittance and hwanchigi splits</li>
+          <li>Internal control self-audit of CTR and CDD</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="when" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">WHEN · 6 SCENARIOS</p><h2>Choose the work you actually do</h2></div>
+      <p>Each scenario is drawn from the practice files, and every figure is the value the engine actually computes.</p>
+    </div>
+    <div class="crit-grid">
+      <article class="crit-card">
+        <header><span class="cn">01</span><b>Split ATM withdrawals</b><i>voice phishing · embezzlement</i></header>
+        <p>On 3 November KRW 12,000,000 of business income arrives at 09:12. Fifty minutes later KRW 11,730,000 leaves for four accounts. From 10:12 the next day, KRW 6,440,000 is withdrawn from seven ATMs of two banks in 21 minutes.</p>
+        <div class="crit-num"><div><b>R1b</b><span>multi-bank ATM relay</span></div><div><b>7 visits / 21 min</b><span>each 890,000–950,000, just under the ATM limit</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">02</span><b>CTR avoidance</b><i>just under KRW 10m</i></header>
+        <p>Cash deposits held at 90% of the reporting threshold, repeated across days and branches, so that no single transaction ever triggers a CTR while the total is far above it.</p>
+        <div class="crit-num"><div><b>R4 · R5</b><span>CTR-near repetition</span></div><div><b>0 CTRs filed</b><span>the absence itself is the signal</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">03</span><b>Notification to law enforcement</b><i>review memorandum</i></header>
+        <p>Alerts, articles cited and the original transactions are assembled into a six-part draft following Article 7 of the Enforcement Decree, ready for the reporting officer's review.</p>
+        <div class="crit-num"><div><b>6 parts</b><span>Enforcement Decree Art. 7 ①–⑥</span></div><div><b>.doc</b><span>document number · recipient · signature block</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">04</span><b>Virtual assets · Travel Rule</b><i>VASP due diligence</i></header>
+        <p>Withdrawals to a VASP, quick-transfer and open-banking hops, a new account drained within 24 hours and split overseas remittances, all reproduced in one sample file.</p>
+        <div class="crit-num"><div><b>R6</b><span>VASP termination</span></div><div><b>R9 · R10 · R11</b><span>channel hop · new account · FX split</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">05</span><b>Virtual accounts · open banking</b><i>multi-channel hop</i></header>
+        <p>Money routed through a virtual account, then open banking into a second bank and out by quick transfer, splitting the trail across three institutions.</p>
+        <div class="crit-num"><div><b>R9</b><span>VA channel hop</span></div><div><b>3 hops</b><span>traced as one case</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">06</span><b>Internal control audit</b><i>CTR · CDD omissions</i></header>
+        <p>Given the reporting ledger and the customer due-diligence ledger, the harness checks for missing or late CTRs and for the eight CDD items, producing an internal audit list.</p>
+        <div class="crit-num"><div><b>R12 · R13</b><span>CTR and CDD gaps</span></div><div><b>8 items</b><span>CDD checklist</span></div></div>
+      </article>
+    </div>
+    <p style="margin-top:22px;color:var(--muted);font-size:14px">* Based on a run over 52 transactions from six practice institutions. Every figure is reproducible.</p>
+  </div>
+</section>
+
+<section id="missions">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">HANDS-ON · 5 MISSIONS · 10 MIN</p><h2>Do it yourself and it takes ten minutes</h2></div>
+      <p>Each mission is performed in the Korean interactive demo and graded automatically from what actually ran in the browser. Finish all five and you get a practice badge and a summary report with a verification code. Order does not matter; every calculation stays in the browser (0 B sent).</p>
+    </div>
+    <div class="crit-grid">
+      <article class="crit-card">
+        <header><span class="cn">✓ 1</span><b>Erase — zero-byte PII masking</b><i>expected 49 items masked</i></header>
+        <p>Load the synthetic sensitive sample, run masking, and confirm that names, accounts and card numbers become pseudonyms while the network records zero requests.</p>
+        <div class="crit-num"><div><b>49 items</b><span>2 ms</span></div><div><b>0 B</b><span>sent to a server</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">✓ 2</span><b>Find — R1–R13 across six institutions</b><i>expected 52 transactions → 23 alerts</i></header>
+        <p>Merge the six files at once and compute R1–R13 in JavaScript, ending with risk 100/100 and an R1b CRITICAL alert linking two banks.</p>
+        <div class="crit-num"><div><b>23 alerts</b><span>38 ms</span></div><div><b>R1b CRITICAL</b><span>Shinhan · NongHyup</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">3</span><b>Widen — switch agency in one click</b><i>Customs or the FTC</i></header>
+        <p>Only column names, thresholds and cited statutes change; the engine stays the same. Expected: Customs 9 rows → 3 alerts (R11), FTC 10 rows → 3 alerts (R2 · R3 · R10).</p>
+        <div class="crit-num"><div><b>3 alerts</b><span>Customs R11</span></div><div><b>0 requests</b><span>samples built in</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">✓ 4</span><b>Report — official document in one click</b><i>.doc with document number and signature block</i></header>
+        <p>One A4 page carrying the document number, recipient, the R1–R13 findings and a signature block, plus a zero-byte proof signature.</p>
+        <div class="crit-num"><div><b>1 page</b><span>Word 2003 and later</span></div><div><b>0 B proof</b><span>KOFIU-0B-301BAF9F</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">5</span><b>Reuse — prompt join → zero-byte restore</b><i>mapping table stays on the PC</i></header>
+        <p>Combine the STR review template with the masked table, then restore the answer the AI returned using the local mapping table — nine items restored, nothing leaves the machine.</p>
+        <div class="crit-num"><div><b>1 prompt</b><span>+ 9 restorations</span></div><div><b>local only</b><span>mapping table</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="quiz60" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">60-SECOND CHECK · 5 QUESTIONS</p><h2>Five questions on security and practice</h2></div>
+      <p>Air-gapping · zero-byte masking · R1–R13 · statute articles · verification before approval. Answer, read the explanation, and the result can go straight into the completion certificate.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+      <article class="crit-card">
+        <header><span class="cn">01</span><b>🔒 Air gap</b><i>working on a ledger PC</i></header>
+        <p>You need to tidy a customer transaction ledger on an air-gapped work PC. What is the correct procedure today?</p>
+        <details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold2)">Show the answer</summary>
+        <p style="margin-top:10px">Keep the original on the work network and use only masked or pseudonymised data with an AI service on the internet network. The air gap is a physical boundary: data crosses only through the formal bring-in/bring-out procedure and a security review. Mask personal data before it is used, and never carry the raw file over on a USB stick.</p></details>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">02</span><b>🛡️ Zero byte</b><i>what the term means</i></header>
+        <p>In “zero-byte masking”, what does zero byte mean?</p>
+        <details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold2)">Show the answer</summary>
+        <p style="margin-top:10px">Zero bytes left this browser for a server while masking — the file was processed entirely inside the PC.</p></details>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">03</span><b>🔍 R1–R13</b><i>reading an alert</i></header>
+        <p>An alert shows R1b · CRITICAL · Shinhan/NongHyup. What does it mean?</p>
+        <details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold2)">Show the answer</summary>
+        <p style="margin-top:10px">One person moved between ATMs of several institutions within a short window — a multi-bank ATM relay, a candidate for STR review. It is not proof of a crime, and it is not a system error.</p></details>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">04</span><b>⚖️ Statute articles</b><i>CTR versus STR</i></header>
+        <p>Which pairing of article and report is correct?</p>
+        <details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold2)">Show the answer</summary>
+        <p style="margin-top:10px">Article 4 is the suspicious transaction report (STR); Article 4-2 is the high-value cash transaction report (CTR — cash of KRW 10m or more, within 30 days).</p></details>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">05</span><b>📄 Before approval</b><i>verifying an AI draft</i></header>
+        <p>What must happen before an AI-written STR draft goes for approval?</p>
+        <details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold2)">Show the answer</summary>
+        <p style="margin-top:10px">A person compares the rule code, cited article and original transaction of every alert with the source, and records the decision to keep, flag as a false positive, or hold. A model cannot make that judgement for the reporting officer.</p></details>
+      </article>
+    </div>
+    <p style="margin-top:20px;color:var(--muted);font-size:14px">The scoring, the certificate and the follow-up documents run in the Korean interactive version: <a href="/harness/?lang=ko#quiz60" style="color:var(--gold2)">60-second quiz →</a></p>
+  </div>
+</section>
+
+<section id="evidence-out">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">CERTIFICATE · DIAGNOSIS · PLAN</p><h2>What the practice produces</h2></div>
+      <p>Three documents are generated in the browser from what was actually run. All three are practice documents, not official certifications.</p>
+    </div>
+    <div class="crit-grid">
+      <article class="crit-card">
+        <header><span class="cn">🎓</span><b>Completion certificate</b><i>A4 · WordprocessingML · UTF-8</i></header>
+        <p>Records the status of the five missions and the quiz self-check, with an issue number, date and signature line. The data never leaves the browser and no personal data is stored on a server.</p>
+        <div class="crit-num"><div><b>A4 1 page</b><span>.doc</span></div><div><b>0 B</b><span>sent</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">🧭</span><b>Department readiness check</b><i>5 questions, 100 points</i></header>
+        <p>Work type, data sensitivity, network separation, recurring reports and team AI experience produce a readiness score and three recommended harness features, with a four-week order of execution.</p>
+        <div class="crit-num"><div><b>100 pts</b><span>fixed weights</span></div><div><b>A4 1–2 pages</b><span>.doc</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">📝</span><b>Four-week adoption plan</b><i>A4 2–3 pages</i></header>
+        <p>Chooses a division and a priority task, then assembles goals, an eight-item security checklist, a week-by-week plan and success measures into a document ready for approval.</p>
+        <div class="crit-num"><div><b>8 checks</b><span>security checklist</span></div><div><b>4 weeks</b><span>12-28 → 01-24</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="demopack" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">ONE-CLICK DEMO · 3 AGENCIES · 0 BYTE</p><h2>The whole pipeline in one second, without your own files</h2></div>
+      <p>Samples for the Financial Intelligence Unit, a commercial bank and a virtual-asset service provider are built in. One click runs R1–R13 detection and zero-byte masking on the same screen and shows the processing time and the bytes sent, measured. The samples contain no real personal data and never leave the browser.</p>
+    </div>
+    <div class="crit-grid">
+      <article class="crit-card">
+        <header><span class="cn">01</span><b>Financial Intelligence Unit</b><i>two banks · CTR and CDD ledgers</i></header>
+        <p>Two banks and the CTR/CDD ledgers as one case. R1b multi-institution ATM relay appears first, followed by same-name multi-accounts, virtual-account hops and split overseas remittances.</p>
+        <div class="crit-num"><div><b>R1b</b><span>multi-institution</span></div><div><b>R2 · R3 · R7 · R9 · R11 · R12 · R13</b><span></span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">02</span><b>Commercial bank</b><i>one account, one day</i></header>
+        <p>A branch AML officer's day: ATM splitting (R1), repeated deposits just under the CTR threshold (R4 · R5), 95% transferred straight out (R8) and a new account drained within 24 hours (R10) — all in one file.</p>
+        <div class="crit-num"><div><b>R1 · R4 · R5</b><span>cash patterns</span></div><div><b>R8 · R10</b><span>pass-through · new account</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">03</span><b>Virtual-asset service provider</b><i>Travel Rule in practice</i></header>
+        <p>What a VASP has to check under the Act: virtual-asset withdrawal (R6), quick-transfer and open-banking hops (R9), a new account drained fast (R10) and split overseas remittance (R11), reproduced in one sample.</p>
+        <div class="crit-num"><div><b>R6</b><span>VASP termination</span></div><div><b>R9 · R10 · R11</b><span>channel · new account · FX</span></div></div>
+      </article>
+    </div>
+    <p style="margin-top:20px;color:var(--muted);font-size:14px">Running all three samples triggers 14 rules in practice, including R1 and R1b. The transaction, alert and masking counts are computed in the browser as you read.</p>
+  </div>
+</section>
+
+<section id="analyzer">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">ZERO-UPLOAD ANALYZER · 100% CLIENT-SIDE</p><h2>The file never leaves your PC</h2></div>
+      <p>Drop in spreadsheets from six institutions — four banks plus a virtual-asset exchange and a fintech. The browser computes R1–R13, builds risk levels, alerts, the fund-flow network and an STR draft without sending a byte. It works the same on an air-gapped PC.</p>
+    </div>
+    <div class="crit-grid">
+      <article class="crit-card">
+        <header><span class="cn">R1</span><b>Structuring cash withdrawals</b><i>same account, repeated ATMs</i></header>
+        <p>Three or more cash withdrawals within 30 minutes from ATMs of the same or several banks — the smurfing and borrowed-account pattern.</p>
+        <div class="crit-num"><div><b>30 min · 3 visits</b><span></span></div><div><b>Act Art. 4</b><span>Decree Art. 8</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">R1b</span><b>Multi-bank ATM relay</b><i>cross-institution</i></header>
+        <p>The same person withdrawing at ATMs of two or more institutions within 30 minutes, which only appears when files from several institutions are merged.</p>
+        <div class="crit-num"><div><b>30 min · 2 institutions</b><span></span></div><div><b>CRITICAL</b><span>linked case</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">R2</span><b>Fan-out</b><i>split transfers to many recipients</i></header>
+        <p>Three or more recipients within 30 minutes from one account, each under the reporting threshold.</p>
+        <div class="crit-num"><div><b>30 min · 3 recipients</b><span>KRW 5m</span></div><div><b>Act Art. 4</b><span></span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">R3</span><b>Rapid pass-through</b><i>in and straight out</i></header>
+        <p>80% or more of an inflow leaves within 60 minutes, the classic pass-through account.</p>
+        <div class="crit-num"><div><b>60 min · 80%</b><span></span></div><div><b>Act Art. 4</b><span></span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">R4 · R5</span><b>Just under the CTR threshold</b><i>cash reporting gaps</i></header>
+        <p>Repeated cash transactions at 90% of the KRW 10m threshold, and the absence of a CTR where one should exist.</p>
+        <div class="crit-num"><div><b>90% of KRW 10m</b><span></span></div><div><b>Act Art. 4-2</b><span>CTR</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">R6</span><b>VASP termination</b><i>cash-out to virtual assets</i></header>
+        <p>Funds that end in a virtual-asset withdrawal, the point at which the trail leaves the banking system.</p>
+        <div class="crit-num"><div><b>KRW 6.25m</b><span>settled</span></div><div><b>Act Art. 4</b><span>VA Act</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">R7</span><b>Same-name multi-accounts</b><i>one person, many accounts</i></header>
+        <p>The same name opening or using several accounts across institutions, a common borrowed-account signal.</p>
+        <div class="crit-num"><div><b>3+ accounts</b><span></span></div><div><b>Act Art. 4</b><span></span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">R8</span><b>Pass-through account</b><i>deposit then 95% out</i></header>
+        <p>95% or more of a deposit leaves immediately — the account exists only to move money.</p>
+        <div class="crit-num"><div><b>95%</b><span>within one hour</span></div><div><b>Act Art. 4</b><span></span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">R9</span><b>Virtual-account channel hop</b><i>open banking · quick transfer</i></header>
+        <p>Money routed through a virtual account and open banking into another institution before leaving by quick transfer.</p>
+        <div class="crit-num"><div><b>3 hops</b><span>one trail</span></div><div><b>Act Art. 4</b><span>E-Finance Act</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">R10</span><b>New-account burst</b><i>drained within 24 hours</i></header>
+        <p>A newly opened account that receives and loses most of its inflow within a day.</p>
+        <div class="crit-num"><div><b>24 h · 82% out</b><span></span></div><div><b>Act Art. 4</b><span></span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">R11</span><b>Split overseas remittance</b><i>just under USD 10,000</i></header>
+        <p>Repeated remittances to the same counterparty just under USD 10,000 within seven days.</p>
+        <div class="crit-num"><div><b>7 days · 2 sends</b><span>USD 10,000 (KRW 13m)</span></div><div><b>FX Act Art. 16</b><span>Act Art. 4</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">R12 · R13</span><b>Internal control gaps</b><i>CTR and CDD omissions</i></header>
+        <p>CTRs that were not filed or filed late, and CDD files missing required items — the self-audit rules, fixed at the statutory threshold.</p>
+        <div class="crit-num"><div><b>8 CDD items</b><span></span></div><div><b>Act Art. 4-2 · 5-2</b><span></span></div></div>
+      </article>
+    </div>
+    <div style="margin-top:26px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)">
+      <h3 style="margin:0 0 10px;font-size:18px">Sensitivity presets and agency profiles</h3>
+      <p style="margin:0;color:var(--body);line-height:1.85">Three sensitivity presets — <b>standard</b> (kofiu_core defaults), <b>precise</b> (high-risk only) and <b>wide</b> (early warning) — rerun the same file. Thresholds for R1, R1b, R3, R6 and R11 can be changed with sliders and re-analysed without a single network request, then saved as <code>agency_profile.json</code> so the CLI runs on the same thresholds. Column names from another division are fixed in the column mapper, and a synthetic spreadsheet generator produces 500, 5,000 or 20,000 rows in memory for testing.</p>
+      <p style="margin:12px 0 0;color:var(--muted);font-size:14px">The interactive analyzer itself runs in the Korean version: <a href="/harness/?lang=ko#analyzer" style="color:var(--gold2)">open the analyzer →</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="masker" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">PII MASKER · ZERO BYTE · LOCAL ONLY</p><h2>Erase first, then use the cloud</h2></div>
+      <p>Names, accounts, resident registration numbers, phone numbers, e-mail addresses and card numbers are hidden in one pass, and the same person keeps the same pseudonym. Answers returned by an AI service are restored with the local mapping table — masking, use, restore, all without the file leaving the browser.</p>
+    </div>
+    <div class="crit-grid">
+      <article class="crit-card">
+        <header><span class="cn">1</span><b>Original</b><i>this tab's memory only</i></header>
+        <p>Name Hong Gil-dong · account 110-552-778811 · resident number 900101-1234567 · phone 010-1234-5678 · hong.gildong@example.com · card 1234-5678-9012-3456</p>
+        <div class="crit-num"><div><b>6 types</b><span>in one row</span></div><div><b>0 B</b><span>sent</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">2</span><b>Rule substitution</b><i>same person, same code</i></header>
+        <p>Hong ○-dong #1 · 110-***-****** #A01 · 900101-1****** #R01 · 010-****-5678 #P01 · ho***@example.com #E01 · 1234-****-****-3456 #C01</p>
+        <div class="crit-num"><div><b>#A01 · #R01</b><span>stable codes</span></div><div><b>6 rules</b><span>name · account · RRN · phone · mail · card</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">3</span><b>What the AI sees</b><i>pseudonyms plus the R1–R13 verdict</i></header>
+        <p>Only the pseudonymised table and the alert verdict travel to a cloud model. The mapping table stays local, and restoring the answer is a local operation.</p>
+        <div class="crit-num"><div><b>mapping</b><span>never uploaded</span></div><div><b>restore</b><span>in this browser</span></div></div>
+      </article>
+    </div>
+    <p style="margin-top:20px;color:var(--muted);font-size:14px">⚠️ The mapping table contains the original values. Keep it local, never send it through mail or a messenger, and destroy it safely after the work. <a href="/harness/?lang=ko#masker" style="color:var(--gold2)">Open the masking demo →</a></p>
+  </div>
+</section>
+
+<section id="agents">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">4 AGENTS · 5 SKILLS</p><h2>Who does what</h2></div>
+      <p>Four agents divide the work of detection, law, due diligence and reporting; five skills are the executable steps they run.</p>
+    </div>
+    <div class="crit-grid">
+      <article class="crit-card">
+        <header><span class="cn">01</span><b>str-analyst</b><i>suspicious-transaction analyst</i></header>
+        <p>Merges multi-bank spreadsheets into one schema and finds smurfing, CTR avoidance, virtual-account hops, new-account bursts, hwanchigi and control gaps with the 13 rules. Judges structure, not amount, and marks links below 0.8 confidence as estimates.</p>
+        <div class="crit-num"><div><b>alerts.json</b><span>summary.json</span></div><div><b>13 rules</b><span></span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">02</span><b>kofiu-legal-advisor</b><i>legal adviser</i></header>
+        <p>Cites seven statutes with article numbers, distinguishing quotation from summary and never asserting a penalty or deadline it cannot confirm.</p>
+        <div class="crit-num"><div><b>7 statutes</b><span>3 core + 4 related</span></div><div><b>legal_memo.md</b><span>citation_table.csv</span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">03</span><b>cdd-sanction-checker</b><i>CDD and sanctions</i></header>
+        <p>Leaves a procedure for customer due diligence, enhanced due diligence and screening against restricted parties, with the eight-item checklist where an address needs documentary proof.</p>
+        <div class="crit-num"><div><b>8 items</b><span>CDD checklist</span></div><div><b>EDD · PEP</b><span></span></div></div>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">04</span><b>aml-report-writer</b><i>report writer</i></header>
+        <p>Writes the STR draft and the notification letter in the six-part shape of Enforcement Decree Article 7, with the article cited for each alert.</p>
+        <div class="crit-num"><div><b>6 parts</b><span>Decree Art. 7</span></div><div><b>.doc</b><span>one click</span></div></div>
+      </article>
+    </div>
+    <div style="margin-top:26px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)">
+      <h3 style="margin:0 0 10px;font-size:18px">Five skills and twelve practical prompts</h3>
+      <p style="margin:0;color:var(--body);line-height:1.85">Skills: <b>str-pattern-detection</b> (rules and lifecycle), <b>kofiu-regulations</b> (statute and sanction search), <b>aml-lifecycle-tracer</b> (source → split → destination), <b>fiu-annual-report-insights</b> (annual statistics), <b>harness-setup</b> (install and verify). Twelve prompts cover STR review memoranda, fund-flow summaries, cross-institution comparison, statute comparison, sanction summaries, meeting minutes, column mapping, rule review, figure checking, old-document transcription, record description and de-identification review.</p>
+      <p style="margin:12px 0 0;color:var(--muted);font-size:14px">Prompt texts: <a href="../prompts/" style="color:var(--gold2)">practical prompts →</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">SEARCH · 7 STATUTES × 25 SANCTIONS × 6 YEARS × 13 RULES</p><h2>Articles, sanctions, statistics and rules in one search</h2></div>
+      <p>The explorer searches the Specific Financial Information Act (in force 2 October 2026) with its enforcement decree and supervisory regulation, the virtual-asset user protection act and the related statutes, together with 25 sanction notices and six years of annual statistics.</p>
+    </div>
+    <div class="stats" style="margin:0">
+      <div class="in">
+        <div><b>63</b><span>statute articles</span></div>
+        <div><b>25</b><span>sanction notices</span></div>
+        <div><b>6</b><span>years of statistics</span></div>
+        <div><b>16</b><span>detection rules</span></div>
+      </div>
+    </div>
+    <p style="margin-top:20px;color:var(--muted);font-size:14px">Statutes covered: Specific Financial Information Act · Enforcement Decree and supervisory regulation · Virtual Asset User Protection Act · Telecommunications Fraud Damage Refund Act · Electronic Financial Transactions Act · Foreign Exchange Transactions Act · Terrorism Financing Prohibition Act · Act on Regulation of Concealment of Criminal Proceeds.</p>
+  </div>
+</section>
+
+<section id="limits" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">LIMITS · RESPONSIBILITY</p><h2>What this tool does not do</h2></div>
+      <p>The harness produces candidates from rules. The judgement, and the duty to report, stay with people.</p>
+    </div>
+    <div class="crit-grid">
+      <article class="crit-card">
+        <header><span class="cn">01</span><b>Alerts are candidates</b><i>not conclusions</i></header>
+        <p>R1–R13 are rule-based signals. Each alert must be checked against the source transaction, and the decision to keep, dismiss or hold must be recorded by the officer handling the case.</p>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">02</span><b>Masking is not permission</b><i>to export</i></header>
+        <p>De-identification does not authorise taking data out. Data classification and approval for export follow the institution's own procedure.</p>
+      </article>
+      <article class="crit-card">
+        <header><span class="cn">03</span><b>Figures need review</b><i>verify every number</i></header>
+        <p>Counts, ratios, articles and original transactions generated by a model must be compared with the source. A plausible wrong answer is caught only by review.</p>
+      </article>
+    </div>
+    <p style="margin-top:20px;color:var(--muted);font-size:14px">Practice documents (certificate, diagnosis, plan) are for training and self-check; they are not official certifications and cannot be submitted as evidence.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <b>FIU practice harness v1.1.0</b>
+        <p>Song Chang-gi · National Archives, Records Management Training Centre &nbsp;|&nbsp; 2026 all-staff FIU session<br>
+        Legal basis: Specific Financial Information Act in force 2 October 2026, plus four related statutes<br>
+        Statistics: AML annual reports 2019–2024 · 75 public FIU documents</p>
+      </div>
+      <nav class="foot-col" aria-label="Harness documents">
+        <h4>Harness</h4>
+        <ul>
+          <li><a href="/harness/?lang=ko#analyzer">Zero-upload analyzer (KO)</a></li>
+          <li><a href="/harness/?lang=ko#masker">PII masking (KO)</a></li>
+          <li><a href="/harness/?lang=ko#missions">Five missions (KO)</a></li>
+          <li><a href="KOFIU_HARNESS_GUIDE.md">Harness guide</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Shortcuts">
+        <h4>Shortcuts</h4>
+        <ul>
+          <li><a href="../">Session portal</a></li>
+          <li><a href="/harness/?lang=ko">Korean version</a></li>
+          <li><a href="visual-guide.html">Visual architecture guide</a></li>
+          <li><a href="https://github.com/changgi/kofiu-ai-lecture-2026" target="_blank" rel="noopener">GitHub repository ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <p><strong>© 2026 Song Chang-gi</strong> · National Archives, Records Management Training Centre · <span class="foot-mail">contact <a href="mailto:warpies@gmail.com">warpies@gmail.com</a></span></p>
+      <p>v1.1.0 · last updated 5 December 2026 · an analysis aid; the final judgement rests with the reporting officer.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="ls" id="ls-fixed" role="group" aria-label="Language">
+  <span class="ls-d">
+    <a href="/harness/?lang=ko" lang="ko" hreflang="ko" data-set-lang="ko">KO</a>
+    <span class="ls-sep" aria-hidden="true"></span>
+    <a href="en.html?lang=en" lang="en" hreflang="en" aria-current="true" data-set-lang="en">EN</a>
+  </span>
+  <a class="ls-m" href="/harness/?lang=ko" lang="ko" hreflang="ko" data-set-lang="ko" aria-label="View in Korean">KO</a>
+</div>

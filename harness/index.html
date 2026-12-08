@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#070B14">
 <title>FIU 실무 하네스 — 금융정보분석원 전용 AI 업무 도구</title>
 <link rel="canonical" href="https://kofiu.archives.ai.kr/harness/">
+<link rel="alternate" hreflang="ko" href="https://kofiu.archives.ai.kr/harness/">
+<link rel="alternate" hreflang="en" href="https://kofiu.archives.ai.kr/harness/en.html">
 <meta property="og:url" content="https://kofiu.archives.ai.kr/harness/">
 <meta property="og:image" content="https://kofiu.archives.ai.kr/assets/og/og-1200x630.png">
 <meta property="og:image:width" content="1200">
@@ -495,6 +497,24 @@ body.sr-on .ms-toast{display:none}
   .pk-msg.ok{color:var(--ok)} .pk-msg.bad{color:var(--crit)}
   @media(max-width:860px){.pk-in{grid-template-columns:1fr}}
 </style>
+<script>
+/*  언어 판별 — URL(?lang) > 저장된 선택 > Asia/Seoul·ko 로케일이면 ko, 그 외 en.
+   영문판은 같은 내용을 정적 영문 페이지(harness/en.html)로 제공합니다. */
+(function () {
+  var p = null, s = null;
+  try { p = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  try { s = localStorage.getItem('pickle-lang'); } catch (e) {}
+  var lang = (p === 'ko' || p === 'en') ? p : ((s === 'ko' || s === 'en') ? s : null);
+  if (!lang) {
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      var nl = String(navigator.language || navigator.userLanguage || '').toLowerCase();
+      lang = (tz === 'Asia/Seoul' || nl.indexOf('ko') === 0) ? 'ko' : 'en';
+    } catch (e) { lang = 'ko'; }
+  }
+  if (lang === 'en') location.replace('en.html?lang=en');
+})();
+</script>
 </head>
 <body>
 
@@ -3187,5 +3207,38 @@ v.addEventListener("error",()=>{
 </style>
 <!-- 제품군 공통 내비게이션 · hub-nav.js v1.0 (G2 망분리 공공기록 워크벤치) -->
 <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g2" defer></script>
+
+<style>
+.ls{--ls-line:rgba(255,255,255,.30);--ls-hover:rgba(255,255,255,.12);--ls-on:rgba(255,255,255,.18);
+  --ls-ink:#f5f7fa;color:var(--ls-ink);display:inline-flex;align-items:center;padding:2px;
+  border:1px solid var(--ls-line);border-radius:999px;position:fixed;left:12px;
+  bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;background:rgba(10,16,28,.86);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 22px rgba(0,0,0,.35);
+  font:800 12px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.04em;box-sizing:border-box}
+.ls a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
+  padding:0 10px;border-radius:999px;color:var(--ls-ink);text-decoration:none}
+.ls a:hover{background:var(--ls-hover)}
+.ls a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.ls a[aria-current="true"]{background:var(--ls-on);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.ls-sep{width:1px;height:14px;background:var(--ls-line)}
+.ls .ls-d{display:contents}
+.ls .ls-m{display:none}
+@media (max-width:640px){.ls .ls-d{display:none}.ls .ls-m{display:inline-flex}}
+@media print{.ls{display:none}}
+</style>
+<div class="ls" id="ls-fixed" role="group" aria-label="Language / 언어">
+  <span class="ls-d">
+    <a href="?lang=ko" lang="ko" hreflang="ko" aria-current="true" data-set-lang="ko">KO</a>
+    <span class="ls-sep" aria-hidden="true"></span>
+    <a href="en.html?lang=en" lang="en" hreflang="en" data-set-lang="en">EN</a>
+  </span>
+  <a class="ls-m" href="en.html?lang=en" lang="en" hreflang="en" data-set-lang="en" aria-label="View in English">EN</a>
+</div>
+<script>
+document.addEventListener('click', function (ev) {
+  var a = ev.target.closest ? ev.target.closest('[data-set-lang]') : null;
+  if (a) { try { localStorage.setItem('pickle-lang', a.getAttribute('data-set-lang')); } catch (e) {} }
+});
+</script>
 </body>
 </html>
