@@ -1659,6 +1659,24 @@ body.sr-on .ms-toast{display:none}
   }
 
 
+.ls{--ls-line:rgba(255,255,255,.30);--ls-hover:rgba(255,255,255,.12);--ls-on:rgba(255,255,255,.18);
+  --ls-ink:#f5f7fa;color:var(--ls-ink);display:inline-flex;align-items:center;padding:2px;
+  border:1px solid var(--ls-line);border-radius:999px;position:fixed;left:12px;
+  bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;background:rgba(10,16,28,.86);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 22px rgba(0,0,0,.35);
+  font:800 12px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.04em;box-sizing:border-box}
+.ls a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
+  padding:0 10px;border-radius:999px;color:var(--ls-ink);text-decoration:none}
+.ls a:hover{background:var(--ls-hover)}
+.ls a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.ls a[aria-current="true"]{background:var(--ls-on);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.ls-sep{width:1px;height:14px;background:var(--ls-line)}
+.ls .ls-d{display:contents}
+.ls .ls-m{display:none}
+@media (max-width:640px){.ls .ls-d{display:none}.ls .ls-m{display:inline-flex}}
+@media print{.ls{display:none}}
+
+
 /* KO | EN pill — same control as the rest of the suite */
 .ls{--ls-line:rgba(255,255,255,.30);--ls-hover:rgba(255,255,255,.12);--ls-on:rgba(255,255,255,.18);
   --ls-ink:#f5f7fa;color:var(--ls-ink);display:inline-flex;align-items:center;padding:2px;
@@ -1677,6 +1695,16 @@ body.sr-on .ms-toast{display:none}
 .ls .ls-m{display:none}
 @media (max-width:640px){.ls .ls-d{display:none}.ls .ls-m{display:inline-flex}}
 @media print{.ls{display:none}}
+
+/* English copy runs longer than Korean: keep the cards fluid at 390px */
+html,body{overflow-x:clip}
+.crit-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.crit-card,.crit-card>*{min-width:0}
+.crit-card header{flex-wrap:wrap;row-gap:4px}
+.crit-card header i{white-space:normal;min-width:0}
+.crit-card ul{min-width:0;overflow-wrap:anywhere}
+.crit-card p,.crit-card li{overflow-wrap:anywhere}
+
 details>summary{list-style:none}
 details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"▸ ";color:var(--gold)}

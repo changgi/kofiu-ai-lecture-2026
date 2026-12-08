@@ -38,6 +38,16 @@ EXTRA = """
 .ls .ls-m{display:none}
 @media (max-width:640px){.ls .ls-d{display:none}.ls .ls-m{display:inline-flex}}
 @media print{.ls{display:none}}
+
+/* English copy runs longer than Korean: keep the cards fluid at 390px */
+html,body{overflow-x:clip}
+.crit-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.crit-card,.crit-card>*{min-width:0}
+.crit-card header{flex-wrap:wrap;row-gap:4px}
+.crit-card header i{white-space:normal;min-width:0}
+.crit-card ul{min-width:0;overflow-wrap:anywhere}
+.crit-card p,.crit-card li{overflow-wrap:anywhere}
+
 details>summary{list-style:none}
 details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"▸ ";color:var(--gold)}
