@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://kofiu.archives.ai.kr/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/faq/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/case-somungi/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/practice/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/prompts/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/browser-agents/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/presenter/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/lecture_deck.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/assets/lecture/생성형AI_활용_역량_강화_전체강의안.pptx</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/assets/video/kofiu-hualong.srt</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/harness/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/harness/visual-guide.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/blender/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/quiz/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/harness/docs-EXTENDING_FOR_YOUR_AGENCY.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/' + esc(it.u) + '</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://kofiu.archives.ai.kr/' + x[0] + '</loc><lastmod>2026-12-08</lastmod></url>
+</urlset>
