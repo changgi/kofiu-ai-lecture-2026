@@ -34,7 +34,8 @@
     --max:1180px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:88px}
+  html{scroll-behavior:smooth;scroll-padding-top:88px;overflow-x:clip}
+  html,body{overflow-x:clip}
   body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;touch-action:manipulation;
     word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
   a{color:inherit;text-decoration:none}
@@ -2168,6 +2169,8 @@ document.addEventListener('DOMContentLoaded', function () {
   window.FIU_INTRO = { video: v, select: select };
 })();
 </script>
+<!-- KO/EN 이중언어 — ?lang=en · 하단 KO|EN 스위치 (사전 기반, 외부 요청 0) -->
+<script src="i18n.js" defer></script>
 <!-- 제품군 공통 내비게이션 · hub-nav.js v1.0 (G2 망분리 공공기록 워크벤치) -->
 <script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g2" defer></script>
 </body>

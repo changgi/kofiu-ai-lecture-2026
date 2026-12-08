@@ -1,0 +1,733 @@
+/*!
+ * KO/EN bilingual switch — dictionary overlay, zero network requests.
+ * Add:  <script src="/i18n.js" data-theme="dark" defer></script>
+ * Read: ?lang=en  ·  Toggle: fixed pill (KO | EN), bottom-left.
+ * Dictionary keys are the Korean strings as rendered; values are the English edition.
+ * Optional inline markup (<b>, <em>) is allowed in values; everything else is plain text.
+ */
+(function () {
+  'use strict';
+
+  var DICT = {
+" / 3 단계 완료": " / 3 steps done",
+"\"하네스 구성해줘\"": "\"Set up the harness\"",
+"# 1. 마켓플레이스 등록": "# 1. Register the marketplace",
+"# 2. 하네스 플러그인 설치": "# 2. Install the harness plugin",
+"# 3. 대화로 팀 구성": "# 3. Assemble the team in conversation",
+"# 4. 반복 개선": "# 4. Improve iteratively",
+"(2026. 9. 16.) · 금융정보분석원 「국가 자금세탁·테러자금조달·확산금융 방지 전략 및 정책 운영방향」(2026. 9.)": "(16 Sep 2026.) · FIU, National Strategy and Policy Direction against Money Laundering, Terrorist Financing and Proliferation Financing (Sep 2026)",
+"(SheetJS · 서버 전송 0바이트), 넣기 전에 지우고 답을 받은 뒤 되돌리는": "(SheetJS · zero bytes sent), the masking tool that strips data before you submit and restores it after the answer comes back —",
+"(WSL 불필요) · macOS/Linux는": "(no WSL needed) · on macOS and Linux the",
+"(WordprocessingML · UTF-8 BOM)에 프롬프트 전문 + 예상 Q&A 21문항 + 망분리 주의 6 + 체크리스트 8 · 한글용 .doc 동시 제공 · 브라우저 로컬 생성 0B": "(WordprocessingML · UTF-8 BOM) with the full prompts, 21 anticipated Q&As, six air-gap cautions and an eight-item checklist · a Hangul .doc is provided too · generated locally, 0 B",
+"(start.bat · WSL 불필요) · 🍎🐧 macOS/Linux(start.sh) — OS별 ZIP, 하네스 4·5, harness-100, 실습 6기관, 가이드 10쪽 · 매뉴얼 8쪽.": "(start.bat · no WSL) · 🍎🐧 macOS/Linux (start.sh) — a ZIP per OS, harness 4 and 5, harness-100, the six-institution exercise, a 10-page guide and an 8-page manual.",
+"(덱 우상단": "(top right of the deck",
+"(없으면 Python 폴백)가 뜨고 브라우저가 자동으로 열립니다. 포트는": "(Python fallback if needed) starts and the browser opens automatically. The port is",
+")을 열면 현재·다음 장표와 노트 29장·120분 타임키퍼가 함께 움직입니다.": ") and the current and next slide, all 29 notes and a 120-minute timer move together.",
+", CTR 약": "and roughly",
+", macOS·Linux는": "; on macOS and Linux one",
+", 교차검증 20개, 가상 2만 건에서 브라우저·CLI 경보": ", 20 cross-checks and 20,000 synthetic records in which browser and CLI alerts matched",
+", 사용 중이면 빈 포트를 스스로 찾습니다.": "; if it is taken, a free port is found automatically.",
+", 열 이름이 제각각인 파일을 맞추는": " — and the Python CLI and column mapper that align files with mismatched column names.",
+", 한글 파일명은 UTF-8 플래그(0x0800)로 Windows·macOS·Linux에서 그대로 열립니다.": ". Korean filenames carry the UTF-8 flag (0x0800) and open unchanged on Windows, macOS and Linux.",
+". 12개 파일 33.7MB에 하네스·법령 DB·실습 데이터·매뉴얼이 들어 있습니다. 3분 시연과 샘플 6종은": ". The 12 files (33.7 MB) hold the harness, statute DB, practice data and manuals. The 3-minute demo and six samples are waiting at",
+". 같은 파일에서 브라우저와 CLI가 같은 경보를 냅니다(교차검증 20).": " On the same file the browser and the CLI raise the same alerts (20 cross-checks).",
+". 결과가 애매하면 “왜 그렇게 묶었는지 근거를 표로” 되묻고, 마지막 판단은 사람이 합니다(Human Review).": ". When a result is ambiguous it asks back for “a table of evidence for why these were grouped”, and a person makes the final call (human review).",
+"/ 3 단계 완료": "/ 3 steps done",
+"/harness/#explorer에서 조문을 먼저 확인하고, “아래 조문만 근거로”라고 못 박아 환각을 줄입니다.": "Check the provisions first in /harness/#explorer, then pin the model down with “use only the provisions below” to cut hallucination.",
+"0.31초": "0.31 s",
+"00-안내.txt · 01-실무-프롬프트-12종.csv · 02-R1-R13-탐지규칙-일람.csv · 03-현업도입-자가진단-안내.doc · 04-1장-요약-핸드아웃.doc — 브라우저 안에서 무압축 ZIP으로 조립 · UTF-8 BOM · 외부 전송 0B": "00 read-me.txt · 01 twelve work prompts.csv · 02 R1–R13 detection rules.csv · 03 adoption self-check.doc · 04 one-page handout.doc — assembled as a stored ZIP in the browser · UTF-8 BOM · 0 B sent",
+"01장부터": "From slide 01",
+"02 리더보드": "02 Leaderboards",
+"03 4대 도구": "03 The four tools",
+"04 사용 환경": "04 Environments",
+"05 로컬 LLM·GPU": "05 Local LLM · GPU",
+"06 AI 비서": "06 AI assistants",
+"07 특화·인프라": "07 Specialised tools · infrastructure",
+"08 AI 영상": "08 AI video",
+"09 테크트리": "09 Tech tree",
+"0바이트": "0 bytes",
+"0바이트 개인정보 마스킹·비식별화 전처리기": "Zero-byte personal-data masking and de-identification preprocessor",
+"0바이트 개인정보 마스킹기": "the zero-byte personal-data masker",
+"0바이트 마스킹·역복원": "zero-byte masking and restoration",
+"1 프롬프트 = 1 부품, 최대 3바퀴": "One prompt, one part — three rounds at most",
+"1,084,143건": "1,084,143 STRs",
+"10 소문기 스포트라이트": "10 Loan-note spotlight",
+"100% 네이티브 PPTX · 다크 섹션 표지 5 + 화이트 본문 24 · 29장 전부 발표자 노트(장 번호·권장 시간·멘트) 내장": "100% native PPTX · five dark section covers plus 24 white body slides · speaker notes on all 29 (slide number, suggested time, talking points)",
+"11 어휘 해제": "11 Unpacking the words",
+"12 연결 5층": "12 Five layers of connection",
+"120분 · 상시학습 2시간 인정": "120 min · 2 hours of recognised in-service training",
+"120분 실강연 큐시트 (A4 9쪽)": "120-minute lecture cue sheet (A4, 9 pages)",
+"120분 큐시트 — 준비·클릭 순서·비상 플랜": "120-minute cue sheet — setup, click order, contingency",
+"12·21 특강 3단계 체험 코스": "The 21 Dec lecture in three hands-on steps",
+"13 추천 스택": "13 Recommended stack",
+"14 프롬프트 제작": "14 Writing prompts",
+"15 하네스": "15 Harness",
+"17 FIU 하네스": "17 FIU harness",
+"18 브라우저 6종": "18 Six browser tools",
+"1870 소문기": "Loan note",
+"1870년 소문기": "The 1870 loan note",
+"1870년 소문기 — 기록 한 장이 곧 데이터": "The 1870 loan note — one record that is already data",
+"1870년 소문기 금융대차 분석 보고서": "Analytical report on the 1870 loan note",
+"1870년 소문기 도판": "1870 loan note plate",
+"1870년 소문기 원문 탈초·국역과 계약 6대 조건, 오늘의 STR 시사점.": "Transcription and translation of the 1870 loan note, its six contract terms, and what it implies for STRs today.",
+"1870년 소문기 한 장. 다큐멘터리 스포트라이트로 네 구절을 비추고, 한자 독음 · 낱말 뜻 · 오늘의 계약서 언어로 1:1 해제합니다.": "One loan note from 1870. A documentary spotlight picks out four passages and unpacks each one-to-one: Sino-Korean reading, word meaning, and the contract language we still use today.",
+"1870년 소문기(疎文記)": "The 1870 loan note (疏文記)",
+"1870년 차용증서와 오늘의 계좌 이체 내역은 같은 항목을 묻습니다. 누가, 얼마를, 언제, 어떤 조건으로.": "An 1870 loan document and today's bank transfer ask the same questions: who, how much, when, on what terms.",
+"19 여섯 기관 추적": "19 Tracing six institutions",
+"1단계": "Step 1",
+"1분 54초": "1 min 54 s",
+"1쪽 치트시트 →": "One-page cheat sheet →",
+"2,059만 건": "20.59m CTRs",
+"20 통계·법령 분석": "20 Statistics and statutes",
+"2005년 1만 3천 건과 비교하면 약 100배. 증가분의 상당 부분을 가상자산이 끌어올렸고, 정부는 가상자산의 자금세탁 위험도를 현금과 같은 ‘높음’으로 평가했습니다.": "Roughly 100× the 13,000 reports of 2005. Crypto drove much of the increase, and the government now rates crypto's money-laundering risk as “high”, level with cash.",
+"2021년 199건 → 2025년 62,055건(311.8배). 같은 기간 전체 STR은 884,655건에서 1,333,391건으로 약 1.5배 늘었습니다.": "199 reports in 2021 → 62,055 in 2025 (311.8×). All STRs grew about 1.5× over the same period, from 884,655 to 1,333,391.",
+"2025년 전체 STR 접수": "All STRs received in 2025",
+"2026 FIU 기록물관리 AI 교육계획서": "2026 FIU records-management AI course plan",
+"2026 FIU 기록물관리 AI 교육계획서 (v9)": "2026 FIU records-management AI course plan (v9)",
+"2026. 11. 23. 국제세미나 — 고위험 분야에 감독역량을 집중하는 RBA·RBS 고도화. 싱가포르 통화청(MAS)·미즈호은행·신한은행의 운영 사례를 공유했습니다.": "International seminar, 23 Nov 2026 — RBA and RBS upgraded to concentrate supervisory capacity on high-risk sectors. Operating cases from the Monetary Authority of Singapore, Mizuho Bank and Shinhan Bank were shared.",
+"2026. 12. 21.(월) 14:00–16:00": "Mon 21 Dec 2026, 14:00–16:00",
+"2026. 12. 21.(월) 14:00–16:00 · 온나라 PC 영상회의": "Mon 21 Dec 2026, 14:00–16:00 · Onnara PC video conference",
+"2026년 11월 23일, 설립 25주년과 제20회 자금세탁방지의 날을 맞아 FIU는 위험기반접근법(RBA)과 위험기반 감독(RBS) 고도화를 공식화했습니다. 특강 1부의 “왜 지금 AI인가”는 이 여섯 숫자에서 출발합니다.": "On 23 November 2026, marking its 25th anniversary and the 20th Anti-Money Laundering Day, the FIU formalised the upgrading of its risk-based approach (RBA) and risk-based supervision (RBS). Part one of the lecture, “Why AI, why now”, starts from these six numbers.",
+"2026년도 FIU 전직원 기록물관리 기본 교육": "2026 FIU all-staff records management foundation course",
+"2026년도 금융정보분석원(FIU) 전직원 기록물관리 기본 교육": "2026 Financial Intelligence Unit (FIU) all-staff records management foundation course",
+"2027년 AI·추적 예산": "2027 AI and tracing budget",
+"21 실습·분석기": "21 Hands-on · analyser",
+"22 ANA 패키지": "22 ANA package",
+"23 붙임 PDF": "23 Annex PDFs",
+"231건 1:1 일치": "231 for 231",
+"24 정리·퀴즈": "24 Wrap-up · quiz",
+"29장 마스터 키노트 실습 · 열 이름과 날짜 형식이 모두 다름": "The 29-slide master keynote exercise · every file uses different column names and date formats",
+"29장 마스터 키노트 웹 덱": "29-slide master keynote web deck",
+"29장 마스터 키노트 웹 덱 열기": "Open the 29-slide master keynote",
+"29장 전부가 도형과 텍스트 상자로 구성되어, 파워포인트에서 문구·표를 그대로 고칠 수 있습니다. 다크 섹션 표지 5장 + 화이트 본문 24장.": "All 29 slides are real shapes and text boxes, so wording and tables can be edited directly in PowerPoint. Five dark section covers plus 24 white body slides.",
+"29장 전체를 읽지 않아도 됩니다. 오늘의 줄기는 두 장에 다 있습니다.": "You do not need all 29 slides. Today's thread is in two of them.",
+"2단계": "Step 2",
+"3단계": "Step 3",
+"3단계 코스": "3 steps",
+"3분 시연 보기 →": "Watch the 3-minute demo →",
+"417/417": "417/417",
+"42초": "42 s",
+"51초": "51 s",
+"60초 핵심 퀴즈": "60-second core quiz",
+"63조문": "63 provisions",
+"6개 기관 52건": "Six institutions, 52 records",
+"6개 기관 분석": "Institutions analysed",
+"6개 기관 엑셀 통합→R1~R13 탐지→법령 매칭→STR 공문 초안. 브라우저 무전송 분석기·에이전트 4·스킬 5·공식 PDF 75건.": "Six institutions' spreadsheets joined → R1–R13 detection → statute matching → a draft STR notice. Browser zero-transfer analyser, four agents, five skills, 75 official PDFs.",
+"6계층 구조로 보기 ↓": "See the six-layer structure ↓",
+"6계층 에이전트 아키텍처 —": "A six-layer agent architecture —",
+"6계층 에이전트 아키텍처 — FIU 업무에 옮긴 구조": "A six-layer agent architecture — mapped onto FIU work",
+"6종 원클릭 → 52건 · 경보 23건 · 위험도 100": "Six samples in one click → 52 records, 23 alerts, risk score 100",
+"75건": "75",
+"7대 금융법": "Seven financial laws",
+"7대 금융법 63조문": "Seven laws, 63 provisions",
+"A4 인쇄 / PDF로 결과 남기기": "Print A4 or keep the result as PDF",
+"AI 기반 심사분석 시스템 81억 + 가상자산 분석·추적 솔루션 19억(체이널리시스 등). 정보 제공 2배, 범죄수익 환수 2.2조 → 4조 원을 목표로 합니다.": "KRW 8.1bn for an AI-based analysis system plus KRW 1.9bn for crypto analytics and tracing (Chainalysis and others). Targets: double the intelligence output and lift criminal-proceeds recovery from KRW 2.2tn to 4tn.",
+"AI 답변 원클릭 복호화(역복원)": "one-click decryption (restoration) of the AI's answer",
+"AI 상황실": "AI command room",
+"AI 지형 읽기": "Reading the AI landscape",
+"ANA 스탠드얼론 01 실행방법 가이드": "ANA standalone 01: how to run it",
+"ANA 스탠드얼론 02 실무 사용법 매뉴얼": "ANA standalone 02: work manual",
+"ANA 스탠드얼론 실무 사용법 매뉴얼": "ANA standalone work manual",
+"ANA 스탠드얼론 실행방법 가이드": "ANA standalone run guide",
+"ANA 스탠드얼론 올인원 실행 패키지": "ANA standalone all-in-one run package",
+"ANA 스탠드얼론 올인원 패키지": "ANA standalone all-in-one package",
+"ANA 실무 사용법 매뉴얼 1쪽 미리보기": "ANA work manual, page 1 preview",
+"ANA 실행방법 가이드 1쪽 미리보기": "ANA run guide, page 1 preview",
+"ANA 압축 해제 →": "Unzip ANA →",
+"ANA 패키지 받기": "Get the ANA package",
+"API · 플러그인 · 커넥터 · 스킬 · MCP 다섯 층을 비유로 구분하고, 추천 스택과 프롬프트 한 줄로 직접 만드는 법을 거쳐 하네스 팀 구성, ANA(앱을 고치는 에이전트), 에이전트에 브라우저를 붙이는 6가지 방법, 다중 은행 추적까지 갑니다.": "Tell apart the five layers — API, plugin, connector, skill, MCP — with plain analogies, then build with a recommended stack and a single prompt line, and go on to assembling a harness team, ANA (an agent that repairs apps), six ways to give an agent a browser, and multi-bank tracing.",
+"CSV는 Excel에서 바로 열리고, .doc는 Word·한글에서 [파일 → 불러오기]로 엽니다.": "The CSVs open straight in Excel; the .doc files open in Word or Hangul through [File → Import].",
+"Claude × Blender 3D 제작": "Claude × Blender 3D work",
+"Claude × Blender — 라이브·헤드리스 3D 제작": "Claude × Blender — live and headless 3D work",
+"Claude × Blender — 라이브·헤드리스 3D 제작 부록": "Claude × Blender — live and headless 3D appendix",
+"Claude·Gemini에 공문·법령을 통째로 넣고, 조문 단위로 인용을 받습니다.": "Feed the whole notice or statute to Claude or Gemini and ask for citations at the article level.",
+"Claude×Blender": "Claude×Blender",
+"Core · LLM + 에이전트 팀": "Core · LLM + agent team",
+"Deployment · 배포": "Deployment · shipping",
+"EBN 뉴스센터": "EBN News Centre",
+"FIU 6계층 에이전트 아키텍처": "FIU six-layer agent architecture",
+"FIU 설립 25주년 인트로 영상 (42초 · 오프닝)": "FIU 25th-anniversary intro film (42 s · opening)",
+"FIU 실무 하네스": "FIU work harness",
+"FIU 실무 하네스 패키지": "FIU work harness package",
+"FIU 업무에 옮긴 구조": "mapped onto FIU work",
+"FIU 전체 80명 가운데 심사분석 43명(호주 600·독일 700·프랑스 220명). 1건을 분석해 법집행기관에 넘기기까지 평균 5개월 — 신속한 동결의 골든타임을 놓친다는 지적이 나옵니다.": "Of the FIU's 80 staff, 43 work in analysis (Australia has 600, Germany 700, France 220). Taking one case from analysis to law enforcement averages five months — critics say the golden window for freezing assets is being missed.",
+"FIU 하네스 — 6개 기관이 0.31초에 한 줄로": "FIU harness — six institutions in one line in 0.31 s",
+"GitHub Pages 100MB 이내": "Under GitHub Pages' 100 MB limit",
+"GitHub 저장소 ↗": "GitHub repository ↗",
+"LLM 경계 · 규모 스펙트럼 · 도메인 루프 · 세션 분리 · 도구/컨텍스트 · 망분리 · Freehand": "LLM boundaries · scale spectrum · domain loop · session separation · tools and context · air gap · freehand",
+"LLM·RAG·MCP·가드레일을 이야기할 때 쓰는 여섯 층을, 이 하네스가 실제로 도는 구성으로 옮겼습니다. 위에서 아래로 흐르는 것은": "The six layers people mean when they talk about LLMs, RAG, MCP and guardrails are translated here into how this harness actually runs. What flows from top to bottom is",
+"LLM·RAG·MCP·가드레일을 이야기할 때 쓰는 여섯 층을, 이 하네스가 실제로 도는 구성으로 옮겼습니다. 위에서 아래로 흐르는 것은 부서 엑셀 한 장이고, 아래 세 층은 그 파일이 근거 있는 STR 초안이 되도록 받치는 자리입니다.": "The six layers people mean when they talk about LLMs, RAG, MCP and guardrails are translated here into how this harness actually runs. What flows from top to bottom is <b>one departmental spreadsheet</b>, and the three layers below support that file until it becomes a grounded STR draft.",
+"LMSYS Arena · Artificial Analysis · SWE-bench로 성능을 읽고, Claude · ChatGPT · Gemini · Manus를 역할별로 배치합니다.": "Read performance through LMSYS Arena, Artificial Analysis and SWE-bench, then assign Claude, ChatGPT, Gemini and Manus by role.",
+"Node 18+ · tmux 3.0+ · Claude Code · Python 3.10+ · 한글 로케일 자동": "Node 18+ · tmux 3.0+ · Claude Code · Python 3.10+ · Korean locale handled automatically",
+"PDF · 10쪽 · 실행": "PDF · 10 pages · running it",
+"PDF · 2쪽 · 공문": "PDF · 2 pages · official notice",
+"PDF · 2쪽 · 사례": "PDF · 2 pages · case study",
+"PDF · 8쪽 · Q&A": "PDF · 8 pages · Q&A",
+"PDF · 8쪽 · 실무": "PDF · 8 pages · in practice",
+"PDF 열기": "Open PDF",
+"PDF 열기 →": "Open PDF →",
+"PII 마스킹": "PII masking",
+"PPTX 내려받기": "Download the PPTX",
+"Playwright CLI · agent-browser · BrowserSkill · ego lite · Aside · Browser Use — 컴퓨터 유즈와 브라우저 유즈의 차이, 두 축 비교표, 보안 체크리스트.": "Playwright CLI, agent-browser, BrowserSkill, ego lite, Aside and Browser Use — the difference between computer use and browser use, a comparison on two axes, and a security checklist.",
+"Python CLI·컬럼 매퍼": "Python CLI · column mapper",
+"R1~R13 탐지규칙": "R1–R13 detection rules",
+"S10 소문기 열기": "Open S10, the loan note",
+"S17 하네스 열기": "Open S17, the harness",
+"STEP 1 · 1분": "STEP 1 · 1 minute",
+"STEP 2 · 3분": "STEP 2 · 3 minutes",
+"STEP 3 · 5분": "STEP 3 · 5 minutes",
+"STR 심사요지서(시행령 제7조 ①~⑥) · 자금흐름 요약 · 타 기관 거래 비교 · 법령 조문 비교 · 제재공시 요약 · 공문 요약 · 열 매핑 · R1~R13 검증 · 수치 검산 · 고문서 탈초·국역 · 기록물 기술 · 비식별화 감수 — 마스킹한 가명 데이터 전용": "STR review memo (Enforcement Decree article 7, items ①–⑥) · fund-flow summary · cross-institution comparison · provision comparison · sanction-summary · notice summary · column mapping · R1–R13 validation · figure re-checking · old-document transcription and translation · archival description · de-identification review — for masked, pseudonymised data only",
+"STR 초안 마크다운": "STR draft in Markdown",
+"Safety & Eval · 가드레일": "Safety & Eval · guardrails",
+"Slide 01 / 24 · 클린 모던 라이트 테마": "Slide 01 / 24 · clean modern light theme",
+"TOOL FINDER · 1분": "TOOL FINDER · 1 minute",
+"User Goal · 업무 목표": "User Goal · business objective",
+"Windows ZIP 받기 ↗": "Get the Windows ZIP ↗",
+"Windows · macOS · Linux": "Windows · macOS · Linux",
+"Windows 네이티브": "Windows native",
+"Windows 네이티브 — WSL 불필요": "Windows native — no WSL needed",
+"Windows는": "on Windows",
+"Windows는 start.bat 더블클릭(WSL 불필요), macOS/Linux는 bash start.sh — 압축 해제부터 첫 로그인까지.": "On Windows, double-click start.bat (no WSL); on macOS and Linux, bash start.sh — from unzipping to first sign-in.",
+"WordprocessingML": "WordprocessingML",
+"kofiu-regulations로 조문을 인용하고 aml-report-writer 형식(시행령 제7조 ①~⑥)으로 초안을 받은 뒤, 보고책임자 검토를 거칩니다.": "Cite provisions with kofiu-regulations, have aml-report-writer draft in its formal shape (Enforcement Decree article 7, items ①–⑥), then pass it to the reporting officer for review.",
+"macOS·Linux ZIP 받기 ↗": "Get the macOS · Linux ZIP ↗",
+"macOS·Linux — tmux 미러링": "macOS · Linux — tmux mirroring",
+"parts.json — 숫자로 먼저 검토": "parts.json — review the numbers first",
+"start.bat 더블클릭": "double-click start.bat",
+"start.sh 한 줄, WSL은": "start.sh line; on WSL,",
+"str-analyst (R1~R13 탐지) · kofiu-legal-advisor (법령 조문 인용) · cdd-sanction-checker (고객확인·CTR/CDD 점검) · aml-report-writer (시행령 제7조 6항목 공문 초안) 네 역할이 나눠 맡습니다. 읽고 설명하는 일은 모델에, 숫자·조문·임계값은 코드에 고정했습니다.": "str-analyst (R1–R13 detection) · kofiu-legal-advisor (citing statutory provisions) · cdd-sanction-checker (KYC and CTR/CDD checks) · aml-report-writer (draft notices covering the six items of Enforcement Decree article 7) — four roles share the work. Reading and explaining go to the model; numbers, provisions and thresholds are fixed in code.",
+"v1.2.0 · 최종 갱신 2026. 12. 06. · 출처 — 금융정보분석원 공개자료 75건 · 금융위원회 보도자료(2026. 11. 23.) · 국가법령정보센터 · 슬라이드 수치는 2026.12 공개값 참고치": "v1.2.0 · last updated 6 Dec 2026 · sources — 75 public FIU documents · Financial Services Commission press release (23 Nov 2026) · Korean Law Information Centre · slide figures are reference values public as of December 2026",
+"visual-harness-guide 스킬·스크립트 ZIP": "visual-harness-guide skill and script ZIP",
+"© 2026 송창기": "© 2026 Changgi Song",
+"· PowerShell 5.1 대응 · AI 대화는": "· works with PowerShell 5.1 · AI conversation runs on",
+"· 국가기록원 기록관리교육센터 ·": "· National Archives of Korea, Records Management Training Centre ·",
+"· 서버 전송 0바이트": "· zero bytes sent to a server",
+"‘샘플 6종 바로 분석’": "‘Analyse the six samples now’",
+"※ 진행 표시는 이 브라우저에만 저장됩니다(서버 전송 없음). 같은 자리에서 다시 열면 이어서 볼 수 있습니다. 발표 중에는 STEP 2의": "※ Your progress is stored only in this browser (nothing is sent). Reopen it on the same machine and you carry on where you left off. During the talk, use STEP 2's",
+"←/→ 이동, N 발표자 노트, F 전체화면. 설치 없이 브라우저에서 바로 발표할 수 있습니다. 보조 모니터에서는": "←/→ to move, N for speaker notes, F for full screen. Present straight from the browser with nothing installed. On a second monitor, open the",
+"→ A4 한 부의": "→ into one A4",
+"⚡ 통합 패키지 .zip 받기": "⚡ Download the bundle .zip",
+"⚡ 특강·하네스 통합 패키지 (.zip)": "⚡ Lecture and harness bundle (.zip)",
+"⚡ 특강·하네스 통합 패키지 (.zip) — 5개 파일 한 번에": "⚡ Lecture and harness bundle (.zip) — five files at once",
+"「이 엑셀, 어디가 수상한가」 — 6개 기관 거래를 한 줄로": "“Where does this spreadsheet look wrong?” — six institutions' transactions in one line",
+"가상자산 STR 62,055건 · 312배 · 누적 1,333,391건 · 43명 · 평균 5개월 · 2027년 100억 원 · 2028 FATF RBA — 끊이지 않는 시네마 B-roll 위에 Pillow로 그린 결정적 숫자(오탈자 0건) · 한국어 낭독·BGM 덕킹 · 제작 키트 tools/cinema-kinetic-harness": "62,055 crypto STRs · 312× · 1,333,391 cumulative · 43 analysts · five months on average · KRW 10bn in 2027 · FATF RBA 2028 — decisive figures drawn with Pillow over unbroken cinema B-roll (zero typos) · Korean voice-over with BGM ducking · production kit in tools/cinema-kinetic-harness",
+"가상자산 의심거래보고(STR) 폭증": "Crypto suspicious transaction reports (STRs) surge",
+"강사": "Instructor",
+"강사 송창기 · 국가기록원 기록관리교육센터": "Instructor Changgi Song · National Archives of Korea, Records Management Training Centre",
+"강의 뒤에 혼자 복습할 수 있게 그림과 실행 파일을 챙겨 갑니다.": "Take the diagrams and the runnable files with you so you can review alone afterwards.",
+"강의 자료": "Lecture materials",
+"강의 자료 바로가기": "Lecture shortcuts",
+"같은 분석기가 로컬에서도 그대로": "the same analyser runs locally, unchanged",
+"같은 숫자와 7개 법령 조문 63개가 탐지 규칙의 근거입니다.": "together with 63 provisions from seven statutes, are the evidence behind the detection rules.",
+"개인정보·망분리": "Personal data · air-gapped",
+"건": "reports",
+"검색 결과": "Search results",
+"검증": "Verify",
+"경보 23건 · 위험도 100": "23 alerts · risk score 100",
+"고문서 한 장으로 보는 조선시대 금융대차": "Joseon-era lending seen through a single old document",
+"고지도": "Old map",
+"고지도 → 빛의 궤적 → 광화문의 밤 → 정부서울청사 → AI 분석 상황실 → 타이틀 · 720p 13.6MB 가벼운본 + 원본 29.2MB · 한국어 내레이션": "Old map → path of light → Gwanghwamun at night → Government Complex → AI analysis room → title · 720p 13.6 MB light copy plus a 29.2 MB original · Korean narration",
+"고지도 위로 흐르는 빛에서 시작해 광화문의 밤, 정부서울청사, AI 분석 상황실을 지나 타이틀까지. 중복 타이틀 구간을 덜어내고 단일 성우로 다시 녹음한 최종본입니다. 12·21 특강은 이 영상으로 문을 열고, 아래 구간을 누르면 그 장면부터 재생됩니다.": "It opens with light sweeping across an old map, then moves through Gwanghwamun at night, the Government Complex in Seoul and the AI analysis room, and closes on the title. The duplicate title sequence was cut and the narration re-recorded with a single voice. The 21 December lecture opens with this film; press any chapter below to start from that scene.",
+"공개 자료라도 개인정보가 섞여 있으면 지운 뒤 넣습니다.": "Even public material is masked before submission if it contains personal data.",
+"공개·일반": "Public · general",
+"공개·일반 등급은 클라우드 AI를 그대로 써도 됩니다. 긴 공문·법령은 통째로 읽히고 조문을 인용하게 하는 쪽이 빠릅니다. 설치 없이 브라우저 페이지만으로 오늘 바로 시작할 수 있습니다.": "For public material you can use a cloud AI as it is. Long notices and statutes are quicker to feed whole and ask for article-level citations. You can start today in a browser tab, with nothing installed.",
+"공문 주제·일시·세부 내용 1:1 매칭 · 2026-12-03 최신본": "Matches the official notice's subject, date and details one-to-one · latest version, 3 Dec 2026",
+"공문·법령·보고서": "Notices · statutes · reports",
+"공문·법령·보고서 · 공개·일반 → Claude · Gemini (긴 문맥)": "Notices, statutes, reports · public → Claude · Gemini (long context)",
+"공식 PDF": "Official PDFs",
+"공식 PDF 분석": "Official PDFs analysed",
+"공식 자료 75건과 법령 DB — 지어내지 않을 재료": "75 official documents and a statute DB — material it cannot invent",
+"공직 실무자를 위한 생성형 AI 기초 활용법과 금융·기록 분석 쉽게 따라하기. 도구 소개에서 멈추지 않고, 29장 안에 오늘 바로 쓰는 절차까지 담았습니다.": "A hands-on grounding in generative AI for public-sector practitioners, plus an easy walk through financial and records analysis. It does not stop at introducing tools: all twenty-nine slides carry the steps you can use this afternoon.",
+"광화문의 밤": "Gwanghwamun at night",
+"교육계획서 1쪽 미리보기": "Course plan, page 1 preview",
+"교육계획서 2쪽 · 소문기 분석 2쪽 · ANA 실행 가이드 10쪽 · 실무 매뉴얼 8쪽 — 1쪽 미리보기와 바로 열리는 PDF.": "Two-page course plan, two-page loan-note analysis, ten-page ANA run guide and eight-page work manual — a one-page preview and the PDF opening right here.",
+"교육계획서 PDF ↓": "Course plan PDF ↓",
+"교육계획서 PDF ↗": "Course plan PDF ↗",
+"교육계획서 · 전체 강의안 · 슬라이드 이미지 · 실습 파일. 모두 이 페이지에서 바로 내려받습니다.": "Course plan, full deck, slide images and practice files — all downloadable from this page.",
+"국가기록원 기록관리교육센터 · 인공지능 담당": "National Archives of Korea, Records Management Training Centre · AI lead",
+"국민·신한·농협·신협·가상자산거래소·핀테크 샘플 6종, 열 매핑표, 4단계 가이드, 복사해서 쓰는 프롬프트.": "Six samples — KB, Shinhan, NongHyup, a credit union, a crypto exchange and a fintech — with a column-mapping table, a four-step guide and prompts you can copy.",
+"국민·신한·농협·신협의 열 이름과 날짜 형식이 전부 다릅니다. 통일하고 나면 돈의 이동이 한 줄로 보입니다.": "KB, Shinhan, NongHyup and the credit union all use different column names and date formats. Once they are aligned, the movement of money reads as a single line.",
+"근거 고정": "Pin the evidence",
+"근거 조회": "Look up evidence",
+"금융위원회 보도자료": "Financial Services Commission press release",
+"금융정보분석원 · 전직원 특강": "Financial Intelligence Unit · All-staff lecture",
+"금융정보분석원 설립 25주년 인트로 영상 — 42초": "FIU 25th-anniversary intro film — 42 s",
+"금융정보분석원(FIU)의 현재": "where the Financial Intelligence Unit stands",
+"기록에서 금융으로": "From records to finance",
+"기록을 읽는 훈련은 데이터를 읽는 훈련": "Learning to read records is learning to read data",
+"기록이 데이터가 된 42초": "and the 42 seconds that turned records into data",
+"기획·심사분석·제도운영·보안 담당이 물을 12문항, 근거 법령과 실측 수치로.": "The twelve questions planning, analysis, policy and security colleagues will ask, answered with statutes and measured figures.",
+"긴급 자금 50냥, 연리 3푼 5리, 1년 만기. 증인과 필집의 연서로 위변조를 막았습니다.": "Fifty nyang for an emergency, 3.5 per cent a month, one-year term. Witnesses and the scribe signed together to prevent forgery.",
+"까지 한 번에": "with your team, name and auto-scored result arrives in one step",
+"내 PC에서도 돌려 봅니다": "and run it on your own PC",
+"내려받기": "Download",
+"내려받기 →": "Download →",
+"내부 보고·심사자료": "Internal reports, review papers",
+"네이티브 PPTX": "Native PPTX",
+"년": "years",
+"노코드 웹": "No-code web",
+"다른 기관에서 10분 만에 쓰기 (EXTENDING_FOR_YOUR_AGENCY)": "Adapting it for another agency in ten minutes (EXTENDING_FOR_YOUR_AGENCY)",
+"다섯 개를 한 번에 받습니다": "five files in one go",
+"다섯 모듈, 스물네 장": "Five modules, twenty-four slides",
+"다중 기관 샘플 거래내역 6종 (국민·신한·농협·신협·VASP·핀테크)": "Six multi-institution sample transaction files (KB, Shinhan, NongHyup, credit union, VASP, fintech)",
+"단계마다 .py 저장 · .blend 수동 수정 금지 · 매 빌드 렌더 검수. 같은 결과를 다시 만들어야 할 때.": "Save a .py at every step, never hand-edit the .blend, inspect the render on every build. The way to reproduce the same result again.",
+"단일 성우 전체 재녹음": "Re-recorded end to end with one narrator",
+"답변집 열기": "Open the answer book",
+"대비": "Prepare",
+"더블클릭": "double-click",
+"데이터 보안 등급": "Data security level",
+"도구": "Tool",
+"도구 추천": "Tools",
+"도구 호출": "Call tools",
+"도구는 매달 바뀌고, 절차는 남는다.": "Tools change every month; procedure remains.",
+"도해": "Diagrams",
+"도해는 저장하고,": "Save the diagrams,",
+"동일": "same",
+"드라이브에서 받기 ↗": "Get it from Drive ↗",
+"라이브 방식 보기 →": "See the live method →",
+"라이브·헤드리스 2방식 · 숫자 5원칙 · 감독·꾼 역할 분담 · 처방전 4 · 부품 프롬프트 조립기 · 최종 검수 8항목.": "Live and headless methods, five numerical rules, director–worker split, four prescriptions, a part-prompt builder and an eight-point final check.",
+"라이브·헤드리스 2방식 · 숫자 5원칙 · 감독·일꾼 역할 분담 · 처방전 4 · 부품 프롬프트 조립기 · 최종 검수 8항목.": "Live and headless methods, five numerical rules, director–worker split, four prescriptions, a part-prompt builder and an eight-point final check.",
+"를 마치면 소속·성명과 자동 채점 결과가 담긴": ", and a",
+"리포트": "Report",
+"마스킹": "Masking",
+"마스킹기 열기": "Open the masker",
+"망분리 0바이트 증명 · 오탐/미탐과 책임 · 시행령 제7조 초안 범위 · 대용량 · 타 부서 엑셀 매핑 · 모델 교체 — 근거 법령과 실측 수치": "Proving zero bytes on an air gap · false positives, misses and responsibility · the scope of an article 7 draft · large files · mapping another team's spreadsheet · swapping models — with the statutes and measured figures",
+"망분리 · 0바이트": "Air-gapped · zero bytes",
+"망분리에서도 돌고, 모든 변경은 승인과 로그로": "Runs even on an air-gapped network, and every change is approved and logged",
+"매핑": "Mapping",
+"먼저 봅니다": "come first",
+"명": "staff",
+"명령어 복사": "Copy commands",
+"모듈 구성": "Modules",
+"모바일 메뉴": "Mobile menu",
+"무압축(store) · CRC-32 · UTF-8 BOM(01~04) · 외부 전송 0B": "Stored (no compression) · CRC-32 · UTF-8 BOM (files 01–04) · 0 B sent",
+"무전송 분석기": "Zero-transfer analyser",
+"무전송 분석기 · 탐색기 · 실무 프롬프트 10선 — 8쪽": "Zero-transfer analyser · explorer · ten work prompts — 8 pages",
+"무전송 분석기·법령 탐색기 사용법과 바로 붙여 넣는 실무 프롬프트 10선.": "How to use the zero-transfer analyser and statute explorer, plus ten work prompts to paste straight in.",
+"무전송 분석기로": "Run the zero-transfer analyser",
+"무전송 엑셀 분석기": "zero-transfer spreadsheet analyser",
+"문서 · 저장소": "Documents · repository",
+"문서와 저장소": "Documents and repository",
+"문의": "Contact",
+"물건부터 구분 — 코드 vs 생성기": "Classify the thing first — code or generator",
+"민감도": "Sensitivity",
+"바로 쓰는 열두 가지": "Twelve things you can use today",
+"바로가기": "Shortcuts",
+"발표자 콘솔": "Presenter console",
+"발표자 콘솔 — 보조 모니터용(덱과 동기화)": "Presenter console — for a second monitor (synced to the deck)",
+"발표장은 웹 덱, 배포는 PPTX, 사전 학습은 교육계획서, 실습은 하네스 명령 한 줄 — 도구 비교는 브라우저 6종 페이지에서.": "The room gets the web deck, distribution gets the PPTX, pre-reading gets the course plan, hands-on gets one harness command — and tool comparisons live on the six-browser page.",
+"방식": "Format",
+"배": "×",
+"배포": "Handout",
+"배포 12개 파일 33.7MB": "Ship 12 files, 33.7 MB",
+"배포용 · 다크 섹션 표지 5장을 뺀 본문 24쪽만": "For distribution · the 24 body pages only, without the five dark covers",
+"법령 DB 근거 인용": "Statute DB citations",
+"법령 탐색기 →": "Statute explorer →",
+"법정 상한": "Legal ceiling",
+"보기를 누르면 그 자리에서 정오답·해설·관련 페이지 링크. 5항목 체크로 내일 아침 1~2분 액션 요약이 만들어집니다 — 외부 요청 0건.": "Pick an answer and the verdict, explanation and a link to the relevant page appear in place. Tick five boxes and you get a one-to-two-minute action summary for tomorrow morning — zero external requests.",
+"보도자료·공개 통계": "Press releases, open statistics",
+"부록 열기": "Open the appendix",
+"부록 열기 →": "Open the appendix →",
+"부록 페이지 열기 — 5원칙·템플릿": "Open the appendix — five rules and templates",
+"부서 엑셀 한 장": "one departmental spreadsheet",
+"부서·난이도로 12종을 걸러": "Filter the twelve by team and difficulty, then",
+"부품 프롬프트 조립기": "Part-prompt builder",
+"분 · 상시학습 2시간": "min · 2 h in-service credit",
+"분할·이동": "Split & move",
+"붙임 PDF 4종": "Four annex PDFs",
+"브라우저 · 데스크톱 · 터미널은 성능이 아니라 권한이 다릅니다. 망분리 환경을 위한 로컬 LLM(Ollama · LM Studio · vLLM)과 클라우드 GPU 임대, 에이전트 비서 7종을 비교합니다.": "Browser, desktop and terminal differ in permissions, not performance. Local LLMs for air-gapped networks (Ollama, LM Studio, vLLM), rented cloud GPUs and seven agent assistants are compared.",
+"브라우저 도구": "Browsers",
+"브라우저 안에서만 읽는": "Reads only inside the browser: the",
+"브라우저 안에서만 읽는 무전송 엑셀 분석기(SheetJS · 서버 전송 0바이트), 넣기 전에 지우고 답을 받은 뒤 되돌리는 0바이트 개인정보 마스킹기, 열 이름이 제각각인 파일을 맞추는 Python CLI·컬럼 매퍼. 같은 파일에서 브라우저와 CLI가 같은 경보를 냅니다(교차검증 20).": "The <b>zero-transfer spreadsheet analyser</b> that reads only inside the browser (SheetJS · zero bytes sent), the <b>zero-byte personal-data masker</b> that strips data before you submit and restores it when the answer returns, and the <b>Python CLI and column mapper</b> that align files with mismatched column names. On the same file, browser and CLI raise the same alerts (20 cross-checks).",
+"블렌더 창을 열어 두고 클로드가 씬·오브젝트·렌더를 직접 다룹니다. 형태를 탐색할 때 빠릅니다.": "Leave Blender open and let Claude drive scenes, objects and renders directly. Fast when you are exploring shapes.",
+"블록체인투데이": "Blockchain Today",
+"비교 가이드 열기 →": "Open the comparison →",
+"빌더 열기": "Open the builder",
+"빛의 궤적": "Path of light",
+"사내 비공개": "Internal, non-public",
+"사례 보기 →": "See the case →",
+"사례 자료": "Case material",
+"산출물": "Output",
+"삼국지 V 「화룡진군」 102 BPM 다운비트에 맞춰 넘어가는 14개 개조식 카드 — 일시 · 120분 구성 · 52→23 · 0B · 417/417 · 12.21 · 자막 .srt 16큐 동봉 · Pillow 결정적 타이포(잘림·겸침 0) · loudnorm −16 LUFS": "Fourteen bullet cards turning on a 102 BPM downbeat from Romance of the Three Kingdoms V — date · 120-minute structure · 52→23 · 0 B · 417/417 · 12.21 · 16-cue .srt subtitles · decisive Pillow typography (no clipping or overlap) · loudnorm −16 LUFS",
+"상황별 도구 선택표 · 공직자 프롬프트 4선 · 망분리 3원칙 · 바로가기 7종 — 인쇄해 모니터 옆에": "Tool-by-situation table · four prompts for public servants · three air-gap rules · seven shortcuts — print it and keep it beside the monitor",
+"샘플": "Samples",
+"샘플 6종 바로 분석": "Analyse the six samples now",
+"생성형 인공지능(AI)": "Generative AI",
+"생성형 인공지능(AI) 활용 역량 강화": "Building practical capability with generative AI",
+"생성형AI 활용 역량 강화 — 전체 강의안 (29장)": "Building capability with generative AI — full deck (29 slides)",
+"서버 전송": "Sent to server",
+"선택: 공개·일반 × 공문·법령·보고서 × 노코드 웹 · 근거: FAQ Q3·Q5·Q8": "Selection: public · notices/statutes/reports · no-code web — basis: FAQ Q3, Q5, Q8",
+"선택값은 이 브라우저에 저장하지도, 어디로 보내지도 않습니다. 등급 판단이 애매하면": "Your selections are neither stored nor sent anywhere. If the classification is unclear, start from the three-way test in",
+"설립 25주년 · 제20회 자금세탁방지의 날": "25th anniversary · 20th Anti-Money Laundering Day",
+"설립 25주년 인트로": "25th anniversary intro",
+"설립 25주년 인트로 · 42초 · 1280×720 · H.264/AAC · 음악과 한국어 내레이션": "25th anniversary intro · 42 s · 1280×720 · H.264/AAC · music with Korean narration",
+"설립 25주년 인트로(42초) · 숫자로 보는 FIU 시네마 키네틱(51초) · 화룡진군 개조식 브리핑(1분 54초). 탭으로 바꾸고 구간 버튼으로 그 장면부터 재생하며, 화룡진군은 자막 .srt도 함께 받습니다.": "The 25th-anniversary intro (42 s), FIU in numbers as cinema kinetic type (51 s) and the Hwaryongjin-gun bullet briefing (1 min 54 s). Switch tabs, jump into a scene with the chapter buttons, and download the Hwaryongjin-gun subtitles as .srt.",
+"설립 25주년,": "Twenty-five years,",
+"설치 없이 브라우저로": "In a browser, nothing installed",
+"설치·스크립트 허용": "Install and scripts permitted",
+"설치도 로그인도 필요 없습니다. 1분 → 3분 → 5분, 순서대로만 따라오세요. 발표장 화면과 같은 순서라 강의 중에 그대로 같이 눌러 보면 됩니다.": "No install, no sign-in. One minute, then three, then five — just follow along in order. It runs in the same order as the room screen, so you can press the same buttons during the lecture.",
+"성능 지표를 읽는 법에서 시작해, 여러 은행 엑셀을 하나로 묶어 자금의 생애주기를 따라가는 실습까지. 각 장 번호를 누르면 웹 덱의 해당 슬라이드로 바로 갑니다.": "From reading benchmark scores to an exercise that joins several banks' spreadsheets and follows money through its lifecycle. Press a slide number to jump straight to it in the web deck.",
+"세 가지만 고르면 오늘 바로 쓸 조합과 주의사항이 나옵니다. 판단 기준은 데이터 등급이고, 계산은 이 브라우저 안에서만 합니다 — 서버 요청 0건.": "Pick three things and get a combination you can use today, with the caveats. The test is data classification, and the calculation runs only in this browser — zero server requests.",
+"소문기 분석 보고서 1쪽 미리보기": "Loan-note analysis report, page 1 preview",
+"소문기 사례": "1870 loan note",
+"송창기": "Changgi Song",
+"수강생 1쪽 실무 치트시트 (A4 1장)": "One-page attendee cheat sheet (A4)",
+"수강생 1쪽 치트시트 — 도구 선택·프롬프트 4선·보안 3원칙": "One-page attendee cheat sheet — tool choice, four prompts, three security rules",
+"수치·인용은 원문과 다시 대조합니다 — 그럴듯한 오답(환각)은 검수로만 걸립니다.": "Check figures and quotations against the source again — plausible-sounding errors are caught only by review.",
+"숫자 5원칙": "Five numerical rules",
+"숫자로 보는 25주년 —": "Twenty-five years in numbers —",
+"숫자로 보는 25주년 — 금융정보분석원(FIU)의 현재": "Twenty-five years in numbers — where the Financial Intelligence Unit stands",
+"숫자로 보는 FIU": "FIU in numbers",
+"숫자로 보는 FIU 25주년 — 시네마 키네틱 영상 (51초 · 1부 도입)": "FIU's 25 years in numbers — cinema kinetic film (51 s · opens part one)",
+"스킬 5종 →": "Five skills →",
+"스킬·스크립트 ZIP 받기": "Get the skill and script ZIP",
+"슬라이드 (전체 강의안)": "Slides (full deck)",
+"슬라이드 이미지 29장 (1920×1080)": "29 slide images (1920×1080)",
+"승인 · 로그": "Approval · logs",
+"시각 가이드 그림 02~04의 ‘PNG 저장 ×2’": "‘Save PNG ×2’ on figures 02–04 of the visual guide",
+"시각 가이드 열기": "Open the visual guide",
+"시각적 아키텍처 가이드 →": "Visual architecture guide →",
+"시네마 키네틱 영상 구간 이동": "Cinema kinetic film chapters",
+"실무 프롬프트": "Work prompts",
+"실무 프롬프트 12종 →": "Twelve work prompts →",
+"실무 프롬프트 빌더 — 12종 (4분류 · 변수 치환 · 원클릭 복사)": "Work prompt builder — twelve (four groups, variable substitution, one-click copy)",
+"실무 프롬프트 워크북 & Q&A 모범답안집 (.doc)": "Work prompt workbook & model Q&A (.doc)",
+"실습": "Hands-on",
+"실습 · 분석기": "Hands-on · analyser",
+"실습 · 하네스 · 퀴즈": "Hands-on · harness · quiz",
+"실습 가이드": "Practice guide",
+"실습 가이드 →": "Practice guide →",
+"실습과": "Finish the exercises and the",
+"실습과 60초 핵심 퀴즈 를 마치면 소속·성명과 자동 채점 결과가 담긴 이수 확인서(.doc) 까지 한 번에": "Finish the exercises and the <a href=\"#practice\">60-second core quiz</a>, and a <a href=\"#practice\">certificate of completion (.doc)</a> with your team, name and auto-scored result arrives in one step",
+"실시간 비대면 교육": "Live remote training",
+"실전": "In practice",
+"실전 5문항 퀴즈 & 내 업무 체크리스트": "Five-question quiz & my work checklist",
+"실행": "Running it",
+"실행 가이드 PDF": "Run guide PDF",
+"실행형 스킬": "Executable skills",
+"심사분석 인력 · 평균 5개월": "Analysis staff · 5 months on average",
+"압축을 풀고": "Unzip and",
+"압축을 풀고 Windows는": "Unzip, and on Windows",
+"압축을 풀고 Windows는 start.bat 더블클릭, macOS·Linux는 start.sh 한 줄, WSL은 start-wsl.ps1. 12개 파일 33.7MB에 하네스·법령 DB·실습 데이터·매뉴얼이 들어 있습니다. 3분 시연과 샘플 6종은 kofiu.archives.ai.kr/harness에서 바로.": "Unzip, and on Windows double-click start.bat; on macOS and Linux one start.sh line; on WSL, start-wsl.ps1. The 12 files (33.7 MB) hold the harness, statute DB, practice data and manuals. The 3-minute demo and six samples are waiting at kofiu.archives.ai.kr/harness.",
+"약정 금리": "Agreed rate",
+"어떤 프로젝트든 같은 시각 가이드를 생성하는 Claude 스킬 + Python": "A Claude skill plus Python that produce the same visual guide for any project",
+"억 원": "KRW 100m",
+"업무 질문": "Work question",
+"업무 질문 → 판단 → 도구 호출 → 근거 조회 → 검증 → 배포": "Work question → Judgement → Tool call → Evidence lookup → Verification → Deployment",
+"에서 7필드를 드롭다운으로 고쳐 바로 분석": "and analyse it immediately",
+"에서 바로.": ".",
+"에이전트 4 · 스킬 5 · R1~R13 · 법령 DB · 테스트 417개 · 타 기관 프리셋 3종 · 가상 데이터 생성기 · run_full_audit.py": "Four agents · five skills · R1–R13 · statute DB · 417 tests · three agency presets · synthetic data generator · run_full_audit.py",
+"에이전트 브라우저 6종": "Six agent browsers",
+"에이전트 브라우저 6종 — 컴퓨터 유즈 vs 브라우저 유즈": "Six agent browsers — computer use vs browser use",
+"엑셀·이상거래": "Excel · suspicious transactions",
+"여섯 기관 엑셀 실습": "Hands-on with six institutions' spreadsheets",
+"여섯 기관 엑셀, 하나의 자금": "Six institutions' spreadsheets, one money trail",
+"연 30%": "30% a year",
+"연 35%": "35% a year",
+"연결 2방식 · 숫자 5원칙(직무 기술서·직교뷰·parts.json) · 감독·꾼 역할 · 처방전 4 · 부품 프롬프트 조립기 · 최종 검수 8항목 · 출처 표기": "Two ways to connect · five numerical rules (job spec, orthographic views, parts.json) · director and worker roles · four prescriptions · part-prompt builder · eight-point final check · sources cited",
+"연결 2방식 · 숫자 5원칙(직무 기술서·직교뷰·parts.json) · 감독·일꾼 역할 · 처방전 4 · 부품 프롬프트 조립기 · 최종 검수 8항목 · 출처 표기": "Two ways to connect · five numerical rules (job spec, orthographic views, parts.json) · director and worker roles · four prescriptions · part-prompt builder · eight-point final check · sources cited",
+"연차보고서 6개 판본(2019~2024)·제재공시 31건·보도자료 33건을 페이지 단위로 판독해 수치를 확인했습니다. 2024년 STR": "Six editions of the annual report (2019–2024), 31 sanction disclosures and 33 press releases were read page by page to verify every figure. Numbers such as 2024's",
+"연차보고서 6개 판본(2019~2024)·제재공시 31건·보도자료 33건을 페이지 단위로 판독해 수치를 확인했습니다. 2024년 STR 1,084,143건, CTR 약 2,059만 건 같은 숫자와 7개 법령 조문 63개가 탐지 규칙의 근거입니다.": "Six editions of the annual report (2019–2024), 31 sanction disclosures and 33 press releases were read page by page to verify every figure. Numbers such as 2024's <b>1,084,143 STRs</b> and roughly <b>20.59m CTRs</b>, together with 63 provisions from seven statutes, are the evidence behind the detection rules.",
+"열 매핑": "column mapping",
+"열 매핑 · 분석기 열기": "Open column mapping · analyser",
+"열 이름 → 임계값 → 법령 → 서식 교체 순서 · 새 규칙 추가 예시": "The order — column names, thresholds, statutes, forms · with an example of adding a new rule",
+"열기": "Open",
+"열기 →": "Open →",
+"영상 보기 →": "Watch →",
+"오늘 오후 자기 PC에서 같은 화면이 뜨는 것": "the same screen running on your own PC this afternoon",
+"오프라인 ZIP": "Offline ZIP",
+"온나라 PC 영상회의": "Onnara PC video conference",
+"요약·조문·초안": "Summaries, provisions, drafts",
+"우리 부서 AI 도구 1분 추천기": "A one-minute AI tool picker for your team",
+"운영": "Run of show",
+"워크북 열기": "Open the workbook",
+"원금": "Principal",
+"원문 탈초·국역, 계약 6대 조건, STR 시사점 — 2쪽": "Transcription and translation, six contract terms, implications for STRs — 2 pages",
+"원문으로 복원": "restored to the original",
+"원본": "Original",
+"원본 반출 불가": "Originals cannot leave",
+"웹 덱 열기 →": "Open the web deck →",
+"웹 포털 반복작업": "Repetitive web-portal work",
+"은행 4 + 가상자산거래소 + 핀테크 6개 기관 엑셀을 0.31초에 하나의 자금 흐름으로. 스머핑 탐지부터 특정금융정보법 매칭, 법집행기관 통보용 공문 초안까지 — 금융정보분석원 공식자료 75건을 분석해 만든 전용 에이전트 팀(4)과 실행형 스킬(5)을 지금 내려받으세요.": "Four banks, a crypto exchange and a fintech — six institutions' spreadsheets become one money trail in 0.31 seconds. From smurfing detection to Specific Financial Information Act matching and a draft notice for law enforcement: download the four-agent team and five executable skills built from 75 official FIU documents.",
+"은행 4곳·가상자산거래소·핀테크의 엑셀을 끌어다 놓으면 통합·탐지·추적과 STR 초안까지 한 화면에서 끝납니다. 목표는 도구 체험이 아니라": "Drop in the spreadsheets from four banks, a crypto exchange and a fintech, and integration, detection, tracing and the STR draft all finish on one screen. The goal is not a tool demo but",
+"은행 4곳·가상자산거래소·핀테크의 엑셀을 끌어다 놓으면 통합·탐지·추적과 STR 초안까지 한 화면에서 끝납니다. 목표는 도구 체험이 아니라 오늘 오후 자기 PC에서 같은 화면이 뜨는 것입니다.": "Drop in the spreadsheets from four banks, a crypto exchange and a fintech, and integration, detection, tracing and the STR draft all finish on one screen. The goal is not a tool demo but <b>the same screen running on your own PC this afternoon</b>.",
+"은화 50냥": "50 nyang in silver",
+"을": "",
+"을 누르면 분석이 끝난 화면이 바로 열립니다.": "to jump straight to a finished analysis.",
+"의 세 갈래 기준을 먼저 보세요.": ".",
+"이 단계 완료 표시": "Mark this step done",
+"이 브라우저에서는 영상을 재생할 수 없습니다.": "Your browser cannot play this video.",
+"이고, 아래 세 층은 그 파일이 근거 있는 STR 초안이 되도록 받치는 자리입니다.": "and the three layers below support that file until it becomes a grounded STR draft.",
+"이수 확인서(.doc)": "certificate of completion (.doc)",
+"인쇄·배포용 고화질 PNG": "High-resolution PNG for print and distribution",
+"인쇄용 강의안 PDF (24쪽, 16:9 가로)": "Print deck PDF (24 pages, 16:9 landscape)",
+"인터넷 없이도 시작되는 오프라인 ZIP": "An offline ZIP that starts without internet",
+"인트로 영상 구간 이동": "Intro film chapters",
+"인트로 영상 선택 — 42초 오프닝 · 51초 시네마 키네틱 · 1분 54초 화룡진군 개조식": "Choose an intro film — 42 s opening · 51 s cinema kinetic · 1 min 54 s Hwaryongjin-gun bullets",
+"일시": "Date",
+"일시·대상·방식·세부 내용을 공문과 1:1로 맞춘 정규 교육계획서.": "A formal course plan matching the official notice's date, audience, format and details one-to-one.",
+"입금": "Deposit",
+"입니다.": ".",
+"자료": "File",
+"자료실": "Downloads",
+"자료실로 →": "To downloads →",
+"자주 찾는 검색어": "Frequent searches",
+"전문 복사": "copy in full",
+"전문 에이전트": "Specialist agents",
+"전용관 열기 →": "Open the gallery →",
+"전체 강의 웹 덱 (29장, 발표자 노트 포함)": "Full lecture web deck (29 slides, speaker notes included)",
+"전체 강의안 PDF (29쪽, 16:9 가로)": "Full deck PDF (29 pages, 16:9 landscape)",
+"정부서울청사": "Government Complex Seoul",
+"제5차 상호평가 대비": "Preparing for the fifth mutual evaluation",
+"제7조 초안 범위 →": "Scope of the article 7 draft →",
+"제재 사례 5건": "5 sanction cases",
+"제품군": "Products",
+"제품군 · 47": "Products · 47",
+"조선시대 차용증서 한 장으로 보는 금융거래 구조 — 원문 탈초·국역, 카드뉴스, 30초 영상.": "How a financial transaction was structured, seen through a single Joseon-era loan document — transcription, translation, card news and a 30-second film.",
+"조합 복사": "Copy combination",
+"조회·입력·다운로드": "Look up, enter, download",
+"종결": "Close out",
+"주 업무": "Main task",
+"주의 — 이 순서를 지켜야 합니다": "Caution — keep this order",
+"준비·브라우저 탭·장별 멘트·라이브 클릭 순서·마스킹 시연·비상 플랜·리허설 기록표": "Setup, browser tabs, per-slide talking points, live click order, masking demo, contingency plan, rehearsal log",
+"직교뷰 3장 — 정면·측면·윗면": "Three orthographic views — front, side, top",
+"직무 기술서 — 단위·예산·OK 전 렌더 금지": "A job spec — units, budget, no rendering before approval",
+"직접 돌려 봅니다": "yourself",
+"창 없이 스크립트로 다시 짓기": "Rebuild from scripts with no window",
+"창을 띄워 실시간으로 조종": "Keep the window open and steer in real time",
+"처음부터": "Start over",
+"최종 검수 8항목 →": "Final eight-point check →",
+"추천 조합 · 공개 자료": "Recommended combination · public material",
+"출처 · YouTube Robin 「Claude x Blender 5분 해부」": "Source · YouTube, Robin, “Claude x Blender in five minutes”",
+"출처 —": "Sources —",
+"커리큘럼": "Curriculum",
+"퀴즈 풀기 →": "Take the quiz →",
+"크기": "Size",
+"클라우드 AI에 넣기 전 성명·계좌·주민번호·전화·이메일·카드를 가명으로 — 원문→마스킹 비교, 마스킹 CSV, AI용 안전 프롬프트,": "Before anything goes to a cloud AI, names, accounts, resident numbers, phones, emails and cards become pseudonyms — an original-to-masked diff, a masked CSV, a safe prompt for the AI, and",
+"클라우드 AI에 넣기 전 성명·계좌·주민번호를 가명으로, 답변은": "Names, account numbers and resident numbers become pseudonyms before anything reaches a cloud AI, and the answer is",
+"클로드 코드 하네스 설치": "Installing the Claude Code harness",
+"클로바노트 · 젠스파크 · 감마로 기록과 조사를 정리하고, GitHub · Vercel · Supabase로 서비스로 띄웁니다. 영상은 엔진 4종과 통합 스튜디오 3종으로 고릅니다.": "Organise notes and research with Clova Note, Genspark and Gamma, then ship a service with GitHub, Vercel and Supabase. For video, choose among four engines and three integrated studios.",
+"키보드 ←/→ · N · F · G(전체 보기)": "Keys ←/→ · N · F · G (overview)",
+"타 부서 엑셀은": "Another team's spreadsheet: fix the seven fields from dropdowns in the",
+"타 부서 엑셀은 열 매핑 에서 7필드를 드롭다운으로 고쳐 바로 분석": "Another team's spreadsheet: fix the seven fields from dropdowns in the <b>column mapping</b> and analyse it immediately",
+"타이틀": "Title",
+"터미널(Claude Code)에서 순서대로 실행하면 FIU 금융분석 팀의 뼈대가 만들어집니다.": "Run these in order in the terminal (Claude Code) and the skeleton of an FIU financial-analysis team is built.",
+"터미널·CLI 가능": "Terminal · CLI allowed",
+"터미널에서": "In the terminal, one",
+"통합 검색 — 장표·하네스·PDF·용어": "Search — slides, harness, PDFs, terms",
+"통합 검색 열기": "Open search",
+"통합 패키지 .zip": "Bundle .zip",
+"통합 패키지 받기": "Get the bundle",
+"통합·탐지·STR": "Integration, detection, STRs",
+"특강에서는 이 숫자를 1부 “왜 지금 AI인가”의 출발점으로 쓰고, 2부에서 여섯 기관 엑셀을 한 줄로 잇는 생애주기 추적과 R1~R13 탐지 규칙, 브라우저 무전송 분석기로 이어갑니다. 심사분석 43명·평균 5개월이라는 제약이 곧 “사람이 검토할 시간을 벌어 주는 AI”의 필요성입니다.": "In the lecture these numbers open part one, “Why AI, why now”, and part two carries them into lifecycle tracing that joins six institutions' spreadsheets into one line, the R1–R13 detection rules and the browser-side zero-transfer analyser. The constraint — 43 analysts and five months per case — is exactly why we need AI that buys people time to review.",
+"특화 · 영상 · 인프라": "Specialised tools · video · infrastructure",
+"파일을 올리는 것이 아니라, 이 브라우저 안에서만 계산합니다. 서버 전송 0바이트.": "Nothing is uploaded — the work happens only inside this browser. Zero bytes sent.",
+"파일이 PC를 떠나지 않는 도구 세 가지": "Three tools that never let the file leave your PC",
+"파일이 밖으로 나가지 않는 구조 자체가 첫 가드레일입니다. 회귀 검사": "The very architecture that keeps files from leaving is the first guardrail. Regression tests",
+"파일이 밖으로 나가지 않는 구조 자체가 첫 가드레일입니다. 회귀 검사 417/417, 교차검증 20개, 가상 2만 건에서 브라우저·CLI 경보 231건 1:1 일치. 결과가 애매하면 “왜 그렇게 묶었는지 근거를 표로” 되묻고, 마지막 판단은 사람이 합니다(Human Review).": "The very architecture that keeps files from leaving is the first guardrail. Regression tests 417/417, 20 cross-checks, and 20,000 synthetic records in which browser and CLI alerts matched <b>231 for 231</b>. When a result is ambiguous it asks back for “a table of evidence for why these were grouped”, and a person makes the final call (human review).",
+"판단": "Judge",
+"판단은 모델이, 계산과 법령은 코드가": "The model judges; code does the arithmetic and the statutes",
+"포털 통합 검색": "Portal search",
+"포털 통합 검색 결과": "Portal search results",
+"폴더 열기 ↗": "Open folder ↗",
+"표준 · 정밀 · 광역으로 같은 자료 다시 보기": "Re-read the same data as standard, precise or wide",
+"표지 슬라이드 — 생성형 인공지능(AI) 활용 역량 강화": "Cover slide — Building practical capability with generative AI",
+"프롬프트 12종 · R1~R13 탐지규칙 · 자가진단 안내 · 1장 핸드아웃 · 안내문을 이 브라우저 안에서 ZIP으로 조립해 내려받습니다. 서버로 보내는 파일은": "Twelve prompts, the R1–R13 detection rules, the adoption self-check, a one-page handout and a read-me are assembled into a ZIP inside this browser and downloaded. Bytes sent to a server:",
+"프롬프트 12종 · R1~R13 탐지규칙 · 자가진단 안내 · 1장 핸드아웃 · 안내문을 이 브라우저 안에서 ZIP으로 조립해 내려받습니다. 서버로 보내는 파일은 0바이트, 한글 파일명은 UTF-8 플래그(0x0800)로 Windows·macOS·Linux에서 그대로 열립니다.": "Twelve prompts, the R1–R13 detection rules, the adoption self-check, a one-page handout and a read-me are assembled into a ZIP inside this browser and downloaded. Bytes sent to a server: <b>zero</b>. Korean filenames carry the UTF-8 flag (0x0800) and open unchanged on Windows, macOS and Linux.",
+"프롬프트가 아니라 숫자로 짓는 3D. 연결 2방식과 숫자 5원칙, 감독·꾼 역할 분담, 막혔을 때 처방전 4가지 — 5분 요약과 바로 쓰는 실습 템플릿.": "3D built from numbers, not prompts. Two ways to connect, five numerical rules, the split between director and worker, and four prescriptions for when it stalls — a five-minute summary plus templates you can use now.",
+"프롬프트가 아니라 숫자로 짓는 3D. 연결 2방식과 숫자 5원칙, 감독·일꾼 역할 분담, 막혔을 때 처방전 4가지 — 5분 요약과 바로 쓰는 실습 템플릿.": "3D built from numbers, not prompts. Two ways to connect, five numerical rules, the split between director and worker, and four prescriptions for when it stalls — a five-minute summary plus templates you can use now.",
+"하네스 4·5 · revfactory harness + harness-100 · 6개 기관 실습 — 구글 드라이브 12개 파일·33.7MB": "Harness 4 and 5 · revfactory harness + harness-100 · six-institution exercise — 12 files, 33.7 MB on Google Drive",
+"하네스 ZIP (Win)": "Harness ZIP (Win)",
+"하네스 ZIP (mac/Linux)": "Harness ZIP (mac/Linux)",
+"하네스 시각적 아키텍처 가이드 (7개 SVG 다이어그램 · 10장)": "Harness visual architecture guide (seven SVG diagrams · 10 pages)",
+"하네스 전용관 열기": "Open the harness gallery",
+"하면 끝입니다. tmux·WSL 없이": "and you are done. With no tmux or WSL, the",
+"한 줄. tmux 안의 에이전트 화면을 브라우저로 그대로 비추고, 대화를 주입합니다. 포트는": "line. It mirrors the agent's tmux screen into the browser and injects the conversation. The port is",
+"핵심 장표 두 장만": "The two slides that matter",
+"헤드리스 방식 보기 →": "See the headless method →",
+"현장 Q&A": "On-site Q&A",
+"현장 Q&A Q3": "On-site Q&A Q3",
+"현장 Q&A 답변집": "On-site Q&A answer book",
+"현장 Q&A 예상답변집": "On-site Q&A answer book",
+"현장 Q&A 예상답변집 1쪽 미리보기": "On-site Q&A answer book, page 1 preview",
+"현장 Q&A 예상답변집 — 12문항 (A4 8쪽)": "On-site Q&A answer book — twelve questions (A4, 8 pages)",
+"현장 질문 12문항 — 근거 법령과 실측 수치": "Twelve live questions — with the statutes and the measured figures",
+"형식": "Type",
+"형식적 구축이 아니라 RBA의 실질적 이행과 제도의 효과성이 평가 핵심. 금융회사의 차등 관리체계와 당국의 위험기반 감독을 고도화해 대비합니다.": "The assessment weighs real RBA implementation and the effectiveness of the regime, not paper compliance. The FIU is preparing by strengthening risk-differentiated controls at financial firms and risk-based supervision by the authorities.",
+"화룡진군 개조식": "Hwaryongjin-gun bullet briefing",
+"화룡진군 에디션 — 개조식 브리핑 영상 (1분 54초 · 1080p)": "Hwaryongjin-gun edition — bullet-point briefing film (1 min 54 s · 1080p)",
+"화룡진군 에디션 구간 이동": "Hwaryongjin-gun edition chapters",
+"화면과 같은 29장 — 다크 섹션 표지까지 그대로 · 인쇄·이메일 첨부용": "The same 29 slides as on screen, dark section covers included · for printing and email attachments",
+"확인서": "Certificate",
+"환경": "Environment",
+"환경 · 로컬 LLM · 비서": "Environment · local LLMs · assistants",
+"활용 역량 강화": "Building practical capability",
+"회귀": "Regression",
+"회귀 417/417": "Regression 417/417",
+"🎙 발표자 콘솔": "🎙 Presenter console",
+"🎞 720p 가벼운본": "🎞 720p light copy",
+"🎞 인트로 영상 3편 (42초 · 51초 · 1분 54초)": "🎞 Three intro films (42 s · 51 s · 1 min 54 s)",
+"🎯 실습 미션 5종 — 자동 채점·수료 배지": "🎯 Five practice missions — auto-scored, with a badge",
+"🏛️ 금융정보분석원(FIU) 실무 하네스": "🏛️ The FIU work harness",
+"🏛️ 실무 하네스 전용관": "🏛️ Work harness gallery",
+"🏛️ 하네스 전용관": "🏛️ Harness gallery",
+"📄 개인정보 비식별 처리 확인서(.doc)": "📄 personal-data de-identification certificate (.doc)",
+"🔎 6종 비교 페이지": "🔎 Comparison page",
+"🧭 현업 도입 자가진단 →": "🧭 Team adoption self-check →",
+"🪟 Windows 네이티브(start.bat · WSL 불필요) · 🍎🐧 macOS/Linux(start.sh) · WSL2 · 첫 로그인 — 10쪽": "🪟 Windows native (start.bat · no WSL) · 🍎🐧 macOS/Linux (start.sh) · WSL2 · first sign-in — 10 pages"
+};
+  var RULES = [];
+  var TITLE_EN = "Building AI Capability with Generative AI | 2026 FIU All-Staff Lecture · Changgi Song";
+  var SITE_CSS = "\nhtml[lang=\"en\"] .facts li{grid-template-columns:90px 1fr}\nhtml[lang=\"en\"] .top-in{gap:12px}\nhtml[lang=\"en\"] nav.main{gap:12px;font-size:12.5px}\nhtml[lang=\"en\"] .eyebrow{letter-spacing:0}\n@media (max-width:1500px){html[lang=\"en\"] nav.main{gap:10px;font-size:12px}}\n@media (max-width:640px){html[lang=\"en\"] .facts li{grid-template-columns:78px 1fr}}\n";
+
+  var KO = /[\uac00-\ud7af]/;
+  var script = document.currentScript || document.querySelector('script[src*="i18n.js"]');
+  var theme = (script && script.dataset && script.dataset.theme) || 'dark';
+  var useBlocks = !(script && script.dataset && script.dataset.blocks === 'off');
+
+  var params;
+  try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+  var isEN = !!(params && String(params.get('lang') || '').toLowerCase() === 'en');
+
+  function norm(s) {
+    return String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  }
+  function lookup(s) {
+    var k = norm(s);
+    if (!k || !KO.test(k)) return null;
+    return Object.prototype.hasOwnProperty.call(DICT, k) ? DICT[k] : null;
+  }
+
+  /* Dynamic strings (counts, dates) — a short ordered rule list per site. */
+  function ruleify(s) {
+    if (!KO.test(s)) return null;
+    var out = s;
+    for (var i = 0; i < RULES.length; i++) {
+      try { out = out.replace(new RegExp(RULES[i][0], RULES[i][1] || 'g'), RULES[i][2]); } catch (e) {}
+    }
+    return KO.test(out) || out === s ? null : out;
+  }
+
+  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt', 'aria-description'];
+
+  function applyAttrs(root) {
+    var els = root.querySelectorAll('[placeholder],[aria-label],[title],[alt],[aria-description]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], a, v, t;
+      for (var j = 0; j < ATTRS.length; j++) {
+        a = ATTRS[j]; v = el.getAttribute(a);
+        if (!v || !KO.test(v)) continue;
+        t = lookup(v) || ruleify(v);
+        if (t != null) el.setAttribute(a, t);
+      }
+    }
+  }
+
+  function applyTextNodes(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var jobs = [], n, t, r;
+    while ((n = walker.nextNode())) {
+      if (!n.nodeValue || !KO.test(n.nodeValue)) continue;
+      t = lookup(n.nodeValue);
+      if (t != null) { jobs.push([n, t, 1]); continue; }
+      r = ruleify(n.nodeValue);
+      if (r != null) jobs.push([n, r, 0]);
+    }
+    for (var i = 0; i < jobs.length; i++) {
+      if (!jobs[i][2]) { jobs[i][0].nodeValue = jobs[i][1]; continue; }
+      var raw = jobs[i][0].nodeValue;
+      var lead = (raw.match(/^\s*/) || [''])[0];
+      var trail = (raw.match(/\s*$/) || [''])[0];
+      jobs[i][0].nodeValue = lead + jobs[i][1] + trail;
+    }
+  }
+
+  /* Block pass: a paragraph whose Korean text is split by inline markup (<b>, <br>, <em>)
+     is matched as a whole against the dictionary. Interactive or media descendants are
+     never replaced, so links, buttons, images and players keep working. */
+  var BLOCK_SEL = 'h1,h2,h3,h4,h5,h6,p,li,td,th,summary,figcaption,dt,dd,blockquote,caption,label,span,div,strong,em,b,small';
+  var GUARD = 'a,button,input,select,textarea,img,svg,video,iframe,audio,[role="button"],[onclick]';
+
+  function applyBlocks(root) {
+    var els = root.querySelectorAll(BLOCK_SEL), i, el, t;
+    for (i = 0; i < els.length; i++) {
+      el = els[i];
+      if (el.children.length === 0) continue;
+      if (!KO.test(el.textContent)) continue;
+      t = lookup(el.innerText) || lookup(el.textContent) || ruleify(el.innerText);
+      if (t == null) continue;
+      // A block that contains links or buttons is replaced only when the EN edition
+      // carries its own <a> markup (interactive parts would otherwise be lost).
+      if (el.querySelector(GUARD) && t.indexOf('<a ') === -1) continue;
+      el.innerHTML = t;
+    }
+  }
+
+  function applyAll() {
+    if (useBlocks) applyBlocks(document.body);
+    applyTextNodes(document.body);
+    applyAttrs(document.body);
+    if (TITLE_EN && document.title !== TITLE_EN) document.title = TITLE_EN;
+    document.documentElement.lang = 'en';
+  }
+
+  // ── Toggle pill ────────────────────────────────────────────────────────────
+  var CSS = '' +
+    '#lang-switch{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;' +
+    'gap:2px;padding:3px;border-radius:999px;border:1px solid var(--ls-line);background:var(--ls-bg);' +
+    '-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 22px rgba(0,0,0,.28);' +
+    'font:700 12px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;' +
+    'letter-spacing:.04em}' +
+    '#lang-switch .ls-sep{width:1px;height:16px;background:var(--ls-line)}' +
+    '#lang-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;' +
+    'border-radius:999px;color:var(--ls-dim);text-decoration:none;transition:background-color .18s,color .18s}' +
+    '#lang-switch a:hover{color:var(--ls-ink);background:var(--ls-hover)}' +
+    '#lang-switch a:focus-visible{outline:2px solid var(--ls-focus);outline-offset:2px}' +
+    '#lang-switch a[aria-current="true"]{background:var(--ls-on);color:var(--ls-onink)}' +
+    '#lang-switch[data-theme="dark"]{--ls-bg:rgba(16,20,30,.82);--ls-line:rgba(255,255,255,.18);--ls-ink:#f8fafc;' +
+    '--ls-dim:#c8d1e0;--ls-hover:rgba(255,255,255,.10);--ls-on:#e2e8f0;--ls-onink:#0b1220;--ls-focus:#7dd3fc}' +
+    '#lang-switch[data-theme="light"]{--ls-bg:rgba(255,255,255,.88);--ls-line:rgba(15,23,42,.16);--ls-ink:#0f172a;' +
+    '--ls-dim:#3f4a5c;--ls-hover:rgba(15,23,42,.06);--ls-on:#0f172a;--ls-onink:#ffffff;--ls-focus:#0ea5e9}' +
+    '@media print{#lang-switch{display:none}}';
+
+  function hrefFor(lang) {
+    var u;
+    try { u = new URL(location.href); } catch (e) { return lang === 'en' ? '?lang=en' : '?'; }
+    if (lang === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+    return u.pathname + (u.search || '') + u.hash;
+  }
+
+  function buildToggle() {
+    if (document.getElementById('lang-switch')) return;
+    var st = document.createElement('style');
+    st.textContent = CSS + SITE_CSS;
+    document.head.appendChild(st);
+    var box = document.createElement('div');
+    box.id = 'lang-switch';
+    box.setAttribute('data-theme', theme);
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Language / 언어');
+    box.innerHTML =
+      '<a href="' + hrefFor('ko').replace(/"/g, '%22') + '" lang="ko" hreflang="ko"' + (isEN ? '' : ' aria-current="true"') + '>KO</a>' +
+      '<span class="ls-sep" aria-hidden="true"></span>' +
+      '<a href="' + hrefFor('en').replace(/"/g, '%22') + '" lang="en" hreflang="en"' + (isEN ? ' aria-current="true"' : '') + '>EN</a>';
+    document.body.appendChild(box);
+  }
+
+  function start() {
+    buildToggle();
+    if (!isEN) return;
+    applyAll();
+    // dynamic content (React views, hub-nav, tab panels) — re-apply as it appears
+    var pending = false;
+    var obs = new MutationObserver(function () {
+      if (pending) return;
+      pending = true;
+      setTimeout(function () { pending = false; applyAll(); }, 60);
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
