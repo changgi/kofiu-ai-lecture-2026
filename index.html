@@ -12,6 +12,9 @@
 <meta property="og:title" content="생성형 인공지능(AI) 활용 역량 강화 | 2026 금융정보분석원(FIU) 전직원 특강">
 <meta property="og:description" content="2026.12.21 14:00–16:00 · 금융정보분석원(FIU) 전 직원 · 강사 송창기(국가기록원 기록관리교육센터) · 설립 25주년 인트로 영상 45초">
 <meta property="og:image" content="https://kofiu.archives.ai.kr/assets/video/fiu-25th-intro-poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="설립 25주년 인트로 — 금융정보분석원(FIU) 숫자로 보는 기록">
 <meta property="og:video" content="https://kofiu.archives.ai.kr/assets/video/fiu-25th-intro-720p.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1280">
@@ -126,6 +129,47 @@
   .hb-stats b{display:block;color:#D4AF37;font-size:26px;letter-spacing:-.03em}
   .hb-stats span{font-size:11.5px;color:#8C99AD}
   @media(max-width:820px){.hb-in{grid-template-columns:1fr}}
+
+  /* ── 6계층 에이전트 아키텍처 (2026-12-08) — 외부 CDN·이미지 0 ── */
+  .l6{margin:0 0 6px}
+  .l6-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin:0 0 26px;
+    font-size:11.8px;font-weight:600;color:var(--soft);letter-spacing:.05em}
+  .l6-bar b{color:var(--ink);font-weight:800;letter-spacing:0;font-size:13px}
+  .l6-bar i{font-style:normal;color:var(--line2)}
+  .l6-stack{list-style:none;padding:0;margin:0}
+  .l6-row{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr);
+    border:1px solid var(--line);border-radius:14px;background:#fff;transition:.2s}
+  .l6-row:hover{border-color:var(--line2);box-shadow:0 18px 40px -30px rgba(15,23,42,.35);transform:translateY(-2px)}
+  .l6-row+.l6-row{margin-top:42px}
+  .l6-row+.l6-row:before{content:attr(data-flow);position:absolute;left:0;top:-29px;padding-left:50px;
+    font-size:11.5px;font-weight:700;color:var(--blue);white-space:nowrap}
+  .l6-row+.l6-row:after{content:"";position:absolute;left:39px;top:-23px;width:1px;height:21px;
+    background:linear-gradient(180deg,rgba(37,99,235,.10),rgba(37,99,235,.55))}
+  .l6-no{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    border-right:1px solid var(--line);background:linear-gradient(180deg,var(--blue-t),#fff);border-radius:14px 0 0 14px}
+  .l6-row+.l6-row .l6-no:before{content:"";position:absolute;left:36px;top:-10px;width:8px;height:8px;
+    border-right:1.5px solid var(--blue);border-bottom:1.5px solid var(--blue);transform:rotate(45deg)}
+  .l6-no b{font-size:22px;font-weight:800;color:var(--blue-d);letter-spacing:-.03em;line-height:1}
+  .l6-no span{font-size:8.5px;font-weight:700;letter-spacing:.14em;color:var(--soft)}
+  .l6-body{padding:20px clamp(16px,2.4vw,26px);min-width:0}
+  .l6-k{font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--teal-d);text-transform:uppercase;margin:0 0 6px}
+  .l6-body h3{font-size:clamp(17px,2.1vw,20px);letter-spacing:-.025em;line-height:1.4;margin:0 0 7px}
+  .l6-d{font-size:15px;color:var(--muted);line-height:1.75;margin:0 0 12px;max-width:72ch}
+  .l6-d b{color:var(--ink2)}
+  .l6-chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+  .l6-chips li{font-size:12.5px;color:var(--ink2);background:var(--surf);border:1px solid var(--line);
+    border-radius:999px;padding:5px 11px;line-height:1.5}
+  .l6-chips li b{color:var(--blue-d)}
+  @media(max-width:640px){
+    .l6-row{grid-template-columns:56px minmax(0,1fr)}
+    .l6-row+.l6-row{margin-top:46px}
+    .l6-row+.l6-row:after{left:28px}
+    .l6-row+.l6-row .l6-no:before{left:24px}
+    .l6-row+.l6-row:before{padding-left:38px;font-size:10.5px;letter-spacing:-.01em}
+    .l6-no b{font-size:18px}
+    .l6-no span{font-size:7px;letter-spacing:.08em}
+    .l6-body{padding:18px 16px}
+  }
 
   /* program */
   .day{display:flex;flex-direction:column;border-top:1px solid var(--line)}
@@ -859,6 +903,77 @@
         <div><b>5</b><span>실행형 스킬</span></div>
         <div><b>75</b><span>공식 PDF 분석</span></div>
         <div><b>0.31s</b><span>6개 기관 분석</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="architecture" style="border-top:1px solid var(--line);background:linear-gradient(180deg,#fff 0%,#F8FAFC 100%)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">ARCHITECTURE · 6 LAYERS</p>
+          <h2>6계층 에이전트 아키텍처 —<br>FIU 업무에 옮긴 구조</h2>
+        </div>
+        <p>LLM·RAG·MCP·가드레일을 이야기할 때 쓰는 여섯 층을, 이 하네스가 실제로 도는 구성으로 옮겼습니다. 위에서 아래로 흐르는 것은 <b>부서 엑셀 한 장</b>이고, 아래 세 층은 그 파일이 근거 있는 STR 초안이 되도록 받치는 자리입니다.</p>
+      </div>
+      <div class="l6">
+        <p class="l6-bar"><b>업무 질문</b><i>→</i>판단<i>→</i>도구 호출<i>→</i>근거 조회<i>→</i>검증<i>→</i>배포</p>
+        <ol class="l6-stack" aria-label="FIU 6계층 에이전트 아키텍처">
+          <li class="l6-row">
+            <div class="l6-no" aria-hidden="true"><b>01</b><span>GOAL</span></div>
+            <div class="l6-body">
+              <p class="l6-k">User Goal · 업무 목표</p>
+              <h3>「이 엑셀, 어디가 수상한가」 — 6개 기관 거래를 한 줄로</h3>
+              <p class="l6-d">은행 4곳·가상자산거래소·핀테크의 엑셀을 끌어다 놓으면 통합·탐지·추적과 STR 초안까지 한 화면에서 끝납니다. 목표는 도구 체험이 아니라 <b>오늘 오후 자기 PC에서 같은 화면이 뜨는 것</b>입니다.</p>
+              <ul class="l6-chips"><li>6개 기관 52건 <b>0.31초</b></li><li>경보 23건 · 위험도 100</li><li>STR 초안 마크다운</li></ul>
+            </div>
+          </li>
+          <li class="l6-row" data-flow="↓ 질문을 네 역할이 나눠 맡는다">
+            <div class="l6-no" aria-hidden="true"><b>02</b><span>CORE</span></div>
+            <div class="l6-body">
+              <p class="l6-k">Core · LLM + 에이전트 팀</p>
+              <h3>판단은 모델이, 계산과 법령은 코드가</h3>
+              <p class="l6-d"><b>str-analyst</b>(R1~R13 탐지)·<b>kofiu-legal-advisor</b>(법령 조문 인용)·<b>cdd-sanction-checker</b>(고객확인·CTR/CDD 점검)·<b>aml-report-writer</b>(시행령 제7조 6항목 공문 초안) 네 역할이 나눠 맡습니다. 읽고 설명하는 일은 모델에, 숫자·조문·임계값은 코드에 고정했습니다.</p>
+              <ul class="l6-chips"><li>전문 에이전트 <b>4</b></li><li>실행형 스킬 <b>5</b></li><li>근거 없는 인용 <b>0</b></li></ul>
+            </div>
+          </li>
+          <li class="l6-row" data-flow="↓ 역할이 도구를 부른다">
+            <div class="l6-no" aria-hidden="true"><b>03</b><span>INFRA</span></div>
+            <div class="l6-body">
+              <p class="l6-k">Infra · Tools</p>
+              <h3>파일이 PC를 떠나지 않는 도구 세 가지</h3>
+              <p class="l6-d">브라우저 안에서만 읽는 <b>무전송 엑셀 분석기</b>(SheetJS · 서버 전송 0바이트), 넣기 전에 지우고 답을 받은 뒤 되돌리는 <b>0바이트 개인정보 마스킹기</b>, 열 이름이 제각각인 파일을 맞추는 <b>Python CLI·컬럼 매퍼</b>. 같은 파일에서 브라우저와 CLI가 같은 경보를 냅니다(교차검증 20).</p>
+              <ul class="l6-chips"><li>서버 전송 <b>0바이트</b></li><li>R1~R13 탐지규칙</li><li>7대 금융법 <b>63조문</b></li></ul>
+            </div>
+          </li>
+          <li class="l6-row" data-flow="↓ 도구가 근거를 찾는다">
+            <div class="l6-no" aria-hidden="true"><b>04</b><span>RAG</span></div>
+            <div class="l6-body">
+              <p class="l6-k">Knowledge · RAG</p>
+              <h3>공식 자료 75건과 법령 DB — 지어내지 않을 재료</h3>
+              <p class="l6-d">연차보고서 6개 판본(2019~2024)·제재공시 31건·보도자료 33건을 페이지 단위로 판독해 수치를 확인했습니다. 2024년 STR <b>1,084,143건</b>, CTR 약 <b>2,059만 건</b> 같은 숫자와 7개 법령 조문 63개가 탐지 규칙의 근거입니다.</p>
+              <ul class="l6-chips"><li>공식 PDF <b>75건</b></li><li>7대 금융법 63조문</li><li>제재 사례 5건</li></ul>
+            </div>
+          </li>
+          <li class="l6-row" data-flow="↓ 근거를 검증한다">
+            <div class="l6-no" aria-hidden="true"><b>05</b><span>EVAL</span></div>
+            <div class="l6-body">
+              <p class="l6-k">Safety &amp; Eval · 가드레일</p>
+              <h3>망분리에서도 돌고, 모든 변경은 승인과 로그로</h3>
+              <p class="l6-d">파일이 밖으로 나가지 않는 구조 자체가 첫 가드레일입니다. 회귀 검사 <b>417/417</b>, 교차검증 20개, 가상 2만 건에서 브라우저·CLI 경보 <b>231건 1:1 일치</b>. 결과가 애매하면 “왜 그렇게 묶었는지 근거를 표로” 되묻고, 마지막 판단은 사람이 합니다(Human Review).</p>
+              <ul class="l6-chips"><li>회귀 <b>417/417</b></li><li>망분리 · 0바이트</li><li>승인 · 로그</li><li>Human Review</li></ul>
+            </div>
+          </li>
+          <li class="l6-row" data-flow="↓ 검증을 통과한 것만 손에 쥔다">
+            <div class="l6-no" aria-hidden="true"><b>06</b><span>DEPLOY</span></div>
+            <div class="l6-body">
+              <p class="l6-k">Deployment · 배포</p>
+              <h3>인터넷 없이도 시작되는 오프라인 ZIP</h3>
+              <p class="l6-d">압축을 풀고 Windows는 <b>start.bat</b> 더블클릭, macOS·Linux는 <b>start.sh</b> 한 줄, WSL은 <b>start-wsl.ps1</b>. 12개 파일 33.7MB에 하네스·법령 DB·실습 데이터·매뉴얼이 들어 있습니다. 3분 시연과 샘플 6종은 <b>kofiu.archives.ai.kr/harness</b>에서 바로.</p>
+              <ul class="l6-chips"><li>오프라인 ZIP</li><li>Windows · macOS · Linux</li><li>배포 12개 파일 33.7MB</li></ul>
+            </div>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
