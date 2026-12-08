@@ -502,24 +502,8 @@ body.sr-on .ms-toast{display:none}
   .pk-msg.ok{color:var(--ok)} .pk-msg.bad{color:var(--crit)}
   @media(max-width:860px){.pk-in{grid-template-columns:1fr}}
 </style>
-<script>
-/*  언어 판별 — URL(?lang) > 저장된 선택 > Asia/Seoul·ko 로케일이면 ko, 그 외 en.
-   영문판은 같은 내용을 정적 영문 페이지(harness/en.html)로 제공합니다. */
-(function () {
-  var p = null, s = null;
-  try { p = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-  try { s = localStorage.getItem('pickle-lang'); } catch (e) {}
-  var lang = (p === 'ko' || p === 'en') ? p : ((s === 'ko' || s === 'en') ? s : null);
-  if (!lang) {
-    try {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      var nl = String(navigator.language || navigator.userLanguage || '').toLowerCase();
-      lang = (tz === 'Asia/Seoul' || nl.indexOf('ko') === 0) ? 'ko' : 'en';
-    } catch (e) { lang = 'ko'; }
-  }
-  if (lang === 'en') location.replace('en.html?lang=en');
-})();
-</script>
+<script id="lang-boot">/* KO/EN — 접속 환경(시간대+브라우저 언어) 자동 판별, 첫 페인트 전에 확정한다. 영문이면 정적 영문판(en.html)으로 바로 넘긴다 — 국문 본문을 그리지 않는다. */
+(function(){try{var K=['pickle-lang'],m=location.search.match(/[?&]lang=(en|ko)\b/),q=m?m[1]:'',s='';try{for(var i=0;i<K.length;i++){var v=(localStorage.getItem(K[i])||'').toLowerCase();if(v==='en'||v==='ko'){s=v;break}}}catch(e){}var L=q||s||(function(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'',nl=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();if(tz==='Asia/Seoul'||nl.indexOf('ko')===0)return 'ko'}catch(e){}return 'en'})();var r=document.documentElement;r.setAttribute('lang',L);r.setAttribute('data-lang',L);if(L==='en'){try{history.replaceState(null,'','en.html?lang=en')}catch(e){}location.replace('en.html?lang=en')}}catch(e){}})();</script>
 </head>
 <body>
 

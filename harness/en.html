@@ -2,6 +2,8 @@
 <html lang="en" data-lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<script id="lang-boot">/* KO/EN — 영문판. ?lang=ko 로 들어오면 국문판으로 넘긴다. 국문판·영문판이 같은 저장 키(pickle-lang)를 쓰므로 판별이 어긋나지 않는다. */
+(function(){try{var r=document.documentElement;r.setAttribute('lang','en');r.setAttribute('data-lang','en');var m=location.search.match(/[?&]lang=(en|ko)\b/),q=m?m[1]:'';if(q==='ko'){try{localStorage.setItem('pickle-lang','ko')}catch(e){}location.replace('/harness/?lang=ko');return}if(q==='en'){try{localStorage.setItem('pickle-lang','en')}catch(e){}}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
