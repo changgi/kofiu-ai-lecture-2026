@@ -36,7 +36,7 @@
 - **🎬 시네마 키네틱 `#intro` 두 번째 필름** — `assets/video/fiu-25th-cinema-kinetic-720p.mp4`(51초 · 1280×720 · 30fps · H.264/AAC · faststart · 23.3MB)를
   포털 `#intro`와 `/presenter/` 발표자 콘솔에 탑재했습니다. 기존 42초 오프닝과 **탭 한 번(I · O 단축키 포함)** 으로 전환하며, 아홉 구간(25주년 0:00 · 62,055건 0:02 · 312배 0:04 · 1,333,391건 0:10 · 43명 0:13 · 평균 5개월 0:15 · 100억 원 0:18 · RBA 0:23 · 다음 25년 0:37)을 누르면 그 장면부터 재생됩니다.
   두 영상 모두 `assets/video/` 에서 직접 서빙되어 **Range(206) 스트리밍**으로 동작합니다(로컬·라이브 실측).
-- **🧰 제작 키트 `tools/cinema-kinetic-harness/`** — 이 영상을 낳은 파이프라인을 그대로 옮겼습니다: `SKILL.md`(`cinema-kinetic-video` 스킬) · `scripts/build_cinema_kinetic.py`(JSON 스토리보드 → 1280×720 30fps) · `presets/fiu-25th.json`(51초 최종 레시피) · `tests/verify_cinema_kinetic.py`(ffprobe 6항목).
+- **🧰 제작 키트 `tools/cinema-kinetic-harness/` (v2.2)** — 이 영상을 낳은 파이프라인을 그대로 옮겼습니다: `SKILL.md`(`cinema-kinetic-video` 스킬) · `scripts/build_cinema_kinetic.py`(JSON 스토리보드 → 1280×720 30fps) · `scripts/subtitle_qa.py`(**자막 품질 게이트 R1~R7** — `--export-srt` 직후 자동) · `scripts/reels_split916.py`(9:16 리캡·홍보 릴스, 2패스 -16 LUFS) · `presets/fiu-25th.json`(51초 최종 레시피) · `tests/verify_cinema_kinetic.py`(ffprobe 6항목) · `tests/verify_subtitle_qa.py`(10항목).
   렌더 스크립트는 `--assets-root` 로 상대 경로를 풀고 한글 폰트를 `fonts/`·OS 기본값에서 찾도록 손봐, 다른 일정·안내 영상에도 그대로 씁니다.
 - **✅ CI·QA** — `tools/cinema-kinetic-harness/ci/verify-cinema-kinetic.yml`(CI 정의, `.github/workflows/`로 복사하면 켜짐 — GitHub App `Workflows` 권한 필요)과 `qa_package_v34.py` 정적 검사(ffprobe 6항목 포함)로 검증합니다.
 - **검증** — `verify_cinema_kinetic.py` 6/6 PASS · `design_17_audit.py` 100.0 A+(포털·발표자 콘솔) · 로컬 브라우저 점검(1920·390: 가로 넘침 0 · 콘솔 오류 0 · 탭 전환·구간 이동·모달 ESC) · Range 206 실측.
@@ -99,7 +99,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | `assets/workbook-data.js` | 워크북 표시 정보 — 부서·업무 6 · 난이도 3 · 소요 분 · 쓰는 법/주의 · 등급 3 · 망분리 6 · 체크리스트 8 · 프롬프트 사용 Q&A 6 (현장 Q&A 15선은 `presenter/qa-data.js` 재사용) |
 | `assets/workbook.js` | 워크북 화면 + `.doc` 생성기 — WordprocessingML A4 · UTF-8 BOM · 한글용 `.doc` · 인쇄, 브라우저 로컬 생성(외부 전송 0B) |
 | `case-somungi/` | 1870년 소문기(疎文記) 사례 — 보고서 PDF·HWPX·MD, 발표 PPTX, 카드뉴스 5컷, 30초 영상 |
-| `tools/cinema-kinetic-harness/` | **시네마 키네틱 영상 제작 키트** — `SKILL.md`(`cinema-kinetic-video` 스킬) · `scripts/build_cinema_kinetic.py`(JSON 스토리보드 → 1280×720 30fps · Pillow 결정적 한글 숫자 · Hyunsu 낭독 · BGM 사이드체인 덕킹 · faststart) · `presets/fiu-25th.json`(51초 최종 레시피) · `tests/verify_cinema_kinetic.py`(ffprobe 6항목) · `ci/verify-cinema-kinetic.yml` |
+| `tools/cinema-kinetic-harness/` | **시네마 키네틱 영상 제작 키트 v2.2** — `SKILL.md`(`cinema-kinetic-video` 스킬) · `scripts/build_cinema_kinetic.py`(JSON 스토리보드 → 1280×720 30fps · Pillow 결정적 한글 숫자 · Hyunsu 낭독 · BGM 사이드체인 덕킹 · faststart) · `scripts/subtitle_qa.py`(자막 R1~R7) · `scripts/reels_split916.py`(9:16 릴스 · -16 LUFS) · `presets/fiu-25th.json`(51초 최종 레시피) · `tests/verify_cinema_kinetic.py`(ffprobe 6항목) · `tests/verify_subtitle_qa.py`(10항목) · `ci/verify-cinema-kinetic.yml` |
 | `qa_portal_v20.py` | 포털 검색·추천기 브라우저 점검(데스크톱 1920×1080 / 모바일 390×844, 42검사) |
 | `qa_portal_v21.py` | **실무 프롬프트 빌더 점검** — 12종 조립·변수·슬롯·복사·해시 딥링크·`#masker` 직결·두 뷰포트 넘침/글자/오류 (100검사) |
 | `qa_portal_v22.py` | QR 인라인 디코딩 · 공문서·한글 표 복사 · 3단 파이프라인 (48검사) |

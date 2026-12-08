@@ -38,9 +38,14 @@ jobs:
           python3 -m py_compile tools/cinema-kinetic-harness/scripts/build_cinema_kinetic.py
           python3 -m py_compile tools/cinema-kinetic-harness/scripts/beat_snap.py
           python3 -m py_compile tools/cinema-kinetic-harness/scripts/srt_export.py
+          python3 -m py_compile tools/cinema-kinetic-harness/scripts/subtitle_qa.py
+          python3 -m py_compile tools/cinema-kinetic-harness/scripts/reels_split916.py
 
       - name: beat_snap 자가 검증 (클릭 트랙 → 온셋·스냅)
         run: python3 tools/cinema-kinetic-harness/scripts/beat_snap.py --self-test | tee beat.log
+
+      - name: 자막 QA R1~R7 자체 검증 (규칙별 위반 탐지 10항목)
+        run: python3 tools/cinema-kinetic-harness/tests/verify_subtitle_qa.py | tee qa.log
 
       - name: 탑재 영상 검증 (verify_cinema_kinetic.py)
         run: |
@@ -56,5 +61,6 @@ jobs:
             echo '```'
             cat verify.log 2>/dev/null || echo "(no verify log)"
             cat beat.log 2>/dev/null || true
+            cat qa.log 2>/dev/null || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
