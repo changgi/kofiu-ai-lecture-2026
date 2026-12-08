@@ -1730,7 +1730,10 @@ h2.slide-h small{font-size:.5em;font-weight:500;color:#64748B}
 /* v2.8 — 화면 우상단 보조 버튼은 마우스를 올릴 때만 (본문 머리글과 겹치지 않게) */
 .ovtop{opacity:0;transition:opacity .16s}
 .ovtop:hover,.ovtop:focus-within,.ovtop:focus-visible{opacity:1}
-@media (hover:none){.ovtop{opacity:.5}}
+/* v2.8.1 — .ovtop.presc가 특이성으로 위 규칙을 이겨 늘 62%로 머리글「2026. 12. 21. …」을 덮었다 */
+.ovtop.presc{opacity:0}
+.ovtop.presc:hover,.ovtop.presc:focus-within,.ovtop.presc:focus-visible{opacity:1}
+@media (hover:none){.ovtop{opacity:.5}.ovtop.presc{opacity:.5}}
 
 /* v2.9 — 모바일(390)에서는 데스크톱 확대·프레임을 되돌린다 */
 @media (max-width:900px){
