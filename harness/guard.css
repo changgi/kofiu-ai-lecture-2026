@@ -1,0 +1,3 @@
+/* 폭 가드 — 390px 로딩 전환 프레임에서 일시적으로 늘어난 가로 폭을 화면에 내보내지 않는다.
+   (design-17 G4 · ui-craft v1.3 G3 mobile_clip 공통 요건) */
+html, body { overflow-x: clip; }

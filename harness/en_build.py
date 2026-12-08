@@ -81,6 +81,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="alternate" hreflang="ko" href="https://kofiu.archives.ai.kr/harness/">
 <link rel="alternate" hreflang="en" href="https://kofiu.archives.ai.kr/harness/en.html">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="guard.css">
 <style>
 __CSS__
 __EXTRA__
