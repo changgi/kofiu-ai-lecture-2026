@@ -1,0 +1,21 @@
+name: portal-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lang-boot:
+    name: KO/EN language bootstrap on every page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 모든 공개 면에 lang-boot 이 있는가 (14면)
+        run: python3 scripts/check_lang_boot.py --list
+      - name: 패처가 더 반영할 것이 남아 있지 않은가
+        run: python3 scripts/lang_boot_patch.py --check --strict
