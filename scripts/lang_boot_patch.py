@@ -132,19 +132,28 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--write", action="store_true", help="파일에 반영(없으면 검사만)")
     ap.add_argument("--check", action="store_true", help="현재 상태만 출력")
+    ap.add_argument("--strict", action="store_true", help="--check 와 함께: 반영이 필요한 파일이 있으면 exit 1 (CI)")
     args = ap.parse_args(argv)
     write = args.write and not args.check
     missing = 0
+    pending = []
     for path, (mode, target) in PAGES.items():
         if not os.path.exists(os.path.join(ROOT, path)):
             print(f"  ! 없음: {path}")
             missing += 1
             continue
         changed = patch(path, mode, target, write)
+        if changed:
+            pending.append(path)
         flag = "기록" if (changed and write) else ("필요" if changed else "같음")
         print(f"  {flag}  {path:34s} mode={mode}")
-    print(f"\n{'반영 완료' if write else '검사 완료'} · 대상 {len(PAGES)} · 없음 {missing}")
-    return 1 if missing else 0
+    print(f"\n{'반영 완료' if write else '검사 완료'} · 대상 {len(PAGES)} · 없음 {missing} · 반영 필요 {len(pending)}")
+    if missing:
+        return 1
+    if args.strict and pending:
+        print("  --strict: 반영이 필요한 파일이 있습니다 → python3 scripts/lang_boot_patch.py --write")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
