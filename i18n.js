@@ -602,8 +602,19 @@
   var qLang = '', savedLang = '';
   try { qLang = String((params && params.get('lang')) || '').toLowerCase(); } catch (e) { qLang = ''; }
   try { savedLang = String(localStorage.getItem(LKEY) || '').toLowerCase(); } catch (e) { savedLang = ''; }
+  /* 포털 공통 키(pickle-lang)도 본다 — /en/·/harness/ 영문판에서 고른 언어가 홈까지 이어진다. */
+  if (savedLang !== 'ko' && savedLang !== 'en') {
+    try {
+      var pl = String(localStorage.getItem('pickle-lang') || '').toLowerCase();
+      if (pl === 'ko' || pl === 'en') savedLang = pl;
+    } catch (e) { /* noop */ }
+  }
 
   function autoLang() {
+    /* 검색·미리보기 봇은 국문으로 둔다 — 색인·공유 카드가 한국어로 유지된다(lang-boot 와 같은 규칙). */
+    try {
+      if (/bot|crawl|spider|slurp|preview|facebookexternalhit|kakaotalk|naver|daum|twitterbot|linkedinbot|telegrambot|whatsapp|slackbot|discordbot|embedly|quora/i.test(navigator.userAgent || '')) return 'ko';
+    } catch (e) { /* noop */ }
     try {
       var tz = '';
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { tz = ''; }
@@ -718,6 +729,8 @@
     applyAttrs(document.body);
     if (TITLE_EN && document.title !== TITLE_EN) document.title = TITLE_EN;
     document.documentElement.lang = 'en';
+    /* 번역이 붙었다 — <head> lang-boot 가 잠가 둔 본문을 푼다(깜빡임 0) */
+    try { document.documentElement.setAttribute('data-i18n-ready', '1'); } catch (e) { /* noop */ }
   }
 
   // ── Toggle pill ────────────────────────────────────────────────────────────
@@ -765,6 +778,9 @@
   }
 
   function start() {
+    if (!isEN) {
+      try { document.documentElement.setAttribute('data-i18n-ready', '1'); } catch (e) { /* noop */ }
+    }
     buildToggle();
     if (!isEN) return;
     applyAll();
