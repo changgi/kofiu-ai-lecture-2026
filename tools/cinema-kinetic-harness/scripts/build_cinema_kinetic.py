@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""cinema-kinetic v2.2 — JSON 스토리보드 → 1280×720 30fps 시네마 키네틱 MP4.
+"""cinema-kinetic v2.4 — JSON 스토리보드 → 1280×720 30fps 시네마 키네틱 MP4.
+
+v2.4 추가 (2026-12-10)
+  · 씬 프리셋 3종 — card.scene = data-storytelling | annotated-reveal | dual-compare
+    (scripts/data_scenes.py · The Straits Times 스크롤리텔링 실측에서 뽑은 데이터 저널리즘 씬)
+  · --no-narration       낭독 없이 무음 트랙으로 렌더(테스트·시각 검수용)
 
 v2.2 추가 (2026-12-08)
   · --export-srt 뒤에 자막 품질 게이트 R1~R7 자동 실행(scripts/subtitle_qa.py)
@@ -33,11 +38,13 @@ try:
     from beat_snap import detect_onsets, snap_time
     from srt_export import write_srt
     from subtitle_qa import audit as subtitle_audit
+    from data_scenes import DRAWERS as DATA_DRAWERS, with_alpha as DATA_WITH_ALPHA, validate_spec as validate_scene_spec
 except ImportError:  # 다른 폴더에서 불러올 때도 같은 키트의 beat_snap 을 찾는다
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from beat_snap import detect_onsets, snap_time
     from srt_export import write_srt
     from subtitle_qa import audit as subtitle_audit
+    from data_scenes import DRAWERS as DATA_DRAWERS, with_alpha as DATA_WITH_ALPHA, validate_spec as validate_scene_spec
 
 W, H, FPS = 1280, 720, 30
 
@@ -135,7 +142,19 @@ async def gen_tts(beats, voice, work_dir):
     return paths
 
 
-def render_overlays(spec, work_dir):
+def gen_silence(count, work_dir):
+    """--no-narration: 낭독 자리에 0.3초 무음을 넣어 오디오 그래프를 그대로 유지한다."""
+    paths = []
+    for idx in range(max(1, count)):
+        out = os.path.join(work_dir, f"vo_{idx:02d}.mp3")
+        subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+                        "-t", "0.3", "-q:a", "9", "-acodec", "libmp3lame", out],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        paths.append(out)
+    return paths
+
+
+def render_overlays(spec, work_dir, root="."):
     f_bold = find_font(True)
     f_med = find_font(False)
     _fc = {}
@@ -174,6 +193,15 @@ def render_overlays(spec, work_dir):
             if c["start"] <= t < c["end"]:
                 active = c
                 break
+
+        scene = active.get("scene", "kinetic")
+        if scene in DATA_DRAWERS:
+            ov = DATA_DRAWERS[scene](Image.new("RGBA", (W, H), (0, 0, 0, 0)), active,
+                                     t - float(active["start"]), W, H, ft, root,
+                                     clamp((ov_start + t) / total_sec))
+            ov = DATA_WITH_ALPHA(ov, master_a)
+            ov.save(os.path.join(ov_dir, f"o_{i:04d}.png"), compress_level=1)
+            continue
 
         pill_top(d, active["pill"], ft(18, True), int(245 * master_a))
         lt = t - active["start"]
@@ -254,11 +282,22 @@ def main():
     ap.add_argument("--srt-bom", action="store_true",
                     help="자막을 BOM 있는 UTF-8 로 저장(구형 Windows 메모장). 기본은 BOM 없음")
     ap.add_argument("--qa-max-chars", type=int, default=42, help="자막 QA R3 최대 글자 수(기본 42)")
+    ap.add_argument("--no-narration", action="store_true",
+                    help="낭독을 합성하지 않고 무음 트랙으로 렌더한다(테스트·시각 검수용)")
     args = ap.parse_args()
 
     with open(args.spec, encoding="utf-8") as f:
         spec = json.load(f)
     root = os.path.abspath(args.assets_root)
+
+    try:
+        validate_scene_spec(spec)
+    except ValueError as exc:
+        print(f"[scene-spec] {exc}", file=sys.stderr)
+        raise SystemExit(2)
+    scenes = sorted({c.get("scene", "kinetic") for c in spec.get("cards", [])})
+    if scenes != ["kinetic"]:
+        print(f"[scene-spec] PASS · scenes={','.join(scenes)}")
 
     if args.beat_sync:
         apply_beat_sync(spec, root)
@@ -267,7 +306,11 @@ def main():
     os.makedirs(os.path.dirname(out_abs), exist_ok=True)
     work_dir = tempfile.mkdtemp(prefix=".ck_build_", dir=os.path.dirname(out_abs))
     try:
-        vo_paths = asyncio.run(gen_tts(spec["narrations"], spec.get("voice", "ko-KR-HyunsuMultilingualNeural"), work_dir))
+        narrations = spec.get("narrations") or []
+        if args.no_narration:
+            vo_paths = gen_silence(len(narrations), work_dir)
+        else:
+            vo_paths = asyncio.run(gen_tts(narrations, spec.get("voice", "ko-KR-HyunsuMultilingualNeural"), work_dir))
         if args.export_srt:
             write_srt(spec["narrations"], vo_paths, args.export_srt, bom=args.srt_bom)
             print("Saved SRT:", args.export_srt)
@@ -286,7 +329,7 @@ def main():
                 print("    report:", qa_json)
                 if not report["ok"] and args.qa_strict:
                     raise SystemExit(1)
-        ov_dir = render_overlays(spec, work_dir)
+        ov_dir = render_overlays(spec, work_dir, root)
 
         cmd = ["ffmpeg", "-y"]
         for c in spec["opening_clips"]:
@@ -336,7 +379,7 @@ def main():
         fc.append(f"{''.join(v_segs)}concat=n={len(v_segs)}:v=1:a=0{look_suffix},fade=t=out:st={total_dur-2.4:.2f}:d=2.4[vout]")
 
         vo_tags = []
-        for k, nb in enumerate(spec["narrations"]):
+        for k, nb in enumerate(spec.get("narrations") or []):
             ms = int(round(nb["at"] * 1000))
             fc.append(f"[{vo_start_idx + k}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay={ms}|{ms}[na_{k}]")
             vo_tags.append(f"[na_{k}]")

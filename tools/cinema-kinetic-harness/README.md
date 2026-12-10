@@ -8,6 +8,10 @@
 검수 시트)와 **자막 품질 게이트 R1~R7**(`scripts/subtitle_qa.py`)을 더했습니다.
 자막은 이제 BOM 없는 UTF-8로, 줄당 42자·최대 2줄로 접혀 나오고 `--export-srt` 직후 검사가 돕니다.
 
+**v2.4** — **데이터 저널리즘 씬 3종**(`data-storytelling` · `annotated-reveal` · `dual-compare`).
+Straits Times 스크롤리텔링 실측을 영상 안무로 옮겼다. 스펙 검사기가 라벨 없는 주석·이름 없는 비교를 빌드 전에 거부하고,
+`--no-narration` 으로 시각 검수용 무음 렌더를 뽑는다. `examples/data-scenes/make_demo.py` 18초 데모 · 자기검증 21/21.
+
 **v2.3** — **무음 자동 컷**(`scripts/silence_cut.py`). 1.5초 이상 침묵만 골라 비파괴 컷 리스트
 (JSON·EDL)를 만들고, 그대로 이어 붙인 편집본을 렌더한 뒤 길이·A/V 동기까지 검증합니다.
 
@@ -24,7 +28,10 @@ cinema-kinetic-harness/
 ├── presets/fiu-25th.json           ← 실제 사용한 51초 최종 레시피
 ├── presets/song-changgi.json       ← 44초 소개 영상(필름룩 + 모션 4종 + 비트싱크)
 ├── presets/recap-916.json          ← 9:16 리캡 릴스 레시피
+├── scripts/data_scenes.py           ← 씬 3종 렌더러 + 스펙 검사기
+├── examples/data-scenes/make_demo.py ← 18초 데모 렌더(+ffprobe 6항목)
 ├── tests/verify_cinema_kinetic.py  ← ffprobe 6항목 검증
+├── tests/verify_data_scenes.py     ← 씬·스펙·픽셀 자기검증 21항목
 ├── tests/verify_subtitle_qa.py     ← 자막 QA 규칙별 자체 검증 10항목
 ├── tests/verify_reels_split916.py  ← 릴스 구조·길이·음량·검수시트·리포트 21항목
 ├── tests/verify_silence_cut.py     ← 무음 컷 탐지·EDL·렌더·검증 27항목

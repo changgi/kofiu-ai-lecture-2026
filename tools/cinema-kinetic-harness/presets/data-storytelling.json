@@ -1,0 +1,50 @@
+{
+  "title": "빛이 삼킨 밤 — 데이터 저널리즘 씬 프리셋 (v2.4)",
+  "voice": "ko-KR-HyunsuMultilingualNeural",
+  "total_duration": 18.0,
+  "look": "warm-documentary",
+  "bgm": "bgm.wav",
+  "opening_clips": [{ "path": "open.mp4", "ss": 0, "dur": 6 }],
+  "mid_clips": [{ "path": "mid.mp4", "ss": 0, "dur": 6 }],
+  "closing_clips": [{ "path": "close.mp4", "ss": 0, "dur": 6 }],
+  "overlay_window": { "start": 6.0, "duration": 6.0 },
+  "cards": [
+    {
+      "scene": "data-storytelling", "start": 0.0, "end": 1.5,
+      "kicker": "탑다운 · 위성", "year": "2012", "unit": "VIIRS 연간 야간 조도",
+      "main_text": "지구는 밝아졌다", "sub_label": "2012 → 2025 · 연평균 9.6%", "main_size": 72
+    },
+    {
+      "scene": "data-storytelling", "start": 1.5, "end": 3.0,
+      "kicker": "탑다운 · 위성", "year": "2025", "unit": "세계 주요 도시 대조",
+      "main_text": "싱가포르, 세계 최고 밝기", "sub_label": "뉴욕·도쿄·서울과 어깨를 나란히", "main_size": 58
+    },
+    {
+      "scene": "annotated-reveal", "start": 3.0, "end": 4.5,
+      "stage_image": "ground.png", "kicker": "바텀업 · 현장",
+      "caption": "2026-11-30 22:00~24:00 · 마리나베이 현장 관측",
+      "reveal_at": 0.15, "reveal_gap": 0.28,
+      "annotations": [
+        { "x": 0.18, "y": 0.30, "w": 0.13, "h": 0.26, "label": "가로등", "inset": "crop.png" },
+        { "x": 0.46, "y": 0.52, "w": 0.12, "h": 0.22, "label": "벤치등", "inset": "crop.png" },
+        { "x": 0.66, "y": 0.24, "w": 0.11, "h": 0.20, "label": "건물등", "inset": "crop.png" },
+        { "x": 0.80, "y": 0.56, "w": 0.10, "h": 0.18, "label": "공사등", "inset": "crop.png" }
+      ]
+    },
+    {
+      "scene": "dual-compare", "start": 4.5, "end": 6.0,
+      "kicker": "괴리", "delta": "위성은 밝다 · 현장은 더 밝다",
+      "split": 0.52,
+      "sources": {
+        "a": { "label": "위성(탑다운)", "image": "satellite.png" },
+        "b": { "label": "현장 계측(바텀업)", "image": "ground.png" }
+      }
+    }
+  ],
+  "narrations": [
+    { "at": 6.4, "narration": "위성은 2012년보다 2025년의 밤이 더 밝다고 말합니다." },
+    { "at": 7.9, "narration": "그러나 위성은 수평으로 퍼지는 빛과 푸른 파장을 담지 못합니다." },
+    { "at": 9.6, "narration": "바닥에서 잰 밤하늘은 14.62 매그니튜드. 맨눈으로 별은 하나도 보이지 않았습니다." },
+    { "at": 11.2, "narration": "두 출처를 나란히 놓으면, 위성이 놓친 빛이 드러납니다." }
+  ]
+}

@@ -1,9 +1,9 @@
 ---
 name: cinema-kinetic-video
-description: "v2.3 — Builds broadcast-grade continuous-cinema shadowed kinetic-typography explainer videos (Korean/English) from a JSON storyboard spec: seamless B-roll, librosa/numpy beat-snapping, Lemo Opuscar film look presets, Video ShotCraft motion easing recipes, zero-garble Pillow typography, HyunsuMultilingualNeural narration, SRT caption export with R1-R7 subtitle QA gate, sidechain-ducked BGM, and moving closing clip. Also renders 9:16 split-screen recap/promo reels, and cuts silence over 1.5s out of lecture/interview footage with a non-destructive cut list (JSON/EDL) plus a verified jump-cut render."
+description: "v2.4 — Builds broadcast-grade continuous-cinema shadowed kinetic-typography explainer videos (Korean/English) from a JSON storyboard spec: seamless B-roll, librosa/numpy beat-snapping, Lemo Opuscar film look presets, Video ShotCraft motion easing recipes, zero-garble Pillow typography, HyunsuMultilingualNeural narration, SRT caption export with R1-R7 subtitle QA gate, sidechain-ducked BGM, and moving closing clip. Also renders 9:16 split-screen recap/promo reels, and cuts silence over 1.5s out of lecture/interview footage with a non-destructive cut list (JSON/EDL) plus a verified jump-cut render."
 ---
 
-# Cinema Kinetic Video Skill (v2.3)
+# Cinema Kinetic Video Skill (v2.4)
 
 Produces 16:9 (1280×720, 30fps, H.264/AAC) documentary & executive briefing videos,
 and **9:16 (1080×1920, 30fps) split-screen recap/promo reels**.
@@ -18,6 +18,30 @@ and **9:16 (1080×1920, 30fps) split-screen recap/promo reels**.
 6. **SRT Captions + QA gate** — `--export-srt out.srt` writes narration cues timed by measured TTS length, wraps them to ≤2 lines × 42 chars, and **runs R1–R7 QA** (`scripts/subtitle_qa.py`). UTF-8 **without BOM** by default (R7).
 7. **Warm Documentary Voice** — `ko-KR-HyunsuMultilingualNeural` + `bass=g=2.5:f=140` + `sidechaincompress` BGM ducking + generous moving outro.
 8. **Portable Paths & Fonts** — `--assets-root` resolves relative clip/BGM paths; Korean fonts are looked up in `fonts/`, `CINEMA_KINETIC_FONT_*` env vars, then OS defaults (Linux/macOS/Windows).
+
+## 데이터 저널리즘 씬 프리셋 (v2.4 · 2026-12-10)
+
+The Straits Times 스크롤리텔링 「What Singapore loses to the light」 실측에서 뽑은 **씬 3종**을 영상에 이식했다.
+스크롤 대신 프레임 시간(t)으로 같은 안무를 만든다 — 기사와 발표 영상이 같은 문법으로 말하게.
+
+| `card.scene` | 화면 | 쓰는 곳 |
+|---|---|---|
+| `data-storytelling` | 검은 캔버스 + 격자 + 큰 연도/지표 + 색 램프 범례(Darker→Brighter) | 거시 지표·탑다운 도입 |
+| `annotated-reveal` | 현장 사진 + 주석 콜아웃(노란 상자 · 라벨 · 인셋 크롭), 0.35초 간격 순차 등장 | 현장·바텀업 증거 |
+| `dual-compare` | 두 출처 분할 비교 + 분할 핸들 + 간극 칩(`delta`) | 괴리 공개 |
+| `kinetic` (기본) | 기존 시네마 키네틱 카드 | 그 외 전부 |
+
+```bash
+# 실제 렌더 + ffprobe 6/6 (18초 · 무음 트랙)
+python3 examples/data-scenes/make_demo.py
+# 씬 자기검증 21항목(픽셀·스펙·스태거) + 렌더까지
+python3 tests/verify_data_scenes.py --render
+```
+
+- 스펙 검사: `scripts/data_scenes.py:validate_spec` 이 **라벨 없는 주석·0~1 밖 좌표·이름 없는 비교**를 빌드 전에 거부한다(종료코드 2).
+- `--no-narration` — 낭독 없이 0.3초 무음 트랙으로 렌더(테스트·시각 검수).
+- ⚠️ 필름룩 `noir-editorial`(hue=s=0.15)은 accent 금색을 회색으로 만든다. 데이터 씬은 `warm-documentary` 또는 `cinematic-navy`, 아니면 `look` 생략.
+- 기사 사진은 쓰지 않는다 — 데모는 절차적 합성 이미지(저작권 안전).
 
 ## 자막 품질 게이트 R1~R7 (v2.2 · 2026-12-08)
 
