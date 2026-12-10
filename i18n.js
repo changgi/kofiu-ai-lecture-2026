@@ -739,19 +739,19 @@
   // ── Toggle pill ────────────────────────────────────────────────────────────
   var CSS = '' +
     '#lang-switch{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;' +
-    'gap:2px;padding:3px;border-radius:999px;border:1px solid var(--ls-line);background:var(--ls-bg);' +
-    '-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 22px rgba(0,0,0,.28);' +
+    'gap:2px;padding:3px;border-radius:2px;border:1px solid var(--ls-line);background:var(--ls-bg);' +
+    '' +
     'font:700 12px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;' +
     'letter-spacing:.04em}' +
     '#lang-switch .ls-sep{width:1px;height:16px;background:var(--ls-line)}' +
     '#lang-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;' +
-    'border-radius:999px;color:var(--ls-dim);text-decoration:none;transition:background-color .18s,color .18s}' +
+    'border-radius:2px;color:var(--ls-dim);text-decoration:none;transition:background-color .18s,color .18s}' +
     '#lang-switch a:hover{color:var(--ls-ink);background:var(--ls-hover)}' +
     '#lang-switch a:focus-visible{outline:2px solid var(--ls-focus);outline-offset:2px}' +
     '#lang-switch a[aria-current="true"]{background:var(--ls-on);color:var(--ls-onink)}' +
-    '#lang-switch[data-theme="dark"]{--ls-bg:rgba(16,20,30,.82);--ls-line:rgba(255,255,255,.18);--ls-ink:#f8fafc;' +
+    '#lang-switch[data-theme="dark"]{--ls-bg:#10141E;--ls-line:rgba(255,255,255,.18);--ls-ink:#f8fafc;' +
     '--ls-dim:#c8d1e0;--ls-hover:rgba(255,255,255,.10);--ls-on:#e2e8f0;--ls-onink:#0b1220;--ls-focus:#7dd3fc}' +
-    '#lang-switch[data-theme="light"]{--ls-bg:rgba(255,255,255,.88);--ls-line:rgba(15,23,42,.16);--ls-ink:#0f172a;' +
+    '#lang-switch[data-theme="light"]{--ls-bg:#FFFFFF;--ls-line:rgba(15,23,42,.16);--ls-ink:#0f172a;' +
     '--ls-dim:#3f4a5c;--ls-hover:rgba(15,23,42,.06);--ls-on:#0f172a;--ls-onink:#ffffff;--ls-focus:#0ea5e9}' +
     '@media print{#lang-switch{display:none}}';
 
