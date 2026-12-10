@@ -126,16 +126,15 @@ h2.slide-h small{font-size:.55em;font-weight:400;color:#5B6879;letter-spacing:0}
 .pk-cmd .cbtn:hover{background:rgba(37,99,235,.6)}
 .pk-cmd .cbtn.done{background:var(--teal);border-color:var(--teal);color:#fff}
 .toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,16px);z-index:130;opacity:0;pointer-events:none;
-  background:#0B1220;color:#F8FAFC;font-size:14px;font-weight:700;padding:11px 20px;border-radius:24px;
-  box-shadow:0 18px 40px -18px rgba(11,18,32,.65);transition:opacity .2s,transform .2s;white-space:nowrap}
+  background:#0B1220;color:#F8FAFC;font-size:14px;font-weight:700;padding:11px 20px;border-radius:2px;
+  box-shadow:none;transition:opacity .2s,transform .2s;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .hudbtn{appearance:none;font:inherit;font-size:12px;font-weight:700;color:#334155;background:#fff;
-  border:1px solid #D9E0EA;border-radius:14px;padding:4px 10px;cursor:pointer;display:inline-flex;
+  border:1px solid #D9E0EA;border-radius:2px;padding:4px 10px;cursor:pointer;display:inline-flex;
   align-items:center;gap:5px;margin-left:auto}
 .hudbtn:hover{border-color:#94A3B8;color:#0F172A}
 .hudbtn kbd{margin:0}
-.ovtop{position:fixed;right:16px;top:14px;z-index:40;margin-left:0;opacity:.45;
-  box-shadow:0 6px 18px -10px rgba(11,18,32,.55)}
+.ovtop{position:fixed;right:16px;top:14px;z-index:40;margin-left:0;opacity:.45}
 .ovtop.presc{right:134px;opacity:.62;gap:5px}
 .ovtop.presc:hover{opacity:1}
 .ovtop:hover,.ovtop:focus-visible{opacity:1}
@@ -657,7 +656,7 @@ a.gfig:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(15,23,42
 
 /* hud */
 .hud{position:fixed;left:0;right:0;bottom:44px;height:44px;display:flex;align-items:center;gap:18px;
-  padding:0 22px;font-size:12px;color:#64748B;background:linear-gradient(to top,rgba(233,238,245,.96),rgba(233,238,245,0))}
+  padding:0 22px;font-size:12px;color:#64748B;background:#E9EEF5;border-top:1px solid #D9E0EA}
 .hud .count{font-weight:700;color:#334155;font-variant-numeric:tabular-nums}
 .hud .bar{flex:1;height:3px;background:#D9E0EA;border-radius:2px;overflow:hidden}
 .hud .bar i{display:block;height:100%;background:#2563EB;width:100%;transform-origin:left center;transform:scaleX(.04);transition:transform .25s}
@@ -3168,7 +3167,7 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
                     <em>지금 바로 5문항</em></div>
                 </div>
                 <div class="cta-col">
-                  <a class="qlink" href="quiz/">📱 폰으로 실전 5문항 퀴즈 · 내 업무 체크리스트 →</a>
+                  <a class="qlink" href="quiz/">폰으로 실전 5문항 퀴즈 · 내 업무 체크리스트 →</a>
                   <div class="qa"><b>Q &amp; A</b><p>질문은 편하게 — 우리 부서 데이터로 바로 해보는 시간입니다.</p>
                   <i class="qatip">퀴즈 카드를 누르거나 <kbd>A</kbd> 키로 정답을 띄웁니다</i></div>
                 </div>
@@ -3206,10 +3205,10 @@ AI 답변은 버튼 두 번(1ms)에 복원 · 터미널은 mask_pii.py --unmask<
   <span class="count">01 / 24</span>
   <span class="bar"><i></i></span>
   <span class="hint"><kbd>←</kbd> <kbd>→</kbd> 이동 · <kbd>N</kbd> 발표자 노트 · <kbd>T</kbd> 타임키퍼 · <kbd>F</kbd> 전체화면 · <kbd>P</kbd> 발표자 콘솔 · <a class="home" href="./">포털로</a></span>
-  <button class="hudbtn" id="ovBtn" type="button">⛶ 29장 전체 보기 <kbd>G</kbd></button>
+  <button class="hudbtn" id="ovBtn" type="button">29장 전체 보기 <kbd>G</kbd></button>
 </div>
-<a class="hudbtn ovtop presc" id="presBtn" href="presenter/" target="_blank" rel="noopener" aria-label="발표자 콘솔 열기 — 보조 모니터용">🎙 발표자 콘솔 <kbd>P</kbd></a>
-<button class="hudbtn ovtop" id="ovTopBtn" type="button" aria-label="전체 장표 보기">⛶ 전체 보기</button>
+<a class="hudbtn ovtop presc" id="presBtn" href="presenter/" target="_blank" rel="noopener" aria-label="발표자 콘솔 열기 — 보조 모니터용">발표자 콘솔 <kbd>P</kbd></a>
+<button class="hudbtn ovtop" id="ovTopBtn" type="button" aria-label="전체 장표 보기">전체 보기</button>
 <nav class="mnav" aria-label="슬라이드 이동">
   <button class="mbtn prev" type="button" aria-label="이전 슬라이드">◀ 이전</button>
   <button class="mbtn mid" type="button" id="mnavToc" aria-haspopup="dialog" aria-expanded="false" aria-label="목차 열기">

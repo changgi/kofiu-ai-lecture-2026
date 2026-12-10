@@ -38,34 +38,34 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
 
   /* ── 상단 바 ───────────────────────────────────────────── */
   .pc-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-    padding:11px 20px;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);
+    padding:11px 20px;background:#fff;
     border-bottom:1px solid var(--line)}
   .pc-brand{display:flex;align-items:baseline;gap:9px;min-width:0}
   .pc-brand b{font-size:16px;letter-spacing:-.02em}
   .pc-brand span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .pc-stat{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);
-    border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px 4px 9px}
+    border:1px solid var(--line);background:#fff;border-radius:3px;padding:4px 11px 4px 9px}
   .dot{width:8px;height:8px;border-radius:50%;background:#CBD5E1;flex:none}
   .pc-stat.on{color:var(--teal-d);border-color:var(--teal-t2);background:var(--teal-t)}
-  .pc-stat.on .dot{background:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.16)}
-  .pc-link{font-size:12.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:8px;padding:7px 13px}
+  .pc-stat.on .dot{background:var(--teal);box-shadow:none}
+  .pc-link{font-size:12.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:3px;padding:7px 13px}
   .pc-link:hover{background:var(--blue-d)}
 
   .wrap{max-width:1320px;margin:0 auto;padding:16px 20px 40px}
   .grid{display:grid;grid-template-columns:minmax(320px,420px) minmax(0,1fr);gap:16px;align-items:start}
   .col{display:flex;flex-direction:column;gap:12px;min-width:0}
 
-  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px;min-width:0}
+  .card{background:#fff;border:1px solid var(--line);border-radius:3px;padding:14px 15px;min-width:0}
   .card-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
   .card-h b{font-size:12px;letter-spacing:.5px;color:var(--ink2)}
   .card-h span{font-size:11px;color:var(--soft);margin-left:auto}
 
   /* ── 장표 미리보기 ─────────────────────────────────────── */
-  .shot{position:relative;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--surf2);
+  .shot{position:relative;border:1px solid var(--line2);border-radius:3px;overflow:hidden;background:var(--surf2);
     aspect-ratio:16/9}
   .shot img{display:block;width:100%;height:100%;object-fit:cover}
   .shot .bd{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4px;
-    padding:12px 14px;background:linear-gradient(160deg,#fff,#F1F5F9)}
+    padding:12px 14px;background:#fff}
   .shot .bd b{font-size:13px;color:var(--ink);line-height:1.45}
   .shot .bd span{font-size:11px;color:var(--muted)}
   .shot.failed img{display:none}
@@ -83,23 +83,23 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
 
   /* ── 이동 ─────────────────────────────────────────────── */
   .navc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .navc button{border:1px solid var(--line2);border-radius:9px;padding:11px 8px;font-size:13.5px;font-weight:700;
+  .navc button{border:1px solid var(--line2);border-radius:3px;padding:11px 8px;font-size:13.5px;font-weight:700;
     background:#fff;color:var(--ink2);transition:.12s}
   .navc button:hover:not(:disabled){border-color:var(--blue);color:var(--blue-d);background:var(--blue-t)}
   .navc button:disabled{opacity:.42;cursor:default}
   .jumprow{display:flex;align-items:center;gap:8px;margin-top:9px}
   .jumprow label{font-size:11.5px;color:var(--muted);font-weight:700;flex:none}
   .jumprow select{flex:1;min-width:0;font:inherit;font-size:12.5px;color:var(--ink);background:#fff;
-    border:1px solid var(--line2);border-radius:8px;padding:7px 9px}
+    border:1px solid var(--line2);border-radius:3px;padding:7px 9px}
   .jumprow .fix{font-size:11.5px;font-weight:700;color:var(--blue-d);border:1px solid var(--blue-t2);
-    background:var(--blue-t);border-radius:8px;padding:7px 10px;white-space:nowrap}
+    background:var(--blue-t);border-radius:3px;padding:7px 10px;white-space:nowrap}
   .hint{font-size:10.5px;color:var(--soft);margin-top:8px;line-height:1.55}
 
   /* ── 120분 라이브 큐시트 · 타이머 ─────────────────────── */
   .cs .top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
   .cs .top b{font-size:12px;letter-spacing:.5px;color:var(--ink2)}
   .cs .top i{font-style:normal;font-size:10px;font-weight:800;color:var(--blue-d);background:var(--blue-t);
-    border:1px solid var(--blue-t2);border-radius:5px;padding:1px 5px}
+    border:1px solid var(--blue-t2);border-radius:2px;padding:1px 5px}
   .cs .state{margin-left:auto;font-size:11px;font-weight:700;color:var(--soft)}
   .cs .state.run{color:var(--teal-d)}
   .cs-clock{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
@@ -111,7 +111,7 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
     font-size:11px;color:var(--soft);font-variant-numeric:tabular-nums;text-align:right}
   .cs-when b{font-size:11.5px;color:var(--ink2);font-weight:700}
   .cs-rail{position:relative;display:flex;gap:1px;height:14px;margin:9px 0 3px;background:var(--surf2);
-    border-radius:4px;overflow:hidden}
+    border-radius:2px;overflow:hidden}
   .cs-rail button{flex:0 0 auto;border:0;height:100%;padding:0;background:#DCE3EE;cursor:pointer;min-width:3px;
     transition:background .12s}
   .cs-rail button:hover{background:var(--blue)}
@@ -120,7 +120,7 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
   .cs-rail button.on{background:var(--teal)}
   .cs-rail button.over{background:var(--red)}
   .cs-rail i{position:absolute;top:0;bottom:0;width:2px;background:var(--ink2);opacity:.55;pointer-events:none}
-  .cs-now{border:1px solid var(--line);border-radius:9px;padding:9px 11px 10px;margin-top:9px;background:var(--surf)}
+  .cs-now{border:1px solid var(--line);border-radius:3px;padding:9px 11px 10px;margin-top:9px;background:var(--surf)}
   .cs-now-h{display:flex;align-items:baseline;gap:7px;min-width:0}
   .cs-now-h .code{flex:none;font-size:10.5px;font-weight:800;color:var(--blue-d);letter-spacing:.4px}
   .cs-now-h b{font-size:13px;color:var(--ink);line-height:1.35;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -133,32 +133,32 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
   .cs-seg i{font-style:normal;font-weight:800;color:var(--ink2)}
   .cs-seg i.over{color:var(--red)}
   .cs-seg span:last-child{margin-left:auto;white-space:nowrap}
-  .cs-bar{height:5px;border-radius:99px;background:#E2E8F0;overflow:hidden;margin-top:6px}
-  .cs-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--blue));transition:width .3s}
-  .cs-bar.over i{background:linear-gradient(90deg,#F59E0B,var(--red))}
+  .cs-bar{height:5px;border-radius:3px;background:#E2E8F0;overflow:hidden;margin-top:6px}
+  .cs-bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+  .cs-bar.over i{background:#F59E0B}
   .cs-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
-  .cs-btns button{border:1px solid var(--line2);border-radius:8px;padding:8px 4px;font-size:11.5px;font-weight:700;
+  .cs-btns button{border:1px solid var(--line2);border-radius:3px;padding:8px 4px;font-size:11.5px;font-weight:700;
     background:#fff;color:var(--ink2)}
   .cs-btns button:hover{border-color:var(--ink2)}
   .cs-btns button#csStart{background:var(--teal-t);border-color:var(--teal-t2);color:var(--teal-d)}
   .cs-btns button#csStart.on{background:var(--teal);border-color:var(--teal);color:#fff}
   .cs-btns button#csNextSeg{background:var(--blue-t);border-color:var(--blue-t2);color:var(--blue-d)}
   .cs-acts{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}
-  .cs-acts a,.cs-acts button{font:inherit;font-size:11px;font-weight:700;border-radius:7px;padding:5px 9px;
+  .cs-acts a,.cs-acts button{font:inherit;font-size:11px;font-weight:700;border-radius:3px;padding:5px 9px;
     border:1px solid var(--line2);background:#fff;color:var(--ink2);white-space:nowrap}
   .cs-acts a:hover,.cs-acts button:hover:not(:disabled){border-color:var(--blue);color:var(--blue-d);background:var(--blue-t)}
   .cs-acts button:disabled{opacity:.4;cursor:default}
   .cs-acts .sync{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--red);background:#FFF1F2;
-    border:1px solid #FECDD3;border-radius:7px;padding:4px 8px;cursor:pointer}
+    border:1px solid #FECDD3;border-radius:3px;padding:4px 8px;cursor:pointer}
   .cs-acts .drift{font-size:10.5px;font-weight:800;color:var(--amber);background:#FFFBEB;border:1px solid #FCD34D;
-    border-radius:7px;padding:4px 8px}
+    border-radius:3px;padding:4px 8px}
   .cs-acts button.drift.soon{color:var(--red);background:#FFF1F2;border-color:#FECDD3}
   .cs-cut{font-size:10.5px;color:var(--amber);line-height:1.55;margin-top:7px;border-left:2px solid #FCD34D;
     padding:2px 0 2px 8px}
   .cs-list-h{display:flex;align-items:baseline;gap:8px;margin:22px 0 8px}
   .cs-list-h b{font-size:12px;letter-spacing:.5px;color:var(--ink2)}
   .cs-list-h span{font-size:10.5px;color:var(--soft);margin-left:auto}
-  .cs-list{max-height:290px;overflow:auto;border:1px solid var(--line);border-radius:9px;background:#fff}
+  .cs-list{max-height:290px;overflow:auto;border:1px solid var(--line);border-radius:3px;background:#fff}
   .cs-row{display:flex;align-items:stretch;border-bottom:1px solid var(--surf2)}
   .cs-row:last-child{border-bottom:0}
   .cs-row .main{flex:1;min-width:0;display:grid;grid-template-columns:38px 46px minmax(0,1fr) 34px;
@@ -182,7 +182,7 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
 
   /* ── 시연 런처 ────────────────────────────────────────── */
   .launch{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-  .launch a{display:block;border:1px solid var(--line2);border-radius:9px;padding:9px 10px;background:#fff;
+  .launch a{display:block;border:1px solid var(--line2);border-radius:3px;padding:9px 10px;background:#fff;
     font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.35;transition:.12s}
   .launch a em{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:var(--soft);margin-top:1px}
   .launch a:hover{border-color:var(--blue);background:var(--blue-t);color:var(--blue-d)}
@@ -192,24 +192,24 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
   .qa-card{padding:12px 13px 13px}
   .qa-search{position:relative;display:flex;align-items:center}
   .qa-search input{flex:1;min-width:0;font:inherit;font-size:13px;color:var(--ink);
-    background:var(--surf);border:1px solid var(--line2);border-radius:9px;padding:9px 30px 9px 11px}
+    background:var(--surf);border:1px solid var(--line2);border-radius:3px;padding:9px 30px 9px 11px}
   .qa-search input::placeholder{color:var(--soft)}
   .qa-search input:focus{outline:none;border-color:var(--blue);background:#fff;
-    box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+    box-shadow:none}
   .qa-search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:21px;height:21px;
     border-radius:50%;font-size:10.5px;color:var(--muted);background:var(--surf2)}
   .qa-search button:hover{background:var(--line);color:var(--ink2)}
   .qa-cats{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
   .qa-cats[hidden],.qa-list[hidden]{display:none}
   .qa-cats button{font-size:11px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line2);
-    border-radius:999px;padding:4px 9px;line-height:1.2;transition:.12s}
+    border-radius:3px;padding:4px 9px;line-height:1.2;transition:.12s}
   .qa-cats button i{font-style:normal;color:var(--soft);margin-left:3px;font-size:10px}
   .qa-cats button:hover{border-color:var(--blue);color:var(--blue-d)}
   .qa-cats button.on{background:var(--blue);border-color:var(--blue);color:#fff}
   .qa-cats button.on i{color:rgba(255,255,255,.78)}
   .qa-list{margin-top:8px;max-height:266px;overflow:auto;display:flex;flex-direction:column;gap:3px}
   .qa-item{display:grid;grid-template-columns:32px 1fr;gap:1px 8px;text-align:left;padding:6px 8px;
-    border-radius:8px;border:1px solid transparent;border-left:3px solid var(--line)}
+    border-radius:3px;border:1px solid transparent;border-left:3px solid var(--line)}
   .qa-item:hover{background:var(--blue-t);border-color:var(--blue-t2);border-left-color:var(--blue)}
   .qa-item i{grid-row:1/3;font-style:normal;font-size:10.5px;font-weight:800;color:var(--blue-d);
     font-variant-numeric:tabular-nums;padding-top:2px}
@@ -222,14 +222,14 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
   .qa-detail{margin-top:9px}
   .qa-dtop{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:7px}
   .qa-back{font-size:11px;font-weight:700;color:var(--blue-d);border:1px solid var(--blue-t2);
-    background:var(--blue-t);border-radius:7px;padding:3px 8px}
+    background:var(--blue-t);border-radius:3px;padding:3px 8px}
   .qa-back:hover{background:var(--blue-t2)}
   .qa-badge{font-size:10.5px;font-weight:800;color:var(--teal-d);border:1px solid var(--teal-t2);
-    background:var(--teal-t);border-radius:999px;padding:2px 8px}
+    background:var(--teal-t);border-radius:3px;padding:2px 8px}
   .qa-dtop em{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:800;color:var(--soft)}
   .qa-q{font-size:13.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em;color:var(--ink)}
   .qa-a{margin-top:8px;border-left:3px solid var(--blue);background:var(--blue-t);
-    border-radius:0 8px 8px 0;padding:8px 11px}
+    border-radius:0 3px 3px 0;padding:8px 11px}
   .qa-a b{display:block;font-size:10px;letter-spacing:.6px;color:var(--blue-d);margin-bottom:3px}
   .qa-a p{font-size:13px;line-height:1.62;color:var(--ink2);font-weight:600}
   .qa-a.long{background:var(--surf);border-left-color:var(--line2)}
@@ -237,9 +237,9 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
   .qa-a.long p{font-size:12px;line-height:1.7;color:var(--body);font-weight:400}
   .qa-ev{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
   .qa-ev span{font-size:10.5px;color:var(--muted);border:1px solid var(--line);background:var(--surf);
-    border-radius:6px;padding:2px 7px}
+    border-radius:2px;padding:2px 7px}
   .qa-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
-  .qa-acts button{border:1px solid var(--line2);border-radius:8px;padding:8px 6px;font-size:11.5px;
+  .qa-acts button{border:1px solid var(--line2);border-radius:3px;padding:8px 6px;font-size:11.5px;
     font-weight:700;background:#fff;color:var(--ink2);transition:.12s}
   .qa-acts button:hover:not(:disabled){border-color:var(--blue);color:var(--blue-d);background:var(--blue-t)}
   .qa-acts button:disabled{opacity:.42;cursor:default}
@@ -258,11 +258,11 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
   /* ── 기관 전환 시연 · 오프라인 비상 ─────────────────── */
   .agq{display:flex;flex-direction:column;gap:7px}
   .agq a{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:baseline;
-    border:1px solid var(--line2);border-radius:9px;padding:9px 11px;background:#fff;transition:.12s}
+    border:1px solid var(--line2);border-radius:3px;padding:9px 11px;background:#fff;transition:.12s}
   .agq a:hover{border-color:var(--blue);background:var(--blue-t)}
   .agq a b{font-size:12.5px;color:var(--ink2)}
   .agq a em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--teal-d);justify-self:start;
-    border:1px solid var(--teal-t2);background:var(--teal-t);border-radius:20px;padding:1px 7px;white-space:nowrap}
+    border:1px solid var(--teal-t2);background:var(--teal-t);border-radius:3px;padding:1px 7px;white-space:nowrap}
   .agq a span{grid-column:1/3;font-size:11px;color:var(--muted);line-height:1.5}
   .agq a i{font-style:normal;font-size:11px;font-weight:700;color:var(--blue-d);white-space:nowrap}
   .agq a.on{border-color:var(--teal-t2);background:var(--teal-t)}
@@ -270,7 +270,7 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
   .agq-note{font-size:10.5px;color:var(--soft);line-height:1.55;margin-top:8px}
   .agq-foot{display:flex;align-items:center;gap:8px;margin-top:8px}
   .agq-foot button{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line2);
-    border-radius:7px;padding:4px 9px;background:#fff}
+    border-radius:3px;padding:4px 9px;background:#fff}
   .agq-foot button:hover{border-color:var(--ink2);color:var(--ink2)}
   .agq-foot span{margin-left:auto;font-size:10.5px;color:var(--soft)}
 
@@ -279,9 +279,9 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
   .off li>b{display:flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;
     background:var(--surf2);color:var(--ink2);font-size:10.5px;font-weight:800}
   .off code{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--blue-d);
-    background:var(--surf2);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+    background:var(--surf2);border-radius:2px;padding:0 4px;overflow-wrap:anywhere}
   .off .warn{color:var(--red);font-weight:700}
-  .off-say{margin-top:10px;border-left:3px solid var(--teal);background:var(--teal-t);border-radius:0 7px 7px 0;
+  .off-say{margin-top:10px;border-left:3px solid var(--teal);background:var(--teal-t);border-radius:0 3px 3px 0;
     padding:8px 11px;font-size:11.5px;color:var(--ink2);line-height:1.6}
   .off-say b{display:block;font-size:10.5px;letter-spacing:.5px;color:var(--teal-d);margin-bottom:2px}
 
@@ -292,12 +292,12 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
   .notes-top b{font-size:13px}
   .notes-top span{font-size:11px;color:var(--soft)}
   .fs{margin-left:auto;display:flex;align-items:center;gap:5px}
-  .fs button{width:29px;height:27px;border:1px solid var(--line2);border-radius:7px;font-size:11.5px;font-weight:800;
+  .fs button{width:29px;height:27px;border:1px solid var(--line2);border-radius:3px;font-size:11.5px;font-weight:800;
     color:var(--ink2);background:#fff}
   .fs button:hover{border-color:var(--blue);color:var(--blue-d)}
   .fs i{font-style:normal;font-size:10.5px;color:var(--soft);min-width:26px;text-align:center}
   .nts{overflow:auto;padding:8px 10px 16px;scroll-behavior:smooth}
-  .nt{border:1px solid transparent;border-left:3px solid var(--line);border-radius:0 9px 9px 0;padding:9px 12px 11px;
+  .nt{border:1px solid transparent;border-left:3px solid var(--line);border-radius:0 3px 3px 0;padding:9px 12px 11px;
     margin-bottom:4px;transition:background .15s}
   .nt > header{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
   .nt > header b{font-size:11.5px;color:var(--blue-d);font-variant-numeric:tabular-nums}
@@ -341,7 +341,7 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
 
 /* ③ 히어로 — h1(27px) > h2 카드 제목(12px) > h3 노트 제목(12px) */
 .pc-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;
-  background:linear-gradient(180deg,#fff,#F8FAFC);border:1px solid var(--line);border-radius:14px;
+  background:#fff;border:1px solid var(--line);border-radius:3px;
   padding:16px 18px;margin-bottom:14px}
 .pc-hero-t{min-width:0;flex:1 1 420px}
 .pc-hero-k{font-size:11.5px;font-weight:800;letter-spacing:1px;color:var(--blue-d)}
@@ -350,7 +350,7 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
 .pc-hero-s code{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--blue-d)}
 .pc-hero-a{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pc-intro-btn{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--blue-t2);
-  background:var(--blue-t);color:var(--blue-d);border-radius:11px;padding:9px 14px 9px 11px;
+  background:var(--blue-t);color:var(--blue-d);border-radius:3px;padding:9px 14px 9px 11px;
   transition:background .15s,border-color .15s,transform .15s}
 .pc-intro-btn:hover{background:var(--blue-t2);border-color:var(--blue)}
 .pc-intro-btn .ic{font-size:20px;line-height:1}
@@ -358,7 +358,7 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
 .pc-intro-btn b{font-size:13.5px;letter-spacing:-.01em}
 .pc-intro-btn em{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);margin-top:1px}
 .pc-hero-link{font-size:12.5px;font-weight:700;color:var(--ink2);border:1px solid var(--line2);
-  background:#fff;border-radius:10px;padding:10px 13px}
+  background:#fff;border-radius:3px;padding:10px 13px}
 .pc-hero-link:hover{border-color:var(--blue);color:var(--blue-d)}
 h2.card-t{font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--ink2);margin:0}
 .cs .top h2.card-t{font-size:12px;letter-spacing:.5px}
@@ -368,7 +368,7 @@ h2.card-t{font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--ink2);m
   min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nt.on > header h3.nt-t{color:var(--ink)}
 .launch .intro-launch{display:block;width:100%;text-align:left;border:1px solid var(--blue-t2);
-  border-radius:9px;padding:9px 10px;background:var(--blue-t);font:inherit;font-size:12.5px;
+  border-radius:3px;padding:9px 10px;background:var(--blue-t);font:inherit;font-size:12.5px;
   font-weight:700;color:var(--blue-d);line-height:1.35;transition:.12s}
 .launch .intro-launch em{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:1px}
 .launch .intro-launch:hover{background:var(--blue-t2);border-color:var(--blue)}
@@ -382,7 +382,7 @@ footer .fcol p{font-size:12px;color:var(--muted);line-height:1.75;margin:0 0 3px
 footer .fcol a{color:var(--blue-d);font-weight:600}
 footer .fcol a:hover{text-decoration:underline}
 footer .fcol code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--blue-d);
-  background:var(--surf2);border-radius:4px;padding:0 4px}
+  background:var(--surf2);border-radius:2px;padding:0 4px}
 footer .fbase{color:var(--soft)}
 
 /* ⑤ 모션 — OS '동작 줄이기'를 존중, 진행바는 transform */
@@ -395,7 +395,7 @@ footer .fbase{color:var(--soft)}
 /* 인트로 모달 */
 .pc-modal-sw{display:flex;flex-wrap:wrap;gap:4px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--surf2)}
 .pc-modal-sw button{min-height:44px;display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:12px;
-  font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line2);border-radius:8px;padding:0 12px}
+  font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line2);border-radius:3px;padding:0 12px}
 .pc-modal-sw button b{color:var(--blue-d);font-weight:800;font-variant-numeric:tabular-nums}
 .pc-modal-sw button:hover{border-color:var(--blue);color:var(--blue-d)}
 .pc-modal-sw button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -403,20 +403,20 @@ footer .fbase{color:var(--soft)}
 .pc-modal-sw button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .pc-modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px}
 .pc-modal[hidden]{display:none}
-.pc-modal-bd{position:absolute;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(3px)}
+.pc-modal-bd{position:absolute;inset:0;background:rgba(15,23,42,.62);}
 .pc-modal-box{position:relative;width:min(1040px,100%);max-height:calc(100vh - 36px);display:flex;
-  flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(15,23,42,.6)}
+  flex-direction:column;background:#fff;border-radius:3px;overflow:hidden;box-shadow:none}
 .pc-modal-h{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line)}
 .pc-modal-h h2{font-size:15px;letter-spacing:-.01em;color:var(--ink)}
 .pc-modal-h span{font-size:11.5px;color:var(--muted)}
-.pc-modal-h button{margin-left:auto;width:44px;height:44px;border-radius:9px;border:1px solid var(--line2);
+.pc-modal-h button{margin-left:auto;width:44px;height:44px;border-radius:3px;border:1px solid var(--line2);
   background:#fff;font-size:14px;color:var(--ink2)}
 .pc-modal-h button:hover{border-color:var(--red);color:var(--red)}
 .pc-modal-v{background:#000;display:flex;justify-content:center;align-items:center;min-height:0;flex:1 1 auto}
 .pc-modal-v video{display:block;width:100%;max-height:calc(100vh - 190px);background:#000;aspect-ratio:16/9}
 .pc-modal-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px 12px;border-top:1px solid var(--line)}
 .pc-modal-f button,.pc-modal-f a{min-height:44px;display:inline-flex;align-items:center;font-size:12px;font-weight:700;
-  border:1px solid var(--line2);background:#fff;color:var(--ink2);border-radius:8px;padding:8px 12px}
+  border:1px solid var(--line2);background:#fff;color:var(--ink2);border-radius:3px;padding:8px 12px}
 .pc-modal-f button:hover,.pc-modal-f a:hover{border-color:var(--blue);color:var(--blue-d);background:var(--blue-t)}
 .pc-modal-hint{margin-left:auto;font-size:11px;color:var(--soft)}
 
@@ -472,11 +472,9 @@ footer .fbase{color:var(--soft)}
     </div>
     <div class="pc-hero-a">
       <button type="button" class="pc-intro-btn" id="introOpen" aria-haspopup="dialog">
-        <span class="ic" aria-hidden="true">🎞️</span>
         <span class="tx"><b>오프닝 인트로 영상(42초) 바로 재생</b><em>1클릭 — 소리·전체 화면 확인 후 송출</em></span>
       </button>
       <button type="button" class="pc-intro-btn" id="introOpen3" aria-haspopup="dialog">
-        <span class="ic" aria-hidden="true">📊</span>
         <span class="tx"><b>숫자로 보는 51초 시네마 키네틱</b><em>1부 도입 — 62,055건 → 312배 → 100억 원</em></span>
       </button>
       <a class="pc-hero-link" href="../lecture_deck.html" target="_blank" rel="noopener">공유 창 열기 ↗</a>
@@ -503,7 +501,7 @@ footer .fbase{color:var(--soft)}
 
       <!-- 현장 Q&A 15선 — 검색 · 15초/60초 답변 · 청중 창 송출 -->
       <section class="card qa-card" aria-label="현장 Q&A 15선 빠른 검색">
-        <div class="card-h"><h2 class="card-t">🎙️ 현장 Q&amp;A 15선</h2><span id="qaCount">15문항 · 15초/60초</span></div>
+        <div class="card-h"><h2 class="card-t">현장 Q&amp;A 15선</h2><span id="qaCount">15문항 · 15초/60초</span></div>
         <div class="qa-search">
           <input id="qaInput" type="search" autocomplete="off" spellcheck="false"
             placeholder="키워드 — 망분리 · 0바이트 · 오탐 · 비용" aria-label="Q&amp;A 검색 (슬래시 키)">
@@ -522,15 +520,15 @@ footer .fbase{color:var(--soft)}
           <div class="qa-a long"><b>60초 답변 — 근거·수치까지</b><p id="qaA60">—</p></div>
           <div class="qa-ev" id="qaEv"></div>
           <div class="qa-acts">
-            <button type="button" id="qaCopy">📋 답변 복사</button>
-            <button type="button" class="cast" id="qaCast">📤 참고 카드 송출</button>
+            <button type="button" id="qaCopy">답변 복사</button>
+            <button type="button" class="cast" id="qaCast">참고 카드 송출</button>
             <button type="button" class="drop" id="qaDrop" disabled>내리기</button>
             <button type="button" id="qaClose">닫기</button>
           </div>
           <p class="qa-status" id="qaStatus">참고 카드를 송출하면 공유 창(청중 화면) 오른쪽 아래에 요약 카드가 뜹니다.</p>
         </div>
         <div class="qa-foot">
-          <a href="../assets/docs/KoFIU_현장_QnA_예상답변집.pdf" target="_blank" rel="noopener">📄 예상답변집 PDF · 12문항 8쪽 ↗</a>
+          <a href="../assets/docs/KoFIU_현장_QnA_예상답변집.pdf" target="_blank" rel="noopener">예상답변집 PDF · 12문항 8쪽 ↗</a>
           <span>/ 로 검색</span>
         </div>
       </section>
@@ -616,15 +614,15 @@ footer .fbase{color:var(--soft)}
       <section class="card" aria-label="시연 런처">
         <div class="card-h"><h2 class="card-t">1클릭 시연 런처</h2><span>새 탭으로 열립니다</span></div>
         <div class="launch">
-          <button type="button" class="intro-launch" id="introOpen2">🎞️ 오프닝 인트로 영상<em>42초 · 1클릭 재생 (송출 첫 화면)</em></button>
-          <button type="button" class="intro-launch" id="introOpen4">📊 숫자로 보는 FIU 25주년<em>51초 시네마 키네틱 · 1클릭 재생</em></button>
-          <button type="button" class="intro-launch" id="introOpen5">🐉 화룡진군 개조식 브리핑<em>1분 54초 · 1080p · 14카드</em></button>
-          <a href="../harness/#analyzer" target="_blank" rel="noopener">🔍 무전송 분석기<em>6개 기관 · 52건 → 23경보</em></a>
-          <a href="../harness/#masker" target="_blank" rel="noopener">🛡️ 개인정보 마스킹<em>0바이트 · 가명 처리</em></a>
-          <a href="../prompts/" target="_blank" rel="noopener">📝 실무 프롬프트<em>12종 · 슬롯 자동 입력</em></a>
-          <a href="../quiz/" target="_blank" rel="noopener">📱 실전 퀴즈<em>5문항 · 체크리스트</em></a>
-          <a href="../harness/visual-guide.html" target="_blank" rel="noopener">🗺️ 시각적 아키텍처 가이드<em>10장 · SVG/PNG</em></a>
-          <a href="../faq/" target="_blank" rel="noopener">💬 현장 Q&amp;A<em>12문항 예상답변</em></a>
+          <button type="button" class="intro-launch" id="introOpen2">오프닝 인트로 영상<em>42초 · 1클릭 재생 (송출 첫 화면)</em></button>
+          <button type="button" class="intro-launch" id="introOpen4">숫자로 보는 FIU 25주년<em>51초 시네마 키네틱 · 1클릭 재생</em></button>
+          <button type="button" class="intro-launch" id="introOpen5">화룡진군 개조식 브리핑<em>1분 54초 · 1080p · 14카드</em></button>
+          <a href="../harness/#analyzer" target="_blank" rel="noopener">무전송 분석기<em>6개 기관 · 52건 → 23경보</em></a>
+          <a href="../harness/#masker" target="_blank" rel="noopener">개인정보 마스킹<em>0바이트 · 가명 처리</em></a>
+          <a href="../prompts/" target="_blank" rel="noopener">실무 프롬프트<em>12종 · 슬롯 자동 입력</em></a>
+          <a href="../quiz/" target="_blank" rel="noopener">실전 퀴즈<em>5문항 · 체크리스트</em></a>
+          <a href="../harness/visual-guide.html" target="_blank" rel="noopener">시각적 아키텍처 가이드<em>10장 · SVG/PNG</em></a>
+          <a href="../faq/" target="_blank" rel="noopener">현장 Q&amp;A<em>12문항 예상답변</em></a>
         </div>
       </section>
       <!-- 네트워크 끊김 · 오프라인 비상 전환 -->
@@ -680,7 +678,7 @@ footer .fbase{color:var(--soft)}
   </div>
 </footer>
 
-<!-- 🎞️ 오프닝 인트로 영상(42초) — 1클릭 모달 플레이어 -->
+<!-- 오프닝 인트로 영상(42초) — 1클릭 모달 플레이어 -->
 <div class="pc-modal" id="introModal" hidden>
   <div class="pc-modal-bd" data-intro-close></div>
   <div class="pc-modal-box" role="dialog" aria-modal="true" aria-labelledby="introTitle">
@@ -700,9 +698,9 @@ footer .fbase{color:var(--soft)}
              aria-label="금융정보분석원 설립 25주년 인트로 영상 — 42초"></video>
     </div>
     <div class="pc-modal-f">
-      <button type="button" id="introFs">⛶ 전체 화면</button>
+      <button type="button" id="introFs">전체 화면</button>
       <button type="button" id="introRestart">↺ 처음부터</button>
-      <a href="../assets/video/fiu-25th-intro-720p.mp4" id="introDl" download>⬇ 720p 내려받기 · 13.6MB</a>
+      <a href="../assets/video/fiu-25th-intro-720p.mp4" id="introDl" download>720p 내려받기 · 13.6MB</a>
       <span class="pc-modal-hint" id="introHint">ESC 닫기 · 소리 확인 → 전체 화면 → 공유 창으로 넘기면 됩니다. (단축키 I · O)</span>
     </div>
   </div>
@@ -723,7 +721,7 @@ document.addEventListener('DOMContentLoaded', function(){
   const $ = (id) => document.getElementById(id);
   let cur = 0;
 
-  /* ── 🎞️ 인트로 영상 3편 — 42초 오프닝 · 51초 시네마 키네틱 · 1분 54초 화룡진군 (1클릭 모달) ── */
+  /* ── 인트로 영상 3편 — 42초 오프닝 · 51초 시네마 키네틱 · 1분 54초 화룡진군 (1클릭 모달) ── */
   const IV_FILMS = {
     a: {
       src: '../assets/video/fiu-25th-intro-720p.mp4',
@@ -732,7 +730,7 @@ document.addEventListener('DOMContentLoaded', function(){
       sub: '설립 25주년 · 1280×720 · 음악과 한국어 내레이션',
       label: '금융정보분석원 설립 25주년 인트로 영상 — 42초',
       dl: '../assets/video/fiu-25th-intro-720p.mp4',
-      dlText: '⬇ 720p 내려받기 · 13.6MB'
+      dlText: '720p 내려받기 · 13.6MB'
     },
     b: {
       src: '../assets/video/fiu-25th-cinema-kinetic-720p.mp4',
@@ -741,7 +739,7 @@ document.addEventListener('DOMContentLoaded', function(){
       sub: '시네마 키네틱 · 1280×720 · 62,055건 → 312배 → 100억 원',
       label: '숫자로 보는 FIU 25주년 — 시네마 키네틱 영상 51초',
       dl: '../assets/video/fiu-25th-cinema-kinetic-720p.mp4',
-      dlText: '⬇ 720p 내려받기 · 23.3MB'
+      dlText: '720p 내려받기 · 23.3MB'
     },
     c: {
       src: '../assets/video/kofiu-hualong-1080p.mp4',
@@ -1283,7 +1281,7 @@ document.addEventListener('DOMContentLoaded', function(){
     const it = qaSt.open ? QI.find((x) => x.no === qaSt.open) : null;
     const on = it && qaSt.onAir === it.no;
     cast.classList.toggle("on", !!on);
-    cast.textContent = on ? "📤 다시 송출" : "📤 참고 카드 송출";
+    cast.textContent = on ? "다시 송출" : "참고 카드 송출";
   }
   function qaOpen(no) {
     const it = QI.find((x) => x.no === no);
