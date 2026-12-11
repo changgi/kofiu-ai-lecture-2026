@@ -274,6 +274,7 @@ async def browser_checks(base):
 
     OUT.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
+        pw = p  # p는 함수 안에서 경로 변수로 다시 쓰인다 — Playwright 핸들은 pw로 둔다
         browser = await p.chromium.launch()
 
         # 2·3·4 — 포털 ZIP
@@ -371,15 +372,20 @@ async def browser_checks(base):
             await ctx.close()
 
         # 라이브 페이지 상태(선택)
+        # urlopen 대신 Playwright 요청 컨텍스트를 쓴다 — prep_browser_libs()가 건
+        # LD_LIBRARY_PATH에서 파이썬 ssl이 깨져 https 핸들러가 사라지는 것을 피한다.
         if base.startswith("http"):
             print("\n[8] 라이브 — 주요 페이지 응답")
-            import urllib.request
-            for rel in ("/", "/harness/", "/prompts/", "/blender/"):
-                try:
-                    code = urllib.request.urlopen(base.rstrip("/") + rel, timeout=20).status
-                except Exception as e:
-                    code = str(e)
-                check(f"{rel} — HTTP 200", code == 200, code)
+            api = await pw.request.new_context()
+            try:
+                for rel in ("/", "/harness/", "/prompts/", "/blender/"):
+                    try:
+                        code = (await api.get(base.rstrip("/") + rel, timeout=20000)).status
+                    except Exception as e:
+                        code = str(e)
+                    check(f"{rel} — HTTP 200", code == 200, code)
+            finally:
+                await api.dispose()
 
         await browser.close()
 
