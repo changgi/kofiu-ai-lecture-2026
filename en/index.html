@@ -126,6 +126,11 @@ table{width:100%;min-width:560px;border-collapse:collapse;font-size:.95rem}
   thead th{background:var(--surf);color:var(--ink);font-size:.8rem;letter-spacing:.03em;text-transform:uppercase}
   tbody td b{color:var(--ink)}
   .num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+  .src{margin-top:18px;font-size:.86rem;color:var(--soft);line-height:1.6}
+  .src a{color:var(--blue-d);text-decoration:underline;text-underline-offset:2px}
+  .lead-line{margin-top:14px;padding:12px 16px;border:1px solid var(--blue-t2);border-left:4px solid var(--blue);
+    background:var(--blue-t);color:#1e3a8a;font-size:.95rem;line-height:1.65}
+  .lead-line b{color:var(--ink)}
 
   /* sections index */
   .idx{margin-top:22px;border:1px solid var(--line);border-radius:3px;overflow:hidden}
@@ -183,6 +188,7 @@ table{width:100%;min-width:560px;border-collapse:collapse;font-size:.95rem}
       <a href="#covers">What it covers</a>
       <a href="#programme">120-minute programme</a>
       <a href="#harness">The harness</a>
+      <a href="#concepts">Workflow · agent · harness</a>
       <a href="#case">1870 case</a>
       <a href="#sections">All sections</a>
     </nav>
@@ -347,6 +353,38 @@ table{width:100%;min-width:560px;border-collapse:collapse;font-size:.95rem}
         <a class="btn primary" href="../harness/en.html">Full English walkthrough of the harness</a>
         <a class="btn" href="../harness/" hreflang="ko" lang="ko">Korean harness page (live demo)</a>
       </div>
+    </div>
+  </section>
+
+  <section class="blk" id="concepts">
+    <div class="wrap">
+      <p class="eyebrow kicker">Vocabulary</p>
+      <h2>Workflow, agent, harness — one line each</h2>
+      <p class="sub">The same AI gets called “automation” by one team and “an agent” by another. The dividing line is one question: who owns the
+        next step? If the order lives in code it is a <b>workflow</b>; if the model decides it turn by turn it is an <b>agent</b>. Whatever keeps
+        either of them safe in real work is the <b>harness</b>.</p>
+      <div class="lead-line"><b>Our choice — an agentic workflow.</b> The pipeline is locked in code and only the judgement is handed to the model.</div>
+      <div class="split">
+        <div>
+          <h3>Code owns the order</h3>
+          <p>Rules, thresholds, statute articles and approval steps run in code: the same file gives the same result and every step leaves a trace.
+            The model reads an unfamiliar spreadsheet, asks back when an alert is ambiguous and drafts the sentence of the STR letter. A path you
+            can draw on a whiteboard does not need an agent.</p>
+          <div class="chips" aria-label="Vocabulary">
+            <span class="chip">workflow · order in code</span>
+            <span class="chip">agent · order chosen by the model</span>
+            <span class="chip">agentic workflow · both</span>
+          </div>
+        </div>
+        <div>
+          <h3>The harness is what outlives the model</h3>
+          <p>Loop, tools, memory (state, transcript, long-term memory, domain knowledge), the context picked for each call, and the control rim —
+            permissions, limits, observability. Procedure added to patch a weaker model thins as models improve; the layer that stops irreversible
+            action thickens. Our zero-byte masking, approval steps and 417 regression checks sit in that layer.</p>
+        </div>
+      </div>
+      <p class="src">Source — <a href="https://d2.naver.com/helloworld/3643442" target="_blank" rel="noopener">NAVER D2, 8 December 2026</a>,
+        “Agents, from the concepts up — workflow, harness, tools” (Park Seul-ki)</p>
     </div>
   </section>
 

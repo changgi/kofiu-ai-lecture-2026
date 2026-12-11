@@ -185,6 +185,74 @@
     .l6-body{padding:18px 16px}
   }
 
+  /* 용어 정리 — 워크플로 · 에이전트 · 하네스 (NAVER D2 2026.12.08 반영) */
+  .d2map{margin-top:46px;padding-top:34px;border-top:1px solid var(--line)}
+  .d2map-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44ch);gap:10px 44px;align-items:end}
+  .d2map-head h3{font-size:clamp(21px,2.5vw,26px);letter-spacing:-.03em;line-height:1.34;margin:8px 0 0}
+  .d2map-head p{font-size:15px;color:var(--muted);line-height:1.78;margin:0}
+  .d2map-head p b{color:var(--ink2)}
+  .d2cmp{margin-top:26px;border:1px solid var(--line);background:#fff}
+  .d2cmp-row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr)}
+  .d2cmp-row+.d2cmp-row{border-top:1px solid var(--line)}
+  .d2cmp-row>*{padding:14px 18px;min-width:0}
+  .d2cmp-row>*+*{border-left:1px solid var(--line)}
+  .d2cmp-k{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--soft);background:var(--surf);
+    display:flex;align-items:center;line-height:1.5}
+  .d2cmp-h{background:var(--surf)}
+  .d2cmp-h span{display:block;font-size:9.5px;font-weight:800;letter-spacing:.2em;color:var(--soft);text-transform:uppercase}
+  .d2cmp-h b{display:block;font-size:16px;letter-spacing:-.02em;margin-top:4px}
+  .d2cmp-h.a b{color:var(--blue-d)} .d2cmp-h.b b{color:var(--teal-d)}
+  .d2cmp-c{font-size:14px;color:var(--muted);line-height:1.72}
+  .d2cmp-c b{color:var(--ink2);font-weight:700}
+  .d2band{margin-top:14px;padding:16px 20px;border:1px solid var(--blue-t2);border-left:4px solid var(--blue);background:var(--blue-t)}
+  .d2band-k{display:block;font-size:10.5px;font-weight:800;letter-spacing:.2em;color:var(--blue-d)}
+  .d2band p{margin:7px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.74;max-width:104ch}
+  .d2band p b{color:var(--blue-d)}
+  .d2hs{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border:1px solid var(--line);background:#fff}
+  .d2hs>*{padding:22px 24px;min-width:0}
+  .d2hs>*+*{border-left:1px solid var(--line);background:var(--surf)}
+  .d2hs h4{font-size:17.5px;letter-spacing:-.025em;line-height:1.45;margin:6px 0 9px}
+  .d2hs p{font-size:14px;color:var(--muted);line-height:1.76;margin:0}
+  .d2hs p b{color:var(--ink2)}
+  .d2el{list-style:none;margin:0;padding:0}
+  .d2el li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;font-size:13.5px;color:var(--muted);
+    line-height:1.6;padding:7px 0;border-top:1px solid var(--line)}
+  .d2el li:first-child{border-top:0;padding-top:0}
+  .d2el b{font-size:13px;color:var(--ink2);font-weight:700;letter-spacing:-.01em}
+  .d2gap{margin-top:12px;padding:11px 16px;background:#FFF8E8;border:1px solid #F3E2BC;border-left:4px solid #D4A72C;
+    font-size:13.5px;color:#6B4E12;line-height:1.68}
+  .d2gap b{color:#4A3506;font-weight:700}
+  .d2thin{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line)}
+  .d2thin>*{padding:20px 22px;min-width:0;background:#fff}
+  .d2thin>*+*{border-left:1px solid var(--line)}
+  .d2thin span{font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+  .d2thin .thin span{color:#B45309} .d2thin .thick span{color:var(--teal-d)}
+  .d2thin h4{font-size:16.5px;letter-spacing:-.02em;margin:6px 0 8px;line-height:1.45}
+  .d2thin p{font-size:13.8px;color:var(--muted);line-height:1.76;margin:0}
+  .d2sum{margin-top:12px;font-size:14.5px;color:var(--ink2);line-height:1.7;padding-left:14px;border-left:2px solid var(--teal)}
+  .d2tool{margin-top:18px;padding:16px 20px;border:1px solid var(--teal-t2);border-left:4px solid var(--teal);background:var(--teal-t)}
+  .d2tool-k{display:block;font-size:10.5px;font-weight:800;letter-spacing:.2em;color:var(--teal-d)}
+  .d2tool p{margin:7px 0 0;font-size:14px;color:var(--ink2);line-height:1.74;max-width:104ch}
+  .d2tool p b{color:var(--teal-d)}
+  .d2src{margin:16px 0 0;font-size:12.5px;color:var(--soft);line-height:1.7}
+  .d2src a{color:var(--blue-d);text-decoration:underline;text-underline-offset:2px}
+  @media(max-width:900px){
+    .d2map-head{grid-template-columns:1fr}
+    .d2cmp-row{grid-template-columns:104px minmax(0,1fr) minmax(0,1fr)}
+    .d2cmp-row>*{padding:12px 12px}
+    .d2cmp-h b{font-size:14px}
+    .d2hs,.d2thin{grid-template-columns:1fr}
+    .d2hs>*+*{border-left:0;border-top:1px solid var(--line)}
+    .d2thin>*+*{border-left:0;border-top:1px solid var(--line)}
+  }
+  @media(max-width:640px){
+    .d2cmp-row{grid-template-columns:minmax(0,1fr)}
+    .d2cmp-row>*+*{border-left:0;border-top:1px solid var(--surf2)}
+    .d2cmp-k{background:var(--surf2)}
+    .d2cmp-row .d2cmp-k{font-size:11px}
+    .d2el li{grid-template-columns:72px minmax(0,1fr);gap:9px;font-size:13px}
+  }
+
   /* program */
   .day{display:flex;flex-direction:column;border-top:1px solid var(--line)}
   .mod{display:grid;grid-template-columns:88px 1fr 300px;gap:28px;padding:26px 0;border-bottom:1px solid var(--line);
@@ -996,6 +1064,91 @@
         <p>이 여섯 층은 도판 한 장으로도 볼 수 있습니다. 포트폴리오 구조도의 도판 03이 kofiu-harness의 계층과, 각 계층이 실제로 통과한 시험 수치를 같은 색 체계(파랑 실행 · 초록 엔진 · 빨강 경계)로 그렸습니다. 나머지 218점은 changgi.archives.ai.kr 전시장에 있습니다.</p>
         <a class="l6-plate-a" href="https://changgi.archives.ai.kr/architecture.html" target="_blank" rel="noopener">구조 도판 3장 보기<span>changgi.archives.ai.kr/architecture.html ↗</span></a>
       </div>
+
+      <!-- 용어 정리 — 워크플로 · 에이전트 · 하네스 / 출처 NAVER D2 2026.12.08 -->
+      <div class="d2map" id="concepts">
+        <div class="d2map-head">
+          <div>
+            <p class="sec-k">CONCEPT MAP · WORKFLOW / AGENT / HARNESS</p>
+            <h3>용어를 한 번 맞춰 둡시다 —<br>워크플로 · 에이전트 · 하네스</h3>
+          </div>
+          <p>같은 AI를 두고 누구는 “자동화”, 누구는 “에이전트”라고 합니다. 가르는 기준은 하나입니다 — <b>다음에 무엇을 할지, 그 순서를 누가 정하는가</b>. 사람이 짠 순서표가 정하면 워크플로, 모델이 그때그때 정하면 에이전트입니다. 그리고 그 둘이 실제 업무에서 안전하게 굴러가도록 감싸는 틀이 하네스입니다.</p>
+        </div>
+
+        <div class="d2cmp" role="table" aria-label="워크플로와 에이전트 비교">
+          <div class="d2cmp-row" role="row">
+            <div class="d2cmp-k" role="rowheader" style="background:var(--surf);font-size:11px;letter-spacing:.16em;text-transform:uppercase">구분</div>
+            <div class="d2cmp-h a" role="columnheader"><span>Workflow · 코드</span><b>워크플로 — 정해진 순서의 체크리스트</b></div>
+            <div class="d2cmp-h b" role="columnheader"><span>Agent · 모델</span><b>에이전트 — 상황을 보고 고르는 비서</b></div>
+          </div>
+          <div class="d2cmp-row" role="row">
+            <div class="d2cmp-k" role="rowheader">다음 순서를 정하는 것</div>
+            <div class="d2cmp-c" role="cell">코드에 적힌 순서표</div>
+            <div class="d2cmp-c" role="cell">모델이 매번 새로</div>
+          </div>
+          <div class="d2cmp-row" role="row">
+            <div class="d2cmp-k" role="rowheader">같은 일을 다시 시키면</div>
+            <div class="d2cmp-c" role="cell">매번 같은 결과 · 어디서 무엇이 돌았는지 그대로 남는다</div>
+            <div class="d2cmp-c" role="cell">경로가 달라질 수 있다 · 비용과 재현이 흔들린다</div>
+          </div>
+          <div class="d2cmp-row" role="row">
+            <div class="d2cmp-k" role="rowheader">잘 맞는 일</div>
+            <div class="d2cmp-c" role="cell">순서가 늘 같고, 틀리면 곤란한 일</div>
+            <div class="d2cmp-c" role="cell">중간 결과를 봐야 다음이 정해지는 일</div>
+          </div>
+          <div class="d2cmp-row" role="row">
+            <div class="d2cmp-k" role="rowheader">FIU 업무에서는</div>
+            <div class="d2cmp-c" role="cell"><b>CTR 자동보고 점검 · R1~R13 임계값 · 법령 조문 인용 · 승인 단계</b></div>
+            <div class="d2cmp-c" role="cell"><b>낯선 엑셀의 열 이름 추측 · 애매한 경보 되묻기 · 공문 초안 문장</b></div>
+          </div>
+        </div>
+
+        <div class="d2band">
+          <span class="d2band-k">우리 방식 · AGENTIC WORKFLOW</span>
+          <p>파이프라인 전체는 코드로 잠그고, 판단이 필요한 구간만 모델에 맡깁니다 — <b>kofiu-harness가 그렇게 서 있습니다.</b> R1~R13 계산·법령 조문·승인 절차는 코드가 하고, 경보를 해석하고 근거를 되묻고 공문 문장을 짜는 일은 모델이 합니다. 실행 경로를 화이트보드에 그릴 수 있는 일에는 에이전트를 쓰지 않습니다.</p>
+        </div>
+
+        <div class="d2hs">
+          <div>
+            <p class="l6-k">HARNESS · 모델을 감싸는 실행 골격</p>
+            <h4>모델은 생각하고,<br>하네스는 일하게 만든다</h4>
+            <p>모델을 더 똑똑하게 만드는 일이 아니라, 모델이 실제 업무에서 안전하고 안정적으로 일하도록 <b>주변 환경·규칙·도구·검증 장치를 설계하는 일</b>입니다. 어원은 말의 고삐입니다. 힘을 줄이려는 장치가 아니라, 그 힘을 원하는 방향으로 쓰게 하려는 장치입니다.</p>
+          </div>
+          <div>
+            <p class="l6-k">구성 요소 다섯</p>
+            <ul class="d2el">
+              <li><b>반복(루프)</b><span>관측 → 결정 → 실행을 목표까지 되풀이합니다.</span></li>
+              <li><b>도구</b><span>할 수 있는 행동의 범위를 정합니다.</span></li>
+              <li><b>기억</b><span>상태 · 대화 이력 · 장기 기억 · 도메인 지식.</span></li>
+              <li><b>맥락</b><span>기억에서 이번 호출에 필요한 것만 골라 넣습니다.</span></li>
+              <li><b>권한 · 상한 · 관측</b><span>되돌릴 수 없는 행동을 막고, 반복과 비용을 끊고, 잘됐는지 봅니다.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="d2gap"><b>빠지면 이렇게 됩니다</b> — 권한이 없으면 되돌릴 수 없는 행동이 그대로 실행되고, 상한이 없으면 같은 시도를 끝없이 되풀이하며, 관측이 없으면 잘된 건지 알 수 없습니다. 그래서 “지금 설계에서 빠진 것이 무엇인가”를 먼저 묻습니다.</div>
+
+        <div class="d2thin">
+          <div class="thin">
+            <span>Thinning</span>
+            <h4>얇아지는 것 — 모델을 보조하던 절차</h4>
+            <p>계획을 먼저 쓰게 하고, 원인 후보를 세 개씩 내게 하고, 도구마다 사용법을 적어 두던 지침. 모델이 좋아지면 이 절차는 오히려 발목을 잡습니다.</p>
+          </div>
+          <div class="thick">
+            <span>Thickening</span>
+            <h4>두꺼워지는 것 — 모델을 통제하는 층</h4>
+            <p>권한과 승인, 위험한 요청을 걸러내는 안전 분류기. 모델이 뛰어날수록 임의로 넘을 수 있는 경계가 커지므로 이 층은 더 두꺼워집니다. <b>0바이트 마스킹과 승인·로그가 여기에 있습니다.</b></p>
+          </div>
+        </div>
+        <p class="d2sum">“하네스를 얇게”와 “하네스 엔지니어링”은 둘 다 맞습니다. 무엇을 얇게 하고 무엇을 남길지 정하는 일이 하네스 설계입니다.</p>
+
+        <div class="d2tool">
+          <span class="d2tool-k">TOOLS · MCP / A2A</span>
+          <p>도구가 곧 행동의 범위입니다. 모델이 아무리 똑똑해져도 없는 도구는 생기지 않습니다 — 조회 도구만 주면 “환불 가능합니다”까지, 처리 도구까지 주면 접수까지 갑니다. <b>MCP는 내 규칙 안에서 도구를 부르는 표준(기능 호출)</b>, <b>A2A는 상대 에이전트에 목표를 맡기고 결과만 받는 표준(판단 위임)</b>입니다. 금융기관에서는 앞은 자기 통제 안에서, 뒤는 상대의 판단을 믿고 맡길 수 있는 업무에서만 씁니다.</p>
+        </div>
+
+        <p class="d2src">출처 — <a href="https://d2.naver.com/helloworld/3643442" target="_blank" rel="noopener">NAVER D2, 2026. 12. 8.</a> 「에이전트, 개념부터 같이 정리해봐요 — 워크플로와 하네스, 도구」(박슬기)</p>
+      </div>
     </div>
   </section>
 
@@ -1753,7 +1906,7 @@ document.getElementById('copyBtn').addEventListener('click', async (e) => {
   setTimeout(() => { e.target.textContent = '명령어 복사'; }, 2400);
 });
 </script>
-<script src="assets/search-index.js?v=2026-12-03" defer></script>
+<script src="assets/search-index.js?v=2026-12-12" defer></script>
 <script src="assets/prompts-data.js?v=1" defer></script>
 <script src="assets/handout-data.js?v=1" defer></script>
 <script src="assets/package-data.js?v=1" defer></script>
