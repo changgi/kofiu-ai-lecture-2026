@@ -26,8 +26,9 @@
 
 `ai-dev-toolkit` 의 `hero-3d-subject-motion` 하네스로 만든 16:9 · 3초 무음 루프를 포털 첫 화면에 올렸습니다. 인쇄된 거대 활자 `KOFIU 25` 와 배경은 1픽셀도 움직이지 않고, 그 앞에 선 기록·데이터 전문가만 3초 동안 숨을 쉽니다. 눈은 함께 움직이는 것을 한 평면으로 묶기 때문에 정지한 글자는 인쇄물로, 움직이는 사람은 그 앞에 떠 있는 별도 평면으로 읽힙니다 — 평평한 포스터가 입체로 보이는 착시입니다.
 
-- **자산** — `assets/hero/kofiu25-hero.mp4` (1280×720 · 3.00 s · 24 fps · 72 f · **464 KB** · H.264/yuv420p · faststart · **오디오 0**) · 포스터 `kofiu25-hero.jpg`(1600×900) · 키프레임 `kofiu25-keyframe.png`(1672×941). 포털과 `/en/` 모두 자체 호스팅(`autoplay muted loop playsinline poster`)으로 **외부 요청 0건** 을 유지합니다.
-- **게이트 PASS (12/12)** — `verify_hero_3d_motion.py`: 배경 정지 MAD **0.33** · 드리프트 range **2.00** · PSNR **51.2 dB** / 전경 ROI MAD **3.29** · 변화 **22.88%** · 국소성 **×9.84**(피크 ×25.25) / 루프 이음새 **4.30**(≤6 → `loop`) / 키프레임 고정 PSNR **35.2 dB**. QA `qa_motion_map.png` 에서 활자 영역은 검게, 인물만 불꽃처럼 남습니다.
+- **전경 피사체(12-12 저녁 교체)** — 히어로에 서는 사람은 **밝은 회색 수트에 태블릿을 든 30~40대 남성 기록·데이터 전문가**입니다. 활자·배경·팔레트·상단 9% 여백은 그대로 두고 전경만 바꿔 다시 제작했습니다(직전 판은 같은 자리의 여성 전문가).
+- **자산** — `assets/hero/kofiu25-hero.mp4` (1280×720 · 3.00 s · 24 fps · 72 f · **439 KB** · H.264/yuv420p · faststart · **오디오 0**) · 포스터 `kofiu25-hero.jpg`(1600×900) · 키프레임 `kofiu25-keyframe.png`(1672×941). 포털과 `/en/` 모두 자체 호스팅(`autoplay muted loop playsinline poster`)으로 **외부 요청 0건** 을 유지합니다.
+- **게이트 PASS (12/12)** — `verify_hero_3d_motion.py`: 배경 정지 MAD **0.32** · 드리프트 range **1.71** · PSNR **51.2 dB** / 전경 ROI MAD **2.76** · 변화 **14.12%** · 국소성 **×8.69**(피크 ×21.88) / 루프 이음새 **2.22**(≤6 → `loop`) / 키프레임 고정 PSNR **36.0 dB**. QA `qa_motion_map.png` 에서 활자 영역은 검게, 인물만 불꽃처럼 남습니다.
 - **배치** — 히어로 맨 위, 본문 폭(최대 1180px)에 16:9 그대로(잘라내지 않음). 1440×900에서는 포스터가 첫 화면을 채우고 제목이 화면 아래에서 시작하며, 1920×1080에서는 제목·리드까지 한 화면에 들어옴니다. 390px에서는 폭에 맞춰 219px로 줄어듭니다.
 - **폴백** — `prefers-reduced-motion: reduce` 에서는 영상 대신 같은 포스터 정지 이미지가 남고, 자동재생이 거부되어도 포스터가 화면을 채웁니다(실브라우저로 둘 다 확인).
 - **문구** — 캡션 「FIU 25 — 인쇄된 활자는 그대로 서 있고, 앞에 선 사람만 3초 동안 숨을 쉽니다 · 16:9 무음 루프」에 영문판을 `i18n.js` 에 함께 넣었습니다(영문 화면 한글 잔존 0 유지). 히어로의 「Slide 01 / 29」 캡션도 함께 영문화했습니다.
@@ -521,7 +522,7 @@ python3 repos/kofiu-harness/scripts/make_standalone_zip.py      # kofiu-ana-stan
 
 | 파일 | 내용 |
 |---|---|
-| `assets/hero/kofiu25-hero.mp4` | **3D 리빙 포스터 「KOFIU 25」 3.00초 · 1280×720 24fps · 464KB · 무음** — 인쇄된 활자·배경 고정, 전경 인물만 미세 모션 · 포털 히어로·`/en/` 자체 호스팅 · 게이트 12/12 PASS · 제작 `ai-dev-toolkit/skills/hero-3d-subject-motion` |
+| `assets/hero/kofiu25-hero.mp4` | **3D 리빙 포스터 「KOFIU 25」 3.00초 · 1280×720 24fps · 439KB · 무음** — 인쇄된 활자·배경 고정, 전경 인물(회색 수트 남성 기록·데이터 전문가)만 미세 모션 · 포털 히어로·`/en/` 자체 호스팅 · 게이트 12/12 PASS · 제작 `ai-dev-toolkit/skills/hero-3d-subject-motion` |
 | `assets/hero/kofiu25-hero.jpg` | 리빙 포스터 포스터 이미지(1600×900) — `video poster` 겸 `prefers-reduced-motion` 정지본 |
 | `assets/lecture/lifecycle_flow.mp4` | 12초 · 1920×1080 자금 생애주기 모션 — LIVE FLOW 배지 (Slide 19에 삽입) |
 | `case-somungi/video/joseon_finance_teaser.mp4` | 25초 · 1280×720 소문기 티저 (Slide 10 우측 하단 플레이어, PPTX에도 내장) |

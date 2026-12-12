@@ -2,8 +2,8 @@
   "ok": true,
   "verdict": "PASS",
   "video": {
-    "path": "/workspace/work/fiu-hero3d-20261212/out/hero.mp4",
-    "size_bytes": 464353,
+    "path": "/workspace/work/fiu-hero3d-male-20261212/out/hero.mp4",
+    "size_bytes": 448945,
     "width": 1280,
     "height": 720,
     "aspect": 1.7778,
@@ -16,7 +16,7 @@
     "video_streams": 1,
     "audio_streams": 0,
     "audio_codecs": [],
-    "bitrate": 1238274,
+    "bitrate": 1197186,
     "faststart": true
   },
   "subject_roi": [
@@ -37,67 +37,67 @@
     "bands": {
       "subject": {
         "pixels": 87963,
-        "mad_adjacent": 3.2876,
-        "mad_max_adjacent": 4.4713,
-        "mad_first_last": 8.9472,
-        "mean_range": 18.3645,
-        "changed_pct": 22.878,
-        "peak_range": 202.0
+        "mad_adjacent": 2.7606,
+        "mad_max_adjacent": 4.4323,
+        "mad_first_last": 4.1082,
+        "mean_range": 12.4475,
+        "changed_pct": 14.123,
+        "peak_range": 175.0
       },
       "background": {
         "pixels": 142437,
-        "mad_adjacent": 0.3342,
-        "mad_max_adjacent": 0.5282,
-        "mad_first_last": 1.4244,
-        "mean_range": 1.9974,
-        "changed_pct": 0.074,
+        "mad_adjacent": 0.3176,
+        "mad_max_adjacent": 0.4245,
+        "mad_first_last": 1.0513,
+        "mean_range": 1.7099,
+        "changed_pct": 0.051,
         "peak_range": 8.0
       },
       "top": {
         "pixels": 18560,
-        "mad_adjacent": 0.2552,
-        "mad_max_adjacent": 0.4474,
-        "mad_first_last": 1.2887,
-        "mean_range": 1.6993,
+        "mad_adjacent": 0.207,
+        "mad_max_adjacent": 0.3955,
+        "mad_first_last": 0.7317,
+        "mean_range": 1.1827,
         "changed_pct": 0.0,
-        "peak_range": 4.0
+        "peak_range": 3.0
       },
       "bottom": {
         "pixels": 2560,
-        "mad_adjacent": 0.3227,
-        "mad_max_adjacent": 0.5398,
-        "mad_first_last": 1.5082,
-        "mean_range": 1.9758,
+        "mad_adjacent": 0.2192,
+        "mad_max_adjacent": 0.2602,
+        "mad_first_last": 0.7672,
+        "mean_range": 1.2,
         "changed_pct": 0.0,
-        "peak_range": 7.0
+        "peak_range": 3.0
       },
       "left": {
         "pixels": 62784,
-        "mad_adjacent": 0.3572,
-        "mad_max_adjacent": 0.5272,
-        "mad_first_last": 1.4429,
-        "mean_range": 2.0885,
-        "changed_pct": 0.094,
-        "peak_range": 9.0
+        "mad_adjacent": 0.2965,
+        "mad_max_adjacent": 0.4058,
+        "mad_first_last": 0.9338,
+        "mean_range": 1.5704,
+        "changed_pct": 0.046,
+        "peak_range": 8.0
       },
       "right": {
         "pixels": 58533,
-        "mad_adjacent": 0.335,
-        "mad_max_adjacent": 0.5577,
-        "mad_first_last": 1.4441,
-        "mean_range": 1.995,
-        "changed_pct": 0.08,
-        "peak_range": 8.0
+        "mad_adjacent": 0.3796,
+        "mad_max_adjacent": 0.4617,
+        "mad_first_last": 1.2911,
+        "mean_range": 2.0489,
+        "changed_pct": 0.075,
+        "peak_range": 9.0
       }
     },
-    "background_psnr": 51.171,
-    "motion_ratio": 9.837,
-    "peak_ratio": 25.25,
-    "loop_seam_mad": 4.297,
-    "keyframe_psnr": 35.2,
-    "heat_p99": 146.0,
-    "subject_mean_range": 18.365,
-    "background_mean_range": 1.997
+    "background_psnr": 51.236,
+    "motion_ratio": 8.692,
+    "peak_ratio": 21.875,
+    "loop_seam_mad": 2.218,
+    "keyframe_psnr": 36.02,
+    "heat_p99": 118.0,
+    "subject_mean_range": 12.448,
+    "background_mean_range": 1.71
   },
   "thresholds": {
     "aspect_tolerance": 0.015,
@@ -192,11 +192,11 @@
       "status": "PASS",
       "ok": true,
       "warn": false,
-      "detail": "frame-to-frame MAD 0.33 · drift range 2.00 · PSNR 51.2 dB (top 0.26 · bottom 0.32 · left 0.36 · right 0.34)",
+      "detail": "frame-to-frame MAD 0.32 · drift range 1.71 · PSNR 51.2 dB (top 0.21 · bottom 0.22 · left 0.30 · right 0.38)",
       "value": {
-        "mad": 0.334,
-        "range": 1.997,
-        "psnr": 51.171
+        "mad": 0.318,
+        "range": 1.71,
+        "psnr": 51.236
       },
       "threshold": "MAD≤3.0 · range≤8.0 · PSNR≥30.0"
     },
@@ -206,10 +206,10 @@
       "status": "PASS",
       "ok": true,
       "warn": false,
-      "detail": "subject MAD 3.29 · changed 22.88% of ROI · peak 202.0",
+      "detail": "subject MAD 2.76 · changed 14.12% of ROI · peak 175.0",
       "value": {
-        "mad": 3.2876,
-        "changed_pct": 22.878
+        "mad": 2.7606,
+        "changed_pct": 14.123
       },
       "threshold": "MAD≥0.6 · changed≥2.0%"
     },
@@ -219,10 +219,10 @@
       "status": "PASS",
       "ok": true,
       "warn": false,
-      "detail": "subject/background energy ×9.84 · peak ×25.25 (motion must live in the subject, not everywhere)",
+      "detail": "subject/background energy ×8.69 · peak ×21.88 (motion must live in the subject, not everywhere)",
       "value": {
-        "motion_ratio": 9.84,
-        "peak_ratio": 25.25
+        "motion_ratio": 8.69,
+        "peak_ratio": 21.88
       },
       "threshold": "×≥1.5 / ×≥1.8"
     },
@@ -232,8 +232,8 @@
       "status": "PASS",
       "ok": true,
       "warn": false,
-      "detail": "first↔last MAD 4.30 over a 3.0s clip (≤6 loops cleanly, above it the page holds the last frame)",
-      "value": 4.297,
+      "detail": "first↔last MAD 2.22 over a 3.0s clip (≤6 loops cleanly, above it the page holds the last frame)",
+      "value": 2.218,
       "threshold": "warn>6.0 fail>12.0"
     },
     {
@@ -242,16 +242,16 @@
       "status": "PASS",
       "ok": true,
       "warn": false,
-      "detail": "first frame vs keyframe PSNR 35.2 dB",
-      "value": 35.2,
+      "detail": "first frame vs keyframe PSNR 36.0 dB",
+      "value": 36.02,
       "threshold": "≥18.0"
     }
   ],
   "qa": {
-    "frames": "/workspace/work/fiu-hero3d-20261212/out/qa/qa_hero_frames.png",
-    "motion_map": "/workspace/work/fiu-hero3d-20261212/out/qa/qa_motion_map.png"
+    "frames": "/workspace/work/fiu-hero3d-male-20261212/out/qa/qa_hero_frames.png",
+    "motion_map": "/workspace/work/fiu-hero3d-male-20261212/out/qa/qa_motion_map.png"
   },
-  "html": "/workspace/work/fiu-hero3d-20261212/out/hero-preview.html",
-  "poster": "/workspace/work/fiu-hero3d-20261212/out/poster.jpg",
+  "html": "/workspace/work/fiu-hero3d-male-20261212/out/hero-preview.html",
+  "poster": "/workspace/work/fiu-hero3d-male-20261212/out/poster.jpg",
   "loop_mode": "loop"
 }
