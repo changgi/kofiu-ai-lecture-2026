@@ -1,0 +1,257 @@
+{
+  "ok": true,
+  "verdict": "PASS",
+  "video": {
+    "path": "/workspace/work/fiu-hero3d-20261212/out/hero.mp4",
+    "size_bytes": 464353,
+    "width": 1280,
+    "height": 720,
+    "aspect": 1.7778,
+    "duration": 3.0,
+    "fps": 24.0,
+    "nb_frames": 72,
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "video_streams": 1,
+    "audio_streams": 0,
+    "audio_codecs": [],
+    "bitrate": 1238274,
+    "faststart": true
+  },
+  "subject_roi": [
+    0.3,
+    0.08,
+    0.72,
+    0.99
+  ],
+  "sample": {
+    "sampled_frames": 12,
+    "sample_fps": 4.0,
+    "sample_size": [
+      640,
+      360
+    ]
+  },
+  "metrics": {
+    "bands": {
+      "subject": {
+        "pixels": 87963,
+        "mad_adjacent": 3.2876,
+        "mad_max_adjacent": 4.4713,
+        "mad_first_last": 8.9472,
+        "mean_range": 18.3645,
+        "changed_pct": 22.878,
+        "peak_range": 202.0
+      },
+      "background": {
+        "pixels": 142437,
+        "mad_adjacent": 0.3342,
+        "mad_max_adjacent": 0.5282,
+        "mad_first_last": 1.4244,
+        "mean_range": 1.9974,
+        "changed_pct": 0.074,
+        "peak_range": 8.0
+      },
+      "top": {
+        "pixels": 18560,
+        "mad_adjacent": 0.2552,
+        "mad_max_adjacent": 0.4474,
+        "mad_first_last": 1.2887,
+        "mean_range": 1.6993,
+        "changed_pct": 0.0,
+        "peak_range": 4.0
+      },
+      "bottom": {
+        "pixels": 2560,
+        "mad_adjacent": 0.3227,
+        "mad_max_adjacent": 0.5398,
+        "mad_first_last": 1.5082,
+        "mean_range": 1.9758,
+        "changed_pct": 0.0,
+        "peak_range": 7.0
+      },
+      "left": {
+        "pixels": 62784,
+        "mad_adjacent": 0.3572,
+        "mad_max_adjacent": 0.5272,
+        "mad_first_last": 1.4429,
+        "mean_range": 2.0885,
+        "changed_pct": 0.094,
+        "peak_range": 9.0
+      },
+      "right": {
+        "pixels": 58533,
+        "mad_adjacent": 0.335,
+        "mad_max_adjacent": 0.5577,
+        "mad_first_last": 1.4441,
+        "mean_range": 1.995,
+        "changed_pct": 0.08,
+        "peak_range": 8.0
+      }
+    },
+    "background_psnr": 51.171,
+    "motion_ratio": 9.837,
+    "peak_ratio": 25.25,
+    "loop_seam_mad": 4.297,
+    "keyframe_psnr": 35.2,
+    "heat_p99": 146.0,
+    "subject_mean_range": 18.365,
+    "background_mean_range": 1.997
+  },
+  "thresholds": {
+    "aspect_tolerance": 0.015,
+    "min_width": 960,
+    "duration_expected": 3.0,
+    "duration_tolerance": 0.35,
+    "max_bg_mad": 3.0,
+    "max_bg_range": 8.0,
+    "min_bg_psnr": 30.0,
+    "min_subject_mad": 0.6,
+    "min_changed_pct": 2.0,
+    "min_motion_ratio": 1.5,
+    "min_peak_ratio": 1.8,
+    "min_keyframe_psnr": 18.0,
+    "seam_warn": 6.0,
+    "seam_fail": 12.0
+  },
+  "checks": [
+    {
+      "id": "aspect",
+      "group": "spec",
+      "status": "PASS",
+      "ok": true,
+      "warn": false,
+      "detail": "1280×720 → 1.778 (16:9 = 1.778)",
+      "value": 1.7778,
+      "threshold": "±0.015"
+    },
+    {
+      "id": "resolution",
+      "group": "spec",
+      "status": "PASS",
+      "ok": true,
+      "warn": false,
+      "detail": "width 1280 px",
+      "value": 1280,
+      "threshold": "≥960"
+    },
+    {
+      "id": "duration",
+      "group": "spec",
+      "status": "PASS",
+      "ok": true,
+      "warn": false,
+      "detail": "3.00 s (requested 3 s)",
+      "value": 3.0,
+      "threshold": "±0.35s"
+    },
+    {
+      "id": "silent",
+      "group": "spec",
+      "status": "PASS",
+      "ok": true,
+      "warn": false,
+      "detail": "no audio stream",
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "id": "codec",
+      "group": "spec",
+      "status": "PASS",
+      "ok": true,
+      "warn": false,
+      "detail": "h264 / yuv420p",
+      "value": "h264/yuv420p",
+      "threshold": "h264/yuv420p"
+    },
+    {
+      "id": "faststart",
+      "group": "spec",
+      "status": "PASS",
+      "ok": true,
+      "warn": false,
+      "detail": "moov before mdat",
+      "value": true,
+      "threshold": true
+    },
+    {
+      "id": "frames",
+      "group": "spec",
+      "status": "PASS",
+      "ok": true,
+      "warn": false,
+      "detail": "72 frames @ 24 fps",
+      "value": 72,
+      "threshold": "≥48"
+    },
+    {
+      "id": "background_static",
+      "group": "motion",
+      "status": "PASS",
+      "ok": true,
+      "warn": false,
+      "detail": "frame-to-frame MAD 0.33 · drift range 2.00 · PSNR 51.2 dB (top 0.26 · bottom 0.32 · left 0.36 · right 0.34)",
+      "value": {
+        "mad": 0.334,
+        "range": 1.997,
+        "psnr": 51.171
+      },
+      "threshold": "MAD≤3.0 · range≤8.0 · PSNR≥30.0"
+    },
+    {
+      "id": "subject_motion",
+      "group": "motion",
+      "status": "PASS",
+      "ok": true,
+      "warn": false,
+      "detail": "subject MAD 3.29 · changed 22.88% of ROI · peak 202.0",
+      "value": {
+        "mad": 3.2876,
+        "changed_pct": 22.878
+      },
+      "threshold": "MAD≥0.6 · changed≥2.0%"
+    },
+    {
+      "id": "motion_localized",
+      "group": "motion",
+      "status": "PASS",
+      "ok": true,
+      "warn": false,
+      "detail": "subject/background energy ×9.84 · peak ×25.25 (motion must live in the subject, not everywhere)",
+      "value": {
+        "motion_ratio": 9.84,
+        "peak_ratio": 25.25
+      },
+      "threshold": "×≥1.5 / ×≥1.8"
+    },
+    {
+      "id": "loop_seam",
+      "group": "motion",
+      "status": "PASS",
+      "ok": true,
+      "warn": false,
+      "detail": "first↔last MAD 4.30 over a 3.0s clip (≤6 loops cleanly, above it the page holds the last frame)",
+      "value": 4.297,
+      "threshold": "warn>6.0 fail>12.0"
+    },
+    {
+      "id": "keyframe_lock",
+      "group": "identity",
+      "status": "PASS",
+      "ok": true,
+      "warn": false,
+      "detail": "first frame vs keyframe PSNR 35.2 dB",
+      "value": 35.2,
+      "threshold": "≥18.0"
+    }
+  ],
+  "qa": {
+    "frames": "/workspace/work/fiu-hero3d-20261212/out/qa/qa_hero_frames.png",
+    "motion_map": "/workspace/work/fiu-hero3d-20261212/out/qa/qa_motion_map.png"
+  },
+  "html": "/workspace/work/fiu-hero3d-20261212/out/hero-preview.html",
+  "poster": "/workspace/work/fiu-hero3d-20261212/out/poster.jpg",
+  "loop_mode": "loop"
+}

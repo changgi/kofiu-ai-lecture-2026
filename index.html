@@ -81,6 +81,23 @@
   /* hero */
   .hero{padding:76px 0 64px;border-bottom:1px solid var(--line);
     background:#fff}
+  /* 3D 리빙 포스터 — KOFIU 25 (16:9 · 3초 무음 루프 · 배경·활자 고정, 전경만 모션) */
+  .hero.has-film{padding-top:26px}
+  .hero-film{width:100%;margin:0 0 30px}
+  .hero-film .hf-frame{position:relative;border:1px solid var(--line);background:#F7F4EC;line-height:0}
+  .hero-film video,.hero-film .hf-still{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  .hero-film .hf-still{display:none}
+  .hero-film figcaption{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:flex-end;
+    margin-top:12px;font-size:12px;color:var(--soft);letter-spacing:.02em}
+  @media (prefers-reduced-motion:reduce){
+    .hero-film video{display:none}
+    .hero-film .hf-still{display:block}
+  }
+  @media(max-width:820px){
+    .hero.has-film{padding-top:16px}
+    .hero-film{width:100%;margin-bottom:28px}
+    .hero-film figcaption{justify-content:flex-start}
+  }
   .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
   .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
   .eyebrow::before{content:"";display:inline-block;width:30px;height:1px;background:currentColor}
@@ -803,7 +820,21 @@
 <div class="scrim" id="searchScrim" hidden></div>
 
 <main>
-  <section class="hero">
+  <section class="hero has-film" id="living-poster">
+    <div class="wrap">
+      <figure class="hero-film">
+        <div class="hf-frame">
+          <video class="hf-v" autoplay muted loop playsinline preload="metadata"
+                 poster="assets/hero/kofiu25-hero.jpg" width="1280" height="720"
+                 aria-label="KOFIU 25 리빙 포스터 — 인쇄된 활자와 배경은 고정되고 앞에 선 사람만 숨을 쉽니다">
+            <source src="assets/hero/kofiu25-hero.mp4" type="video/mp4">
+          </video>
+          <img class="hf-still" src="assets/hero/kofiu25-hero.jpg" width="1280" height="720"
+               alt="KOFIU 25 활자 앞에 선 기록·데이터 전문가">
+        </div>
+        <figcaption>FIU 25 — 인쇄된 활자는 그대로 서 있고, 앞에 선 사람만 3초 동안 숨을 쉽니다 · 16:9 무음 루프</figcaption>
+      </figure>
+    </div>
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">2026년도 금융정보분석원(FIU) 전직원 기록물관리 기본 교육</p>
@@ -825,7 +856,7 @@
       </div>
       <figure class="preview">
         <a href="lecture_deck.html"><img src="assets/lecture/slide_01.png" width="1920" height="1080" alt="표지 슬라이드 — 생성형 인공지능(AI) 활용 역량 강화"></a>
-        <figcaption>Slide 01 / 29 &nbsp;·&nbsp; 클린 모던 라이트 테마</figcaption>
+        <figcaption>Slide 01 / 29 · 클린 모던 라이트 테마</figcaption>
       </figure>
     </div>
   </section>

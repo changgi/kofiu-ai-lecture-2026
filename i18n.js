@@ -150,6 +150,8 @@
 "Deployment · 배포": "Deployment · shipping",
 "EBN 뉴스센터": "EBN News Centre",
 "FIU 2026": "FIU 2026",
+"Slide 01 / 29 · 클린 모던 라이트 테마": "Slide 01 / 29 · clean modern light theme",
+"FIU 25 — 인쇄된 활자는 그대로 서 있고, 앞에 선 사람만 3초 동안 숨을 쉽니다 · 16:9 무음 루프": "FIU 25 — the printed letters stay exactly where they are; only the person standing in front of them breathes, for three silent seconds · 16:9 silent loop",
 "FIU 2026 지표": "FIU 2026 stats",
 "FIU 6계층 에이전트 아키텍처": "FIU six-layer agent architecture",
 "FIU 설립 25주년 인트로 영상 (42초 · 오프닝)": "FIU 25th-anniversary intro film (42 s · opening)",
