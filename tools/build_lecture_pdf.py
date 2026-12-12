@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT / "assets" / "lecture" / "생성형AI_활용_역량_강화_전체강의안_24장.pdf"
 OUT_29 = ROOT / "assets" / "lecture" / "생성형AI_활용_역량_강화_전체강의안_29장.pdf"
+LIVE = "https://kofiu.archives.ai.kr"
 
 # 인쇄에서 섹션 표지를 되살리고 쪽번호를 화면과 같게(29) 만드는 덧입힘 CSS
 WITH_SECTIONS_CSS = """
@@ -72,8 +73,28 @@ def main() -> int:
 
     import pymupdf
     d = pymupdf.open(out)
+    # 상대 링크(quiz/ · ./ 등)는 인쇄용 임시 서버 주소로 굳는다 — 배포본에서는 라이브 주소로 되돌린다.
+    # (2026-12-12: 29장 PDF의 「폰으로 실전 5문항 퀴즈」 링크가 http://127.0.0.1:포트/quiz/ 로 나가던 문제)
+    fixed = 0
+    for page in d:
+        for lk in page.get_links():
+            uri = lk.get("uri") or ""
+            if uri.startswith(base + "/"):
+                lk["uri"] = LIVE + uri[len(base):]
+                try:
+                    page.update_link(lk)
+                    fixed += 1
+                except Exception:
+                    pass
+    if fixed:
+        tmp = out.with_suffix(out.suffix + ".tmp")
+        d.save(tmp, garbage=3, deflate=True)
+        d.close()
+        tmp.replace(out)
+        d = pymupdf.open(out)
     links = sum(len(p.get_links()) for p in d)
-    print(f"{out} · {d.page_count}쪽 · 링크 {links}개 · {d[0].rect}")
+    print(f"{out} · {d.page_count}쪽 · 링크 {links}개 · {d[0].rect}"
+          + (f" · 라이브 주소로 고친 링크 {fixed}개" if fixed else ""))
     return 0 if d.page_count == want else 1
 
 

@@ -582,6 +582,20 @@
 "현업 도입 자가진단 →": "Team adoption self-check →",
 "Windows 네이티브(start.bat · WSL 불필요) · macOS/Linux(start.sh) · WSL2 · 첫 로그인 — 10쪽": "Windows native (start.bat · no WSL) · macOS/Linux (start.sh) · WSL2 · first sign-in — 10 pages"
 };
+  /* 2026-12-12 — 실시간 Q&A(카톡 @lecture_qna · 웹 보드) 포털 띠 */
+  DICT["실시간 Q&A"] = "Live Q&A";
+  DICT["질문은 카톡으로 남기고, 화면에서 함께 봅니다."] = "Ask on KakaoTalk; watch the answers together.";
+  DICT["강연 중 궁금한 것을 카카오톡 채널 @lecture_qna로 보내면 AI가 먼저 답하고, 강사가 덧붙입니다. 같은 질문과 답변이 웹 보드에 실시간으로 쌓여 강연장 스크린에 그대로 띄울 수 있습니다."] =
+    "Send a question to the KakaoTalk channel @lecture_qna during the session: the bot answers first and the speaker adds to it. The same thread collects on the web board in real time, ready to put on the lecture-room screen.";
+  DICT["1 · 카톡 채널 추가"] = "1 · Add the KakaoTalk channel";
+  DICT["2 · 주제를 골라 질문"] = "2 · Pick a topic and ask";
+  DICT["3 · 보드에서 답 확인"] = "3 · Read the answer on the board";
+  DICT["카톡으로 질문하기 ↗"] = "Ask on KakaoTalk ↗";
+  DICT["질문 보드 열기 ↗"] = "Open the question board ↗";
+  DICT["예상 Q&A 24문항"] = "24 anticipated Q&As";
+  DICT["카톡 채널 @lecture_qna"] = "KakaoTalk channel @lecture_qna";
+  DICT["폰 카메라로 스캔 · 1:1 채팅"] = "Scan · 1:1 chat";
+  DICT["질문 보드"] = "Question board";
   var RULES = [];
   var TITLE_EN = "Building AI Capability with Generative AI | 2026 FIU All-Staff Lecture · Changgi Song";
   var SITE_CSS = "\nhtml[lang=\"en\"] .facts li{grid-template-columns:90px 1fr}\nhtml[lang=\"en\"] .top-in{gap:12px}\nhtml[lang=\"en\"] nav.main{gap:12px;font-size:12.5px}\nhtml[lang=\"en\"] .eyebrow{letter-spacing:0}\n@media (max-width:1500px){html[lang=\"en\"] nav.main{gap:10px;font-size:12px}}\n@media (max-width:640px){html[lang=\"en\"] .facts li{grid-template-columns:78px 1fr}}\n";
