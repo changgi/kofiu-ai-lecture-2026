@@ -516,6 +516,7 @@ body.sr-on .ms-toast{display:none}
       <a href="#demopack">1초 시연</a>
       <a href="#analyzer">엑셀 분석기</a>
       <a href="#masker">PII 마스킹</a>
+      <a href="semantic-diff.html">Z3 법령 검증</a>
       <a href="../prompts/">실무 프롬프트</a>
       <a href="#explorer">탐색기</a>
       <a href="#agents">에이전트</a>
@@ -543,6 +544,7 @@ body.sr-on .ms-toast{display:none}
     <a href="#demopack">1초 시연</a>
     <a href="#analyzer">엑셀 분석기</a>
     <a href="#masker">PII 마스킹</a>
+    <a href="semantic-diff.html">Z3 법령 검증</a>
     <a href="../prompts/">실무 프롬프트</a>
     <a href="#explorer">탐색기</a>
     <a href="#agents">에이전트</a>
@@ -679,7 +681,7 @@ body.sr-on .ms-toast{display:none}
       </article>
       <article class="crit-card">
         <header><span class="cn">03</span><b>완성도</b><i>끝까지 되는가</i></header>
-        <p>웹에서 바로 쓰고, 설치가 막히는 PC는 OS별 스탠드얼론 패키지로 실행합니다. 강의는 29장 웹 덱(인쇄용 24쪽 PDF)·120분 큐시트로 돌아가고, 결과는 공문서(.doc)·A4 리포트·엑셀로 바로 나옵니다.</p>
+        <p>웹에서 바로 쓰고, 설치가 막히는 PC는 OS별 스탠드얼론 패키지로 실행합니다. 강의는 31장 웹 덱(인쇄용 26쪽 PDF)·120분 큐시트로 돌아가고, 결과는 공문서(.doc)·A4 리포트·엑셀로 바로 나옵니다.</p>
         <div class="crit-num">
           <div><b>3종 ZIP</b><span>통합본 + OS별 2종</span></div>
           <div><b>120분</b><span>큐시트 30구간</span></div>
@@ -2480,6 +2482,41 @@ body.sr-on .ms-toast{display:none}
 </section>
 
 <!-- EXPLORER -->
+<!-- Z3 법령·규칙 검증 (2026-12-14) -->
+<section id="z3" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">Z3 · LAW SEMANTIC DIFF</p><h2>규정을 바꾸면,<br>어떤 거래가 뒤집히는가</h2></div>
+      <p>CTR 기준금액을 1천만원에서 2천만원으로 올리면, 900만원·2회 거래는 종전 경보에서 정상으로 떨어집니다.
+         표본으로는 안 보이는 사각지대를 <b>로컬 Z3</b>가 경계값에서 찾아냅니다. 외부 LLM 전송은 0바이트입니다.</p>
+    </div>
+    <div class="crit-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="crit">
+        <p class="crit-k">무엇을 하나</p>
+        <h3>R1~R13을 술어로</h3>
+        <ul><li>규칙 16개 발동 조건을 형식 술어(data/rule_predicates.json)로</li>
+            <li>개정 전후 두 술어를 SMT로 비교</li>
+            <li>판정 3분류 — 판정 변화 · 명세상 동등(증명) · 검토 필요</li></ul>
+      </div>
+      <div class="crit">
+        <p class="crit-k">실제 반례</p>
+        <h3>900만원 · 2회</h3>
+        <ul><li>900만원·2회 → 경보 → <b>정상</b> (탐지 누락)</li>
+            <li>1,800만원·2회 → 정상 → <b>경보</b> (신규 포착)</li>
+            <li>16개 규칙 중 3개 판정 변화 · 13개 동등(Z3 증명)</li></ul>
+      </div>
+      <div class="crit">
+        <p class="crit-k">의존성 지도</p>
+        <h3>7대 금융법 90노드</h3>
+        <ul><li>조문 인용 136간선 · 규칙 연결 36건 · 미해결 0</li>
+            <li>--impact “SFIA 제4조의2” → R4·R5·R12·R1</li>
+            <li>브라우저 데모도 같은 술어로 즉시 재계산</li></ul>
+      </div>
+    </div>
+    <div class="crit-links"><a href="semantic-diff.html">Z3 검증 데모 열기 →</a><a href="https://github.com/changgi/kofiu-harness" target="_blank" rel="noopener">kofiu-harness 저장소 →</a></div>
+  </div>
+</section>
+
 <section id="explorer" class="alt">
   <div class="wrap">
     <div class="sec-head">

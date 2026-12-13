@@ -40,10 +40,17 @@ TAG_RE = re.compile(r"<[^>]+>")
 # 1부(50분)와 2부(50분) 사이에 휴식 10분을 넣는다. S26(8분)은 분석기 6분 + #masker 2분.
 # 나머지 120-103-10-? = 17분은 3부(퀴즈·Q&A·마무리 7분)와 오프닝 2분·S26 분할 0분에서 온다.
 OPEN_MIN = 2
-BREAK_AFTER_SLIDE = 11
+BREAK_AFTER_SLIDE = 17   # 예전 11 → 새 번호 16, 그 뒤 섹션 표지(17) 다음에 휴식
 BREAK_MIN = 10
-S21_SPLIT = (("s21a", 6), ("s21b", 2))   # S21 안에서 분석기 → #masker
-TAIL = [("quiz", 3, 29), ("qa", 3, 29), ("close", 1, 29)]
+S21_SPLIT = (("s21a", 5), ("s21b", 2))   # S21 안에서 분석기 → #masker
+SPLIT_SLIDE = 27         # 무전송 분석기 장표의 새 번호(예전 26)
+TAIL = [("quiz", 3, 31), ("qa", 3, 31), ("close", 1, 31)]
+
+# 2026-12-14 — 덱이 29장 → 31장이 되며 본문 쪽번호가 밀렸다(2장 MBC 뉴스 · 28장 Z3).
+#   큐시트의 SAY·DO·TARGET 키는 예전 번호로 적혀 있으므로, 빌드할 때 새 번호로 옮긴다.
+SHIFT = {1: 1, 2: 4, 3: 5, 4: 7, 5: 8, 6: 9, 7: 11, 8: 12, 9: 13, 10: 15, 11: 16,
+         12: 18, 13: 19, 14: 20, 15: 21, 16: 22, 17: 23, 18: 24, 19: 25, 20: 26,
+         21: 27, 22: 29, 23: 30, 24: 31}
 START_CLOCK = "14:00"
 TOTAL_MIN = 120
 
@@ -73,6 +80,9 @@ SAY = {
     27: "압축 풀고 start.sh 한 줄이면 오늘 오후에 같은 화면입니다.",
     28: "배포본 네 종, 1쪽부터 그대로 보시면 됩니다.",
     29: "오늘 가져가실 것은 세 문장입니다.",
+    # 새로 들어간 두 장
+    2: "바로 지난주 뉴스입니다 — 앱을 여는 시대가 끝나고, 판단의 근거가 남습니다.",
+    28: "규정을 바꾸면 어떤 거래가 뒤집히는지, 표본이 아니라 경계값으로 확인합니다.",
 }
 # 화면 · 클릭
 DO = {
@@ -101,13 +111,23 @@ DO = {
     28: "28장 — 붙임 PDF 4종.",
     29: "29장 — 정리 3문장.",
 }
-# 구간에서 바로 여는 시연 화면(새 탭) — 포털 기준 상대 경로
+# 큐시트 키를 새 쪽번호로 옮긴다(29장 → 31장)
+_shift_int = lambda k: SHIFT.get(k, k) if isinstance(k, int) else k
+SAY = {_shift_int(k): v for k, v in SAY.items()}
+DO = {_shift_int(k): v for k, v in DO.items()}
+SAY[2] = "바로 지난주 뉴스입니다 — 앱을 여는 시대가 끝나고, 판단의 근거가 남습니다."
+SAY[28] = "규정을 바꾸면 어떤 거래가 뒤집히는지, 표본이 아니라 경계값으로 확인합니다."
+DO[2] = "2장 — 세 장면만 짚고 2분 안에 넘어갑니다."
+DO[28] = "28장 — 분석기 뒤, 왼쪽부터 30초씩 → 반례 두 줄만 크게 → 브라우저 데모."
 TARGET = {
     14: "../case-somungi/", 15: "../case-somungi/", 18: "../prompts/",
     22: "../harness/", 23: "../browser-agents/", 24: "../practice/",
     26: "../harness/#analyzer", "s21b": "../harness/#masker",
     "quiz": "../quiz/",
 }
+TARGET = {_shift_int(k): v for k, v in TARGET.items()}
+# 새로 넣은 두 장의 시연 화면
+TARGET[28] = "../harness/semantic-diff.html"
 CUTS = [
     {"slide": 18, "min": 2, "alt": "“23장에 정리해 두었습니다” 한 문장"},
     {"slide": 25, "min": 1, "alt": "S22에서 이미 숫자를 말했으므로 생략"},
@@ -174,15 +194,15 @@ def cue_segments(slides: list[dict]) -> list[dict]:
             add("break", BREAK_MIN, "break", 0, "휴식",
                 "10분 휴식입니다. 15:00 정각에 2부 시작합니다.",
                 "채팅 공지 → 분석기 샘플 6종 미리 한 번 돌리기 → 마이크 해제 확인", None, "BREAK")
-        if n == 26:
+        if n == SPLIT_SLIDE:
             for sid, mins in S21_SPLIT:
                 say = ("파일은 PC를 떠나지 않습니다. 0바이트." if sid == "s21a" else
                        "지운다 → 묻는다 → 되돌린다. 이 순서가 전부입니다.")
-                do = (DO[26] if sid == "s21a" else
+                do = (DO[SPLIT_SLIDE] if sid == "s21a" else
                       "#masker 가상 샘플 → 마스킹 실행 → 프롬프트 복사 → 예시 AI 답변 → 0바이트 복원")
                 label = ("6개 기관 실습 — 무전송 분석기 3단계" if sid == "s21a"
                          else "개인정보 — 지운다·묻는다·되돌린다")
-                add(sid, mins, "slide", 26, label, say, do,
+                add(sid, mins, "slide", SPLIT_SLIDE, label, say, do,
                     TARGET.get(sid) or ("../harness/#analyzer" if sid == "s21a" else None),
                     "S21" if sid == "s21a" else "S21-2")
             continue
@@ -195,7 +215,7 @@ def cue_segments(slides: list[dict]) -> list[dict]:
         say = {"quiz": "정답을 채팅에 먼저 올리신 두 분께 스타벅스 카드 2만원.",
                "qa": "답하지 못한 질문은 자료와 함께 회신드리겠습니다.",
                "close": "자료는 포털에 그대로 있습니다. 오늘 오후에 한 번만 직접 돌려 보세요."}[sid]
-        do = {"quiz": "29장 퀴즈 3문항 → 채팅 정답 확인",
+        do = {"quiz": "31장 퀴즈 3문항 → 채팅 정답 확인",
               "qa": "채팅 질문 읽기 — Q&A 15선 카드로 15초 답변",
               "close": "마무리 한 줄 · 자료 링크 채팅에 남기기"}[sid]
         label = {"quiz": "퀴즈 3문항", "qa": "현장 Q&A", "close": "마무리"}[sid]
