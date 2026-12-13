@@ -50,6 +50,7 @@ PAGES = {
     "blender/index.html": ("redirect", NEW_EN),
     "lecture_deck.html": ("redirect", NEW_EN),
     "harness/visual-guide.html": ("redirect", NEW_EN),
+    "harness/semantic-diff.html": ("redirect", HARNESS_EN),
 }
 
 BOT = (
