@@ -59,6 +59,8 @@ python3 tests/verify_data_scenes.py --render
 | R7 | BOM 없는 UTF-8 | 일부 플레이어에서 첫 글자 깨짐 |
 
 ```bash
+python3 scripts/flag_risk_frames.py --video out.mp4 --out review --thumbs 4   # 위험 프레임만(P1) — 3.57.0 이식
+python3 scripts/flag_risk_frames.py --video out.mp4 --gate                    # P1 있으면 종료코드 1
 python3 scripts/subtitle_qa.py out.srt                 # 종료코드 0=통과 1=반려
 python3 scripts/subtitle_qa.py out.srt --max-chars 38 --json qa.json
 python3 tests/verify_subtitle_qa.py                    # 규칙별 자체 검증 10항목
