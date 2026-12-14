@@ -22,6 +22,16 @@
 | 하네스 검사 | 417/417 | `kofiu-harness` — 브라우저↔CLI 교차검증·타 기관 프리셋 3종 포함 |
 | 배포 PDF | 8종 | 계획서 · 소문기 · 실행 가이드 · 실무 매뉴얼 · Q&A · 큐시트 · 치트시트 · 전체 강의안 |
 
+## 2026-12-14 — 19장 추천 라인업을 '실측 인기 도구 12종 + 목적별 테크트리 3종'으로 교체
+
+창기님 지시("19페이지 각 예제를 실제 현재 사람들이 많이 쓰는 것으로 변경", "깃허브·인스타·쓰레드·페이스북 등 skills 사이트·mcp 사이트·플러그인 사이트에서 찾아서", "각 목적별 테크트리도 설계")에 따라 19장을 기억이 아니라 **2026-12-14 실측값**으로 갈았습니다.
+
+- **네 층 12종** — ①스킬(skills.sh 설치 수): `find-skills` 480만 · `agent-browser` 202만 · Anthropic 문서 스킬 4종(docx·xlsx·pptx·pdf) 합 98만 ②커넥터(Claude·ChatGPT 스토어 순위): Google Workspace(Drive 1·Gmail 2·Calendar 3위) · Notion 5·Slack 6위 · Microsoft 365 상위 10 ③플러그인(Claude 마켓 설치 수): `Superpowers` 101만 · `Code Review` 44만 · Canva 4·Figma 7위 ④MCP(mcpmorning 주간 다운로드): `Playwright` 1,256만·★4.1만 · `Chrome DevTools` 352만·★6.3만 · `Context7` 166만·★6.6만.
+- **목적별 테크트리 3종** — ①문서·보고서·엑셀: 문서 스킬 4종 → Drive·Sheets 커넥터 → 데이터 분석(Code Interpreter) → 결재용 보고서 ②자료 조사·팩트체크: find-skills·agent-browser → 심층 리서치(Deep Research) → Playwright MCP → 출처 붙은 요약 ③업무 도구·대시보드: frontend-design·humanizer → GitHub·Notion 커넥터 → GitHub·Chrome DevTools MCP → 사내 앱·MCP 배포(Vercel·kofiu-harness). 옛 '적용 순서' 4단 체인은 아래 띠 한 줄(절차 → 인증 → 표준 → 실행)로 접어 자리를 내줬습니다.
+- **동기화** — `lecture_deck.html` 19장(발표자 노트 1,330자) · `presenter/deck-data.js`·`cuesheet-data.js` 재생성(구간 32개·120분 유지) · `assets/search-index.js` 201항목 재생성 · 네이티브 PPTX 19장 재구성 + **발표자 노트 31장을 `/31`로 정정**(29장 시절 표기가 남아 있었음) · PDF 31쪽·26쪽 · `slide_19.png` · README.
+- **검증** — `tools/check_deck.py` **31장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0**(1920×1080) · 390·768 잘림/넘침 0(모바일 전용 규칙 추가) · `ui-craft` strict **100.0 A+ (core 6/6 · ext 9/9)** · `design_17_audit` 1920/390 넘침 0 · 타이포·푸터·모션·터치·대비 pass(로컬 체크아웃에 `case-somungi/video/` 2파일이 없어 콘솔 404 2건만 발생 — 라이브는 HTTP 200).
+- **숫자의 성격** — 설치 수는 재설치·CI를 포함한 값이고 사람 수가 아닙니다. 슬라이드 출처 줄과 발표자 노트에 그 단서를 함께 적었습니다.
+
 ## 2026-12-14 — 31장 PDF·장표 미리보기 31장 재생성 (29장 판 걷어냄)
 
 덱은 12-14 에 **31장**(2장 MBC 뉴스 브리지 · 28장 Z3 법령 검증)이 됐는데, 인쇄물과 그림만 29장 판에 남아 있었습니다.
