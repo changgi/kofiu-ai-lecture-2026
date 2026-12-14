@@ -1,0 +1,6 @@
+{
+  "why": "강연 포털 footer 에 운영자(만든 사람)가 문의처로 직접 게시한 주소. 값이 바뀌면 hash 가 달라져 다시 검사 대상이 된다.",
+  "allow": [
+    { "path": "index.html", "rule": "pii_email", "hash": "6413c46741fa" }
+  ]
+}

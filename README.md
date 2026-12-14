@@ -1,4 +1,4 @@
-# 2026년도 FIU 전직원 기록물관리 교육 — 생성형 인공지능(AI) 활용 역량 강화
+# FIU 전직원 특강 — 생성형 AI 활용 역량 강화
 
 금융정보분석원(FIU) 전 직원 대상 **「생성형 인공지능(AI) 활용 역량 강화」** 특강의 발표·배포 자산입니다.
 *공직 실무자를 위한 생성형 AI 기초 활용법과 금융·기록 분석 쉽게 따라하기*
@@ -8,6 +8,120 @@
 - **방식** 온나라 PC 영상회의 (실시간 비대면)
 - **강사** 송창기 (국가기록원 기록관리교육센터 · 인공지능 담당)
 - **사이트** <https://kofiu.archives.ai.kr/>
+
+## 신뢰 표기 — 사실 라벨 · 철회 기록 · 온보딩
+
+AI 신뢰성 사실 라벨(AI-TFL)로 **어느 정도 믿어도 되는지**를 한 장에 적었습니다. 화면에도 같은 라벨이 붙어 있습니다 — [포털 「신뢰 표기」](https://kofiu.archives.ai.kr/#trust) · [llms.txt](https://kofiu.archives.ai.kr/llms.txt).
+
+### AI 신뢰성 사실 라벨 (AI-TFL)
+
+- 종합 등급 **B** (최저 E) · claim 7 × TCM 4
+- L1 1 · L2 6 · L3 0 · 실측 6 · 측정불가 2
+- 전송 **0바이트 무전송** · 승인 게이트 P0 읽기(공개 페이지) / P1 담당자가 실습 결과를 검토한 뒤 사용 / P2 외부 쓰기 없음 · 강등 모델 없음 → 페이지 내 규칙 엔진(6개 기관 표본 내장) → «확인 필요» 표시 후 사람 판단
+
+| claim | 값 | 등급 | 근거 |
+|---|---|---|---|
+| 장표 32장(다크 표지 5장 포함 · 5개 모듈) (L2/measured) | 32 장 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
+| 통합 검색 인덱스 203항목 (L2/measured) | 203 항목 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
+| 하네스 검사 417/417 통과 (L2/measured) | 417 검사 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
+| 실무 프롬프트 12종(4분류) · 도구 추천 조합 18가지 (L2/measured) | 12 종 | B | https://github.com/changgi/kofiu-ai-lecture-2026/tree/main/prompts |
+| 설립 25주년 인트로 42초 · 1280×720 (L2/measured) | 42 초 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
+| 배포 PDF 8종 · 카드뉴스 5컷(1080×1080) (L2/measured) | 5 컷 | B | https://github.com/changgi/kofiu-ai-lecture-2026/tree/main/case-somungi/carousel |
+| 강의 자료의 AI 활용 범위는 도구 소개·프롬프트 예시이며 수치는 원문 출처를 붙임 (L1/hybrid) | — | E | — |
+
+## 측정불가 (감점 없음)
+- 수강 효과(교육 전후 역량 변화) — 전후 시험 표본이 아직 없다 — 만족도·이해도 조사는 강의 뒤에 한다
+- 기관 내부 문서로 실습 성공률 — 표본이 6개 기관 합성 데이터라 실제 내부 문서 성능을 보증하지 않는다
+
+### 철회·수정 기록 3건
+
+- 공개 철회 **3건** 수정 3
+- 판정 대조 0건 · 판정 **PASS** · 엔진 1.0.0
+
+| 항목 | 이전 판정 | 현재 | 사유 | 근거 | 확인일 |
+|---|---|---|---|---|---|
+| 장표 수 표기 — 24·29·31장 (`KF-R01`) | 장표를 32장으로 늘린 뒤에도 통계 스트립·슬라이드 캡션·검색 인덱스·README 에 24·29·31이 남아 있었다 | 수정 | 장수가 늘 때마다 화면·캡션·인덱스를 함께 고치지 않아 같은 포털이 서로 다른 장수를 말했다 — 32로 일괄 정정하고 check_deck.py 로 32장·OUT OF BOUNDS 0을 확인하도록 했다 | README 2026-12-14 갱신 절 「표기 정정」 · tools/check_deck.py · assets/search-index.js --check | 2026-12-14 |
+| 인쇄용 PDF 안의 링크가 127.0.0.1로 굳음 (`KF-R02`) | 빌드용 임시 서버 주소가 PDF 상대 링크 8개에 박혀, 「폰으로 실전 5문항 퀴즈」를 눌러도 열리지 않았다 | 수정 | PDF 빌드 스크립트가 상대 링크를 https://kofiu.archives.ai.kr 로 되돌리도록 고치고 PDF를 다시 뽑았다 — 인쇄본에서 눌러도 열린다 | README 「PDF 링크 수리」 절 · tools/build_lecture_pdf.py | 2026-12-14 |
+| 영문판에 남은 한국어 문장 (`KF-R03`) | 영문 페이지·책자에 한국어 문장이 일부 남아 있었다 | 수정 | 새 문장을 영문판에 넣을 때 i18n 사전을 함께 고치지 않아 영문 화면에 한국어가 남았다 — 45항목을 추가하고 「영문 화면 한글 잔존 0」을 점검 항목으로 유지한다 | README 2026-12-14 갱신 절 · i18n.js 45항목 추가 · /en/ 한글 잔존 0 점검 | 2026-12-14 |
+
+판정: 철회 항목이 결과·페이지에 남아 있지 않고, 사유·근거·확인일이 공개되어 있다.
+
+### 에이전트 준비도 — 7기둥 실측
+
+레벨 **2** · 단계 **Enabled** (종합 1.451). 정적 포털이라 HTTP·MCP 기둥이 낮게 나온 것을 그대로 적었습니다.
+- 기준: [docs/AGENTIC_GUIDELINES.md](docs/AGENTIC_GUIDELINES.md) · 점수: [docs/readiness/readiness.md](docs/readiness/readiness.md)
+
+### 설치 없이 — 비개발자 온보딩
+
+## 비개발자용 체험 — 설치 없이 1분
+
+**모바일 CSV 체험**: `mobile-csv.html` 을 열어 두 표를 붙여넣고 «비교»를 누르면 바뀐 행만 보입니다. 파일은 기기 밖으로 나가지 않습니다(0바이트).
+
+<details><summary>Claude 로 설치·실행하기 (복붙)</summary>
+
+```text
+프로젝트: kofiu-ai-lecture-2026
+저장소: https://github.com/changgi/kofiu-ai-lecture-2026
+목표: 이 저장소를 내 컴퓨터에서 실행해서 결과를 확인하고 싶습니다.
+
+지켜야 할 규칙(어기면 작업을 멈추고 저에게 물어보세요):
+1. 기존 환경 파일이 있으면 먼저 백업하세요 — `.env` 가 있으면 `.env.bak-오늘날짜` 로 복사한 뒤 작업합니다.
+2. 비밀키 값을 화면·로그·커밋에 출력하지 마세요. 확인이 필요하면 앞 4자만 보여 주세요.
+   새 키가 필요하면 값을 만들어 제가 vault/비밀번호 관리자에 넣게 하고, 채팅에는 남기지 마세요.
+3. 파일을 바꾸기 전에 무엇을 왜 바꿀지 먼저 알려 주세요. 제가 "진행"이라고 하면 실행합니다.
+4. 설치·실행이 끝나면 테스트를 돌리고 결과를 숫자로 알려 주세요: `python3 tools/check_deck.py`
+5. 실패하면 추측으로 고치지 말고, 실패한 명령과 오류 문장을 그대로 보여 주세요.
+
+저는 Claude Code 를 씁니다. 저장소를 클론하고, 위 규칙대로 설치·실행·테스트까지 진행해 주세요.
+먼저 `README` 의 빠른 시작을 읽고 계획을 3줄로 보여 주세요. 제가 "진행"이라고 하면 이어서 하세요.
+```
+
+</details>
+
+<details><summary>ChatGPT 로 설치·실행하기 (복붙)</summary>
+
+```text
+프로젝트: kofiu-ai-lecture-2026
+저장소: https://github.com/changgi/kofiu-ai-lecture-2026
+목표: 이 저장소를 내 컴퓨터에서 실행해서 결과를 확인하고 싶습니다.
+
+지켜야 할 규칙(어기면 작업을 멈추고 저에게 물어보세요):
+1. 기존 환경 파일이 있으면 먼저 백업하세요 — `.env` 가 있으면 `.env.bak-오늘날짜` 로 복사한 뒤 작업합니다.
+2. 비밀키 값을 화면·로그·커밋에 출력하지 마세요. 확인이 필요하면 앞 4자만 보여 주세요.
+   새 키가 필요하면 값을 만들어 제가 vault/비밀번호 관리자에 넣게 하고, 채팅에는 남기지 마세요.
+3. 파일을 바꾸기 전에 무엇을 왜 바꿀지 먼저 알려 주세요. 제가 "진행"이라고 하면 실행합니다.
+4. 설치·실행이 끝나면 테스트를 돌리고 결과를 숫자로 알려 주세요: `python3 tools/check_deck.py`
+5. 실패하면 추측으로 고치지 말고, 실패한 명령과 오류 문장을 그대로 보여 주세요.
+
+저는 ChatGPT 에서 파일을 붙여넣으며 진행합니다. 먼저 저장소 구조와 실행 순서를 3단계로 알려 주세요.
+제가 파일 내용을 붙여넣으면, 바꿀 부분만 정확히 표시해 주세요(전체 덮어쓰기 금지).
+설치 명령은 한 줄씩, 복사해 붙일 수 있게 주세요.
+```
+
+</details>
+
+<details><summary>Gemini 로 설치·실행하기 (복붙)</summary>
+
+```text
+프로젝트: kofiu-ai-lecture-2026
+저장소: https://github.com/changgi/kofiu-ai-lecture-2026
+목표: 이 저장소를 내 컴퓨터에서 실행해서 결과를 확인하고 싶습니다.
+
+지켜야 할 규칙(어기면 작업을 멈추고 저에게 물어보세요):
+1. 기존 환경 파일이 있으면 먼저 백업하세요 — `.env` 가 있으면 `.env.bak-오늘날짜` 로 복사한 뒤 작업합니다.
+2. 비밀키 값을 화면·로그·커밋에 출력하지 마세요. 확인이 필요하면 앞 4자만 보여 주세요.
+   새 키가 필요하면 값을 만들어 제가 vault/비밀번호 관리자에 넣게 하고, 채팅에는 남기지 마세요.
+3. 파일을 바꾸기 전에 무엇을 왜 바꿀지 먼저 알려 주세요. 제가 "진행"이라고 하면 실행합니다.
+4. 설치·실행이 끝나면 테스트를 돌리고 결과를 숫자로 알려 주세요: `python3 tools/check_deck.py`
+5. 실패하면 추측으로 고치지 말고, 실패한 명령과 오류 문장을 그대로 보여 주세요.
+
+저는 Gemini 를 씁니다. 저장소를 읽고 실행 순서를 표로 정리해 주세요(명령·기대 결과·실패 시 확인).
+긴 파일은 필요한 부분만 인용하고, 비밀키가 들어간 줄은 절대 인용하지 마세요.
+```
+
+</details>
+
+> 규칙: 기존 `.env` 는 `.env.bak-날짜` 로 백업하고, 비밀키 값은 출력·커밋하지 않습니다. 파일을 바꾸기 전에 먼저 확인을 받습니다.
 
 ## 한눈에
 
@@ -22,7 +136,9 @@
 | 하네스 검사 | 417/417 | `kofiu-harness` — 브라우저↔CLI 교차검증·타 기관 프리셋 3종 포함 |
 | 배포 PDF | 8종 | 계획서 · 소문기 · 실행 가이드 · 실무 매뉴얼 · Q&A · 큐시트 · 치트시트 · 전체 강의안 |
 
-## 2026-12-14(3) — 첫 화면 범용 행정 10초 프레임 + 실측 벤치마크 표 (`public-sector-gate` 66.7 C → **100.0 A+**)
+## 2026-12-14(3)
+
+첫 화면 범용 행정 10초 프레임 + 실측 벤치마크 표 (`public-sector-gate` 66.7 C → **100.0 A+**)
 
 「2026 말하는 대로, 바이브 코딩 페스타」 본선 6작품을 비교하며 얻은 **타산지석 3원칙**을 포털 첫 화면에 옮겼습니다. 판정은 `python3 ../ai-dev-toolkit/skills/public-sector-gate/scripts/public_gate.py --dir . --gate`.
 
@@ -34,7 +150,9 @@
 - **덱 동기화** — `213ea32`(32장 결론 요약) 반영분으로 `slide_32.png` 재생성 · PDF 32쪽·27쪽 재생성.
 - **검증** — `public-sector-gate` **100.0 A+(3/3)** · `ui-craft` strict **100.0 A+**(core 6/6·ext 9/9, 라이브 포함) · `check_deck` **32장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0** · `qa_portal_v33` **119/119** · 검색 인덱스 `--check` 일치(203항목) · 390px 가로 넘침 0 · 라이브 콘솔 오류 0.
 
-## 2026-12-14(2) — 09장을 상시가동형 AI 에이전트 8종 마스터 비교로, 20장 MCP·플러그인·스킬·커넥터 총정리 신설 (31장 → **32장**)
+## 2026-12-14(2)
+
+09장을 상시가동형 AI 에이전트 8종 마스터 비교로, 20장 MCP·플러그인·스킬·커넥터 총정리 신설 (31장 → **32장**)
 
 창기님이 보내주신 두 장의 레퍼런스(「상시가동형 AI 에이전트 마스터 비교」 표 · 캐릭터 그리드 9종)와 지시("우리 mcp와 영상쪽 mcp와 국립중앙도서관 mcp 등 앞 발표자료에 소개한 사이트들이 제공하는 mcp 플러그인 스킬 커넥터도 별도로 소개해줘")를 반영했습니다.
 
@@ -45,7 +163,9 @@
 - **검증** — `tools/check_deck.py` **32장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0** (1920×1080 · 1280×720 · 768×1024 · 390×844 네 뷰포트 모두 0) · `scripts/check_lang_boot.py` 14면 실패 0 · PPTX 09·20장 장표 밖 도형 0 · 발표자 노트 32장 동기화.
 - **부수 정비** — `assets/search-index.js`의 장표 항목을 손으로 적던 방식에서 **덱 자동 추출**로 바꿔 장 번호가 밀려도 어긋나지 않게 했고, PDF·미리보기 생성기가 Playwright 라이브러리 경로를 스스로 잡게 했습니다.
 
-## 2026-12-14 — 19장 추천 라인업을 '실측 인기 도구 12종 + 목적별 테크트리 3종'으로 교체
+## 2026-12-14
+
+19장 추천 라인업을 '실측 인기 도구 12종 + 목적별 테크트리 3종'으로 교체
 
 창기님 지시("19페이지 각 예제를 실제 현재 사람들이 많이 쓰는 것으로 변경", "깃허브·인스타·쓰레드·페이스북 등 skills 사이트·mcp 사이트·플러그인 사이트에서 찾아서", "각 목적별 테크트리도 설계")에 따라 19장을 기억이 아니라 **2026-12-14 실측값**으로 갈았습니다.
 
@@ -55,7 +175,9 @@
 - **검증** — `tools/check_deck.py` **31장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0**(1920×1080) · 390·768 잘림/넘침 0(모바일 전용 규칙 추가) · `ui-craft` strict **100.0 A+ (core 6/6 · ext 9/9)** · 라이브 `design_17_audit` **100.0 A+ · 게이트 4/4**(1920/390 넘침 0 · 타이포·푸터·모션·터치·대비 전항목 pass) · 라이브 `lecture_deck.html`·`slide_19.png` HTTP 200.
 - **숫자의 성격** — 설치 수는 재설치·CI를 포함한 값이고 사람 수가 아닙니다. 슬라이드 출처 줄과 발표자 노트에 그 단서를 함께 적었습니다.
 
-## 2026-12-14 — 31장 PDF·장표 미리보기 31장 재생성 (29장 판 걷어냄)
+## 2026-12-14
+
+31장 PDF·장표 미리보기 31장 재생성 (29장 판 걷어냄)
 
 덱은 12-14 에 **31장**(2장 MBC 뉴스 브리지 · 28장 Z3 법령 검증)이 됐는데, 인쇄물과 그림만 29장 판에 남아 있었습니다.
 **PDF 두 판과 장표 PNG 31장을 31장 덱 기준으로 전부 다시 뽑았습니다.**
@@ -75,7 +197,9 @@
   `qa_portal_v33.py` **119/119** · `scripts/check_lang_boot.py --list` 14면 실패 0 ·
   `build_search_index.py --check`·`build_presenter.py --check` 최신 · PDF 쪽수 31/26 실측(렌더 픽셀에서 쪽번호 확인).
 
-## 2026-12-12 — 포털 히어로 3D 리빙 포스터 「KOFIU 25」 — 활자는 고정, 사람만 3초 숨 쉼
+## 2026-12-12
+
+포털 히어로 3D 리빙 포스터 「KOFIU 25」 — 활자는 고정, 사람만 3초 숨 쉼
 
 `ai-dev-toolkit` 의 `hero-3d-subject-motion` 하네스로 만든 16:9 · 3초 무음 루프를 포털 첫 화면에 올렸습니다. 인쇄된 거대 활자 `KOFIU 25` 와 배경은 1픽셀도 움직이지 않고, 그 앞에 선 기록·데이터 전문가만 3초 동안 숨을 쉽니다. 눈은 함께 움직이는 것을 한 평면으로 묶기 때문에 정지한 글자는 인쇄물로, 움직이는 사람은 그 앞에 떠 있는 별도 평면으로 읽힙니다 — 평평한 포스터가 입체로 보이는 착시입니다.
 
@@ -88,7 +212,9 @@
 - **웹 덱 1번 표지는 그대로 두었습니다** — 표지는 다크 네이비에 제목·일시·목차·QR이 꽉 차 있고 아래쪽은 덱 조작 바에 가립니다. 밝은 페이퍼 포스터를 배경·모서리에 얹어 보니(overlay 0.34) 회색 안개가 껴 표지 톤이 무너졌습니다. 표지에도 넣으려면 네이비 배경·크림 활자의 **다크 판**을 따로 생성해야 합니다.
 - **검증** — `design-17` 포털·`/en/`·웹 덱 **100.0 A+ (게이트 4/4)** · `ui-craft v1.5` **100.0 A+** · `qa_portal_v33` **119/119** · `tools/check_deck.py` **31장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0** · 1440/390 가로 넘침 0 · 콘솔 오류 0 · 외부 요청 0. 근거는 `assets/hero/qa/` 에 그대로 남겼습니다 — `qa_motion_map.png`(활자 검정 · 인물만 모션) · `qa_hero_frames.png`(ROI 표시 4프레임) · `hero_gate_report.json`/`.md`(12검사 수치).
 
-## 2026-12-12 — 강연 실시간 Q&A(카톡 `@lecture_qna` · 웹 보드) 포털·덱 연결
+## 2026-12-12
+
+강연 실시간 Q&A(카톡 `@lecture_qna` · 웹 보드) 포털·덱 연결
 
 - **포털 `#live-qa` 띠 (히어로 바로 아래)** — 12·21 강연 중 질문 통로를 첫 화면에 둡니다. 카카오톡 채널 **`@lecture_qna`**(`http://pf.kakao.com/_wtexmX/chat`)로 질문하면 AI가 먼저 답하고 강사가 덧붙이며, 같은 질문이 웹 보드 **`https://lecture-qna-kakao.vercel.app`** 에 실시간으로 쌓여 강연장 스크린에 그대로 띄울 수 있습니다. 3단계 칩(채널 추가 → 주제 골라 질문 → 보드에서 답 확인)과 QR 2장, 「예상 Q&A 24문항」 링크가 함께 있습니다.
 - **QR은 저장소 안에서 만든 인라인 SVG** — `tools/make_qr.py`(의존성 0건 순수 파이썬)로 `assets/qr/kakao-lecture.svg`·`assets/qr/qna-board.svg` 를 만들고 OpenCV 디코딩으로 검증했습니다(v3 · 29×29 모듈). 포털·덱 어디에서도 외부 QR 생성 API를 부르지 않습니다(외부 요청 0건 유지).
@@ -99,7 +225,9 @@
 - **네이티브 PPTX는 이번에 손대지 않았습니다** — 이 스크립트는 본문 24장 도형을 기존 파일에서 그대로 쓰므로, 29장의 Q&A 상자는 웹 덱·PDF·미리보기에만 있습니다. PPTX로 발표할 때는 마지막 장 Q&A를 말로 안내하거나 웹 덱을 쓰세요.
 - **검증** — `qa_portal_v33.py` **119검사 전체 통과** · `qa_package_v34.py` 통과 134/실패 3(실패 3건은 이 얕은 체크아웃에 `assets/video` 가 빠져 생긴 것으로, 라이브 파일은 HTTP 200) · 포털·`/en/`·웹 덱·발표자 콘솔 `ui-craft` **100.0 A+** · 390px 가로 넘침 0.
 
-## 2026-12-12 — NAVER D2 「워크플로와 하네스, 도구」 개념 반영
+## 2026-12-12
+
+NAVER D2 「워크플로와 하네스, 도구」 개념 반영
 
 참고: [NAVER D2, 2026. 12. 8. 「에이전트, 개념부터 같이 정리해봐요 — 워크플로와 하네스, 도구」(박슬기)](https://d2.naver.com/helloworld/3643442) — 글의 결론 세 문장(에이전트는 모델이 다음 행동을 고르는 시스템 / 실행 경로를 그릴 수 있으면 에이전트를 쓰지 않는다 / 모델은 생각하고 하네스는 일하게 만든다)을 **FIU 전 직원 눈높이**로 옮겼습니다.
 
@@ -118,7 +246,9 @@
 - **통합 검색** — `#concepts` 페이지 절 · 워크플로/에이전트/하네스/MCP·A2A 용어 3건 · 12·17·20장 키워드 추가(198항목).
 - **검증** — `tools/check_deck.py` 29장 OUT OF BOUNDS 0 · TEXT OVERFLOW 0 / `qa_package_v34.py` 통과 134(로컬 미포함 영상 자산 3건은 얇은 체크아웃 때문) / `build_presenter --check` · `build_search_index --check` 최신 / `check_lang_boot.py --list` 14면 실패 0.
 
-## 2026-12-07 — 「화룡진군」 개조식 브리핑(1분 54초 · 1080p) 세 번째 탭
+## 2026-12-07
+
+「화룡진군」 개조식 브리핑(1분 54초 · 1080p) 세 번째 탭
 
 - **🎬 화룡진군 에디션** — `assets/video/kofiu-hualong-1080p.mp4`(1분 54초 · 1920×1080 · 30fps · H.264/AAC · 27.7MB · 자막 `kofiu-hualong.srt` 16큐).
   창기님이 보내주신 삼국지 V 「화룡진군」 0:00–1:54 구간을 BGM으로 쓰고, 긴 문장을 걷어낸 **개조식 14카드**(일시 → 120분 구성 → 52→23 → 보안 3단계 → 0B → 기관 프리셋 → 1870년 소문기 → 417/417 → 12.21)를 102 BPM 다운비트마다 넘깁니다.
@@ -127,7 +257,9 @@
 - **🧰 키트 v2.1** — `scripts/build_cinema_kinetic_v21.py`(1920×1080 · 개조식 라벨/값 2단 · 다운비트 컷 · loudnorm −16 LUFS · 구간 렌더)와 스토리보드 `presets/kofiu-hualong.json` 을 키트에 넣었습니다.
 - **검증** — ffprobe(1920×1080 · 30fps · h264/aac · 114.0초) · 제작 프레임 4~6장 육안 확인(잘림·겹침 0) · 라이브 재생·구간 이동 · ui-craft v1.2.1 strict 100.0 A+.
 
-## 2026-12-06 — 「숫자로 보는 FIU 25주년」 시네마 키네틱(51초) 탑재 · 제작 키트
+## 2026-12-06
+
+「숫자로 보는 FIU 25주년」 시네마 키네틱(51초) 탑재 · 제작 키트
 
 - **🎬 시네마 키네틱 `#intro` 두 번째 필름** — `assets/video/fiu-25th-cinema-kinetic-720p.mp4`(51초 · 1280×720 · 30fps · H.264/AAC · faststart · 23.3MB)를
   포털 `#intro`와 `/presenter/` 발표자 콘솔에 탑재했습니다. 기존 42초 오프닝과 **탭 한 번(I · O 단축키 포함)** 으로 전환하며, 아홉 구간(25주년 0:00 · 62,055건 0:02 · 312배 0:04 · 1,333,391건 0:10 · 43명 0:13 · 평균 5개월 0:15 · 100억 원 0:18 · RBA 0:23 · 다음 25년 0:37)을 누르면 그 장면부터 재생됩니다.
@@ -137,7 +269,9 @@
 - **✅ CI·QA** — `tools/cinema-kinetic-harness/ci/verify-cinema-kinetic.yml`(CI 정의, `.github/workflows/`로 복사하면 켜짐 — GitHub App `Workflows` 권한 필요)과 `qa_package_v34.py` 정적 검사(ffprobe 6항목 포함)로 검증합니다.
 - **검증** — `verify_cinema_kinetic.py` 6/6 PASS · `design_17_audit.py` 100.0 A+(포털·발표자 콘솔) · 로컬 브라우저 점검(1920·390: 가로 넘침 0 · 콘솔 오류 0 · 탭 전환·구간 이동·모달 ESC) · Range 206 실측.
 
-## 2026-12-06 — 설립 25주년 인트로 영상 · FIU 최신 지표
+## 2026-12-06
+
+설립 25주년 인트로 영상 · FIU 최신 지표
 
 - **🎞 오프닝 필름 `#intro`** — 포털 첫 화면 바로 아래에서 `assets/video/fiu-25th-intro-720p.mp4`(42초 · 1280×720 · H.264 High@4.0 · CRF 26 · faststart · 13.6MB)를 바로 재생합니다.
   여섯 구간 버튼(고지도 0:00 · 빛의 궤적 0:04 · 광화문의 밤 0:08 · 정부서울청사 0:14 · AI 분석 상황실 0:20 · 타이틀 0:36)을 누르면 그 장면부터 재생되고,
@@ -147,7 +281,9 @@
 - **🏷 표기 정돈** — 포털·덱·부속 페이지의 영문 독음 표기 `KoFIU`를 공식 약칭 **금융정보분석원(FIU)** 으로 통일했습니다(파일명·URL·JS 전역 변수는 그대로).
 - **검증** — `qa_portal_v33.py` 119/119 · `qa_package_v34.py` 126/126 · `qa_portal_v29.py` 89/89 · `design_17_audit.py` 100.0 A+ · 가로 넘침 0(360~1920px) · 콘솔 오류 0.
 
-## 2026-12-06 — 통합 패키지(.zip) · 1초 시연
+## 2026-12-06
+
+통합 패키지(.zip) · 1초 시연
 
 - **⚡ 특강·하네스 통합 패키지(.zip)** — 포털 `/`와 `/harness/`의 버튼 하나로 5개 파일을 브라우저 안에서 무압축(store) ZIP으로 조립합니다.
   `00-안내.txt` · `01-실무-프롬프트-12종.csv` · `02-R1-R13-탐지규칙-일람.csv` · `03-현업도입-자가진단-안내.doc` · `04-1장-요약-핸드아웃.doc` (01~04 UTF-8 BOM · .doc는 WordML A4).
@@ -210,7 +346,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | `tools/check_deck.py` | **덱 기하 검사** — 32장을 실제로 띄워 장표 밖 요소(OUT OF BOUNDS)·잘린 글자(TEXT OVERFLOW) 0 확인 |
 | `tools/build_search_index.py` | 검색 인덱스 생성기 — `--check`로 저장본과 일치 여부 확인 |
 
-## 포털 첫 화면의 두 가지 도구
+## 포털 첫 화면의 2가지 도구
 
 ### 1. 통합 검색 — `Ctrl K` 또는 `/`
 
@@ -429,62 +565,62 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 # ① 하네스 통합 테스트 — 417/417
 cd repos/kofiu-harness && bash scripts/run_all_tests.sh
 
-# ② 포털 검색·추천기 브라우저 점검 — 42검사 (데스크톱 1920×1080 · 모바일 390×844)
+# ② 포털 검색·추천기 브라우저 점검
 cd repos/kofiu-ai-lecture-2026 && python3 qa_portal_v20.py
 
-# ②-2 실무 프롬프트 빌더 · #masker 직결 점검 — 100검사 (두 뷰포트 · 스크린샷 downloads/kofiu-v21-prompts/)
+# ②-2 실무 프롬프트 빌더 · #masker 직결 점검
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v21.py
 
-# ②-3 발표자 콘솔 동기화 · 6개 기관 통합 시연 — 106검사 (스크린샷 downloads/kofiu-v23-presenter/)
+# ②-3 발표자 콘솔 동기화 · 6개 기관 통합 시연
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v23.py
 
-# ②-4 규칙 임계치 직접 조정 · 부서 AI 도입 1쪽 실행 카드 — 126검사 (downloads/kofiu-v24-tune/ — A4 PDF 포함)
+# ②-4 규칙 임계치 직접 조정
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v24.py
 
-# ②-5 다중 엑셀 일괄 병합(CSV UTF-8/CP949) · 0B 무전송 실증 모니터 — 139검사 (downloads/kofiu-v25/ — A4 PDF 포함)
+# ②-5 다중 엑셀 일괄 병합(CSV UTF-8/CP949)
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v25.py
 
-# ②-6 타 기관 3종 프리셋 1클릭 전환(관세청·공정위) · 네트워크 0건 · 딥링크 — 185검사 (downloads/kofiu-v26/)
+# ②-6 타 기관 3종 프리셋 1클릭 전환(관세청·공정위)
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v26.py
 
-# ②-7 📄 공문서 보고서(.doc) 4개 시나리오 · 🎯 1분 투어 3단계 — 95검사 (downloads/kofiu-v27/)
+# ②-7 📄 공문서 보고서(.doc) 4개 시나리오
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v27.py
 
-# ②-8 🎙️ 현장 Q&A 15선 검색·송출 · 🛡️ 비식별화 전/후 비교 — 89검사 (downloads/kofiu-v28/)
+# ②-8 🎙️ 현장 Q&A 15선 검색·송출
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v28.py
 
-# ②-9 🎯 실습 미션 5종 자동 채점·수료 배지 · ⏱️ 120분 라이브 큐시트 — 89검사 (downloads/kofiu-v29/)
+# ②-9 🎯 실습 미션 5종 자동 채점·수료 배지
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v29.py
 
-# ②-10 🎬 30초 원클릭 자동 시연 · 📊 4대 심사기준 패널 — 56검사 (downloads/kofiu-v30/)
+# ②-10 🎬 30초 원클릭 자동 시연
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v30.py
 
-# ②-11 🎓 이수 확인서(.doc · WordML) · ⚡ 60초 핵심 퀴즈 — 105검사 (downloads/kofiu-v31/ — A4 PDF·.doc 원본)
+# ②-11 🎓 이수 확인서(.doc
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v31.py
 
-# ②-12 📝 현업 AI 적용 계획서(.doc) — 62검사 (downloads/kofiu-plan/ — .doc 원본·A4 PDF·스크린샷)
+# ②-12 📝 현업 AI 적용 계획서(.doc)
 python3 repos/kofiu-ai-lecture-2026/tools/qa_plan.py
 
-# ②-13 📄 개인정보 비식별 처리 확인서(.doc) — 103검사 (downloads/kofiu-disident/ — .doc 원본·A4 PDF·스크린샷)
+# ②-13 📄 개인정보 비식별 처리 확인서(.doc)
 python3 repos/kofiu-ai-lecture-2026/tools/qa_disident.py
 
-# ②-14 📘 실무 프롬프트 워크북 & Q&A 모범답안집(.doc) — 119검사 (downloads/kofiu-v33/ — .doc 원본·한글용·A4 PDF)
+# ②-14 실무 프롬프트 워크북
 python3 repos/kofiu-ai-lecture-2026/qa_portal_v33.py
 
-# ②-9 Q&A 15선 데이터 형식 검사 — 148검사 (15문항 · 갈래 · 답변 길이 · 카드 3줄)
+# ②-9 Q&A 15선 데이터 형식 검사
 python3 repos/kofiu-ai-lecture-2026/tools/check_qa15.py
 
-# ②-4 덱 기하 검사 — slides 24 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0
+# ②-4 덱 기하 검사
 python3 repos/kofiu-ai-lecture-2026/tools/check_deck.py
 
-# ②-15 AI 디자인 17선 자동 감사 — 100.0/100 A+ (대비 100% · 터치 100% · 모션 15/15)
+# ②-15 AI 디자인 17선 자동 감사
 python3 scripts/design_17_audit.py https://kofiu.archives.ai.kr/ --shots
 
-# ②-16 UI Craft & Anti-Slop v1.2.1 strict — 12개 화면 100.0 A+ (core 6 + extended 9)
+# ②-16 UI Craft & Anti-Slop v1.2.1 strict
 cd ../ui-craft-harness && python3 tests/verify_all.py --strict   # 전시장 전체
 python3 tests/verify_ui_craft.py --url https://kofiu.archives.ai.kr/ --strict
 
-# ③ 12·21 D-Day 1커맨드 자가진단 — 테스트 + 라이브 + 패키지 + 산출물 (JSON·Markdown 요약)
+# ③ 12·21 D-Day 1커맨드 자가진단
 python3 repos/kofiu-harness/scripts/check_rehearsal.py
 ```
 

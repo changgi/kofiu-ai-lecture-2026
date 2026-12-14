@@ -1,0 +1,50 @@
+{
+  "engine": "retraction-register",
+  "version": "1.0.0",
+  "generated": "2026-12-15T04:50:45",
+  "target": "kofiu-ai-lecture-2026 — 장수 표기·인쇄 링크",
+  "items": [
+    {
+      "id": "KF-R01",
+      "item": "장표 수 표기 — 24·29·31장",
+      "previous": "장표를 32장으로 늘린 뒤에도 통계 스트립·슬라이드 캡션·검색 인덱스·README 에 24·29·31이 남아 있었다",
+      "current": "수정",
+      "reason": "장수가 늘 때마다 화면·캡션·인덱스를 함께 고치지 않아 같은 포털이 서로 다른 장수를 말했다 — 32로 일괄 정정하고 check_deck.py 로 32장·OUT OF BOUNDS 0을 확인하도록 했다",
+      "evidence": "README 2026-12-14 갱신 절 「표기 정정」 · tools/check_deck.py · assets/search-index.js --check",
+      "observed_at": "2026-12-14",
+      "reviewer": "송창기 (저장소 갱신 기록)",
+      "class": "오탐"
+    },
+    {
+      "id": "KF-R02",
+      "item": "인쇄용 PDF 안의 링크가 127.0.0.1로 굳음",
+      "previous": "빌드용 임시 서버 주소가 PDF 상대 링크 8개에 박혀, 「폰으로 실전 5문항 퀴즈」를 눌러도 열리지 않았다",
+      "current": "수정",
+      "reason": "PDF 빌드 스크립트가 상대 링크를 https://kofiu.archives.ai.kr 로 되돌리도록 고치고 PDF를 다시 뽑았다 — 인쇄본에서 눌러도 열린다",
+      "evidence": "README 「PDF 링크 수리」 절 · tools/build_lecture_pdf.py",
+      "observed_at": "2026-12-14",
+      "reviewer": "송창기 (저장소 갱신 기록)",
+      "class": "표본오류"
+    },
+    {
+      "id": "KF-R03",
+      "item": "영문판에 남은 한국어 문장",
+      "previous": "영문 페이지·책자에 한국어 문장이 일부 남아 있었다",
+      "current": "수정",
+      "reason": "새 문장을 영문판에 넣을 때 i18n 사전을 함께 고치지 않아 영문 화면에 한국어가 남았다 — 45항목을 추가하고 「영문 화면 한글 잔존 0」을 점검 항목으로 유지한다",
+      "evidence": "README 2026-12-14 갱신 절 · i18n.js 45항목 추가 · /en/ 한글 잔존 0 점검",
+      "observed_at": "2026-12-14",
+      "reviewer": "송창기 (저장소 갱신 기록)",
+      "class": "근거부족"
+    }
+  ],
+  "counts": {
+    "total": 3,
+    "by_state": {
+      "수정": 3
+    }
+  },
+  "findings_checked": 0,
+  "problems": [],
+  "verdict": "PASS"
+}

@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 work/
+
+# 서명 증적 키 — 저장소에 넣지 않는다
+evidence/evidence.key

@@ -1,0 +1,41 @@
+# kofiu-ai-lecture-2026 (kofiu.archives.ai.kr)
+
+> 2026년 금융정보분석원(FIU) 전 직원 대상 「생성형 인공지능(AI) 활용 역량 강화」 특강의 웹 포털. 장표 32장·실습 6개 기관·프롬프트 12종·인트로 영상 42초·PDF 8종을 한곳에 두고, 설치 없이 브라우저에서 실습까지 끝낸다.
+
+- 사이트: https://kofiu.archives.ai.kr/
+- 저장소: https://github.com/changgi/kofiu-ai-lecture-2026
+- 사람이 읽는 안내: https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md
+- 신뢰 표기: docs/fact-label/fact-label.md · docs/retracted/retracted.md · docs/readiness/readiness.md
+- 제작 배선도: https://kofiu.archives.ai.kr/showcase.html
+
+## 무엇이 있나
+
+| 자산 | 내용 |
+|---|---|
+| 포털 `index.html` | 10초 요약 · 실측 벤치마크 · 30초 자동 시연 · 부서별 실행 카드 |
+| 웹 덱 `lecture_deck.html` | 32장(5개 모듈) · 발표자 콘솔 · 큐시트 120분 |
+| 하네스 `harness/` | 6개 기관 52건 실습 · R1~R13 · 마스킹 · 공문서 .doc |
+| 실습 `practice/` · 퀴즈 `quiz/` | 설치 없이 브라우저에서 · 5문항 |
+| 프롬프트 `prompts/` | 12종 · 워크북 A4 16쪽 |
+| 사례 `case-somungi/` | 1870년 소문기 · 카드뉴스 5컷(1080×1080) |
+| 영상 | 25주년 인트로 42초 · 시네마 키네틱 51초 · 히어로 루프 3초 |
+
+## 규칙과 한도
+
+- 실습은 페이지 안에서 돈다 — 외부 요청 0건, 원문 전송 0바이트(합성 표본 6개 기관).
+- 수치는 원문 출처를 붙인다. Before(수작업)는 가정값이라고 표에 적었다.
+- 강등 경로: 모델 없음 → 페이지 내 규칙 엔진·내장 표본 → «확인 필요» 표시 후 사람 판단.
+- 인증: 없음(공개 페이지). MCP·공개 API는 제공하지 않는다.
+
+## 점검 명령
+
+```bash
+python3 tools/check_deck.py            # 32장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0
+python3 qa_portal_v33.py               # 포털 119검사
+python3 tools/build_search_index.py --check   # 검색 인덱스 203항목 일치
+```
+
+## 이 자료를 믿을 때 알아야 할 것
+
+- 수강 효과(전후 역량 변화)는 아직 측정하지 않았다.
+- 철회·수정 3건 공개: docs/retracted/retracted.md (장수 표기 24·29·31→32 · PDF 127.0.0.1 링크 · 영문판 한국어)
