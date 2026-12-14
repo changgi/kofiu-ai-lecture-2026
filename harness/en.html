@@ -2,8 +2,6 @@
 <html lang="en" data-lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<script id="lang-boot">/* KO/EN — English edition. `?lang=ko` always returns to the Korean page it came from. */
-(function(){try{var r=document.documentElement;r.setAttribute('lang','en');r.setAttribute('data-lang','en');var m=location.search.match(/[?&]lang=(ko|en)\b/),q=m?m[1]:'';function safe(p){if(!p)return'';try{var d=decodeURIComponent(p);if(d.charAt(0)!=='/'||d.charAt(1)==='/'||d.indexOf('://')>-1||d.indexOf('/en')===0)return'';return d}catch(e){return''}}var from=safe((location.search.match(/[?&]from=([^&]+)/)||[])[1]||'');if(q==='ko'){try{localStorage.setItem('pickle-lang','ko')}catch(e){}location.replace('/harness/?lang=ko');return}if(q==='en'){try{localStorage.setItem('pickle-lang','en')}catch(e){}}}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -93,7 +91,49 @@ nav.links a:hover,nav.links a.on{color:var(--ink);border-bottom-color:var(--gold
 /* hero */
 .hero{position:relative;padding:88px 0 64px;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:end}
-.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:1.2px;color:var(--gold);text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.eyebrow::before{content:"";display:inline-block;width:30px;height:1px;background:currentColor}
+.hero-generic{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--body);
+  border:1px solid var(--line2);border-radius:2px;padding:5px 10px;margin-bottom:14px;background:rgba(212,175,55,.06)}
+.hero-generic span{color:var(--gold2);letter-spacing:.04em}
+.hero-ba{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2);
+  margin-top:22px;max-width:640px}
+.hero-ba div{background:#0A111D;padding:10px 12px;min-width:0}
+.hero-ba dt{font-size:10.5px;letter-spacing:.12em;color:var(--soft);margin:0 0 4px;text-transform:uppercase}
+.hero-ba dd{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.hero-ba dd b{color:var(--gold2);font-weight:600}
+@media(max-width:760px){.hero-ba{grid-template-columns:1fr}}
+
+/* 실측 벤치마크 표 */
+#bench{padding:62px 0 66px;background:#090F1A;border-bottom:1px solid var(--line2)}
+.bench-wrap{border:1px solid var(--line2);background:var(--panel);overflow-x:auto;margin-top:22px}
+.bench-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+.bench-table caption{caption-side:top;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line2);
+  font-size:11.5px;color:var(--soft);letter-spacing:.02em}
+.bench-table th{text-align:left;padding:10px 12px;font-size:10.5px;letter-spacing:.1em;color:var(--soft);
+  border-bottom:1px solid var(--line2);background:#0B1220;white-space:nowrap;font-weight:700}
+.bench-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--muted);vertical-align:top;line-height:1.6}
+.bench-table tr:last-child td{border-bottom:0}
+.bench-table td b{color:var(--gold2);font-weight:600}
+.bench-table td.num{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.bench-note{margin:14px 0 0;font-size:12.5px;line-height:1.8;color:var(--soft);max-width:74ch}
+.bench-note b{color:var(--gold2);font-weight:600}
+
+/* 망분리 */
+#offline{padding:62px 0 66px;background:#0A101C}
+.off-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1px;background:var(--line2);border:1px solid var(--line2);margin-top:22px}
+@media(max-width:880px){.off-grid{grid-template-columns:1fr}}
+.off-card{background:var(--panel);padding:22px 22px 20px}
+.off-card h3{font-size:15px;color:var(--ink);margin:0 0 10px;letter-spacing:-.01em}
+.off-card p{font-size:12.8px;color:var(--muted);line-height:1.8;margin:0 0 9px}
+.off-card p b{color:var(--gold2);font-weight:600}
+.off-card code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--cyan)}
+.off-card .copyline{margin-top:12px}
+.off-card a{color:var(--cyan)}
+.model-list{list-style:none;margin:12px 0 0;padding:0;font-size:12.3px;color:var(--muted)}
+.model-list li{padding:7px 0;border-top:1px solid rgba(255,255,255,.05);display:flex;gap:8px;justify-content:space-between}
+.model-list li b{color:var(--body);font-weight:600;white-space:nowrap}
+.model-list li span{text-align:right}
 h1{font-family:var(--serif);font-size:clamp(42px,5.6vw,78px);line-height:1.18;letter-spacing:-.045em;
   color:var(--ink);margin-top:20px;font-weight:600}
 h1 em{font-style:normal;color:var(--gold2)}
@@ -150,7 +190,8 @@ h1 em{font-style:normal;color:var(--gold2)}
 section{padding:86px 0;border-bottom:1px solid var(--line2)}
 section.alt{background:var(--bg2)}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:42px}
-.sec-k{font-size:11px;font-weight:700;letter-spacing:2.2px;color:var(--gold)}
+.sec-k{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:600;letter-spacing:.22em;color:var(--gold)}
+.sec-k::before{content:"";display:inline-block;width:24px;height:1px;background:currentColor}
 .sec-head h2{font-family:var(--serif);font-size:clamp(27px,3.2vw,40px);letter-spacing:-.04em;line-height:1.3;
   color:var(--ink);margin-top:12px;font-weight:600}
 .sec-head p{font-size:14px;color:var(--muted);max-width:430px;line-height:1.8}
@@ -418,7 +459,7 @@ footer a{color:var(--muted)}
 .sr-ft button[hidden]{display:none}
 .sr-bar{height:2px;background:rgba(212,175,55,.15)}
 .sr-bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:var(--gold);transition:transform .28s cubic-bezier(.4,0,.2,1)}
-.btn.sr-cta{box-shadow:0 0 0 1px rgba(240,215,122,.4) inset,0 10px 26px rgba(212,175,55,.24)}
+.btn.sr-cta{box-shadow:0 0 0 1px rgba(240,215,122,.4) inset}
 body.sr-on .ms-dock{display:none}
 body.sr-on .ms-toast{display:none}
 @media(max-width:760px){
@@ -1678,13 +1719,13 @@ body.sr-on .ms-toast{display:none}
 /* KO | EN pill — same control as the rest of the suite */
 .ls{--ls-line:rgba(255,255,255,.30);--ls-hover:rgba(255,255,255,.12);--ls-on:rgba(255,255,255,.18);
   --ls-ink:#f5f7fa;color:var(--ls-ink);display:inline-flex;align-items:center;padding:2px;
-  border:1px solid var(--ls-line);border-radius:3px;position:fixed;left:12px;
+  border:1px solid var(--ls-line);border-radius:999px;position:fixed;left:12px;
   bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;background:rgba(10,16,28,.86);
-  box-shadow:none;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 22px rgba(0,0,0,.35);
   font:800 12px/1 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.04em;
   box-sizing:border-box}
 .ls a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
-  padding:0 10px;border-radius:3px;color:var(--ls-ink);text-decoration:none}
+  padding:0 10px;border-radius:999px;color:var(--ls-ink);text-decoration:none}
 .ls a:hover{background:var(--ls-hover)}
 .ls a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .ls a[aria-current="true"]{background:var(--ls-on);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
@@ -1716,7 +1757,7 @@ document.addEventListener('click', function (ev) {
   if (a) { try { localStorage.setItem('pickle-lang', a.getAttribute('data-set-lang')); } catch (e) {} }
 });
 </script>
-<script src="../assets/hub-nav.js" data-group="g2" defer></script>
+<script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g2" defer></script>
 </head>
 <body>
 <header class="nav">
@@ -1725,6 +1766,8 @@ document.addEventListener('click', function (ev) {
     <nav class="links" aria-label="Sections">
       <a href="#what">Overview</a>
       <a href="#criteria">Evidence</a>
+      <a href="#bench">Benchmark</a>
+      <a href="#offline">Air-gapped · local sLLM</a>
       <a href="#when">Scenarios</a>
       <a href="#missions">Missions</a>
       <a href="#quiz60">60-second quiz</a>
@@ -1749,11 +1792,17 @@ document.addEventListener('click', function (ev) {
 <section class="hero" style="border-bottom:1px solid var(--line)">
   <div class="wrap hero-grid">
     <div>
+      <p class="hero-generic"><span>Every public institution</span> spreadsheet reconciliation · PII removal · cited official drafts</p>
       <p class="eyebrow">Financial Intelligence Unit · 2026 all-staff session</p>
       <h1>Excel overtime<br><em>is over.</em></h1>
       <p class="lead">Six files from Kookmin, Shinhan, NongHyup and Shinhyup banks plus a virtual-asset exchange and a fintech — different column names, different date formats, different amount notation.
         Now <b class="gold">0.31 seconds</b> turns them into one money trail.
         Four agents and five skills find smurfing with R1–R13, attach the article of the seven statutes that applies, and draft the official letter for a law-enforcement notification.</p>
+      <dl class="hero-ba">
+        <div><dt>Reconcile files</dt><dd>6 institutions, manual columns <b>half a day</b> → <b>0.31 s</b></dd></div>
+        <div><dt>Personal data</dt><dd>erase, then restore <b>by hand</b> → <b>masked copy, automatic</b></dd></div>
+        <div><dt>Reporting</dt><dd>draft an official letter <b>1–2 h</b> → <b>1 s</b></dd></div>
+      </dl>
       <div class="actions">
         <a class="btn primary" href="/harness/?lang=ko#analyzer">Open the interactive analyzer <em>Korean demo · runs in your browser</em></a>
         <a class="btn" href="/harness/?lang=ko#masker">Zero-byte PII masking <em>Korean demo</em></a>
@@ -1841,6 +1890,65 @@ document.addEventListener('click', function (ev) {
 </section>
 
 <main>
+
+<!-- Measured benchmark -->
+<section id="bench">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">BENCHMARK · MEASURED, NOT CLAIMED</p><h2>Benchmarks,<br>with samples and limits</h2></div>
+      <p>These numbers come from running the repository's own script. The table states what was measured, on which sample, and what it misses.</p>
+    </div>
+    <div class="bench-wrap">
+      <table class="bench-table">
+        <caption>Measured 2026-12-14 · Python 3.12 · Linux x86_64 · reproduce: <code>npm run bench:pii</code> · source <a href="https://github.com/changgi/kofiu-harness/blob/main/docs/benchmarks/pii_benchmark.md">pii_benchmark.md</a></caption>
+        <thead><tr><th>Item</th><th>Sample</th><th>Result</th><th>Conditions</th></tr></thead>
+        <tbody>
+          <tr><td>Account masking (with separators)</td><td>300 labelled synthetic docs · 300 values</td><td class="num">precision <b>76.3%</b> · recall <b>100%</b></td><td>column and free text</td></tr>
+          <tr><td>Resident number masking</td><td>171 values</td><td class="num">precision <b>79.5%</b> · recall <b>100%</b></td><td>date-lookalike guard on</td></tr>
+          <tr><td>Phone masking</td><td>226 values</td><td class="num">precision <b>71.5%</b> · recall <b>100%</b></td><td>office numbers also masked (over-mask)</td></tr>
+          <tr><td>Email · card</td><td>223 · 96 values</td><td class="num">precision <b>100%</b> · recall <b>100%</b></td><td>fixed patterns</td></tr>
+          <tr><td>Names (name column + learned)</td><td>60 values</td><td class="num">recall <b>100%</b> · 636/636 occurrences</td><td>name column learned first</td></tr>
+          <tr><td>Names (memo only, never learned)</td><td>65 values</td><td class="num">recall <b>0%</b></td><td><b>limit</b> — no name column, no hit</td></tr>
+          <tr><td>Masking throughput</td><td>300 docs · 1,961 cells</td><td class="num"><b>0.05 s</b> (6,656 docs/s)</td><td>in memory, single process</td></tr>
+          <tr><td>Six practice workbooks</td><td>6 xlsx · 52 rows</td><td class="num"><b>1.91 s</b></td><td>read, mask, save, mapping, prompt</td></tr>
+          <tr><td>Detection + lifecycle</td><td>50,000 synthetic transactions</td><td class="num"><b>3.12 s</b> (16,008 rows/s)</td><td>6,149 alerts · R1–R13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bench-note"><b>Limits are published.</b> The sample is synthetic, and precision of 71–79% comes from also masking things that are not personal data — business registration numbers, office numbers, 13-digit issue numbers (227 over-masks). It errs on the safe side, but a reviewer will notice. A name that appears only in free text and never in a name column is missed (0% recall), so pass <code>--name-list</code> for such files. <b>The manual “before” figures are lecture-scenario assumptions, not measurements.</b></p>
+  </div>
+</section>
+
+<!-- Air-gapped · local sLLM -->
+<section id="offline">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">AIR-GAPPED · LOCAL sLLM</p><h2>On a disconnected PC,<br>zero bytes leave</h2></div>
+      <p>Built for administrative networks with no internet. The original never leaves; only the masked copy goes to a small model on this PC.</p>
+    </div>
+    <div class="off-grid">
+      <div class="off-card">
+        <h3>Three rules fixed in code</h3>
+        <p><b>The original never leaves</b> — only the masked copy from <code>mask_pii</code>. The re-identification table stays on this PC.</p>
+        <p><b>The model is on this PC</b> — Ollama, vLLM or llama.cpp (OpenAI-compatible). Any address other than <code>127.0.0.1</code> is refused by default (exit code 2).</p>
+        <p><b>People decide</b> — code computes amounts and articles; the model only writes prose. <code>temperature 0</code> so the same question gets the same answer.</p>
+        <div class="copyline">python3 scripts/local_llm.py --check<button type="button" data-copy="python3 scripts/local_llm.py --check">Copy</button></div>
+        <p style="margin-top:12px">Three install routes, troubleshooting and FAQ → <a href="https://github.com/changgi/kofiu-harness/blob/main/docs/OFFLINE_LOCAL_SLLM.md">docs/OFFLINE_LOCAL_SLLM.md</a> · the code that checks the promise: <code>tests/test_local_llm.py</code> (14 checks)</p>
+      </div>
+      <div class="off-card">
+        <h3>Choosing a model (public models as of 2026-12)</h3>
+        <ul class="model-list">
+          <li><b>EXAONE 3.5 2.4B/7.8B</b><span>Korean admin style · 2–5 GB</span></li>
+          <li><b>Gemma 3 4B/12B</b><span>solid Korean · 3–8 GB</span></li>
+          <li><b>HyperCLOVA X SEED 1.5B</b><span>ultra-light summarising · ~1 GB</span></li>
+          <li><b>Qwen2.5 7B</b><span>reliable instructions · 5 GB</span></li>
+          <li><b>llama.cpp GGUF</b><span>single file · no GPU</span></li>
+        </ul>
+        <p style="margin-top:12px">No model is fine too. Masking, detection, lifecycle and the official draft are done by Python and browser code.</p>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="what">
   <div class="wrap">
     <div class="sec-head">
@@ -2241,7 +2349,7 @@ document.addEventListener('click', function (ev) {
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <b>FIU practice harness v1.2.0</b>
+        <b>FIU practice harness v1.1.0</b>
         <p>Song Chang-gi · National Archives, Records Management Training Centre &nbsp;|&nbsp; 2026 all-staff FIU session<br>
         Legal basis: Specific Financial Information Act in force 2 October 2026, plus four related statutes<br>
         Statistics: AML annual reports 2019–2024 · 75 public FIU documents</p>
@@ -2261,15 +2369,13 @@ document.addEventListener('click', function (ev) {
           <li><a href="../">Session portal</a></li>
           <li><a href="/harness/?lang=ko">Korean version</a></li>
           <li><a href="visual-guide.html">Visual architecture guide</a></li>
-          <li><a href="https://changgi.archives.ai.kr/architecture.html" target="_blank" rel="noopener">Plate 03 — this harness, layer by layer ↗</a></li>
-          <li><a href="https://changgi.archives.ai.kr/" target="_blank" rel="noopener">218-work portfolio ↗</a></li>
           <li><a href="https://github.com/changgi/kofiu-ai-lecture-2026" target="_blank" rel="noopener">GitHub repository ↗</a></li>
         </ul>
       </nav>
     </div>
     <div class="foot-base">
       <p><strong>© 2026 Song Chang-gi</strong> · National Archives, Records Management Training Centre · <span class="foot-mail">contact <a href="mailto:warpies@gmail.com">warpies@gmail.com</a></span></p>
-      <p>v1.2.0 · last updated 11 December 2026 · an analysis aid; the final judgement rests with the reporting officer.</p>
+      <p>v1.1.0 · last updated 5 December 2026 · an analysis aid; the final judgement rests with the reporting officer.</p>
     </div>
   </div>
 </footer>

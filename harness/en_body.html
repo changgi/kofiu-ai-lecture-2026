@@ -4,6 +4,8 @@
     <nav class="links" aria-label="Sections">
       <a href="#what">Overview</a>
       <a href="#criteria">Evidence</a>
+      <a href="#bench">Benchmark</a>
+      <a href="#offline">Air-gapped · local sLLM</a>
       <a href="#when">Scenarios</a>
       <a href="#missions">Missions</a>
       <a href="#quiz60">60-second quiz</a>
@@ -28,11 +30,17 @@
 <section class="hero" style="border-bottom:1px solid var(--line)">
   <div class="wrap hero-grid">
     <div>
+      <p class="hero-generic"><span>Every public institution</span> spreadsheet reconciliation · PII removal · cited official drafts</p>
       <p class="eyebrow">Financial Intelligence Unit · 2026 all-staff session</p>
       <h1>Excel overtime<br><em>is over.</em></h1>
       <p class="lead">Six files from Kookmin, Shinhan, NongHyup and Shinhyup banks plus a virtual-asset exchange and a fintech — different column names, different date formats, different amount notation.
         Now <b class="gold">0.31 seconds</b> turns them into one money trail.
         Four agents and five skills find smurfing with R1–R13, attach the article of the seven statutes that applies, and draft the official letter for a law-enforcement notification.</p>
+      <dl class="hero-ba">
+        <div><dt>Reconcile files</dt><dd>6 institutions, manual columns <b>half a day</b> → <b>0.31 s</b></dd></div>
+        <div><dt>Personal data</dt><dd>erase, then restore <b>by hand</b> → <b>masked copy, automatic</b></dd></div>
+        <div><dt>Reporting</dt><dd>draft an official letter <b>1–2 h</b> → <b>1 s</b></dd></div>
+      </dl>
       <div class="actions">
         <a class="btn primary" href="/harness/?lang=ko#analyzer">Open the interactive analyzer <em>Korean demo · runs in your browser</em></a>
         <a class="btn" href="/harness/?lang=ko#masker">Zero-byte PII masking <em>Korean demo</em></a>
@@ -120,6 +128,65 @@
 </section>
 
 <main>
+
+<!-- Measured benchmark -->
+<section id="bench">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">BENCHMARK · MEASURED, NOT CLAIMED</p><h2>Benchmarks,<br>with samples and limits</h2></div>
+      <p>These numbers come from running the repository's own script. The table states what was measured, on which sample, and what it misses.</p>
+    </div>
+    <div class="bench-wrap">
+      <table class="bench-table">
+        <caption>Measured 2026-12-14 · Python 3.12 · Linux x86_64 · reproduce: <code>npm run bench:pii</code> · source <a href="https://github.com/changgi/kofiu-harness/blob/main/docs/benchmarks/pii_benchmark.md">pii_benchmark.md</a></caption>
+        <thead><tr><th>Item</th><th>Sample</th><th>Result</th><th>Conditions</th></tr></thead>
+        <tbody>
+          <tr><td>Account masking (with separators)</td><td>300 labelled synthetic docs · 300 values</td><td class="num">precision <b>76.3%</b> · recall <b>100%</b></td><td>column and free text</td></tr>
+          <tr><td>Resident number masking</td><td>171 values</td><td class="num">precision <b>79.5%</b> · recall <b>100%</b></td><td>date-lookalike guard on</td></tr>
+          <tr><td>Phone masking</td><td>226 values</td><td class="num">precision <b>71.5%</b> · recall <b>100%</b></td><td>office numbers also masked (over-mask)</td></tr>
+          <tr><td>Email · card</td><td>223 · 96 values</td><td class="num">precision <b>100%</b> · recall <b>100%</b></td><td>fixed patterns</td></tr>
+          <tr><td>Names (name column + learned)</td><td>60 values</td><td class="num">recall <b>100%</b> · 636/636 occurrences</td><td>name column learned first</td></tr>
+          <tr><td>Names (memo only, never learned)</td><td>65 values</td><td class="num">recall <b>0%</b></td><td><b>limit</b> — no name column, no hit</td></tr>
+          <tr><td>Masking throughput</td><td>300 docs · 1,961 cells</td><td class="num"><b>0.05 s</b> (6,656 docs/s)</td><td>in memory, single process</td></tr>
+          <tr><td>Six practice workbooks</td><td>6 xlsx · 52 rows</td><td class="num"><b>1.91 s</b></td><td>read, mask, save, mapping, prompt</td></tr>
+          <tr><td>Detection + lifecycle</td><td>50,000 synthetic transactions</td><td class="num"><b>3.12 s</b> (16,008 rows/s)</td><td>6,149 alerts · R1–R13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bench-note"><b>Limits are published.</b> The sample is synthetic, and precision of 71–79% comes from also masking things that are not personal data — business registration numbers, office numbers, 13-digit issue numbers (227 over-masks). It errs on the safe side, but a reviewer will notice. A name that appears only in free text and never in a name column is missed (0% recall), so pass <code>--name-list</code> for such files. <b>The manual “before” figures are lecture-scenario assumptions, not measurements.</b></p>
+  </div>
+</section>
+
+<!-- Air-gapped · local sLLM -->
+<section id="offline">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">AIR-GAPPED · LOCAL sLLM</p><h2>On a disconnected PC,<br>zero bytes leave</h2></div>
+      <p>Built for administrative networks with no internet. The original never leaves; only the masked copy goes to a small model on this PC.</p>
+    </div>
+    <div class="off-grid">
+      <div class="off-card">
+        <h3>Three rules fixed in code</h3>
+        <p><b>The original never leaves</b> — only the masked copy from <code>mask_pii</code>. The re-identification table stays on this PC.</p>
+        <p><b>The model is on this PC</b> — Ollama, vLLM or llama.cpp (OpenAI-compatible). Any address other than <code>127.0.0.1</code> is refused by default (exit code 2).</p>
+        <p><b>People decide</b> — code computes amounts and articles; the model only writes prose. <code>temperature 0</code> so the same question gets the same answer.</p>
+        <div class="copyline">python3 scripts/local_llm.py --check<button type="button" data-copy="python3 scripts/local_llm.py --check">Copy</button></div>
+        <p style="margin-top:12px">Three install routes, troubleshooting and FAQ → <a href="https://github.com/changgi/kofiu-harness/blob/main/docs/OFFLINE_LOCAL_SLLM.md">docs/OFFLINE_LOCAL_SLLM.md</a> · the code that checks the promise: <code>tests/test_local_llm.py</code> (14 checks)</p>
+      </div>
+      <div class="off-card">
+        <h3>Choosing a model (public models as of 2026-12)</h3>
+        <ul class="model-list">
+          <li><b>EXAONE 3.5 2.4B/7.8B</b><span>Korean admin style · 2–5 GB</span></li>
+          <li><b>Gemma 3 4B/12B</b><span>solid Korean · 3–8 GB</span></li>
+          <li><b>HyperCLOVA X SEED 1.5B</b><span>ultra-light summarising · ~1 GB</span></li>
+          <li><b>Qwen2.5 7B</b><span>reliable instructions · 5 GB</span></li>
+          <li><b>llama.cpp GGUF</b><span>single file · no GPU</span></li>
+        </ul>
+        <p style="margin-top:12px">No model is fine too. Masking, detection, lifecycle and the official draft are done by Python and browser code.</p>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="what">
   <div class="wrap">
     <div class="sec-head">
