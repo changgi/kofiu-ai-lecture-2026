@@ -32,6 +32,7 @@ OUT_CUE = ROOT / "presenter" / "cuesheet-data.js"
 SECTION_RE = re.compile(r'<section class="slide[^"]*"(.*?)>(.*?)</section>', re.S)
 NOTES_RE = re.compile(r'data-notes="(.*?)"', re.S)
 H1_RE = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S)
+H2_RE = re.compile(r"<h2[^>]*>(.*?)</h2>", re.S)
 TK_RE = re.compile(r"const TK_REC=\[([0-9,\s]+)\]")
 TAG_RE = re.compile(r"<[^>]+>")
 
@@ -140,7 +141,8 @@ def slides_of(deck: str) -> list[dict]:
     for i, (attrs, body) in enumerate(SECTION_RE.findall(deck)):
         nm = NOTES_RE.search(attrs)
         notes = plain(nm.group(1)) if nm else ""
-        h1 = H1_RE.search(body)
+        # 본문 장표는 <h2 class="slide-h">, 표지는 <h1> — 둘 다 제목으로 읽는다(2026-12-14)
+        h1 = H1_RE.search(body) or H2_RE.search(body)
         title = plain(h1.group(1)) if h1 else ""
         slides.append({"n": i + 1, "title": title, "notes": notes,
                        "rec": rec[i] if i < len(rec) else 0})
