@@ -15,71 +15,76 @@
 """
 from __future__ import annotations
 
+import html
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "assets", "search-index.js")
-UPDATED = "2026-12-12"
+UPDATED = "2026-12-14"
 
-# ── 1. 웹 덱 31장 ────────────────────────────────────────────────────────────
-SLIDES = [
-    (1, "생성형 인공지능(AI) 활용 역량 강화 — 표지", "2026.12.21 14:00–16:00 · 온나라 PC 영상회의 · 강사 송창기 · 오늘의 다섯 모듈",
-     "표지 개요 일정 강사 상시학습 120분 커리큘럼"),
-    (5, "실시간 AI 성능 리더보드", "Arena Elo · Artificial Analysis · SWE-bench 세 지표로 읽는 상위권 평준화와 작업당 비용",
-     "리더보드 Arena Elo Artificial Analysis SWE-bench 벤치마크 모델 순위 비용"),
-    (7, "4대 Agent Tool — 무엇을 맡길까", "Claude 100만 토큰 문맥 · ChatGPT 파이썬 샌드박스 · Gemini 200만 토큰 조사 · Manus 샌드박스 실행",
-     "Claude ChatGPT Gemini Manus 역할 분담 정제 판단 조사 실행 도구 선택"),
-    (9, "같은 AI, 어디서 돌리느냐", "브라우저·데스크톱·터미널 — 성능이 아니라 권한(접근 범위·자동화 범위)이 다르다",
-     "실행 환경 브라우저 데스크톱 터미널 CLI 권한 망분리 로컬"),
-    (11, "로컬 LLM 구축과 GPU 임대", "Ollama · LM Studio · vLLM로 사내 구축, 70B급 VRAM 48~80GB와 GPU 임대 비용",
-     "로컬 LLM Ollama LM Studio vLLM GPU VRAM 양자화 llama Qwen 사내 구축 망분리"),
-    (12, "에이전트형 AI 비서 7종", "닷츠·메타 뮤즈·그록봇·피클·큐·부이 — 예약·주문·전화 대행까지 맡기는 상시 실행 비서",
-     "AI 비서 에이전트 닷츠 Dots 메타 뮤즈 그록봇 피클 큐 부이 예약 주문 전화 대행"),
-    (15, "특화 AI 6종 — 기록에서 배포까지", "클로바노트·젠스파크·감마 + GitHub·Vercel·Supabase — 조사·발표·배포 인프라",
-     "특화 AI 클로바노트 젠스파크 Genspark 감마 Gamma GitHub Vercel Supabase 배포 인프라"),
-    (16, "AI 영상 7종 — 엔진 4 + 스튜디오 3", "Runway·Kling·Veo·Wan과 빠나나 AI 등 스튜디오 — 제약을 먼저 푸는 기준으로 고른다",
-     "AI 영상 Runway Kling Veo Wan 빠나나 스튜디오 Sora Pika 캐릭터 유지"),
-    (18, "도구가 아니라 구조를 만든다", "카르파티·윌리슨이 공통으로 쌓는 L1 도구 고정 → L4 시스템 — 네 단계 계단 · 순서를 코드가 정하는 워크플로 vs 모델이 정하는 에이전트",
-     "파워유저 L1 L2 L3 L4 구조 문맥 설계 자동화 카르파티 윌리슨 프롬프트 인젝션 워크플로 에이전트 에이전틱 워크플로 실행 경로"),
-    (20, "1870년 소문기 한 장", "차용증서 원문 탈초·국역 — 원금 50냥, 연 35%, 법정 상한 30%를 넘긴 약정",
-     "소문기 疎文記 조선 고문서 차용증 1870 탈초 국역 금리 경국대전 사례"),
-    (21, "한자, 뜻까지 알아야 읽힌다", "소문기·임시자용·삼분오리·의외성가·필집·수결 여섯 어휘와 오늘의 계약서 언어",
-     "한자 어휘 소문기 임시자용 삼분오리 의외성가 필집 수결 수결 계약서 용어"),
-    (23, "API · 플러그인 · 커넥터 · 스킬 · MCP", "다섯 연결 계층 — 배관·부품·보안 파이프·판단 지침·표준 포트 · 도구가 곧 행동의 범위, MCP는 기능 호출 vs A2A는 목표 위임",
-     "API 플러그인 커넥터 스킬 MCP 연결 계층 OAuth 표준 프로토콜 A2A Agent2Agent 목표 위제 도구 행동 범위"),
-    (24, "실무에서 바로 쓰는 추천 라인업", "실측 인기 12종 — find-skills 480만·agent-browser 202만 / Google Workspace·Slack·MS 365 / Superpowers 101만 / Playwright·Chrome DevTools·Context7 MCP + 목적별 테크트리 3종",
-     "추천 라인업 테크트리 스킬 skills.sh find-skills agent-browser frontend-design humanizer 커넥터 Google Workspace Slack Notion MS365 플러그인 Superpowers Code Review Canva Figma MCP Playwright Chrome DevTools Context7 설치 수 순위 조사 문서 엑셀 대시보드 자동화"),
-    (25, "코딩 몰라도, 말 한마디로 만든다", "다섯 문장 프롬프트로 app.py·manifest.json·SKILL.md·server.py 초안 — 복사해서 쓰는 5종",
-     "프롬프트 코드 생성 app.py SKILL.md server.py FastAPI 노코드 자동화 도구 제작"),
-    (26, "30분 만에 만드는 나의 AI 팀", "harness 마켓 설치 → 역할 분담 → evolve — 하네스 정의·구성 요소(루프·도구·기억·맥락·권한) · 얇아지는 절차와 두꺼워지는 통제 · MSRA Freehand",
-     "하네스 harness harness-100 에이전트 팀 오케스트레이터 evolve Freehand 설치 하네스 엔지니어링 구성 요소 권한 상한 관측 워크플로"),
-    (27, "ANA (Agent-Native Agent)", "쓰는 자리에서 고치는 셀프 호스팅 앱 — 화면이 곧 맥락, 변경안 카드 승인",
-     "ANA Agent-Native anahub 셀프호스팅 앱 에이전트 승인 변경안 카드"),
-    (29, "금융정보분석원 전용 업무 하네스 (kofiu-harness)", "공식 PDF 75건 → 에이전트 4·스킬 5·R1~R13 · 6개 기관 0.31초 · 공문 초안",
-     "kofiu-harness 하네스 75건 에이전트 4 스킬 5 R1 R13 스머핑 0.31초 공문 STR"),
-    (30, "에이전트에 브라우저를 붙이는 6가지 방법", "컴퓨터 유즈 vs 브라우저 유즈 3계층 · 6종 카드 · 빅테크 크롬 에디션 3사 · 보안 8체크",
-     "브라우저 유즈 컴퓨터 유즈 Playwright Claude in Chrome Gemini in Chrome Atlas Comet 6종 크롬 에디션 로그인 세션 프롬프트 인젝션"),
-    (31, "여섯 기관 엑셀, 하나의 자금 생애주기", "09:12 입금 1,200만 → 50분 내 4건 분할 → ATM 7회 644만 → 거래소 625만",
-     "자금 생애주기 6개 기관 엑셀 분할 ATM 인출 VASP 오픈뱅킹 사례 실습"),
-    (25, "공식 PDF 75건이 말하는 세 개의 숫자", "2024 STR 1,084,143건 · CTR 약 2,059만 · 상세분석 98.4% 제공 — 선별이 병목",
-     "공식 PDF 75건 통계 STR 100만건 CTR 상세분석 법집행기관 가상자산 VASP 연차보고서"),
-    (26, "6개 기관 실습 — 무전송 분석기 3단계", "끌어다 놓기 → 자동 통합·탐지·추적(경보 23건·위험도 100) → STR 초안 내려받기",
-     "무전송 분석기 실습 3단계 SheetJS 경보 23건 위험도 100 STR 초안 망분리 0바이트"),
-    (27, "ANA 스탠드얼론 올인원 패키지", "Windows는 start.bat 더블클릭(WSL 불필요) · macOS/Linux는 start.sh — 하네스·harness-100·실습 6종·가이드 10쪽+8쪽",
-     "ANA 스탠드얼론 패키지 start.bat start.sh start-wsl.ps1 Windows 네이티브 WSL 오프라인 설치 zip"),
-    (28, "붙임 PDF 4종 — 1쪽부터 그대로", "교육계획서 2쪽 · 소문기 분석 2쪽 · ANA 실행 가이드 10쪽 · 실무 매뉴얼 8쪽",
-     "붙임 PDF 4종 교육계획서 소문기 실행 가이드 실무 매뉴얼 인쇄 배포"),
-    (29, "정리와 퀴즈 — 현장 3문항 + 실전 5문항(/quiz/)", "강연장 퀴즈 3문항 · 6줄 요약 · 오늘 가져갈 세 도구 — 폰으로 푸는 실전 5문항과 내 업무 체크리스트",
-     "정리 퀴즈 요약 마무리 세 도구 무전송 분석기 컬럼 매퍼 마스킹 실전 5문항 체크리스트"),
-    (2, "지난주 뉴스가 이미 답을 말했다 — MBC AI 에이전트 패권 전쟁", "피클 신규 설치 54만 8천·한 달 19배 · 뮤즈 $299·Intent OS · 모두의 AI 12.15",
-     "MBC 뉴스 에이전트 패권 피전 피클 뮤즈 모두의 AI Intent OS 오프닝 브리지"),
-    (28, "규정을 바꾸면, 어떤 거래가 뒤집히는가 — Z3 법령 검증", "CTR 기준 1천만→2천만 · 900만원·2회 경보→정상 반례 · 7대 금융법 90노드 의존성 지도",
-     "Z3 semantic diff 법령 개정 반례 형식검증 의존성 그래프 무전송"),
-]
+# ── 1. 웹 덱 장표 — lecture_deck.html 에서 그때그때 읽는다 ────────────────────
+# (장 번호를 손으로 적어 두면 장이 추가될 때마다 한 칸씩 어긋난다. 2026-12-14 32장부터 자동.)
+DECK = os.path.join(ROOT, "lecture_deck.html")
+_SEC_RE = re.compile(r'(?=<section[^>]*class="slide)')
+COVER_DESC = "2026.12.21 14:00–16:00 · 온나라 PC 영상회의 · 강사 송창기 · 오늘의 다섯 모듈"
 
-# ── 2. 포털 페이지 절 ────────────────────────────────────────────────────────
+
+def _plain(x: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(x))).strip()
+
+
+def _first_sentence(notes: str, limit: int = 96) -> str:
+    s = _plain(notes)
+    m = re.match(r"(.+?[.。])\s", s + " ")
+    t = (m.group(1) if m else s).strip()
+    return t if len(t) <= limit else t[: limit - 1].rstrip() + "…"
+
+
+def _keywords(*parts: str) -> str:
+    seen, out = set(), []
+    for part in parts:
+        for w in re.split(r"[^0-9A-Za-z가-힣+]+", part or ""):
+            w = w.strip()
+            if len(w) < 2 or w in seen:
+                continue
+            seen.add(w)
+            out.append(w)
+    return " ".join(out)
+
+
+def deck_entries():
+    src = open(DECK, encoding="utf-8").read()
+    chunks = [c for c in _SEC_RE.split(src) if c.startswith("<section")]
+    slides, sects = [], []
+    for n, ch in enumerate(chunks, 1):
+        cls = re.match(r'<section[^>]*class="([^"]*)"', ch).group(1).split()
+        mn = re.search(r'data-notes="(.*?)"', ch, re.S)
+        notes = mn.group(1) if mn else ""
+        mt = (re.search(r'<h1[^>]*>(.*?)</h1>', ch, re.S)
+              or re.search(r'<h2[^>]*class="slide-h[^"]*"[^>]*>(.*?)</h2>', ch, re.S))
+        title = _plain(mt.group(1)) if mt else ""
+        mk = re.search(r'class="kicker"[^>]*>(.*?)<span class="venue"', ch, re.S)
+        kick = _plain(mk.group(1)) if mk else ""
+        ms = re.search(r'<p class="sub">(.*?)</p>', ch, re.S)
+        sub = _plain(ms.group(1)) if ms else ""
+        if "sect" in cls:
+            no = re.search(r'class="sect-no">([^<]*)<', ch)
+            kk = re.search(r'class="sect-k">([^<]*)<', ch)
+            ds = re.search(r'class="sect-s">([^<]*)<', ch)
+            desc = _plain(ds.group(1)) if ds else _first_sentence(notes)
+            head = f"{no.group(1).strip()} · {title} — 섹션 표지" if no else f"{title} — 섹션 표지"
+            sects.append((n, head, desc, _keywords("섹션 표지", _plain(kk.group(1)) if kk else "", title, desc)))
+        else:
+            desc = COVER_DESC if n == 1 else (sub or _first_sentence(notes))
+            slides.append((n, title, desc, _keywords(kick, title, sub, desc)))
+    return slides, sects
+
+
+SLIDES, SECTS = deck_entries()
+
 PAGES = [
     ("#intro", "설립 25주년 인트로 영상 (42초 · 오프닝 필름)",
      "고지도 → 빛의 궤적 → 광화문의 밤 → 정부서울청사 → AI 분석 상황실 → 타이틀 · 720p 13.6MB 스트리밍과 원본 29.2MB · 여섯 구간 이동 · 같은 자리에서 51초 시네마 키네틱으로 1클릭 전환",

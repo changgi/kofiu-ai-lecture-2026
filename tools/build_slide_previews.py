@@ -10,12 +10,15 @@
 from __future__ import annotations
 
 import argparse
+import sys
 import functools
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_deck import prep_browser_libs  # noqa: E402
 OUT = ROOT / "assets" / "lecture"
 
 
@@ -33,6 +36,7 @@ def main() -> int:
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{srv.server_address[1]}"
 
+    prep_browser_libs()
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as pw:
