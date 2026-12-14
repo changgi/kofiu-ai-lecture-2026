@@ -73,7 +73,7 @@ def static_checks():
     analyzer = (ROOT / "harness" / "assets" / "analyzer.js").read_text(encoding="utf-8")
     check("분석기 표 복사 = HTML+TSV 클립보드", "ClipboardItem" in analyzer and "text/html" in analyzer)
     check("PDF·PPTX 산출물", (ROOT / "assets" / "lecture" /
-          "생성형AI_활용_역량_강화_전체강의안_26장.pdf").exists()
+          "생성형AI_활용_역량_강화_전체강의안_27장.pdf").exists()
           and (ROOT / "assets" / "lecture" / "생성형AI_활용_역량_강화_전체강의안.pptx").exists())
 
 
@@ -107,7 +107,7 @@ def pdf_pages_qr(pdf: Path, pages):
 def file_checks():
     print("\n[2] QR 디코딩 — 렌더 픽셀에서 실제로 읽히는지")
     qr = decode(ROOT / "assets" / "qr" / "kofiu-portal.svg.png") if False else None
-    pdf = ROOT / "assets" / "lecture" / "생성형AI_활용_역량_강화_전체강의안_26장.pdf"
+    pdf = ROOT / "assets" / "lecture" / "생성형AI_활용_역량_강화_전체강의안_27장.pdf"
     got = pdf_pages_qr(pdf, (1, 26))
     check("강의안 PDF 1쪽 → 포털 URL", PORTAL in got[1], got[1])
     check("강의안 PDF 26쪽 → 퀴즈 URL", QUIZ in got[26], got[26])

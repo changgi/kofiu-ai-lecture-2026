@@ -37,7 +37,7 @@ AUTO_RULE = re.compile(r"Asia/Seoul")
 def public_pages() -> list[str]:
     out = []
     for base, dirs, files in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if d not in {".git", "node_modules", "downloads", ".github", "tools"}]
+        dirs[:] = [d for d in dirs if d not in {".git", "node_modules", "downloads", ".github", "tools", "work", "__pycache__"}]
         for f in files:
             if not f.endswith(".html"):
                 continue
