@@ -119,6 +119,15 @@
   .preview img{border:1px solid var(--line);border-radius:2px;box-shadow:none}
   .preview figcaption{font-size:12px;color:var(--soft);margin-top:14px;text-align:right;letter-spacing:.02em}
 
+  /* 타산지석 ① — 첫 화면 10초 범용 행정 프레임 (2026-12-14): 기관이 달라도 같은 절차를 먼저 말하고, 기관명은 위 eyebrow에 둔다 */
+  .hero10{list-style:none;margin:26px 0 0;padding:0;max-width:620px;border-top:1px solid var(--line)}
+  .hero10 li{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+  .hero10 b{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--blue);text-transform:uppercase;line-height:1.6}
+  .hero10 span{font-size:14.5px;color:var(--ink2);line-height:1.6;font-variant-numeric:tabular-nums}
+  .hero10-note{margin:10px 0 0;max-width:620px;font-size:12px;color:var(--soft);line-height:1.7}
+  .hero10-note a{color:var(--blue);font-weight:600}
+  @media(max-width:520px){.hero10 li{grid-template-columns:1fr;gap:3px;padding:10px 0}}
+
   /* stat strip */
   .stats{border-bottom:1px solid var(--line)}
   .stats .in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);width:100%}
@@ -135,6 +144,17 @@
   .sec-k::before{content:"";display:inline-block;width:24px;height:1px;background:currentColor}
   .sec-head h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.035em;line-height:1.25;margin-top:12px}
   .sec-head p{font-size:15px;color:var(--muted);max-width:460px;line-height:1.7}
+
+  /* 타산지석 ② — 실측 벤치마크 표 (2026-12-14): 표본·조건·한계를 표 안에 함께 둔다 */
+  .bm-wrap{border:1px solid var(--line);border-radius:2px;overflow-x:auto;background:#fff}
+  .bm-table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+  .bm-table caption{caption-side:top;text-align:left;padding:13px 14px;font-size:12px;color:var(--soft);border-bottom:1px solid var(--line);background:var(--surf)}
+  .bm-table th{text-align:left;padding:11px 14px;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--line);white-space:nowrap}
+  .bm-table td{padding:12px 14px;border-bottom:1px solid var(--line);color:var(--body);line-height:1.6;vertical-align:top}
+  .bm-table tr:last-child td{border-bottom:0}
+  .bm-table td.num{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);font-weight:700}
+  .bm-note{margin:16px 0 0;max-width:86ch;font-size:13.5px;line-height:1.85;color:var(--body)}
+  .bm-note b{color:var(--ink)}
 
   /* harness banner */
   .harness-banner{background:#070B14;border-bottom:1px solid #1B2436;padding:0}
@@ -842,6 +862,12 @@
         <h1>생성형 인공지능(AI)<br>활용 역량 강화</h1>
         <p class="lead">공직 실무자를 위한 생성형 AI 기초 활용법과 금융·기록 분석 쉽게 따라하기.
           도구 소개에서 멈추지 않고, 32장 안에 오늘 바로 쓰는 절차까지 담았습니다.</p>
+        <ul class="hero10" aria-label="10초 요약 — 기관이 달라도 같은 절차">
+          <li><b>내 업무</b><span>공공기관 담당자가 매달 반복하는 대조·정리·보고</span></li>
+          <li><b>줄어드는 시간</b><span>6개 기관 52건 손보정 반나절 → 0.31초</span></li>
+          <li><b>우리 기관에도</b><span>열 이름·기관 프리셋만 바꾸면 같은 절차</span></li>
+        </ul>
+        <p class="hero10-note">Before(수작업)는 실습 시나리오 가정값입니다. <a href="#bench">표본·한계까지 적은 실측 벤치마크 ↓</a></p>
         <ul class="facts">
           <li><span>일시</span><b>2026. 12. 21.(월) 14:00–16:00</b><em>120분 · 상시학습 2시간 인정</em></li>
           <li><span>방식</span><b>온나라 PC 영상회의</b><em>실시간 비대면 교육</em></li>
@@ -856,14 +882,14 @@
       </div>
       <figure class="preview">
         <a href="lecture_deck.html"><img src="assets/lecture/slide_01.png" width="1920" height="1080" alt="표지 슬라이드 — 생성형 인공지능(AI) 활용 역량 강화"></a>
-        <figcaption>Slide 01 / 29 · 클린 모던 라이트 테마</figcaption>
+        <figcaption>Slide 01 / 32 · 클린 모던 라이트 테마</figcaption>
       </figure>
     </div>
   </section>
 
   <div class="stats">
     <div class="in">
-      <div><b class="mono">24</b><span>슬라이드 (전체 강의안)</span></div>
+      <div><b class="mono">32</b><span>슬라이드 (전체 강의안)</span></div>
       <div><b class="mono">5</b><span>모듈 구성</span></div>
       <div><b class="mono">120</b><span>분 · 상시학습 2시간</span></div>
       <div><b class="mono">4</b><span>실습 · 하네스 · 퀴즈</span></div>
@@ -1073,6 +1099,38 @@
         <div><b>5</b><span>실행형 스킬</span></div>
         <div><b>75</b><span>공식 PDF 분석</span></div>
         <div><b>0.31s</b><span>6개 기관 분석</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 타산지석 ② — 실측 벤치마크 · 표본·조건·한계 공개. 값은 harness/#bench 와 같은 회차(2026-12-14) 측정 -->
+  <section class="block" id="bench" style="border-top:1px solid var(--line);background:#fff">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">BENCHMARK · MEASURED, NOT CLAIMED</p>
+          <h2>실측 벤치마크,<br>표본과 한계까지</h2>
+        </div>
+        <p>강의에서 쓰는 숫자는 같은 스크립트를 이 자리에서 돌려 나온 값입니다. 무엇을 어떤 표본으로 쟀고 무엇을 놓치는지를 같은 표에 적었습니다. 전체 표와 재현 명령은 하네스 전용관에 있습니다.</p>
+      </div>
+      <div class="bm-wrap">
+        <table class="bm-table">
+          <caption>2026-12-14 측정 · Python 3.12 · Linux x86_64 · 합성 표본 · 재현 <code>npm run bench:pii</code></caption>
+          <thead><tr><th>항목</th><th>표본</th><th>측정값</th><th>Before → After</th><th>한계 · 조건</th></tr></thead>
+          <tbody>
+            <tr><td>계좌·주민·전화 마스킹</td><td class="num">계좌 300 · 주민 171 · 전화 226</td><td class="num">정밀 71.5~79.5% · 재현 100%</td><td>수작업 → 가린 사본 자동</td><td>과잉 227건(대표번호까지 가림)</td></tr>
+            <tr><td>이메일·카드번호 마스킹</td><td class="num">223 · 96</td><td class="num">정밀 100% · 재현 100%</td><td>눈으로 찾기 → 규칙 자동</td><td>패턴 확정형만</td></tr>
+            <tr><td>성명 마스킹</td><td class="num">표의 성명 열 60</td><td class="num">재현 100%</td><td>수작업 → 자동</td><td>메모에만 있으면 재현 0%</td></tr>
+            <tr><td>마스킹 처리 속도</td><td class="num">합성 300문서 · 셀 1,961</td><td class="num">0.05초</td><td>—</td><td>메모리 안 처리 · 단일 프로세스</td></tr>
+            <tr><td>6개 기관 통합·탐지</td><td class="num">xlsx 6개 · 52행</td><td class="num">0.31초</td><td>손보정 반나절 → 0.31초</td><td>Before는 실습 시나리오 가정값</td></tr>
+            <tr><td>생애주기 추적</td><td class="num">합성 50,000건</td><td class="num">3.12초</td><td>—</td><td>경보 6,149건 · R1~R13 고정 규칙</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="bm-note"><b>한계를 숨기지 않습니다.</b> 표본은 합성 데이터이고, 정밀도가 71~79%인 이유는 개인정보가 아닌 사업자등록번호·기관 대표번호까지 가리기 때문입니다(과잉 227건). 표에 성명 열이 없고 메모에만 있는 이름은 잡지 못하므로 재현 0%입니다 — 그런 파일은 --name-list 옵션으로 명단을 주십시오. 수작업 기준(Before)은 강의 실습 시나리오의 가정값이며 측정값이 아닙니다.</p>
+      <div class="actions" style="margin-top:22px">
+        <a class="btn" href="harness/#bench">벤치마크 전체 표 · 재현 명령 →</a>
+        <a class="btn ghost" href="harness/#offline">망분리·로컬 sLLM 구성 →</a>
       </div>
     </div>
   </section>
@@ -1399,7 +1457,7 @@
       <div class="sec-head">
         <div>
           <p class="sec-k">CURRICULUM</p>
-          <h2>다섯 모듈, 서른한 장</h2>
+          <h2>다섯 모듈, 서른두 장</h2>
         </div>
         <p>성능 지표를 읽는 법에서 시작해, 여러 은행 엑셀을 하나로 묶어 자금의 생애주기를 따라가는 실습까지.
            각 장 번호를 누르면 웹 덱의 해당 슬라이드로 바로 갑니다.</p>
