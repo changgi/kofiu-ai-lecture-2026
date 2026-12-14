@@ -90,6 +90,47 @@ nav.links a:hover,nav.links a.on{color:var(--ink);border-bottom-color:var(--gold
 .hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:end}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
 .eyebrow::before{content:"";display:inline-block;width:30px;height:1px;background:currentColor}
+.hero-generic{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--body);
+  border:1px solid var(--line2);border-radius:2px;padding:5px 10px;margin-bottom:14px;background:rgba(212,175,55,.06)}
+.hero-generic span{color:var(--gold2);letter-spacing:.04em}
+.hero-ba{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2);
+  margin-top:22px;max-width:640px}
+.hero-ba div{background:#0A111D;padding:10px 12px;min-width:0}
+.hero-ba dt{font-size:10.5px;letter-spacing:.12em;color:var(--soft);margin:0 0 4px;text-transform:uppercase}
+.hero-ba dd{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.hero-ba dd b{color:var(--gold2);font-weight:600}
+@media(max-width:760px){.hero-ba{grid-template-columns:1fr}}
+
+/* 실측 벤치마크 표 */
+#bench{padding:62px 0 66px;background:#090F1A;border-bottom:1px solid var(--line2)}
+.bench-wrap{border:1px solid var(--line2);background:var(--panel);overflow-x:auto;margin-top:22px}
+.bench-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+.bench-table caption{caption-side:top;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line2);
+  font-size:11.5px;color:var(--soft);letter-spacing:.02em}
+.bench-table th{text-align:left;padding:10px 12px;font-size:10.5px;letter-spacing:.1em;color:var(--soft);
+  border-bottom:1px solid var(--line2);background:#0B1220;white-space:nowrap;font-weight:700}
+.bench-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--muted);vertical-align:top;line-height:1.6}
+.bench-table tr:last-child td{border-bottom:0}
+.bench-table td b{color:var(--gold2);font-weight:600}
+.bench-table td.num{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.bench-note{margin:14px 0 0;font-size:12.5px;line-height:1.8;color:var(--soft);max-width:74ch}
+.bench-note b{color:var(--gold2);font-weight:600}
+
+/* 망분리 */
+#offline{padding:62px 0 66px;background:#0A101C}
+.off-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1px;background:var(--line2);border:1px solid var(--line2);margin-top:22px}
+@media(max-width:880px){.off-grid{grid-template-columns:1fr}}
+.off-card{background:var(--panel);padding:22px 22px 20px}
+.off-card h3{font-size:15px;color:var(--ink);margin:0 0 10px;letter-spacing:-.01em}
+.off-card p{font-size:12.8px;color:var(--muted);line-height:1.8;margin:0 0 9px}
+.off-card p b{color:var(--gold2);font-weight:600}
+.off-card code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--cyan)}
+.off-card .copyline{margin-top:12px}
+.off-card a{color:var(--cyan)}
+.model-list{list-style:none;margin:12px 0 0;padding:0;font-size:12.3px;color:var(--muted)}
+.model-list li{padding:7px 0;border-top:1px solid rgba(255,255,255,.05);display:flex;gap:8px;justify-content:space-between}
+.model-list li b{color:var(--body);font-weight:600;white-space:nowrap}
+.model-list li span{text-align:right}
 h1{font-family:var(--serif);font-size:clamp(42px,5.6vw,78px);line-height:1.18;letter-spacing:-.045em;
   color:var(--ink);margin-top:20px;font-weight:600}
 h1 em{font-style:normal;color:var(--gold2)}
@@ -513,6 +554,8 @@ body.sr-on .ms-toast{display:none}
       <a href="#what">개요</a>
       <a href="#when">시나리오</a>
       <a href="#demo">시연</a>
+      <a href="#bench">실측 벤치마크</a>
+      <a href="#offline">망분리·로컬 sLLM</a>
       <a href="#demopack">1초 시연</a>
       <a href="#analyzer">엑셀 분석기</a>
       <a href="#masker">PII 마스킹</a>
@@ -537,6 +580,8 @@ body.sr-on .ms-toast{display:none}
   </div>
   <nav class="mnav" aria-label="모바일 메뉴">
     <a href="#missions">실습 미션</a>
+    <a href="#bench">실측 벤치마크</a>
+    <a href="#offline">망분리·로컬 sLLM</a>
     <a href="#quiz60">60초 퀴즈</a>
     <a href="#cert">이수 확인서</a>
     <a href="#diagnose">자가진단</a>
@@ -611,12 +656,18 @@ body.sr-on .ms-toast{display:none}
 <section class="hero" style="border-bottom:1px solid var(--line)">
   <div class="wrap hero-grid">
     <div>
+      <p class="hero-generic"><span>공공기관 공통</span> 엑셀 대조 · 개인정보 가림 · 근거 붙은 공문 초안</p>
       <p class="eyebrow">금융정보분석원 · 2026 FIU 전직원 특강</p>
       <h1>엑셀 야근은<br><em>끝났다.</em></h1>
       <p class="lead">국민·신한·농협·신협에 가상자산거래소·핀테크까지, 열 이름도 날짜도 금액 표기도 다른 여섯 개의 파일.
         이제 <b class="gold">0.31초</b>면 하나의 자금 흐름이 됩니다.
         4대 에이전트와 5대 스킬이 R1~R13으로 스머핑을 찾고, 7개 법령 조문을 붙이고,
         법집행기관 통보용 공문 초안까지 씁니다.</p>
+      <dl class="hero-ba">
+        <div><dt>파일 맞추기</dt><dd>6개 기관 열·날짜·금액 손보정 <b>반나절</b> → <b>0.31초</b></dd></div>
+        <div><dt>개인정보</dt><dd>지우고 복원 <b>수작업</b> → <b>가린 사본 자동</b></dd></div>
+        <div><dt>보고</dt><dd>공문 초안 <b>1~2시간</b> → <b>1초</b></dd></div>
+      </dl>
       <div class="actions">
         <button class="btn primary sr-cta" id="srStart" type="button">30초 자동 시연 <em>심사위원 원클릭 · 4단계</em></button>
         <button class="btn tour-cta" id="tourStart" type="button">1분 핵심 시연 투어 <em>3단계 · 클릭 3번</em></button>
@@ -710,6 +761,65 @@ body.sr-on .ms-toast{display:none}
 </section>
 
 <main>
+
+<!-- 실측 벤치마크 -->
+<section id="bench">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">BENCHMARK · MEASURED, NOT CLAIMED</p><h2>실측 벤치마크,<br>표본과 한계까지</h2></div>
+      <p>같은 스크립트를 이 자리에서 돌려 나온 값입니다. 무엇을 어떤 표본으로 쟀는지, 무엇을 놓치는지까지 같은 표에 적었습니다.</p>
+    </div>
+    <div class="bench-wrap">
+      <table class="bench-table">
+        <caption>2026-12-14 측정 · Python 3.12 · Linux x86_64 · 재현: <code>npm run bench:pii</code> · 원문 <a href="https://github.com/changgi/kofiu-harness/blob/main/docs/benchmarks/pii_benchmark.md">pii_benchmark.md</a></caption>
+        <thead><tr><th>항목</th><th>표본</th><th>값</th><th>조건</th></tr></thead>
+        <tbody>
+          <tr><td>계좌번호 마스킹(구분자 있음)</td><td>정답 라벨 합성 300문서 · 값 300</td><td class="num">정밀 <b>76.3%</b> · 재현 <b>100%</b></td><td>계좌 규칙 · 표 열·문장 모두</td></tr>
+          <tr><td>주민등록번호 마스킹</td><td>값 171</td><td class="num">정밀 <b>79.5%</b> · 재현 <b>100%</b></td><td>날짜 오인 방지 규칙 포함</td></tr>
+          <tr><td>전화번호 마스킹</td><td>값 226</td><td class="num">정밀 <b>71.5%</b> · 재현 <b>100%</b></td><td>기관 대표번호도 가림(과잉)</td></tr>
+          <tr><td>이메일 · 카드번호</td><td>값 223 · 96</td><td class="num">정밀 <b>100%</b> · 재현 <b>100%</b></td><td>패턴 확정형</td></tr>
+          <tr><td>성명(성명 열 + 사전 학습)</td><td>값 60</td><td class="num">재현 <b>100%</b> · 발생 636/636</td><td>표의 성명 열을 먼저 학습</td></tr>
+          <tr><td>성명(메모에만, 사전 미학습)</td><td>값 65</td><td class="num">재현 <b>0%</b></td><td><b>한계</b> — 표에 이름이 없으면 못 잡는다</td></tr>
+          <tr><td>마스킹 처리</td><td>합성 300문서 · 셀 1,961</td><td class="num"><b>0.05초</b> (6,656문서/초)</td><td>메모리 안 처리 · 단일 프로세스</td></tr>
+          <tr><td>실습 6개 기관 파일</td><td>xlsx 6개 · 52행</td><td class="num"><b>1.91초</b></td><td>읽기·마스킹·저장·매핑표·프롬프트까지</td></tr>
+          <tr><td>거래 탐지·생애주기</td><td>합성 50,000건 · 6기관</td><td class="num"><b>3.12초</b> (16,008건/초)</td><td>경보 6,149건 · R1~R13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bench-note"><b>한계를 숨기지 않습니다.</b> 표본은 합성 데이터이고, 정밀도가 71~79%인 이유는 개인정보가 아닌 <b>사업자등록번호·기관 대표번호·13자리 발급번호까지 가리기 때문</b>입니다(과잉 227건). 개인정보 유출보다 안전한 쪽으로 틀리는 것이지만 검토할 때 눈에 걸립니다. 메모에만 있고 표에 성명 열이 없는 이름은 잡지 못하므로(재현 0%), 그런 파일은 <code>--name-list</code>로 명단을 주십시오. <b>수작업 기준(Before)은 강의 실습 시나리오의 가정값이며 측정값이 아닙니다.</b></p>
+  </div>
+</section>
+
+<!-- 망분리 · 로컬 sLLM -->
+<section id="offline">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="sec-k">AIR-GAPPED · LOCAL sLLM</p><h2>망분리 PC에서도,<br>나가는 바이트 0</h2></div>
+      <p>인터넷이 막힌 행정망 PC를 기준으로 만든 구조입니다. 원본은 나가지 않고, 가린 사본만 이 PC 안의 작은 모델로 갑니다.</p>
+    </div>
+    <div class="off-grid">
+      <div class="off-card">
+        <h3>세 가지를 코드로 고정</h3>
+        <p><b>원본은 나가지 않는다</b> — <code>mask_pii</code>가 만든 가린 사본만 모델로. 복호화표는 이 PC에만.</p>
+        <p><b>모델은 이 PC 안에</b> — Ollama·vLLM·llama.cpp(OpenAI 호환). <code>127.0.0.1</code>이 아닌 주소는 기본 거부(종료 코드 2).</p>
+        <p><b>판단은 사람이</b> — 계산·조문은 코드, 모델은 서술만. <code>temperature 0</code>으로 같은 질문에 같은 답.</p>
+        <div class="copyline">python3 scripts/local_llm.py --check<button type="button" data-copy="python3 scripts/local_llm.py --check">복사</button></div>
+        <p style="margin-top:12px">설치 3경로·장애 대응·자주 묻는 것 → <a href="https://github.com/changgi/kofiu-harness/blob/main/docs/OFFLINE_LOCAL_SLLM.md">docs/OFFLINE_LOCAL_SLLM.md</a> · 약속을 검사하는 코드 <code>tests/test_local_llm.py</code>(14검사)</p>
+      </div>
+      <div class="off-card">
+        <h3>모델 고르기 (2026-12 공개 모델 예시)</h3>
+        <ul class="model-list">
+          <li><b>EXAONE 3.5 2.4B/7.8B</b><span>한국어 행정 문체 · 2~5GB</span></li>
+          <li><b>Gemma 3 4B/12B</b><span>무난한 한국어 · 3~8GB</span></li>
+          <li><b>HyperCLOVA X SEED 1.5B</b><span>초경량 요약 · 약 1GB</span></li>
+          <li><b>Qwen2.5 7B</b><span>지시 따르기 안정 · 5GB</span></li>
+          <li><b>llama.cpp GGUF</b><span>단일 파일 · GPU 없이</span></li>
+        </ul>
+        <p style="margin-top:12px">모델이 없어도 됩니다. 마스킹·탐지·생애주기·공문 초안은 파이썬과 브라우저 코드가 그대로 합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- WHAT -->
 <section id="what">
