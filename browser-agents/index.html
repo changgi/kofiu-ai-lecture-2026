@@ -695,7 +695,7 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
           <p class="sec-k">03 · SIX TOOLS</p>
           <h2>6종 한 장씩 — 무엇이 강하고 무엇이 위험한가</h2>
         </div>
-        <p>버전·라이선스는 2026-11-11 기준. 설치 명령은 공식 문서의 최신 값을 다시 확인하세요.</p>
+        <p>버전·라이선스는 2026-12-16 재확인. 설치 명령은 공식 문서의 최신 값을 다시 확인하세요.</p>
       </div>
 
       <div class="tools">
@@ -857,16 +857,16 @@ aside mcp   <span class="c"># {"mcpServers":{"aside":{"command":"aside","args":[
             <div>
               <div class="name">Browser Use 1.0</div>
               <div class="maker">browser-use</div>
-              <div class="pills"><span class="pill">1.0.2</span><span class="pill">MIT</span><span class="pill">Python 3.11+</span></div>
+              <div class="pills"><span class="pill">1.0.12</span><span class="pill">MIT</span><span class="pill">Python 3.11+</span></div>
             </div>
           </div>
           <div class="tb">
             <p class="oneliner">1.0에서 구조를 바꿨습니다. “<b>모델 + REPL + CDP</b>, 그게 전부다.” 모델이 Python 셀을 쓰면 살아 있는 REPL이 CDP로 Chrome에 실행하고 결과를 돌려줍니다.</p>
             <dl class="kv">
               <dt>세 갈래</dt><dd>Cloud(호스팅) · CLI(내 에이전트) · Python 라이브러리</dd>
-              <dt>설치</dt><dd><code>uv tool install browser-use==1.0.2</code> → <code>skill install</code></dd>
+              <dt>설치</dt><dd><code>uv tool install browser-use==1.0.12</code> → <code>skill install</code></dd>
               <dt>브라우저</dt><dd><code>Browser('chromium')</code> 임시 · <code>Browser('chrome')</code> 실행 중</dd>
-              <dt>기본값</dt><dd><code>bu-fast</code> 모델 + Browser Use Cloud — API 키 필요</dd>
+              <dt>기본값</dt><dd><code>BU-4.0</code> 모델 + Browser Use Cloud — API 키 필요 · 실행마다 자체 판정(<code>judgement</code>)</dd>
               <dt>MCP</dt><dd><code>browser-use --cli-mcp</code></dd>
             </dl>
             <pre class="cmd">browser-use &lt;&lt;'PY'
@@ -968,7 +968,7 @@ PY</pre>
 
       <div class="tbl-wrap" style="margin-top:18px">
         <table>
-          <caption>표 5 — 빅테크 3사 크롬 에디션 (2026-12 확인 · 지역·플랜·정책명은 바뀔 수 있음)</caption>
+          <caption>표 2 — 빅테크 3사 크롬 에디션 (2026-12 확인 · 지역·플랜·정책명은 바뀔 수 있음)</caption>
           <thead>
             <tr><th style="width:110px">항목</th><th>Claude in Chrome</th><th>Gemini in Chrome</th><th>ChatGPT Chrome Extension</th></tr>
           </thead>
@@ -1105,7 +1105,7 @@ PY</pre>
 
       <div class="tbl-wrap" style="margin-top:24px">
         <table>
-          <caption>표 6 — Groktimus(2026-12-01) 사실 라벨 — 확인된 것과 아닌 것</caption>
+          <caption>표 3 — Groktimus(2026-12-01) 사실 라벨 — 확인된 것과 아닌 것</caption>
           <thead>
             <tr><th style="width:170px">항목</th><th>내용</th><th style="width:130px">판정</th></tr>
           </thead>
@@ -1122,7 +1122,7 @@ PY</pre>
 
       <div class="tbl-wrap" style="margin-top:22px">
         <table>
-          <caption>표 7 — 2026년 12월 컴퓨터·브라우저 유즈 지형 (공개 자료 기준 · 괄호 안은 확인 시점)</caption>
+          <caption>표 4 — 2026년 12월 컴퓨터·브라우저 유즈 지형 (공개 자료 기준 · 괄호 안은 확인 시점)</caption>
           <thead>
             <tr><th style="width:190px">시스템</th><th style="width:190px">루프 · 관찰</th><th>공개 수치</th><th style="width:120px">근거 수준</th><th style="width:220px">실무에서 보는 점</th></tr>
           </thead>
@@ -1153,7 +1153,7 @@ PY</pre>
               <td>턴제 스크린샷 + intent·safety_decision</td>
               <td>Kaggle OSWorld 2.1 재구현 <b>2~3위</b> <span class="sub">(개별 점수 미표기)</span></td>
               <td><span class="tag t-teal">독립 혼합</span></td>
-              <td>2026-10-30 GA · macOS 무료(12-15)</td>
+              <td>2026-10-30 GA · macOS 무료(12-15, 미·인도·일·한)</td>
             </tr>
             <tr>
               <td><b>Narada AI Code</b><span class="sub">Narada · 2026-09</span></td>
@@ -1190,7 +1190,7 @@ PY</pre>
 
       <div class="tbl-wrap" style="margin-top:22px">
         <table>
-          <caption>표 8 — 벤치마크를 읽는 법 — 숫자보다 조건</caption>
+          <caption>표 5 — 벤치마크를 읽는 법 — 숫자보다 조건</caption>
           <thead>
             <tr><th style="width:190px">벤치마크</th><th style="width:260px">무엇을 재나</th><th>2026-12 공개 최고치</th><th style="width:300px">주의</th></tr>
           </thead>
@@ -1245,7 +1245,7 @@ PY</pre>
 
       <div class="tbl-wrap">
         <table>
-          <caption>표 2 — 기본 정보 (2026-11-11 기준)</caption>
+          <caption>표 6 — 기본 정보 (2026-12-16 재확인)</caption>
           <thead>
             <tr><th>도구</th><th>만든 곳</th><th>형태</th><th>라이선스 / 가격</th><th>플랫폼</th><th>버전</th></tr>
           </thead>
@@ -1280,7 +1280,7 @@ PY</pre>
               <td><b>Browser Use</b><span class="sub">1.0</span></td>
               <td>browser-use</td><td>Python 라이브러리 + CLI + Cloud</td>
               <td>MIT · 모델·클라우드 별도 과금</td>
-              <td>Python 3.11+</td><td class="t-num">1.0.2</td>
+              <td>Python 3.11+</td><td class="t-num">1.0.12</td>
             </tr>
           </tbody>
         </table>
@@ -1288,7 +1288,7 @@ PY</pre>
 
       <div class="tbl-wrap" style="margin-top:18px">
         <table>
-          <caption>표 3 — 기능과 통제 (공식 문서·README에서 확인한 내용)</caption>
+          <caption>표 7 — 기능과 통제 (공식 문서·README에서 확인한 내용)</caption>
           <thead>
             <tr><th>항목</th><th>Playwright CLI</th><th>agent-browser</th><th>BrowserSkill</th><th>ego lite</th><th>Aside</th><th>Browser Use 1.0</th></tr>
           </thead>
@@ -1332,7 +1332,7 @@ PY</pre>
 
       <div class="tbl-wrap" style="margin-top:18px">
         <table>
-          <caption>표 4 — 같은 작업을 4개 도구로 돌려 본 기록 (Arch Linux · 2026-11-11 · 각 1회)</caption>
+          <caption>표 8 — 같은 작업을 4개 도구로 돌려 본 기록 (Arch Linux · 2026-11-11 · 각 1회)</caption>
           <thead>
             <tr><th>도구</th><th>요소를 가리키는 방법</th><th>클릭 결과 확인</th><th>특이점</th></tr>
           </thead>
@@ -1440,7 +1440,7 @@ PY</pre>
 
       <div class="quote">
         <p><b>비용 구조 — 도구는 대부분 무료, 비용은 모델에서 나온다.</b> Playwright CLI·agent-browser·BrowserSkill·ego lite는 도구 자체가 무료이고 모델 비용은 쓰는 에이전트 쪽에서 나갑니다.</p>
-        <p>Aside는 Free(월 500 크레딧, 내 구독 연결) / Pro $20 / Max $200(월), 연간 20% 할인. Browser Use 라이브러리는 MIT지만 <b>기본값(<code>bu-fast</code> 모델 + Cloud 브라우저)</b>은 Browser Use 키로 과금되고, 원격 데몬은 멈출 때까지 과금되므로 작업 후 반드시 정리합니다.</p>
+        <p>Aside는 Free(월 500 크레딧, 내 구독 연결) / Pro $20 / Max $200(월), 연간 20% 할인. Browser Use 라이브러리는 MIT지만 <b>기본값(<code>BU-4.0</code> 모델 + Cloud 브라우저)</b>은 Browser Use 키로 과금되고, 원격 데몬은 멈출 때까지 과금되므로 작업 후 반드시 정리합니다.</p>
         <p class="src">출처 · 각 공식 요금 페이지·README (2026-11-11 확인)</p>
       </div>
 
