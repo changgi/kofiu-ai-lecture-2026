@@ -173,6 +173,8 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
   .rt-judge{margin-top:18px;border-top:1px solid var(--blue-t2);padding-top:15px;font-size:13px;color:var(--ink2);line-height:1.78}
   .rt-judge b{color:var(--blue-d)}
   .rt-src{font-size:12px;color:var(--soft);margin-top:12px;line-height:1.75}
+  .rt-note{font-size:12.5px;color:var(--body);line-height:1.78;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:3px;background:var(--surf)}
+  .rt-note b{color:var(--ink2)}
   @media(max-width:900px){.rt-facts{grid-template-columns:1fr}.rt-fiu-grid{grid-template-columns:1fr}
     .rt-loop svg{display:none}.rt-loop-fallback{display:grid}}
 
@@ -1189,6 +1191,8 @@ PY</pre>
       </div>
       <p class="rt-src">Groktimus는 <b>“무엇을 입력받아 무엇을 내는가”</b>만 확인됐고, 나머지는 회사 주장이거나 미공개입니다. 반대로 Skydive·Claude·Gemini는 <b>수치와 함께 제품으로</b> 나와 있어, 오늘 업무에 붙일 수 있는지는 이쪽이 훨씬 분명합니다.</p>
 
+      <p class="rt-note"><b>같은 지형의 다른 축</b> — Google <b>Project Mariner는 2026-05-04 종료</b>되어 Gemini Agent·AI Mode로 흡수됐습니다. 별도 제품을 찾지 마세요. <b>Stagehand 4.5</b>(2026-12-03)는 <code>act·observe·extract</code> SDK로 제어 흐름을 내 코드에 두고, <b>OmniParser v2</b>는 스크린샷을 요소로 파싱해 순수 비전 모델의 접지력을 보완합니다. <b>Playwright MCP v0.0.87</b>(2026-12-10)은 접근성 스냅샷에 revision 이름을 붙여 바뀐 부분만 돌려줍니다 — DOM 계층이 감사에 유리한 이유가 여기 있습니다.</p>
+
       <div class="tbl-wrap" style="margin-top:22px">
         <table>
           <caption>표 5 — 벤치마크를 읽는 법 — 숫자보다 조건</caption>
@@ -1567,6 +1571,10 @@ PY</pre>
         <li><span>Groktimus</span><a href="https://shattered.io/groktimus-diablo-iv-pixels-only-tesla-ai4-torment-ii-dec-2/" target="_blank" rel="noopener">shattered.io — 사실·주장 구분표(2026-12-02)</a></li>
         <li><span>OpenAI</span><a href="https://openai.com/index/meet-skydive" target="_blank" rel="noopener">Meet Skydive(2026-12-14) — 응답 17× · OSWorld 2.1 작업 2분</a></li>
         <li><span>Google</span><a href="https://docs.cloud.google.com/gemini/platform/models/tools/computer-use" target="_blank" rel="noopener">Gemini computer use — intent · safety_decision · 프롬프트 인젝션 탐지(2026-12-15)</a></li>
+        <li><span>Mariner</span><a href="https://www.theverge.com/tech/925559/google-project-mariner-shut-down" target="_blank" rel="noopener">Project Mariner 종료(2026-05-04) — Gemini Agent·AI Mode로 흡수 (The Verge)</a></li>
+        <li><span>Stagehand</span><a href="https://www.browserbase.com/changelog/stagehand-4-5" target="_blank" rel="noopener">Stagehand 4.5(2026-12-03) — getByRole·locator chaining·onResponse</a></li>
+        <li><span>OmniParser</span><a href="https://github.com/microsoft/OmniParser" target="_blank" rel="noopener">microsoft/OmniParser v2 — 스크린샷 → 요소 파싱, ScreenSpot Pro 39.6</a></li>
+        <li><span>Playwright</span><a href="https://github.com/microsoft/playwright-mcp/releases" target="_blank" rel="noopener">Playwright MCP v0.0.87(2026-12-10) — 스냅샷 revision·변경분 diff</a></li>
         <li><span>금융보안원</span><a href="https://www.fsec.or.kr/bbs/detail?bbsNo=12122&amp;menuNo=69" target="_blank" rel="noopener">금융분야 AI 에이전트 보안 평가기준 — 6개 분야 17개 항목(2026-10-08)</a></li>
         <li><span>벤치마크</span><a href="https://www.benchmarkalmanac.com/benchmarks/osworld-2-1/" target="_blank" rel="noopener">OSWorld 2.1·Verified 리더보드(2026-12-15) · WebArena 공식 시트(2026-12-13)</a></li>
         <li><span>UI-TARS</span><a href="https://arxiv.org/pdf/2509.02544v2" target="_blank" rel="noopener">UI-TARS-2 기술 보고서 — OSWorld 47.5 · Online-Mind2Web 88.2</a></li>
