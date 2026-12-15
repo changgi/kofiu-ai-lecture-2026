@@ -14,7 +14,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="생성형 인공지능(AI) 활용 역량 강화 — 2026 금융정보분석원(FIU) 전직원 특강">
-<meta name="description" content="Playwright CLI · agent-browser · BrowserSkill · ego lite · Aside · Browser Use 1.0 — 컴퓨터 유즈와 브라우저 유즈의 차이, 두 가지 분류 축, 6종 비교표, 상황별 선택 가이드와 보안 주의점. 2026-11-11 기준 확인 수치.">
+<meta name="description" content="Playwright CLI · agent-browser · BrowserSkill · ego lite · Aside · Browser Use 1.0 — 컴퓨터 유즈와 브라우저 유즈의 차이, 6종 비교표, 2026년 12월 실시간 컴퓨터 유즈(Groktimus·OpenAI Skydive)와 OSWorld·WebArena 벤치마크 읽는 법, 금융보안원 AI 에이전트 보안기준 연결, 상황별 선택 가이드. 2026-12-16 재확인.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -150,6 +150,31 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
   .fb{border:1px solid var(--line);border-radius:3px;padding:12px 14px;background:var(--surf)}
   .fb b{font-size:13.5px;display:block}
   .fb span{font-size:12px;color:var(--muted);display:block;margin-top:3px;line-height:1.6}
+
+  /* realtime computer use (2026-12) */
+  .rt-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+  .rt-fact{border:1px solid var(--line);border-radius:3px;background:#fff;padding:18px 20px}
+  .rt-fact .k{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--blue-d)}
+  .rt-fact > b{display:block;font-size:15.5px;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+  .rt-fact p b{display:inline;font-weight:700;color:var(--ink2)}
+  .rt-fact p{font-size:12.5px;color:var(--muted);line-height:1.72;margin-top:6px}
+  .rt-loop{margin-top:24px;border:1px solid var(--line);border-radius:3px;background:var(--surf);padding:18px 20px 14px}
+  .rt-loop svg{display:block;width:100%;height:auto}
+  .rt-loop figcaption{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
+  .rt-loop-fallback{display:none;grid-template-columns:1fr;gap:10px}
+  .rt-fiu{margin-top:28px;border:1px solid var(--blue-t2);border-radius:3px;background:var(--blue-t);padding:24px 26px}
+  .rt-fiu-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .rt-fiu-h span{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--blue-d)}
+  .rt-fiu-h h3{font-size:19px;letter-spacing:-.02em;line-height:1.4}
+  .rt-fiu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 30px;margin-top:16px}
+  .rt-fiu-grid > div > b{font-size:13.5px;display:block;color:var(--ink)}
+  .rt-fiu-grid p{font-size:12.5px;color:var(--body);line-height:1.72;margin-top:4px}
+  .rt-fiu-grid p b{display:inline;color:var(--ink)}
+  .rt-judge{margin-top:18px;border-top:1px solid var(--blue-t2);padding-top:15px;font-size:13px;color:var(--ink2);line-height:1.78}
+  .rt-judge b{color:var(--blue-d)}
+  .rt-src{font-size:12px;color:var(--soft);margin-top:12px;line-height:1.75}
+  @media(max-width:900px){.rt-facts{grid-template-columns:1fr}.rt-fiu-grid{grid-template-columns:1fr}
+    .rt-loop svg{display:none}.rt-loop-fallback{display:grid}}
 
   /* tool cards */
   .tools{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -339,6 +364,7 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
     <a href="../">강의 홈</a>
     <a href="../prompts/">실무 프롬프트</a>
     <a href="#tools">6종 카드</a>
+    <a href="#realtime">실시간 CUA</a>
     <a href="#table">비교표</a>
     <a href="#security">보안</a>
     <a href="#glossary">용어집</a>
@@ -350,20 +376,23 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">TOOL BRIEF · 2026-11-11 기준 확인</p>
+        <p class="eyebrow">TOOL BRIEF · 2026-12-16 재확인</p>
         <h1>에이전트에 브라우저를<br>붙이는 <em>6가지 방법</em></h1>
         <p class="lead">Claude Code·Codex에게 “이 페이지 열어서 확인해 줘”라고 시키는 일이 흔해졌습니다.
           그런데 브라우저를 쥐여 주는 방법은 하나가 아닙니다. <b>새 브라우저</b>를 띄우는 CLI,
           <b>내 Chrome에 확장</b>으로 붙는 도구, 사람과 에이전트가 <b>같이 쓰는 브라우저 앱</b>,
-          그리고 <b>OS 화면 자체</b>를 다루는 컴퓨터 유즈까지 — 무엇을 넘기고 무엇을 막을지가 도구를 고릅니다.</p>
+          그리고 <b>OS 화면 자체</b>를 다루는 컴퓨터 유즈까지 — 무엇을 넘기고 무엇을 막을지가 도구를 고릅니다.
+          2026년 12월에는 화면 픽셀을 <b>실시간 스트림</b>으로 받아 마우스·키보드로 바로 내보내는 모델(Groktimus·Skydive)이 나와,
+          ‘스크린샷 → 생각 → 클릭’ 턴제 루프가 흔들리고 있습니다.</p>
         <ul class="facts">
           <li><span>대상</span><b>Claude Code · Codex · Cursor 등 코딩 에이전트</b></li>
           <li><span>비교 6종</span><b>Playwright CLI · agent-browser · BrowserSkill · ego lite · Aside · Browser Use 1.0</b></li>
           <li><span>분류</span><b>어떤 브라우저를 쓰나 × 어떻게 조작하나</b></li>
-          <li><span>기준일</span><b>2026년 11월 11일 확인 수치 · 공식 문서·README</b></li>
+          <li><span>2026-12</span><b>실시간 컴퓨터 유즈 — Groktimus · OpenAI Skydive</b></li>
+          <li><span>기준일</span><b>2026년 12월 16일 재확인 · 공식 문서·논문·보도</b></li>
         </ul>
         <p class="hero-note">버전과 요금제는 빠르게 바뀝니다. <b>설치 전에 각 공식 문서의 최신 값을 다시 확인</b>하세요.
-          이 페이지의 벤치마크 수치는 모두 <b>각 회사 자체 발표</b>입니다.</p>
+          이 페이지의 벤치마크 수치는 모두 <b>각 회사 자체 발표</b>이며, Groktimus처럼 <b>공개 수치가 아예 없는</b> 사례는 그렇게 적었습니다.</p>
       </div>
       <figure class="hero-fig">
         <svg viewBox="0 0 560 430" role="img" aria-label="에이전트가 무엇을 조작하는지에 따른 세 계층 도해">
@@ -422,9 +451,9 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
 
   <div class="stats">
     <div class="in">
-      <div><b class="mono">6</b><span>비교 도구 (2026-11-11)</span></div>
+      <div><b class="mono">6+3</b><span>비교 도구 6종 + 빅테크 3사 (2026-12-16)</span></div>
       <div><b class="mono">3</b><span>계층 — 컴퓨터 · 브라우저 · 내장</span></div>
-      <div><b class="mono">2</b><span>분류 축 — 브라우저 × 조작</span></div>
+      <div><b class="mono">2</b><span>루프 — 턴제 · 실시간</span></div>
       <div><b class="mono">4</b><span>Linux에서 바로 실습 가능</span></div>
     </div>
   </div>
@@ -512,10 +541,10 @@ html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — desig
             <tr><td><b>무엇을 보나</b></td><td>화면 스크린샷(픽셀)</td><td>DOM · 접근성 트리 · 탭 상태 <span class="sub">스크린샷은 보조</span></td></tr>
             <tr><td><b>무엇으로 누르나</b></td><td>마우스 좌표 <code>[x, y]</code> · 키보드</td><td><code>ref</code>(요소 이름) · 셀렉터 · 필요하면 좌표</td></tr>
             <tr><td><b>닿는 범위</b></td><td>OS 전체 — 브라우저 밖 앱·내부망 GUI·설치형 프로그램</td><td>웹 브라우저 안 — 페이지·탭·다운로드</td></tr>
-            <tr><td><b>속도</b></td><td>느림 <span class="sub">스크린샷 1장 = 수 MB, 단계마다 왕복</span></td><td>빠름 <span class="sub">짧은 텍스트 스냅샷, 여러 동작 묶음 가능</span></td></tr>
+            <tr><td><b>속도</b></td><td>턴제는 느림 <span class="sub">스크린샷 1장 = 수 MB, 단계마다 왕복</span><br>실시간 모델은 프레임을 연속 입력 <span class="sub">(2026-12 · 공개 지연 수치 없음)</span></td><td>빠름 <span class="sub">짧은 텍스트 스냅샷, 여러 동작 묶음 가능</span></td></tr>
             <tr><td><b>정확도</b></td><td>해상도·배율·스크롤에 민감</td><td>구조 기반 — 화면이 밀려도 같은 요소</td></tr>
             <tr><td><b>토큰 비용</b></td><td>높음 <span class="sub">이미지 토큰이 매 단계 누적</span></td><td>낮음 <span class="sub">상호작용 요소만 추린 스냅샷</span></td></tr>
-            <tr><td><b>대표 구현</b></td><td>Anthropic <code>computer_toolset_20260801</code>(17개 멤버) · OpenAI <code>ComputerToolset</code> · Operator/CUA</td><td>Anthropic <code>browser_toolset_20260801</code>(27개 멤버) · OpenAI <code>BrowserToolset</code> · 이 페이지의 6종</td></tr>
+            <tr><td><b>대표 구현</b></td><td>Anthropic <code>computer_toolset_20260801</code>(17개 멤버) · OpenAI <code>ComputerToolset</code> · Gemini computer use · OpenAI Skydive · <b>Groktimus</b>(실시간)</td><td>Anthropic <code>browser_toolset_20260801</code>(27개 멤버) · OpenAI <code>BrowserToolset</code> · 이 페이지의 6종</td></tr>
             <tr><td><b>공식 권고</b></td><td>“작업이 웹 밖 데스크톱 전체를 필요로 할 때”</td><td>“작업이 웹페이지 안에 머물 때” — 더 가볍고 정확</td></tr>
           </tbody>
         </table>
@@ -963,12 +992,252 @@ PY</pre>
     </div>
   </section>
 
+  <!-- ============================================================ realtime -->
+  <section class="block" id="realtime">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">05 · REALTIME COMPUTER USE</p>
+          <h2>2026년 12월 — 턴제에서 실시간으로</h2>
+        </div>
+        <p>12월 1일 Groktimus가 화면 픽셀만으로 액션 게임을 플레이했습니다. 루프가 바뀌면 <b>정확도·감사·승인 지점</b>도 함께 바뀝니다.</p>
+      </div>
+
+      <div class="rt-facts">
+        <article class="rt-fact">
+          <span class="k">01 · 무엇이 바뀌었나</span>
+          <b>스크린샷 1장 → 영상 스트림</b>
+          <p>지금까지의 컴퓨터 유즈는 캡처·추론·클릭을 한 단계씩 반복했습니다. 실시간 모델은 화면 영상을 계속 받아 마우스·키보드 입력을 연속으로 냅니다. <b>기다릴 수 없는 일</b>(게임·영상 편집·실시간 모니터링)이 처음으로 사정권에 들어왔습니다.</p>
+        </article>
+        <article class="rt-fact">
+          <span class="k">02 · Groktimus</span>
+          <b>“픽셀 입력, 원시 입력 출력”</b>
+          <p>SpaceXSI(옛 xAI)와 Tesla SI가 2026-12-01 공동 공개했습니다. 디아블로 IV 새 시즌을 사람들과 함께 플레이한 라이브 시연이 전부이며, <b>벤치마크·지연시간·모델 크기·API는 12월 2일 확인 기준 공개되지 않았습니다</b>.</p>
+        </article>
+        <article class="rt-fact">
+          <span class="k">03 · 왜 중요한가</span>
+          <b>속도가 통제 설계를 바꾼다</b>
+          <p>턴제는 단계마다 멈춰 승인할 수 있습니다. 실시간은 <b>멈출 지점을 미리 정해 두지 않으면</b> 사람이 따라갈 수 없습니다. 그래서 도구 선택보다 ‘행동 등급·킬스위치·감사 로그’가 먼저입니다.</p>
+        </article>
+      </div>
+
+      <figure class="rt-loop">
+        <svg viewBox="0 0 1080 366" role="img" aria-label="턴제 루프와 실시간 루프 비교 — 스크린샷을 한 장씩 처리하는 방식과 연속 영상 프레임을 바로 행동으로 바꾸는 방식">
+          <defs>
+            <marker id="rtar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+            </marker>
+          </defs>
+          <g font-family="Pretendard,sans-serif">
+            <rect x="8" y="8" width="524" height="350" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+            <text x="26" y="38" font-size="15" font-weight="700" fill="#0F172A">턴제 루프 — 스크린샷 → 추론 → 클릭</text>
+            <text x="26" y="60" font-size="11.5" fill="#5B6472">한 번에 한 동작 · 단계마다 모델이 생각한다</text>
+
+            <rect x="26" y="82" width="116" height="56" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+            <text x="84" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E293B">① 화면 캡처</text>
+            <text x="84" y="124" text-anchor="middle" font-size="10.5" fill="#556274">스크린샷 1장</text>
+            <rect x="184" y="82" width="166" height="56" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+            <text x="267" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E293B">② 모델 추론</text>
+            <text x="267" y="124" text-anchor="middle" font-size="10.5" fill="#556274">3~8초 · 단계마다</text>
+            <rect x="392" y="82" width="116" height="56" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+            <text x="450" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E293B">③ 클릭 1회</text>
+            <text x="450" y="124" text-anchor="middle" font-size="10.5" fill="#556274">좌표 (x, y)</text>
+            <path d="M142 110 L180 110" stroke="#94A3B8" stroke-width="1.6" fill="none" marker-end="url(#rtar)"/>
+            <path d="M350 110 L388 110" stroke="#94A3B8" stroke-width="1.6" fill="none" marker-end="url(#rtar)"/>
+            <path d="M450 138 L450 166 L84 166 L84 142" stroke="#94A3B8" stroke-width="1.6" fill="none" marker-end="url(#rtar)"/>
+            <text x="266" y="160" text-anchor="middle" font-size="10.5" fill="#94A3B8">다시 캡처 — 한 스텝 끝</text>
+
+            <text x="26" y="192" font-size="11" font-weight="700" fill="#64748B">스텝 타임라인</text>
+            <rect x="26" y="200" width="118" height="28" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+            <text x="85" y="218" text-anchor="middle" font-size="10.5" fill="#1D4ED8">스텝 1</text>
+            <rect x="150" y="200" width="118" height="28" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+            <text x="209" y="218" text-anchor="middle" font-size="10.5" fill="#1D4ED8">스텝 2</text>
+            <rect x="274" y="200" width="118" height="28" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+            <text x="333" y="218" text-anchor="middle" font-size="10.5" fill="#1D4ED8">스텝 3</text>
+            <rect x="398" y="200" width="118" height="28" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+            <text x="457" y="218" text-anchor="middle" font-size="10.5" fill="#1D4ED8">스텝 4</text>
+
+            <text x="26" y="254" font-size="12" fill="#334155">· 스텝마다 스크린샷 1장 — 시간·토큰이 단계 수에 비례</text>
+            <text x="26" y="278" font-size="12" fill="#334155">· 실패하면 그 스텝에서 멈춤 — 개입 지점이 명확</text>
+            <text x="26" y="302" font-size="12" fill="#334155">· 감사 기록은 스텝 단위 — 무엇을 보고 눌렀는지 남기기 쉽다</text>
+            <rect x="26" y="318" width="210" height="26" rx="13" fill="#FFFBEB" stroke="#FDE68A"/>
+            <text x="131" y="335" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">느리지만 통제하기 쉽다</text>
+
+            <rect x="548" y="8" width="524" height="350" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+            <text x="566" y="38" font-size="15" font-weight="700" fill="#0F172A">실시간 루프 — 2026-12 Groktimus · Skydive</text>
+            <text x="566" y="60" font-size="11.5" fill="#5B6472">연속 영상 → 행동 · 한 스텝 없이 이어진다</text>
+
+            <rect x="566" y="82" width="146" height="56" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+            <text x="639" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E293B">① 연속 프레임</text>
+            <text x="639" y="124" text-anchor="middle" font-size="10.5" fill="#556274">초당 수~수십 장</text>
+            <rect x="728" y="82" width="160" height="56" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+            <text x="808" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E293B">② 정책 신경망</text>
+            <text x="808" y="124" text-anchor="middle" font-size="10.5" fill="#556274">프레임 → 행동 바로</text>
+            <rect x="904" y="82" width="150" height="56" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+            <text x="979" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E293B">③ 마우스·키보드</text>
+            <text x="979" y="124" text-anchor="middle" font-size="10.5" fill="#556274">이동·클릭·키 연속</text>
+            <path d="M712 110 L724 110" stroke="#94A3B8" stroke-width="1.6" fill="none" marker-end="url(#rtar)"/>
+            <path d="M888 110 L900 110" stroke="#94A3B8" stroke-width="1.6" fill="none" marker-end="url(#rtar)"/>
+            <path d="M979 138 L979 166 L639 166 L639 142" stroke="#94A3B8" stroke-width="1.6" fill="none" marker-end="url(#rtar)"/>
+            <text x="809" y="160" text-anchor="middle" font-size="10.5" fill="#94A3B8">끊김 없이 계속 — 멈추려면 사람이 개입</text>
+
+            <text x="566" y="192" font-size="11" font-weight="700" fill="#64748B">프레임 타임라인</text>
+            <rect x="566" y="200" width="488" height="28" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+            <g stroke="#99F6E4" stroke-width="1">
+              <path d="M616 202 L616 226"/><path d="M666 202 L666 226"/><path d="M716 202 L716 226"/><path d="M766 202 L766 226"/>
+              <path d="M816 202 L816 226"/><path d="M866 202 L866 226"/><path d="M916 202 L916 226"/><path d="M966 202 L966 226"/><path d="M1016 202 L1016 226"/>
+            </g>
+            <text x="1054" y="192" text-anchor="end" font-size="10.5" fill="#0F766E">프레임이 계속 흐른다 — 스텝 경계가 없다</text>
+
+            <text x="566" y="254" font-size="12" fill="#334155">· 스텝이 아니라 흐름 — 게임·영상 편집처럼 기다릴 수 없는 일</text>
+            <text x="566" y="278" font-size="12" fill="#334155">· ‘왜 그렇게 움직였나’를 프레임 단위로 남겨야 감사가 된다</text>
+            <text x="566" y="302" font-size="12" fill="#334155">· 공개 지연 — FDM-1 11ms · 상용 클라우드 클릭 145~150ms</text>
+            <rect x="566" y="318" width="210" height="26" rx="13" fill="#F0FDFA" stroke="#99F6E4"/>
+            <text x="671" y="335" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">빠르지만 통제 설계가 어렵다</text>
+          </g>
+        </svg>
+        <div class="rt-loop-fallback">
+          <div class="fb"><b>턴제 — 스크린샷 → 추론 → 클릭</b><span>한 번에 한 동작 · 단계마다 3~8초. 느리지만 스텝마다 멈춰 승인·기록하기 쉽다.</span></div>
+          <div class="fb"><b>실시간 — 연속 프레임 → 행동</b><span>영상이 계속 흐르고 마우스·키보드가 연속으로 나간다. 빠르지만 멈출 지점을 미리 정해야 한다.</span></div>
+        </div>
+        <figcaption>도해 ② — 왼쪽은 한 단계씩 멈추는 턴제, 오른쪽은 프레임이 계속 흐르는 실시간입니다. 같은 ‘클릭’이라도 실시간은 <b>초당 여러 입력</b>이 나가므로, 승인·감사 단위를 ‘스텝’에서 ‘행동 등급’으로 바꿔야 합니다.</figcaption>
+      </figure>
+
+      <div class="tbl-wrap" style="margin-top:24px">
+        <table>
+          <caption>표 6 — Groktimus(2026-12-01) 사실 라벨 — 확인된 것과 아닌 것</caption>
+          <thead>
+            <tr><th style="width:170px">항목</th><th>내용</th><th style="width:130px">판정</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>만든 곳</b></td><td>SpaceX Super Intelligence(SpaceXSI, 옛 xAI) × Tesla Super Intelligence(Tesla SI) 공동 개발</td><td><span class="tag t-teal">확인</span><br><span class="sub">Tesla SI 공식 게시</span></td></tr>
+            <tr><td><b>입력 · 출력</b></td><td>실시간 비디오 픽셀을 입력받아 <b>원시 마우스·키보드 입력</b>을 end-to-end로 출력. 게임 API·메모리 읽기·매크로 없음</td><td><span class="tag t-teal">확인</span></td></tr>
+            <tr><td><b>시연</b></td><td>2026-12-01 디아블로 IV 새 시즌을 라이브로 플레이. 화면 옆 패널에 키 입력·좌표가 실시간 표시</td><td><span class="tag t-teal">보도</span><br><span class="sub">Tesla SI·언론</span></td></tr>
+            <tr><td><b>기술 계보</b></td><td>Tesla FSD·Optimus와 같은 기법으로 컴퓨터를 end-to-end 제어한다는 설명</td><td><span class="tag t-amber">주장</span><br><span class="sub">코드·가중치 근거 없음</span></td></tr>
+            <tr><td><b>성능</b></td><td>벤치마크·지연시간·모델 크기·성공률·세션 길이·API·출시 계획 <b>모두 미공개</b> <span class="sub">(2026-12-02 확인)</span></td><td><span class="tag t-gray">미공개</span></td></tr>
+            <tr><td><b>단독 실행</b></td><td>“사람 친구들과 함께” 플레이한 세션 — 사람이 화면·캐릭터·시작을 준비했는지, 개입했는지는 확인되지 않음</td><td><span class="tag t-gray">미확인</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tbl-wrap" style="margin-top:22px">
+        <table>
+          <caption>표 7 — 2026년 12월 컴퓨터·브라우저 유즈 지형 (공개 자료 기준 · 괄호 안은 확인 시점)</caption>
+          <thead>
+            <tr><th style="width:190px">시스템</th><th style="width:190px">루프 · 관찰</th><th>공개 수치</th><th style="width:120px">근거 수준</th><th style="width:220px">실무에서 보는 점</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Groktimus</b><span class="sub">SpaceXSI × Tesla SI · 12-01</span></td>
+              <td>실시간 픽셀 → 원시 입력</td>
+              <td><b>없음</b> <span class="sub">벤치·지연·성공률 미공개(12-02 확인)</span></td>
+              <td><span class="tag t-gray">시연</span></td>
+              <td>속도 축은 증명 · 도입 판단은 불가</td>
+            </tr>
+            <tr>
+              <td><b>Skydive</b><span class="sub">OpenAI · ChatGPT macOS · 12-14</span></td>
+              <td>실시간 픽셀 (GPT-6 계열)</td>
+              <td>응답 <b>17×</b>(Fastest 26×) · OSWorld 2.1 작업 <b>11분 → 2분</b> · 정확도 유사</td>
+              <td><span class="tag t-amber">자사</span></td>
+              <td>속도+정확도 균형 · Pro·Business 한정</td>
+            </tr>
+            <tr>
+              <td><b>Claude Opus 5.5</b><span class="sub">Anthropic · computer use·Chrome</span></td>
+              <td>턴제 스크린샷 + DOM 도구</td>
+              <td>OSWorld 2.1 <b>48.7</b> 완전 / <b>81.8</b> 부분</td>
+              <td><span class="tag t-amber">자사</span></td>
+              <td>승인·감사 통제가 가장 성숙</td>
+            </tr>
+            <tr>
+              <td><b>Gemini 4</b><span class="sub">Google · computer use</span></td>
+              <td>턴제 스크린샷 + intent·safety_decision</td>
+              <td>Kaggle OSWorld 2.1 재구현 <b>2~3위</b> <span class="sub">(개별 점수 미표기)</span></td>
+              <td><span class="tag t-teal">독립 혼합</span></td>
+              <td>2026-10-30 GA · macOS 무료(12-15)</td>
+            </tr>
+            <tr>
+              <td><b>Narada AI Code</b><span class="sub">Narada · 2026-09</span></td>
+              <td>DOM · 브라우저</td>
+              <td>WebArena <b>86.1%</b> <span class="sub">(인간 78.24%)</span></td>
+              <td><span class="tag t-gray">자사 · 검증 없음</span></td>
+              <td>1위지만 논문·궤적 없음</td>
+            </tr>
+            <tr>
+              <td><b>UI-TARS-2</b><span class="sub">ByteDance · 2025-09</span></td>
+              <td>픽셀 네이티브</td>
+              <td>OSWorld <b>47.5</b> · Online-Mind2Web <b>88.2</b></td>
+              <td><span class="tag t-amber">자사 논문</span></td>
+              <td>오픈 계열 기준점 · 2026-06 기준 3세대 없음</td>
+            </tr>
+            <tr>
+              <td><b>Browser Use 1.0.12</b><span class="sub">BU-4.0 · 12-08</span></td>
+              <td>DOM + 코드 REPL</td>
+              <td>자사 모델 벤치 <b>74.7 → 83.3%</b>(BU 1.0→2.0) · 비용 2.7~5.2배↓</td>
+              <td><span class="tag t-amber">자사</span></td>
+              <td>대량·제품 내장에 적합</td>
+            </tr>
+            <tr>
+              <td><b>FDM-1</b><span class="sub">Standard Intelligence · 02</span></td>
+              <td>비디오 네이티브</td>
+              <td>화면 캡처→행동 왕복 <b>11ms</b> <span class="sub">(연구 블로그)</span></td>
+              <td><span class="tag t-gray">연구</span></td>
+              <td>실시간 지연의 하한선</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="rt-src">Groktimus는 <b>“무엇을 입력받아 무엇을 내는가”</b>만 확인됐고, 나머지는 회사 주장이거나 미공개입니다. 반대로 Skydive·Claude·Gemini는 <b>수치와 함께 제품으로</b> 나와 있어, 오늘 업무에 붙일 수 있는지는 이쪽이 훨씬 분명합니다.</p>
+
+      <div class="tbl-wrap" style="margin-top:22px">
+        <table>
+          <caption>표 8 — 벤치마크를 읽는 법 — 숫자보다 조건</caption>
+          <thead>
+            <tr><th style="width:190px">벤치마크</th><th style="width:260px">무엇을 재나</th><th>2026-12 공개 최고치</th><th style="width:300px">주의</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>OSWorld Verified</b></td><td>361개 검증 작업 · 실제 앱에서 스크린샷·마우스·키보드</td><td>Intelligence-Indeed <b>90.19</b> · Claude Fable 5 <b>85.96</b> · Claude Opus 5 <b>83.39</b></td><td>인간 기준 72.4% — 이미 포화. 자사 발표치는 제외된 ‘검증’ 수치</td></tr>
+            <tr><td><b>OSWorld 2.1</b></td><td>108개 장기 작업(인간 중앙 1.6시간) · 500스텝</td><td>Claude Opus 5.5 <b>81.8</b> 부분 / <b>48.7</b> 완전 · 공식 리더보드 1위 Darwinx+Opus 4.8 <b>44.4</b></td><td>Epoch AI 감사 ‘Flawed’ — 50개 중 36개 과제에 오류. 자사·독립 수치가 크게 갈림</td></tr>
+            <tr><td><b>WebArena</b></td><td>812개 웹 작업 · 쇼핑·포럼·GitLab·지도 등</td><td>Narada AI Code <b>86.1%</b> <span class="sub">(인간 78.24%)</span></td><td>2023년 공개 과제 — 오염 가능성. 1위 행은 논문·궤적이 없어 검증 불가</td></tr>
+            <tr><td><b>자사 벤치</b></td><td>각 회사가 만든 과제·채점</td><td>Browser Use <b>83.3%</b>(BU 2.0) · Online-Mind2Web 99.0%(Aside)</td><td>과제·채점이 달라 교차 비교 불가 — 내 업무로 한 번 돌려 보는 것이 가장 정확</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rt-fiu">
+        <div class="rt-fiu-h">
+          <span>FIU · 금융·공공 관점</span>
+          <h3>속도보다 먼저 정할 것 — 승인 지점과 감사 기록</h3>
+        </div>
+        <div class="rt-fiu-grid">
+          <div>
+            <b>① 기준은 이미 있다 — 금융보안원 17개 항목</b>
+            <p>금융보안원은 2026-10-08 「금융분야 AI 에이전트 보안 평가기준」에서 6개 분야 17개 점검 항목을 내놓았습니다. 브라우저·컴퓨터 유즈에 그대로 걸리는 항목은 <b>도구 권한 제어(⑥) · 샌드박스(⑦) · 인적 승인(⑬) · 인적 개입 과부하 방지(⑭) · 킬스위치(⑯) · 로깅·감사(⑰)</b>입니다. 2026년 시범 검증을 거쳐 2027년부터 정식 적용 예정입니다.</p>
+          </div>
+          <div>
+            <b>② 실시간일수록 승인 단위를 바꾼다</b>
+            <p>턴제는 단계마다 승인 버튼을 둘 수 있지만, 실시간은 초당 여러 입력이 나갑니다. <b>읽기 → 내부 쓰기 → 외부 전송 → 되돌릴 수 없는 행동</b>으로 등급을 나눠, 상위 등급만 사전 승인하고 나머지는 사후 검토·로그로 남깁니다. 금융위원회 2026-06 AI 가이드라인도 최종 결정과 책임을 임직원이 지도록 요구합니다.</p>
+          </div>
+          <div>
+            <b>③ 매크로와 구분한다</b>
+            <p>고정 좌표·정해진 순서의 반복은 매크로(RPA)입니다. 화면을 읽고 <b>다음 행동을 스스로 정하면</b> 에이전트입니다. 구분은 로그에서 됩니다 — ‘무엇을 보았고(캡처), 무엇을 판단했고(계획), 어떤 도구를 어떤 값으로 불렀고(호출), 누가 승인했는가(승인자)’가 한 작업 묶음으로 남아야 합니다.</p>
+          </div>
+          <div>
+            <b>④ 망분리 — 화면 전체가 데이터다</b>
+            <p>실시간 픽셀 모델은 <b>화면 전체를 외부로</b> 보냅니다. 내부망 PC에 직접 붙이지 않고 VM·샌드박스에서 돌리며, 마스킹·0바이트 원칙을 먼저 적용합니다. 브라우저 유즈도 로그인 세션을 넘기는 일이므로, 전용 계정·도메인 허용 목록·사이트별 승인을 기본값이 아니라 명시로 둡니다.</p>
+          </div>
+        </div>
+        <p class="rt-judge"><b>판단 —</b> Groktimus는 지금 FIU 업무에 쓸 도구가 아닙니다. 벤치·API·단독 실행 검증이 없습니다. 가져갈 것은 <b>‘실시간 루프’라는 방향</b>과, 그 속도에 맞춘 통제 설계입니다. 올해 할 일은 ① DOM 브라우저로 반복 조회·수집을 자동화하고 ② 컴퓨터 유즈는 VM·샌드박스에서 서식·파일 정리에만 쓰고 ③ 실시간 모델은 <b>관찰·평가 목록</b>에 두는 것입니다.</p>
+      </div>
+      <p class="rt-src">출처 · Tesla Super Intelligence 게시(2026-12-01) · earlyaccessai·shattered 분석(2026-12-02) · OpenAI 「Meet Skydive」(2026-12-14) · Google Cloud computer use 문서(2026-12-15) · 금융보안원 보도자료(2026-10-08) · Benchmark Almanac·Kaggle OSWorld 리더보드(2026-12-15) · WebArena 공식 시트(2026-12-13)</p>
+    </div>
+  </section>
+
   <!-- ============================================================ table -->
   <section class="block tint" id="table">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-k">05 · COMPARISON</p>
+          <p class="sec-k">06 · COMPARISON</p>
           <h2>한눈에 보는 비교표</h2>
         </div>
         <p>별점이 아니라 조건입니다. 설치 단위·스킬 배포·MCP·로그인 세션이 실제 선택을 가릅니다.</p>
@@ -1086,7 +1355,7 @@ PY</pre>
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-k">06 · DECISION</p>
+          <p class="sec-k">07 · DECISION</p>
           <h2>상황별 선택 가이드</h2>
         </div>
         <p>개인 기준은 단순합니다. <b>로그인이 필요 없으면 새 브라우저, 필요하면 내 브라우저, 제품에 넣을 거면 Browser Use.</b></p>
@@ -1139,7 +1408,7 @@ PY</pre>
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-k">07 · SECURITY</p>
+          <p class="sec-k">08 · SECURITY</p>
           <h2>보안·비용·한계 — 여기서 사고가 난다</h2>
         </div>
         <p>도구 선택보다 중요한 것은 <b>무엇을 넘겼는지 아는 것</b>입니다.</p>
@@ -1194,10 +1463,10 @@ PY</pre>
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-k">08 · GLOSSARY</p>
+          <p class="sec-k">09 · GLOSSARY</p>
           <h2>관련 용어 정리 카드</h2>
         </div>
-        <p>여덟 단어만 구분하면 문서·블로그를 읽을 때 헷갈리지 않습니다.</p>
+        <p>열한 단어만 구분하면 문서·블로그를 읽을 때 헷갈리지 않습니다.</p>
       </div>
 
       <div class="gloss">
@@ -1212,6 +1481,24 @@ PY</pre>
           <b>브라우저 유즈</b>
           <p>브라우저 내부(DOM·CDP·접근성 트리·ref)를 직접 조작. 웹 안의 일은 더 빠르고 정확하며 토큰이 적음.</p>
           <div class="use">이 페이지의 6종 · browser_toolset</div>
+        </div>
+        <div class="gl">
+          <div class="en">Real-time Computer Use</div>
+          <b>실시간 컴퓨터 유즈</b>
+          <p>스크린샷을 한 장씩 넘기는 대신 화면 영상을 연속으로 받아 마우스·키보드 입력을 바로 내보내는 방식. 2026-12 Groktimus·Skydive가 대표.</p>
+          <div class="use">Groktimus · Skydive · FDM-1</div>
+        </div>
+        <div class="gl">
+          <div class="en">Latency</div>
+          <b>지연 (왕복)</b>
+          <p>화면을 캡처한 순간부터 행동이 화면에 나타날 때까지. 턴제는 모델 추론 때문에 초 단위, 실시간은 밀리초 단위를 목표로 함.</p>
+          <div class="use">FDM-1 11ms · 클릭 왕복 145~150ms</div>
+        </div>
+        <div class="gl">
+          <div class="en">Audit Trail</div>
+          <b>감사 추적</b>
+          <p>누가 어떤 에이전트로 무엇을 시켰고, 무엇을 보고 어떤 도구를 어떤 값으로 불렀으며 누가 승인했는지 한 작업 단위로 남긴 기록.</p>
+          <div class="use">금융보안원 ⑰로깅·감사</div>
         </div>
         <div class="gl">
           <div class="en">Headless Browser</div>
@@ -1258,7 +1545,7 @@ PY</pre>
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="sec-k">09 · SOURCES</p>
+          <p class="sec-k">10 · SOURCES</p>
           <h2>출처와 더 읽을거리</h2>
         </div>
         <p>1차 출처는 각 도구의 공식 문서·README입니다. 아래 정리 글은 6종을 한 번에 비교한 참고 자료입니다.</p>
@@ -1275,15 +1562,22 @@ PY</pre>
         <li><span>Anthropic</span><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool" target="_blank" rel="noopener">Browser use tool · Computer use tool (toolset 20260801)</a></li>
         <li><span>OpenAI</span><a href="https://developers.openai.com/api/docs/guides/tools-computer-use" target="_blank" rel="noopener">Computer use 가이드 — ComputerToolset · BrowserToolset</a></li>
         <li><span>OpenAI</span><a href="https://openai.com/index/computer-using-agent/" target="_blank" rel="noopener">Computer-Using Agent (CUA) — Operator → ChatGPT agent</a></li>
+        <li><span>Groktimus</span><a href="https://teslanorth.com/2026/12/01/groktimus-diablo-iv-livestream/" target="_blank" rel="noopener">Tesla SI 라이브 시연(2026-12-01) · earlyaccessai 분석 — 확인된 것과 미공개</a></li>
+        <li><span>Groktimus</span><a href="https://shattered.io/groktimus-diablo-iv-pixels-only-tesla-ai4-torment-ii-dec-2/" target="_blank" rel="noopener">shattered.io — 사실·주장 구분표(2026-12-02)</a></li>
+        <li><span>OpenAI</span><a href="https://openai.com/index/meet-skydive" target="_blank" rel="noopener">Meet Skydive(2026-12-14) — 응답 17× · OSWorld 2.1 작업 2분</a></li>
+        <li><span>Google</span><a href="https://docs.cloud.google.com/gemini/platform/models/tools/computer-use" target="_blank" rel="noopener">Gemini computer use — intent · safety_decision · 프롬프트 인젝션 탐지(2026-12-15)</a></li>
+        <li><span>금융보안원</span><a href="https://www.fsec.or.kr/bbs/detail?bbsNo=12122&amp;menuNo=69" target="_blank" rel="noopener">금융분야 AI 에이전트 보안 평가기준 — 6개 분야 17개 항목(2026-10-08)</a></li>
+        <li><span>벤치마크</span><a href="https://www.benchmarkalmanac.com/benchmarks/osworld-2-1/" target="_blank" rel="noopener">OSWorld 2.1·Verified 리더보드(2026-12-15) · WebArena 공식 시트(2026-12-13)</a></li>
+        <li><span>UI-TARS</span><a href="https://arxiv.org/pdf/2509.02544v2" target="_blank" rel="noopener">UI-TARS-2 기술 보고서 — OSWorld 47.5 · Online-Mind2Web 88.2</a></li>
       </ul>
 
       <div class="cta" style="margin-top:40px">
         <div>
-          <h2>강의안 S18 · 「에이전트에 브라우저를 붙이는 6가지 방법」</h2>
-          <p>이 페이지는 2026-12-21 FIU 특강 32장 중 S25의 상세판입니다. 강의에서는 3계층 구분과 “로그인이 필요하면 내 브라우저” 한 줄만 가져가고, 나머지는 이 페이지에서 찾아보게 안내합니다.</p>
+          <h2>강의안 S25 · 「에이전트에 브라우저를 붙이는 6가지 방법」</h2>
+          <p>이 페이지는 2026-12-21 FIU 특강 32장 중 S25의 상세판입니다. 강의에서는 3계층 구분과 “로그인이 필요하면 내 브라우저” 한 줄, 그리고 2026-12 실시간 전환 한 줄만 가져가고, 나머지는 이 페이지에서 찾아보게 안내합니다.</p>
         </div>
         <div class="btns">
-          <a class="btn primary" href="../lecture_deck.html#p18">S18 슬라이드 열기 →</a>
+          <a class="btn primary" href="../lecture_deck.html#p25">S25 슬라이드 열기 →</a>
           <a class="btn" href="../">포털로</a>
         </div>
       </div>
@@ -1306,9 +1600,9 @@ PY</pre>
       <a href="../case-somungi/">소문기 해설</a>
     </nav>
     <div class="fsrc">
-      <p>버전·요금·벤치마크는 2026-11-11 확인값이며 바뀔 수 있습니다.<br>
-      벤치마크 수치는 각 회사 자체 발표입니다.</p>
-      <p class="fnote">© 2026 송창기 · v1.1.0 · 최종 갱신 2026-12-06</p>
+      <p>버전·요금·벤치마크는 2026-12-16 재확인값이며 바뀔 수 있습니다.<br>
+      벤치마크 수치는 표에 적은 근거 수준(자사·독립·시연)을 함께 보세요.</p>
+      <p class="fnote">© 2026 송창기 · v1.2.0 · 최종 갱신 2026-12-16</p>
     </div>
   </div>
 </footer>

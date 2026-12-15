@@ -30,15 +30,15 @@
     {
       "id": "L02",
       "group": "검색",
-      "claim": "통합 검색 인덱스 203항목",
+      "claim": "통합 검색 인덱스 204항목",
       "level": "L2",
       "origin": "measured",
       "effect": "read",
       "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md",
       "measured": {
-        "value": 203,
+        "value": 204,
         "unit": "항목",
-        "method": "assets/search-index.js --check 일치 — 장표 32 · 페이지 절 85 · 자료 11 · 도구·용어 75",
+        "method": "assets/search-index.js --check 일치 — 장표 32 · 페이지 절 86 · 자료 11 · 도구·용어 75",
         "date": "2026-12-14"
       },
       "tcm": ["T1"]

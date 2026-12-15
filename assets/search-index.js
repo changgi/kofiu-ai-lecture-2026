@@ -1,10 +1,10 @@
 /* KoFIU 2026 포털 통합 검색 인덱스 — 정적 파일, 네트워크 요청 0건.
    생성: python3 tools/build_search_index.py (직접 고치지 말고 생성기를 고친다)
-   갱신 2026-12-14 · 항목 203개 — 장표 32 · 페이지 절 85 · 자료 11 · 도구·용어 75
+   갱신 2026-12-14 · 항목 204개 — 장표 32 · 페이지 절 86 · 자료 11 · 도구·용어 75
    항목: c 분류 · n 장표번호 · t 제목 · d 설명 · u 이동 주소 · k 키워드 */
 window.KOFIU_SEARCH_INDEX = {
   updated: "2026-12-14",
-  count: 203,
+  count: 204,
   items: [
     {"c": "slide", "n": 1, "t": "생성형 인공지능(AI) 활용 역량 강화", "d": "2026.12.21 14:00–16:00 · 온나라 PC 영상회의 · 강사 송창기 · 오늘의 다섯 모듈", "u": "lecture_deck.html#p1", "k": "생성형 인공지능 AI 활용 역량 강화 공직 실무자를 위한 기초 활용법과 금융 기록 분석 쉽게 따라하기 2026 12 21 14 00 16 온나라 PC 영상회의 강사 송창기 오늘의 다섯 모듈"},
     {"c": "slide", "n": 2, "t": "지난주 뉴스가 이미 답을 말했다", "d": "「쿠팡·네이버 시대의 종말 — AI 에이전트 패권 전쟁」 · 세 장면만 짚는다", "u": "lecture_deck.html#p2", "k": "OPENING BRIDGE 2026 12 13 MBC 뉴스 지난주 뉴스가 이미 답을 말했다 쿠팡 네이버 시대의 종말 AI 에이전트 패권 전쟁 장면만 짚는다"},
@@ -30,7 +30,7 @@ window.KOFIU_SEARCH_INDEX = {
     {"c": "slide", "n": 22, "t": "30분 만에 만드는 나의 AI 팀", "d": "revfactory/harness + harness-100 — 설치가 아니라 '팀 구성'", "u": "lecture_deck.html#p22", "k": "MODULE 05 HARNESS 30분 만에 만드는 나의 AI revfactory harness 100 설치가 아니라 구성"},
     {"c": "slide", "n": 23, "t": "ANA (Agent-Native Agent)", "d": "대시보드를 보며 말하면 앱이 진화한다 — 셀프 호스팅 오픈소스 에이전트 런타임", "u": "lecture_deck.html#p23", "k": "MODULE 05 AGENT NATIVE APP ANA Agent Native 대시보드를 보며 말하면 앱이 진화한다 셀프 호스팅 오픈소스 에이전트 런타임"},
     {"c": "slide", "n": 24, "t": "금융정보분석원 전용 업무 하네스 (kofiu-harness)", "d": "공식 PDF 75건 · 7개 법령 · R1~R13 — 6개 기관 0.31초 · 검사 417개", "u": "lecture_deck.html#p24", "k": "MODULE 05 KOFIU DOMAIN HARNESS 금융정보분석원 전용 업무 하네스 kofiu harness 공식 PDF 75건 7개 법령 R1 R13 6개 기관 31초 검사 417개"},
-    {"c": "slide", "n": 25, "t": "에이전트에 브라우저를 붙이는 6가지 방법", "d": "컴퓨터 유즈(화면) → 브라우저 유즈(웹 내부) → 내장형 — 무엇을 넘기고 무엇을 막을지", "u": "lecture_deck.html#p25", "k": "MODULE 05 AGENT BROWSER 에이전트에 브라우저를 붙이는 6가지 방법 컴퓨터 유즈 화면 브라우저 내부 내장형 무엇을 넘기고 막을지"},
+    {"c": "slide", "n": 25, "t": "에이전트에 브라우저를 붙이는 6가지 방법", "d": "컴퓨터 유즈(화면) → 브라우저 유즈(웹 내부) → 내장형 — 무엇을 넘기고 무엇을 막을지 · 2026-12 실시간 축", "u": "lecture_deck.html#p25", "k": "MODULE 05 AGENT BROWSER 에이전트에 브라우저를 붙이는 6가지 방법 컴퓨터 유즈 화면 브라우저 내부 내장형 무엇을 넘기고 막을지 2026 12 실시간"},
     {"c": "slide", "n": 26, "t": "여섯 기관 엑셀, 하나의 자금 생애주기", "d": "은행 4 + 가상자산거래소 + 핀테크 6개 파일 — 입금 → 분할 → 인출 → 종결", "u": "lecture_deck.html#p26", "k": "MODULE 05 HANDS ON 여섯 기관 엑셀 하나의 자금 생애주기 은행 가상자산거래소 핀테크 6개 파일 입금 분할 인출 종결"},
     {"c": "slide", "n": 27, "t": "공식 PDF 75건이 말하는 세 개의 숫자", "d": "2024 STR 1,084,143 · CTR 약 2,059만 · 분석해 33,286건 제공 — 7대 금융법령과 제재 31건이 R1~R13의 근거", "u": "lecture_deck.html#p27", "k": "MODULE 05 EVIDENCE BASE 공식 PDF 75건이 말하는 개의 숫자 2024 STR 084 143 CTR 059만 분석해 33 286건 제공 7대 금융법령과 제재 31건이 R1 R13의 근거"},
     {"c": "slide", "n": 28, "t": "6개 기관 실습 — 무전송 분석기 3단계", "d": "파일은 PC를 떠나지 않는다 · 브라우저 안에서 R1~R13 → STR 초안까지 0.31초", "u": "lecture_deck.html#p28", "k": "MODULE 05 HANDS ON LAB 6개 기관 실습 무전송 분석기 3단계 파일은 PC를 떠나지 않는다 브라우저 안에서 R1 R13 STR 초안까지 31초"},
@@ -75,10 +75,11 @@ window.KOFIU_SEARCH_INDEX = {
     {"c": "page", "t": "컴퓨터 유즈 vs 브라우저 유즈 — 두 축", "d": "화면 좌표로 누르는 컴퓨터 유즈, 접근성 트리·CDP로 다루는 브라우저 유즈", "u": "browser-agents/#axes", "k": "컴퓨터 유즈 브라우저 유즈 computer use browser use 두 축 접근성 트리 CDP 헤드리스"},
     {"c": "page", "t": "브라우저 도구 6종 카드", "d": "Playwright CLI · agent-browser · BrowserSkill · ego lite · Aside · Browser Use 1.0 — 강점과 위험", "u": "browser-agents/#tools", "k": "6종 Playwright agent-browser BrowserSkill ego lite Aside Browser Use 비교 카드"},
     {"c": "page", "t": "빅테크 크롬 에디션 3사", "d": "Claude in Chrome · Gemini in Chrome · ChatGPT Chrome Extension — 내 브라우저 안의 에이전틱 크롬", "u": "browser-agents/#chrome", "k": "크롬 에디션 Claude in Chrome Gemini in Chrome ChatGPT 확장 Atlas Comet 브라우저 에이전트 빅테크"},
+    {"c": "page", "t": "2026-12 실시간 컴퓨터 유즈 — Groktimus·Skydive", "d": "화면 픽셀을 실시간으로 받아 마우스·키보드로 바로 — 턴제와 무엇이 다른가, 공개된 것과 아닌 것", "u": "browser-agents/#realtime", "k": "Groktimus 그록티머스 Skydive 스카이다이브 실시간 컴퓨터 유즈 픽셀 스트림 턴제 OSWorld WebArena 벤치마크 금융보안원 AI 에이전트 17"},
     {"c": "page", "t": "한눈에 보는 비교표", "d": "6종 × 브라우저·조작 방식·로그인·비용·한계를 한 표로", "u": "browser-agents/#table", "k": "비교표 한눈에 표 로그인 비용 한계 정리"},
     {"c": "page", "t": "상황별 선택 가이드", "d": "로그인이 필요 없다 / 필요하다 / 제품·대량 실행 — 세 갈래로 고른다", "u": "browser-agents/#choose", "k": "상황별 선택 가이드 로그인 필요 대량 실행 어떤 도구 고르기"},
     {"c": "page", "t": "보안·비용·한계 — 여기서 사고가 난다", "d": "로그인 세션 = 넘겨주는 권한 · 프롬프트 인젝션 · 가드레일은 샌드박스가 아니다 · 8가지 체크리스트", "u": "browser-agents/#security", "k": "보안 체크리스트 로그인 세션 권한 프롬프트 인젝션 가드레일 샌드박스 벤치마크 주의"},
-    {"c": "page", "t": "브라우저 에이전트 용어 8개", "d": "컴퓨터 유즈·브라우저 유즈·헤드리스·CDP·접근성 트리·SKILL.md 등", "u": "browser-agents/#glossary", "k": "용어 용어집 glossary 헤드리스 CDP 접근성 트리 SKILL.md"},
+    {"c": "page", "t": "브라우저 에이전트 용어 11개", "d": "컴퓨터 유즈·브라우저 유즈·실시간·지연·감사 추적·헤드리스·CDP·접근성 트리·SKILL.md 등", "u": "browser-agents/#glossary", "k": "용어 용어집 glossary 헤드리스 CDP 접근성 트리 SKILL.md"},
     {"c": "page", "t": "출처와 더 읽을거리 (2026-11-11 확인)", "d": "공식 문서·README 링크 — 설치 전 최신 값 재확인 안내", "u": "browser-agents/#sources", "k": "출처 참고문헌 공식 문서 링크 확인일"},
     {"c": "page", "t": "Claude × Blender — 라이브·헤드리스 3D 제작 5원칙", "d": "연결 2방식(라이브·헤드리스) · 헤드리스 규칙 3 · 숫자 5원칙 · 감독·일꾼 역할 분담 · 처방전 4 · 부품 프롬프트 조립기 · 최종 검수 8항목 · 출처", "u": "blender/", "k": "클로드 블렌더 3D 제작 부록 라이브 헤드리스 연결 방식 커넥터 스크립트 렌더 숫자 프롬프트"},
     {"c": "page", "t": "라이브 vs 헤드리스 — 연결 2방식과 세팅 A·B·C", "d": "창을 띄워 실시간 조종 / 창 없이 스크립트 실행 · 공식 커넥터·커뮤니티 서버·헤드리스 규칙 3", "u": "blender/#modes", "k": "라이브 헤드리스 실시간 커넥터 커뮤니티 서버 blender -b 세팅 방법 단계별 스크립트"},

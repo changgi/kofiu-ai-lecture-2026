@@ -185,16 +185,16 @@ check_links()        # 인쇄본 링크가 127.0.0.1 로 굳지 않았는지</co
         </div>
       </div>
     </section>
-    <section class="step" data-astra-step data-frame="203항목">
-      <header><span class="no">06</span><h3>배포 — 검색 인덱스 203항목</h3><button class="frame" data-jump="203">203항목 · 배포</button></header>
+    <section class="step" data-astra-step data-frame="204항목">
+      <header><span class="no">06</span><h3>배포 — 검색 인덱스 204항목</h3><button class="frame" data-jump="204">204항목 · 배포</button></header>
       <div class="body">
-        <pre><code>build_search_index()          # 장표 32 · 절 85 · 자료 11 · 도구·용어 75
-assert index.check()          # 203항목 최신
+        <pre><code>build_search_index()          # 장표 32 · 절 86 · 자료 11 · 도구·용어 75
+assert index.check()          # 204항목 최신
 i18n.assert_no_korean()       # 영문 화면 한글 잔존 0</code></pre>
         <div class="ba"><span class="tag">이전 시안 → 최종본</span>
           <div class="pair">
             <div><b>수정 전</b> 영문판에 새 문장이 한국어로 남고, 검색이 옛 장표를 가리킴</div>
-            <div class="now"><b>최종</b> i18n 45항목 추가 · 인덱스 203항목 일치 · 한글 잔존 0</div>
+            <div class="now"><b>최종</b> i18n 45항목 추가 · 인덱스 204항목 일치 · 한글 잔존 0</div>
           </div>
         </div>
       </div>
@@ -236,7 +236,7 @@ i18n.assert_no_korean()       # 영문 화면 한글 잔존 0</code></pre>
           <tr><th>증상·오차</th><td>장표를 늘린 뒤에도 통계 스트립·캡션·검색 인덱스에 옛 장수가 남아 같은 포털이 서로 다른 수를 말했습니다</td></tr>
           <tr><th>원인</th><td>장수를 손으로 적은 자리가 6곳이었고, 덱을 고칠 때 함께 고치지 않았습니다</td></tr>
           <tr><th>수정</th><td>32로 일괄 정정하고, check_deck.py 가 장수와 넘침을 매번 세도록 했습니다</td></tr>
-          <tr><th>측정</th><td>slides 32 · runs 32 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0 · 인덱스 203항목 일치</td></tr>
+          <tr><th>측정</th><td>slides 32 · runs 32 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0 · 인덱스 204항목 일치</td></tr>
           <tr><th>남은 한계</th><td>PDF 쪽수는 아직 사람이 눈으로 확인합니다</td></tr>
         </tbody></table>
       </div>
