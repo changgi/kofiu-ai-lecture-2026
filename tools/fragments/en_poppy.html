@@ -1,0 +1,63 @@
+  <section class="blk" id="poppy">
+    <div class="wrap">
+      <p class="eyebrow kicker">Open protocol</p>
+      <h2>Poppy 1.0 — the door an agent knocks on</h2>
+      <p class="sub">Sierra and Meta published the Personal Agent Protocol in October 2026 and shipped version 1.0 on 13 November.
+        On 16 December Pickle joined as a design partner; a day later more than twenty Korean companies followed — banks, insurers,
+        an airline, a telecom and a retailer. The specification is about one thing: an agent opens a company's door with the
+        customer's approval and nothing more.</p>
+
+      <div class="tablewrap">
+      <table>
+        <caption>Five building blocks — what a company publishes, and what an agent must respect</caption>
+        <thead><tr><th scope="col">Block</th><th scope="col">Mechanism</th><th scope="col">What it settles</th></tr></thead>
+        <tbody>
+          <tr><td><b>Discovery</b></td><td><code>/.well-known/poppy.json</code></td><td>One file on the company's own domain states which tasks are open to agents and how a customer signs in.</td></tr>
+          <tr><td><b>Sessions</b></td><td>signed request · <code>Poppy-Session</code> JWT</td><td>Every request carries a signed identity, so the company knows which customer the agent acts for; the user ID is a pseudonym that differs per company.</td></tr>
+          <tr><td><b>Sign-in</b></td><td>OAuth, least privilege</td><td>The customer signs in on the company's page. The agent never sees the password and receives a token limited to what was approved.</td></tr>
+          <tr><td><b>Continuity</b></td><td>one token</td><td>The same authorisation carries across the website, the API and the company's own agent — nobody starts over.</td></tr>
+          <tr><td><b>Channels</b></td><td>company's choice</td><td>Website, API or the company's own agent: the company decides how agents reach it.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="lead-line"><b>Operation Approvals — the sixth piece, and the one a public body should read first.</b>
+        Before an action with a business effect — a refund, a changed booking, a cancelled subscription — the company returns the exact terms
+        (amount, date, recipient) and does not perform it. The customer approves; the agent resends the same request with the approval.
+        An approval covers one revision only, and the same approval never executes twice.</div>
+
+      <div class="split">
+        <div>
+          <h3>What this means for a financial authority</h3>
+          <ul class="steps">
+            <li><i>1</i><div><b>The standard regulates where a person stops, not how automatic the agent is.</b> Anything a statute or an internal rule
+              reserves for human sign-off can stay exactly there — as an approval on the exact terms.</div></li>
+            <li><i>2</i><div><b>Least privilege is the default.</b> The company publishes the task scope first and the customer approves inside it;
+              no password ever passes to the agent.</div></li>
+            <li><i>3</i><div><b>Joining a standard is not opening a service.</b> On the day of the announcement KakaoBank said it was taking part to
+              understand the technology and prepare for security risk, and that it was <q>not opening financial services to outside AI agents</q>.
+              Design partnership and live access are two different decisions.</div></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Korean design partners (17 December 2026)</h3>
+          <p>Finance and insurance: BC Card, KakaoBank, KakaoPay Insurance, Hanwha General Insurance, Meritz Fire &amp; Marine, LINA Life.
+            Aviation, travel and mobility: Korean Air, SOCAR, MVL, ON VACATION, Tripstore. Telecom and retail: LG U+, MOYO, Bongee Labs,
+            BGF Retail (CU). Also Bokdaeri by Lawired, Bznav, HelloBot, Neurofusion, paysign, Pickle Plus, Tobecon and YeoTi — about twenty
+            companies in all, after Pickle itself on 16 December.</p>
+          <div class="chips" aria-label="Timeline">
+            <span class="chip">06 Oct 2026 · first published</span>
+            <span class="chip">13 Nov 2026 · version 1.0</span>
+            <span class="chip">16 Dec · Pickle joins</span>
+            <span class="chip">17 Dec · twenty Korean companies</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="src">Sources — <a href="https://sierra.ai/blog/poppy-in-korea" target="_blank" rel="noopener">Sierra, “Over 20 Korean companies join Poppy alongside Pickle”</a>
+        (17 December 2026) · the specification at <a href="https://personalagentprotocol.org/docs/1.0/spec" target="_blank" rel="noopener">personalagentprotocol.org</a>
+        (version 1.0, published 14 November 2026) and its Operations extension · <a href="https://zdnet.co.kr/view/?no=20261217153829" target="_blank" rel="noopener">ZDNet Korea</a>
+        (17 December 2026) for KakaoBank's statement. Slide 11 of the Korean deck.</p>
+    </div>
+  </section>
+

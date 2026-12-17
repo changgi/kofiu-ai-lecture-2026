@@ -41,17 +41,17 @@ TAG_RE = re.compile(r"<[^>]+>")
 # 1부(50분)와 2부(50분) 사이에 휴식 10분을 넣는다. S26(8분)은 분석기 6분 + #masker 2분.
 # 나머지 120-103-10-? = 17분은 3부(퀴즈·Q&A·마무리 7분)와 오프닝 2분·S26 분할 0분에서 온다.
 OPEN_MIN = 2
-BREAK_AFTER_SLIDE = 18   # 1·2부 사이 — 섹션 표지(18) 다음, 실전(19) 앞에 휴식
+BREAK_AFTER_SLIDE = 19   # 1·2부 사이 — 섹션 표지(19) 다음, 실전(20) 앞에 휴식
 BREAK_MIN = 10
-S21_SPLIT = (("s29a", 4), ("s29b", 2))   # S29 안에서 분석기 → #masker
-SPLIT_SLIDE = 29         # 무전송 분석기 장표의 새 번호(33장 체제)
-TAIL = [("quiz", 3, 33), ("qa", 3, 33), ("close", 1, 33)]
+S21_SPLIT = (("s30a", 4), ("s30b", 2))   # S29 안에서 분석기 → #masker
+SPLIT_SLIDE = 30         # 무전송 분석기 장표의 새 번호(34장 체제)
+TAIL = [("quiz", 3, 34), ("qa", 3, 34), ("close", 1, 34)]
 
 START_CLOCK = "14:00"
 TOTAL_MIN = 120
 
-# ── 33장 덱(2026-12-16) 기준 — SAY·DO·TARGET 키는 모두 **장 번호**다 ──────────
-# 덱은 1 표지 · 2 MBC 뉴스 · (섹션 표지 3·6·11·15·18) … 10 글로벌5 vs 한국5 · 21 MCP 총정리 · 30 Z3 · 33 정리.
+# ── 34장 덱(2026-12-17) 기준 — SAY·DO·TARGET 키는 모두 **장 번호**다 ──────────
+# 덱은 1 표지 · 2 MBC 뉴스 · (섹션 표지 3·6·12·16·19) … 10 글로벌5 vs 한국5 · 11 포피 · 22 MCP 총정리 · 31 Z3 · 34 정리.
 # 장이 늘거나 줄면 여기 표를 새 장 번호로 옮기고 `--check` 로 큐시트를 다시 만든다.
 # 말할 것(핵심 한 줄) — 120분_강연_큐시트.md 의 표와 같다.
 SAY = {
@@ -63,6 +63,7 @@ SAY = {
     8: "망분리 환경의 답은 로컬입니다. 오늘 그 실물을 보여드립니다.",
     9: "여덟 종을 한 장에 세웠습니다 — 무대·자율 트리거·HITL, 세로줄 세 개로만 읽으십시오.",
     10: "같은 도구를 이번엔 ‘어디서 문을 열었나’로 다시 놓았습니다 — 글로벌 5와 한국 5, 같은 두 달에 열 개가 문을 열었습니다.",
+    11: "포피는 자동 실행을 늘리는 표준이 아니라, 어디서 사람이 멈추는지를 규격으로 적은 표준입니다.",
     12: "기록에서 배포까지 — 특화 도구는 한 업무를 끝까지 봅니다.",
     13: "영상은 엔진 4 + 스튜디오 3으로 나눠 봅니다. 오늘은 개념만.",
     14: "도구는 바뀌고 구조는 남습니다.",
@@ -94,6 +95,7 @@ DO = {
     8: "위쪽 로컬 3종, 아래쪽 임대 GPU.",
     9: "8종 마스터 표 — 활동 무대 → SELF-WAKE → HITL 세 열만 훑기.",
     10: "글로벌 5 → 한국 5 카드만, 날짜 세 곳(10.14·12.15·12.16)만 짚습니다.",
+    11: "5 빌딩블록 → Operation Approvals 띠 → 오른쪽 FIU 관점 3줄만.",
     12: "특화 AI 6종.",
     13: "영상은 재생하지 않고 포스터만.",
     14: "L1 → L4 네 단계.",
@@ -119,16 +121,16 @@ TARGET = {
     16: "../case-somungi/", 17: "../case-somungi/", 20: "../prompts/",
     25: "../harness/", 26: "../browser-agents/", 27: "../practice/",
     30: "../harness/semantic-diff.html",
-    "s29b": "../harness/#masker", "quiz": "../quiz/",
+    "s30b": "../harness/#masker", "quiz": "../quiz/",
 }
 CUTS = [
-    {"slide": 20, "min": 2, "alt": "“라인업은 포털에 정리해 두었습니다” 한 문장"},
-    {"slide": 28, "min": 1, "alt": "앞 장에서 이미 숫자를 말했으므로 생략"},
-    {"slide": 31, "min": 3, "alt": "배포 장표에서 “배포본은 포털에”로 통합"},
-    {"slide": 32, "min": 2, "alt": "채팅에 링크만"},
-    {"slide": 23, "min": 3, "alt": "ANA 장표로 바로 연결"},
-    {"slide": 19, "min": 3, "alt": "“연결 5층은 포털에” 한 문장"},
-    {"slide": 26, "min": 2, "alt": "“포털 /browser-agents/에 정리” 한 문장"},
+    {"slide": 21, "min": 2, "alt": "“라인업은 포털에 정리해 두었습니다” 한 문장"},
+    {"slide": 29, "min": 1, "alt": "앞 장에서 이미 숫자를 말했으므로 생략"},
+    {"slide": 32, "min": 3, "alt": "배포 장표에서 “배포본은 포털에”로 통합"},
+    {"slide": 33, "min": 2, "alt": "채팅에 링크만"},
+    {"slide": 24, "min": 3, "alt": "ANA 장표로 바로 연결"},
+    {"slide": 20, "min": 3, "alt": "“연결 5층은 포털에” 한 문장"},
+    {"slide": 27, "min": 2, "alt": "“포털 /browser-agents/에 정리” 한 문장"},
 ]
 
 
@@ -190,15 +192,15 @@ def cue_segments(slides: list[dict]) -> list[dict]:
                 "채팅 공지 → 분석기 샘플 6종 미리 한 번 돌리기 → 마이크 해제 확인", None, "BREAK")
         if n == SPLIT_SLIDE:
             for sid, mins in S21_SPLIT:
-                say = ("파일은 PC를 떠나지 않습니다. 0바이트." if sid == "s29a" else
+                say = ("파일은 PC를 떠나지 않습니다. 0바이트." if sid == "s30a" else
                        "지운다 → 묻는다 → 되돌린다. 이 순서가 전부입니다.")
-                do = (DO[SPLIT_SLIDE] if sid == "s29a" else
+                do = (DO[SPLIT_SLIDE] if sid == "s30a" else
                       "#masker 가상 샘플 → 마스킹 실행 → 프롬프트 복사 → 예시 AI 답변 → 0바이트 복원")
-                label = ("6개 기관 실습 — 무전송 분석기 3단계" if sid == "s28a"
+                label = ("6개 기관 실습 — 무전송 분석기 3단계" if sid == "s30a"
                          else "개인정보 — 지운다·묻는다·되돌린다")
                 add(sid, mins, "slide", SPLIT_SLIDE, label, say, do,
-                    TARGET.get(sid) or ("../harness/#analyzer" if sid == "s29a" else None),
-                    "S29" if sid == "s29a" else "S29-2")
+                    TARGET.get(sid) or ("../harness/#analyzer" if sid == "s30a" else None),
+                    "S30" if sid == "s30a" else "S30-2")
             continue
         dur = s["rec"] - (OPEN_MIN if n == 1 else 0)
         if dur <= 0:
@@ -209,7 +211,7 @@ def cue_segments(slides: list[dict]) -> list[dict]:
         say = {"quiz": "정답을 채팅에 먼저 올리신 두 분께 스타벅스 카드 2만원.",
                "qa": "답하지 못한 질문은 자료와 함께 회신드리겠습니다.",
                "close": "자료는 포털에 그대로 있습니다. 오늘 오후에 한 번만 직접 돌려 보세요."}[sid]
-        do = {"quiz": "32장 퀴즈 3문항 → 채팅 정답 확인",
+        do = {"quiz": "34장 퀴즈 3문항 → 채팅 정답 확인",
               "qa": "채팅 질문 읽기 — Q&A 15선 카드로 15초 답변",
               "close": "마무리 한 줄 · 자료 링크 채팅에 남기기"}[sid]
         label = {"quiz": "퀴즈 3문항", "qa": "현장 Q&A", "close": "마무리"}[sid]
@@ -240,7 +242,7 @@ def build_cuesheet(slides: list[dict]) -> str:
     data = {
         "date": "2026-12-21", "startClock": START_CLOCK, "total": TOTAL_MIN,
         "deckMinutes": sum(s["rec"] for s in slides),
-        "source": "lecture_deck.html TK_REC + 120분 큐시트 (오프닝 2분 · 휴식 10분 · S29 6+2분)",
+        "source": "lecture_deck.html TK_REC + 120분 큐시트 (오프닝 2분 · 휴식 10분 · S30 6+2분)",
         "segments": segs, "cuts": CUTS,
     }
     body = json.dumps(data, ensure_ascii=False, indent=1)

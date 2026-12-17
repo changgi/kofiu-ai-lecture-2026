@@ -698,7 +698,7 @@ body.sr-on .ms-toast{display:none}
     <div><b>4</b><span>전문 에이전트</span></div>
     <div><b>5</b><span>실행형 스킬</span></div>
     <div><b>13</b><span>탐지 규칙(R1~R13)</span></div>
-    <div><b>417/417</b><span>회귀·교차검증 통과</span></div>
+    <div><b>357/357</b><span>회귀·교차검증 통과</span></div>
   </div>
 </div>
 
@@ -723,7 +723,7 @@ body.sr-on .ms-toast{display:none}
         <header><span class="cn">02</span><b>구현</b><i>어떻게 만들었나</i></header>
         <p>R1~R13 규칙과 자금 생애주기를 브라우저 JavaScript로 옮기고 Python CLI와 1:1 대조했습니다. 샘플·임의 xlsx·가상 2만 건까지 브라우저와 CLI 결과가 같습니다.</p>
         <div class="crit-num">
-          <div><b>417/417</b><span>회귀·교차검증 통과</span></div>
+          <div><b>357/357</b><span>회귀·교차검증 통과</span></div>
           <div><b>0.31초</b><span>6개 기관 52건 분석</span></div>
           <div><b>13</b><span>탐지 규칙 R1~R13</span></div>
           <div><b>7</b><span>법령 63조문 연결</span></div>
@@ -732,7 +732,7 @@ body.sr-on .ms-toast{display:none}
       </article>
       <article class="crit-card">
         <header><span class="cn">03</span><b>완성도</b><i>끝까지 되는가</i></header>
-        <p>웹에서 바로 쓰고, 설치가 막히는 PC는 OS별 스탠드얼론 패키지로 실행합니다. 강의는 33장 웹 덱(인쇄용 28쪽 PDF)·120분 큐시트로 돌아가고, 결과는 공문서(.doc)·A4 리포트·엑셀로 바로 나옵니다.</p>
+        <p>웹에서 바로 쓰고, 설치가 막히는 PC는 OS별 스탠드얼론 패키지로 실행합니다. 강의는 34장 웹 덱(인쇄용 29쪽 PDF)·120분 큐시트로 돌아가고, 결과는 공문서(.doc)·A4 리포트·엑셀로 바로 나옵니다.</p>
         <div class="crit-num">
           <div><b>3종 ZIP</b><span>통합본 + OS별 2종</span></div>
           <div><b>120분</b><span>큐시트 30구간</span></div>
@@ -2807,7 +2807,7 @@ body.sr-on .ms-toast{display:none}
       <li><b>원문 판독·교차검증</b><span>스캔본은 페이지 이미지로 읽고, STR 1,084,143건·10개 기관 등 수치를 페이지 단위로 확인</span></li>
       <li><b>지식베이스 구조화</b><span>조문 원문·통계·유형·제재 사례를 JSON으로. 추측은 quote:false로 구분</span></li>
       <li><b>엔진 구현</b><span>pandas 벡터 연산으로 13개 규칙·생애주기·위험도. 5만건 2.6초</span></li>
-      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 417개 테스트(브라우저↔CLI 교차검증 28 · 타 기관 프리셋 47 · PII 마스킹 121 · 마스킹 교차검증 46 포함). 오차 0 확인</span></li>
+      <li><b>실데이터 검증</b><span>실습 6개 기관 52건으로 357개 테스트(브라우저↔CLI 교차검증 28 · 타 기관 프리셋 47 · PII 마스킹 121 · 마스킹 교차검증 46 포함). 오차 0 확인</span></li>
       <li><b>문서·배포</b><span>STR 서식, 가이드, 웹 포털, 카드뉴스, 시연 영상</span></li>
     </ul>
   </div>
@@ -2973,6 +2973,7 @@ body.sr-on .ms-toast{display:none}
         <h4>바로가기</h4>
         <ul>
           <li><a href="../">특강 포털</a></li>
+          <li><a href="../docs/onboarding.html">설치 온보딩 — 설치 없이 1분</a></li>
           <li><a href="visual-guide.html">시각적 아키텍처 가이드</a></li>
           <li><a href="https://changgi.archives.ai.kr/architecture.html" target="_blank" rel="noopener">구조 도판 03 — 이 하네스의 계층 ↗</a></li>
           <li><a href="https://changgi.archives.ai.kr/" target="_blank" rel="noopener">포트폴리오 218점 ↗</a></li>
@@ -3024,7 +3025,7 @@ const SKILLS = [
   {name:"kofiu-regulations", cmd:'query_law.py --article "SFIA 제4조의2"', desc:"조문·실무 포인트 조회", out:"CTR 30일·1천만원·분할보고"},
   {name:"aml-lifecycle-tracer", cmd:"trace_lifecycle.py --input ./practice", desc:"유입→분할→종결 추적", out:"4계좌 · 현금 7.89M · VASP 6.25M"},
   {name:"fiu-annual-report-insights", cmd:"match_typology.py --input ./practice", desc:"공식 통계·유형 대조", out:"스머핑 65.7 · VASP 84.0"},
-  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 417개 테스트"}
+  {name:"harness-setup", cmd:"bash install.sh", desc:"설치·오케스트레이션·품질 게이트", out:"1분 설치 · 357개 테스트"}
 ];
 
 const SCENARIOS = [
