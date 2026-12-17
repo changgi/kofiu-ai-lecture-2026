@@ -27,6 +27,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 EXCLUDE = {
     "harness/en_body.html",                 # en.html 이 조각으로 부르는 본문
     "assets/qr/qr-inline.html",             # QR 인쇄용 조각
+    "docs/fact-label/fact-label.embed.html",  # 다른 면에 붙이도록 만든 <section> 조각 — <head> 가 없어 스스로 언어를 정할 수 없다(붙는 면의 lang 을 따른다)
     "harness/docs-EXTENDING_FOR_YOUR_AGENCY.html",  # EXTENDING 문서에서 생성되는 오프라인 문서
 }
 

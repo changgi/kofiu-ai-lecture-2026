@@ -51,6 +51,9 @@ PAGES = {
     "lecture_deck.html": ("redirect", NEW_EN),
     "harness/visual-guide.html": ("redirect", NEW_EN),
     "harness/semantic-diff.html": ("redirect", HARNESS_EN),
+    "showcase.html": ("redirect", NEW_EN),
+    "docs/onboarding.html": ("redirect", NEW_EN),
+    "docs/mobile-csv.html": ("redirect", NEW_EN),
 }
 
 BOT = (
