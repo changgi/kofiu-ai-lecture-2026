@@ -21,8 +21,8 @@ AI 신뢰성 사실 라벨(AI-TFL)로 **어느 정도 믿어도 되는지**를 �
 
 | claim | 값 | 등급 | 근거 |
 |---|---|---|---|
-| 장표 33장(다크 표지 5장 포함 · 5개 모듈) (L2/measured) | 33 장 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
-| 통합 검색 인덱스 205항목 (L2/measured) | 205 항목 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
+| 장표 36장(다크 표지 5장 포함 · 5개 모듈) (L2/measured) | 36 장 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
+| 통합 검색 인덱스 208항목 (L2/measured) | 208 항목 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
 | 하네스 검사 527/527 통과 (L2/measured) | 527 검사 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
 | 실무 프롬프트 12종(4분류) · 도구 추천 조합 18가지 (L2/measured) | 12 종 | B | https://github.com/changgi/kofiu-ai-lecture-2026/tree/main/prompts |
 | 설립 25주년 인트로 42초 · 1280×720 (L2/measured) | 42 초 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
@@ -128,13 +128,26 @@ AI 신뢰성 사실 라벨(AI-TFL)로 **어느 정도 믿어도 되는지**를 �
 | 항목 | 수 | 어디에 |
 |---|---|---|
 | 웹 페이지 | 11 | 포털 · 웹 덱 · 하네스 · 시각 가이드 · 브라우저 에이전트 · 실습 · 현장 Q&A · 소문기 사례 · **실무 프롬프트** · **실전 퀴즈/체크리스트** · **Claude × Blender 3D 부록** |
-| 강의 장표 | **35장**(다크 섹션 표지 5장 포함 · 5개 모듈 · 12-17 11장 포피 v1.0 · **12-17 9장 온프레미스 Mac Studio 신설**) | `lecture_deck.html` · PPTX 35장 · PNG 35장 · PDF **35쪽·30쪽**(2026-12-17 재생성) |
+| 강의 장표 | **36장**(다크 섹션 표지 5장 포함 · 5개 모듈 · 12-17 11장 포피 v1.0 · 12-17 9장 Mac Studio · **12-18 33장 의도적 마찰**) | `lecture_deck.html` · PPTX 36장 · PNG 36장 · PDF **36쪽·31쪽**(2026-12-18 재생성) |
 | 실무 프롬프트 | 12종 (4분류) | `prompts/` — 변수 치환 · 마스킹 슬롯 · 출력 형식 고정 · 원클릭 복사 |
 | 실무 프롬프트 워크북 | A4 16쪽 `.doc` | `prompts/#workbook` — 부서 6·난이도 3 필터 → 프롬프트 전문 12종 + Q&A 21문항 + 망분리 6 + 체크 8 · WordML·UTF-8 BOM·0B |
-| 통합 검색 인덱스 | 207항목 | 장표 35 · 페이지 절 86 · 자료 11 · 도구·용어 75 (`assets/search-index.js`, 장표는 덱에서 자동 추출) |
+| 통합 검색 인덱스 | 208항목 | 장표 36 · 페이지 절 86 · 자료 11 · 도구·용어 75 (`assets/search-index.js`, 장표는 덱에서 자동 추출) |
 | 도구 추천 조합 | 18가지 (3×3×2) | 포털 `#tool-finder` |
 | 하네스 검사 | 527/527 | `kofiu-harness` — 2026-12-18 `python3 scripts/run_all_tests.py --fast` 실측 합계(스위트 12종 · 0 실패 · 0 건너뜀 · 브라우저↔CLI 32 = 캠코 프리셋 포함) — `--edge` 698 |
 | 배포 PDF | 8종 | 계획서 · 소문기 · 실행 가이드 · 실무 매뉴얼 · Q&A · 큐시트 · 치트시트 · 전체 강의안 |
+
+## 2026-12-18 (2)
+
+33장 「의도적 마찰 — AI는 멈추고, 사람은 설득한다」 신설 (35장 → **36장**)
+
+카카오뱅크 「AI-Safety 콜봇」(인사이트코리아 2026-11-30 인터뷰)과 우리가 직접 만든 「Voice AML Desk」(`changgi/twilio-voice-law-agent`, Twilio ConversationRelay)를 한 장에 나란히 — "상용 은행 실전 사례 + 직접 구축한 실시간 음성 감독관".
+
+- **33장** — 32장(Z3 규정 반례) 뒤, ANA 패키지(34장) 앞. 왼쪽 카카오뱅크 4행(① 화면이 아니라 전화 = 의도적 마찰 ② 1~2초 · 24시간 동시 발신 ③ 도입 한 달 약 10만 건 · 하루 평균 3,000건 · 이체취소율 전년 동기 대비 +54% ④ AI는 '멈춤', 사람은 '설득') + 최경옥 매니저 인용, 오른쪽 Voice AML Desk 4행(① 통화 한 통 90초 ② 판정은 코드·말은 모델 — 결정론 판정 + 7개 법령 45개 조문, 근거 없으면 기권 ③ 원문 무보관 0B 양방향 마스킹 ④ 망설이면 멈추고 준법감시 인계) + 라이브 띠(`+1 650-252-2401` · `/simulator` · `/desk`), 아래 「같은 원리」 띠.
+- **정합성** — 쪽번호 `01/36`~`36/36` · 목차 36항목 · HUD·오버뷰·meta 36장 · 섹션 꼬리말 `장표 21–36 · 56분` · 인쇄 분모 `/ 31` · TK_REC 33장 3분 삽입(05장 6→5 · 27장 6→5 · 32장 4→3, 합계 103분 유지).
+- **발표자 콘솔** — `SAY`/`DO`/`TARGET` 표를 **실제 장 번호로 재정렬**(13장 이후 한 칸씩 어긋나 있던 것을 바로잡음) · 큐시트 **37구간** · 33장 시연 링크 = `/desk` · 퀴즈·Q&A·마무리 = 36장.
+- **동기화** — 포털 36장 · 커리큘럼 33~36 재매김 + `#p33` 카드 · PDF 파일명 `_36장.pdf`/`_31장.pdf` · PNG 36장 · 영문판 `36 slides`·`slides 18–36` · fact-label·claims 36장·208항목 · 검색 인덱스 **208항목**(장표 36).
+- **발표자료** — 네이티브 PPTX **36장**(`tools/insert_s33_ppt_20261218.py`, 장표 밖 도형 0) · PDF **36쪽·31쪽**(옛 35장·30장 PDF는 git rm) · 장표 PNG **36장**.
+- **검증** — `check_deck` **36장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0**(1920×1080 · 390×844) · `qa_package_v34.py` **137/137** · `qa_portal_v33.py` **119/119** · `check_lang_boot` 18/18 · `build_search_index --check`(208) · `build_presenter --check`(36장·37구간).
 
 ## 2026-12-18
 
@@ -386,12 +399,12 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 특강 포털 — **3D 리빙 포스터 「KOFIU 25」(16:9 · 3초 무음 루프 · 활자 고정, 사람만 모션)**, 개요, **설립 25주년 인트로 영상(42초·6구간) + 시네마 키네틱(51초·9구간) 탭 전환·720p 스트리밍**, **FIU 2026 최신 지표 6장**, **통합 검색(Ctrl K)**, **우리 부서 AI 도구 1분 추천기**, 12·21 3단계 체험 코스, 5개 모듈 커리큘럼, 바로가기, 자료실(붙임 PDF 미리보기) |
-| `assets/search-index.js` | **정적 검색 인덱스 201항목** — 장표 제목·키워드, 페이지 절, PDF·ZIP, 도구·용어. 생성기 `tools/build_search_index.py` |
-| `lecture_deck.html` | **35장 웹 덱**(단일 HTML · 다크 섹션 표지 5장) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면, `G` 35장 전체 보기, **`P` 발표자 콘솔**, 프롬프트·명령 원클릭 복사, 모바일 하단 고정 내비·스와이프 |
-| `presenter/` | **발표자 콘솔(듀얼 창)** — 공유 창은 덱 하나만 두고 보조 모니터에서 현재·다음 장표 미리보기 · 발표자 노트 35장(A-/A+) · **⏱️ 120분 라이브 큐시트(30구간 · 시작/일시정지/다음 구간 · 구간을 누르면 공유 창 장표 이동 · 지연 시 컷 제안)** · 1클릭 시연 런처 · **🎞 인트로 영상 모달 3편(42초 오프닝 · 51초 시네마 키네틱 · 1분 54초 화룡진군)** · **🏛️ 기관별 전환 시연(FIU→관세청→공정위 · 리허설 체크 저장)** · **🎙️ 현장 Q&A 15선 빠른 검색기** · **네트워크 끊김·오프라인 비상 전환 6단계**. 덱과 `BroadcastChannel`(미지원 시 `localStorage`) **0바이트 양방향 동기화** — 콘솔에서 넘기면 공유 화면이 따라오고, 덱에서 넘겨도 콘솔이 따라온다 |
-| `presenter/deck-data.js` | 콘솔 데이터(장표 35장 노트·권장 시간) — 원본은 덱의 `data-notes`, 생성기 `tools/build_presenter.py --check` |
+| `assets/search-index.js` | **정적 검색 인덱스 208항목** — 장표 제목·키워드, 페이지 절, PDF·ZIP, 도구·용어. 생성기 `tools/build_search_index.py` |
+| `lecture_deck.html` | **36장 웹 덱**(단일 HTML · 다크 섹션 표지 5장) — ←/→ 이동, `N` 발표자 노트, `F` 전체화면, `G` 36장 전체 보기, **`P` 발표자 콘솔**, 프롬프트·명령 원클릭 복사, 모바일 하단 고정 내비·스와이프 |
+| `presenter/` | **발표자 콘솔(듀얼 창)** — 공유 창은 덱 하나만 두고 보조 모니터에서 현재·다음 장표 미리보기 · 발표자 노트 36장(A-/A+) · **⏱️ 120분 라이브 큐시트(37구간 · 시작/일시정지/다음 구간 · 구간을 누르면 공유 창 장표 이동 · 지연 시 컷 제안)** · 1클릭 시연 런처 · **🎞 인트로 영상 모달 3편(42초 오프닝 · 51초 시네마 키네틱 · 1분 54초 화룡진군)** · **🏛️ 기관별 전환 시연(FIU→관세청→공정위 · 리허설 체크 저장)** · **🎙️ 현장 Q&A 15선 빠른 검색기** · **네트워크 끊김·오프라인 비상 전환 6단계**. 덱과 `BroadcastChannel`(미지원 시 `localStorage`) **0바이트 양방향 동기화** — 콘솔에서 넘기면 공유 화면이 따라오고, 덱에서 넘겨도 콘솔이 따라온다 |
+| `presenter/deck-data.js` | 콘솔 데이터(장표 36장 노트·권장 시간) — 원본은 덱의 `data-notes`, 생성기 `tools/build_presenter.py --check` |
 | `presenter/qa-data.js` | **현장 Q&A 15선** 데이터 — 갈래 7종 · 15초/60초 답변 · 청중 창 참고 카드(3줄) · 검사기 `tools/check_qa15.py` (148검사) |
-| `assets/lecture/` | 전체 강의안 **100% 네이티브 PPTX**(35장 = 다크 섹션 표지 5 + 화이트 본문 30, MP4 2편 내장) + **35쪽 PDF**(화면과 동일) + **30쪽 PDF**(섹션 표지 뺀 인쇄·배포용) + 고화질 PNG 35장(1920×1080) |
+| `assets/lecture/` | 전체 강의안 **100% 네이티브 PPTX**(36장 = 다크 섹션 표지 5 + 화이트 본문 31, MP4 2편 내장) + **36쪽 PDF**(화면과 동일) + **31쪽 PDF**(섹션 표지 뺀 인쇄·배포용) + 고화질 PNG 36장(1920×1080) |
 | `assets/lecture/previews/` | 장표에 삽입된 실제 사이트·앱 캡처 34종 + 시각 가이드 도해 3종 |
 | `assets/plan/` | 공식 교육계획서 — PDF · HWPX · MD, 페이지 미리보기 |
 | `assets/docs/` | ANA 스탠드얼론 실행 가이드(10쪽) · 실무 매뉴얼(8쪽) · **120분 실강연 큐시트**(A4 9쪽) · **수강생 1쪽 치트시트** · **현장 Q&A 예상답변집**(8쪽) + 1쪽 미리보기 |
@@ -419,14 +432,17 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | `qa_portal_v29.py` | **🎯 실전 실습 미션 5종 · ⏱️ 120분 라이브 큐시트** — 실제 조작 5종 자동 체크(마스킹 49·6개 기관 52·23·R1b·관세청 9·3·공문서 .doc·p01 왕복) · 5/5 수료 배지·인증 코드·리포트 .md 내려받기 · 새로고침 유지·초기화 · 큐시트 30구간(TK_REC 정합)·시작/일시정지/다음 구간·구간 클릭 → 공유 창 S17 이동 · 1920/390 넘침 0 · 오류 0 (89검사) |
 | `agency-presets/` | 기관 프리셋 원본 3종(`kofiu`·`customs`·`ftc`) + CLI용 `agency_profile.json` — 생성기 `tools/build_agency_presets.py`(화면용 JS·표본 내장·기대값 재계산), 표본 생성기 `tools/make_agency_samples.py` |
 | `tools/build_presenter.py` | 콘솔 데이터 생성기 — `--check`로 덱 노트와 일치 여부 확인 |
-| `tools/check_deck.py` | **덱 기하 검사** — 35장을 실제로 띄워 장표 밖 요소(OUT OF BOUNDS)·잘린 글자(TEXT OVERFLOW) 0 확인 |
+| `tools/check_deck.py` | **덱 기하 검사** — 36장을 실제로 띄워 장표 밖 요소(OUT OF BOUNDS)·잘린 글자(TEXT OVERFLOW) 0 확인 |
 | `tools/build_search_index.py` | 검색 인덱스 생성기 — `--check`로 저장본과 일치 여부 확인 |
+| `tools/sync_slidecount_36_20261218.py` | 장수 표기 동기화 — 35장→36장 · 35쪽→36쪽 · 30쪽→31쪽(인쇄용 분모) · README 날짜별 기록은 보존 · `--check` |
+| `tools/patch_s33_20261218.py` | 덱에 33장 삽입 — 조각(`tools/fragments/s33.html`) → 쪽번호·목차·TK_REC·섹션 꼬리말·인쇄 분모를 한 번에 · `--check` |
+| `tools/insert_s33_ppt_20261218.py` | 네이티브 PPTX 33장 삽입 — 36장 재매김 · 노트 36장 재동기화 · 장표 밖 도형 0 확인 · `--check` |
 
 ## 포털 첫 화면의 2가지 도구
 
 ### 1. 통합 검색 — `Ctrl K` 또는 `/`
 
-- 상단 내비 오른쪽 입력창에서 **네트워크 요청 0건**으로 즉시 필터링합니다(정적 인덱스 194항목).
+- 상단 내비 오른쪽 입력창에서 **네트워크 요청 0건**으로 즉시 필터링합니다(정적 인덱스 208항목).
 - 결과를 누르면 해당 위치로 바로 이동합니다 — `lecture_deck.html#p18`, `harness/#masker`, `harness/#analyzer`, `browser-agents/#chrome`, `faq/#q3` 처럼 앵커까지 정확히 붙습니다.
 - `↑↓` 이동 · `Enter` 열기 · `Esc` 닫기. 모바일에서는 돋보기 버튼이 전체 화면 검색 시트를 엽니다.
 - 자주 찾는 검색어 칩: 마스킹 · 0바이트 · 하네스 · 브라우저 유즈 · 소문기 · 시행령 제7조 · STR · 로컬 LLM
@@ -579,11 +595,11 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | ANA 스탠드얼론 실무 사용법 매뉴얼 | 8 | 무전송 분석기·탐색기·실무 프롬프트 10선 | `assets/docs/` |
 | 현장 Q&A 예상답변집 | 8 | 12문항 — 근거 법령과 실측 수치 | `assets/docs/` |
 
-추가 배포물: **120분 실강연 큐시트**(A4 9쪽), **수강생 1쪽 실무 치트시트**, **전체 강의안 PDF 35쪽(화면과 동일)**, **인쇄용 PDF 30쪽(섹션 표지 제외)**.
+추가 배포물: **120분 실강연 큐시트**(A4 9쪽), **수강생 1쪽 실무 치트시트**, **전체 강의안 PDF 36쪽(화면과 동일)**, **인쇄용 PDF 31쪽(섹션 표지 제외)**.
 각 PDF의 1쪽 미리보기 PNG는 `assets/plan/preview/`, `case-somungi/preview/`, `assets/docs/preview/`에 있고,
 포털 `index.html#resources`와 웹 덱 24장에서 바로 열립니다.
 
-## 35장 구성 (다크 섹션 표지 5장 포함)
+## 36장 구성 (다크 섹션 표지 5장 포함)
 
 | # | 모듈 | 장 |
 |---|---|---|
@@ -619,13 +635,14 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | 30 | 05 | 공식 PDF 75건이 말하는 세 개의 숫자 |
 | 31 | 05 | 6개 기관 실습 — 무전송 분석기 3단계 |
 | 32 | 05 | 규정을 바꾸면, 어떤 거래가 뒤집히는가 |
-| 33 | 05 | ANA 스탠드얼론 올인원 패키지 |
-| 34 | 05 | 붙임 PDF 4종 — 1쪽부터 그대로 |
-| 35 | 05 | 정리와 퀴즈 |
+| 33 | 05 | 의도적 마찰 — AI는 멈추고, 사람은 설득한다 (카카오뱅크 AI-Safety 콜봇 · 우리 Voice AML Desk · 같은 원리 띠) |
+| 34 | 05 | ANA 스탠드얼론 올인원 패키지 |
+| 35 | 05 | 붙임 PDF 4종 — 1쪽부터 그대로 |
+| 36 | 05 | 정리와 퀴즈 |
 
 ## 웹 덱 조작
 
-`←` `→` 이동 · `N` 발표자 노트 · `F` 전체화면 · `G` 35장 전체 보기 · `Home`/`End` 처음·끝 · `T` 타임키퍼 · `P` 발표자 콘솔 · **`Q` 질문 참고 카드 숨기기/다시 보기**
+`←` `→` 이동 · `N` 발표자 노트 · `F` 전체화면 · `G` 36장 전체 보기 · `Home`/`End` 처음·끝 · `T` 타임키퍼 · `P` 발표자 콘솔 · **`Q` 질문 참고 카드 숨기기/다시 보기**
 
 **발표자 콘솔(듀얼 창)**: 온나라 PC 영상회의에서는 `lecture_deck.html` 창 하나만 공유하고, 우상단 `🎙 발표자 콘솔(P)`(또는 `P`)로 콘솔을 열어 보조 모니터에 둡니다. 두 창은 같은 브라우저에서 `BroadcastChannel`로 즉시 동기화되며(미지원 시 `localStorage` 폴백), 콘솔에서 `◀ 이전 / 다음 ▶`·장표 점프를 누르면 공유 화면이 바로 넘어갑니다.
 `lecture_deck.html#p18` 처럼 주소 끝에 장 번호를 붙이면 해당 장으로 바로 열립니다 — 포털 통합 검색도 이 주소를 씁니다.
@@ -633,10 +650,10 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 
 ## PPTX
 
-`assets/lecture/생성형AI_활용_역량_강화_전체강의안.pptx`(13.7M) 는 **35장**(다크 섹션 표지 5장 + 화이트 본문 30장) 전 슬라이드가 **도형·표·텍스트 상자**로 구성되어,
+`assets/lecture/생성형AI_활용_역량_강화_전체강의안.pptx`(13.7M) 는 **36장**(다크 섹션 표지 5장 + 화이트 본문 31장) 전 슬라이드가 **도형·표·텍스트 상자**로 구성되어,
 파워포인트에서 문구·숫자·표를 그대로 편집할 수 있습니다. (16:9, 13.333×7.5in)
 18장(소문기 티저)·29장(자금 흐름)은 `add_movie()`로 **MP4가 직접 삽입**되어 슬라이드에서 바로 재생됩니다.
-35장 전부에 발표자 노트(장 번호·권장 시간·멘트)가 들어 있고, 쪽번호는 `NN / 35`(인쇄용 PDF는 `NN / 30`)로 덱·콘솔과 일치합니다.
+36장 전부에 발표자 노트(장 번호·권장 시간·멘트)가 들어 있고, 쪽번호는 `NN / 35`(인쇄용 PDF는 `NN / 30`)로 덱·콘솔과 일치합니다.
 본문 28장은 `tools/build_lecture_pptx.py`가 덱의 섹션 표지를 읽어 조립하고, 10·21장은 `tools/rebuild_ppt_20261214b.py`가 네이티브 도형으로 다시 그리며, 표지·섹션 배경은 `tools/make_sect_bg.py`가 CSS 그라데이션을 그대로 그립니다.
 
 ## 검증
@@ -708,7 +725,7 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 1. `run_all_tests.sh` — **527/527**
 2. 라이브 **11개 페이지 + 5개 PDF + 4개 ZIP** (`https://kofiu.archives.ai.kr`) — HTTP 200 · 최신 문구 · **로컬 파일과 SHA 일치**
 3. `kofiu-ana-standalone.zip` — `testzip` 무결성 · 필수 구성원 12종 · 금지 항목(`__pycache__`·`.git`) 0
-4. 로컬 산출물 — 포털·검색 인덱스·웹 덱·PDF·ZIP·퀴즈·슬라이드 PNG 35장
+4. 로컬 산출물 — 포털·검색 인덱스·웹 덱·PDF·ZIP·퀴즈·슬라이드 PNG 36장
 5. 검색 인덱스가 생성기와 같은지(`--check`) + 브라우저 점검(Playwright)
 
 점검 결과는 `downloads/kofiu-rehearsal/latest.json` · `latest.md` 에 남습니다.
@@ -809,7 +826,7 @@ python3 repos/kofiu-harness/scripts/make_standalone_zip.py      # kofiu-ana-stan
 
 ```bash
 cd repos/kofiu-ai-lecture-2026
-python3 tools/build_search_index.py     # assets/search-index.js (186항목)
+python3 tools/build_search_index.py     # assets/search-index.js (208항목)
 python3 tools/build_search_index.py --check
 ```
 

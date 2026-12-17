@@ -1,135 +1,151 @@
 {
-  "product": "kofiu-ai-lecture-2026 (kofiu.archives.ai.kr)",
-  "version": "2026 FIU 전직원 특강 포털 · 장표 32장",
-  "audience": "금융정보분석원 전 직원, 공직 실무자",
-  "transmission": {
-    "mode": "none",
-    "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md",
-    "note": "포털·하네스·실습은 브라우저 안에서 돌고 원문 전송 0바이트 · 외부 요청 0건(라이브 콘솔 확인)"
+ "product": "kofiu-ai-lecture-2026 (kofiu.archives.ai.kr)",
+ "version": "2026 FIU 전직원 특강 포털 · 장표 36장",
+ "audience": "금융정보분석원 전 직원, 공직 실무자",
+ "transmission": {
+  "mode": "none",
+  "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md",
+  "note": "포털·하네스·실습은 브라우저 안에서 돌고 원문 전송 0바이트 · 외부 요청 0건(라이브 콘솔 확인)"
+ },
+ "zero_byte_claim": true,
+ "approval_gate": "P0 읽기(공개 페이지) / P1 담당자가 실습 결과를 검토한 뒤 사용 / P2 외부 쓰기 없음",
+ "fallback": "모델 없음 → 페이지 내 규칙 엔진(6개 기관 표본 내장) → «확인 필요» 표시 후 사람 판단",
+ "claims": [
+  {
+   "id": "L01",
+   "group": "강의",
+   "claim": "장표 36장(다크 표지 5장 포함 · 5개 모듈)",
+   "level": "L2",
+   "origin": "measured",
+   "effect": "read",
+   "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md",
+   "measured": {
+    "value": 36,
+    "unit": "장",
+    "method": "tools/check_deck.py — OUT OF BOUNDS 0 · TEXT OVERFLOW 0 · PPTX·PNG·PDF 36쪽·31쪽 재생성",
+    "date": "2026-12-18"
+   },
+   "tcm": [
+    "T1"
+   ]
   },
-  "zero_byte_claim": true,
-  "approval_gate": "P0 읽기(공개 페이지) / P1 담당자가 실습 결과를 검토한 뒤 사용 / P2 외부 쓰기 없음",
-  "fallback": "모델 없음 → 페이지 내 규칙 엔진(6개 기관 표본 내장) → «확인 필요» 표시 후 사람 판단",
-  "claims": [
-    {
-      "id": "L01",
-      "group": "강의",
-      "claim": "장표 32장(다크 표지 5장 포함 · 5개 모듈)",
-      "level": "L2",
-      "origin": "measured",
-      "effect": "read",
-      "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md",
-      "measured": {
-        "value": 32,
-        "unit": "장",
-        "method": "tools/check_deck.py — OUT OF BOUNDS 0 · TEXT OVERFLOW 0 · PPTX·PNG·PDF 32쪽 재생성",
-        "date": "2026-12-14"
-      },
-      "tcm": ["T1"]
-    },
-    {
-      "id": "L02",
-      "group": "검색",
-      "claim": "통합 검색 인덱스 204항목",
-      "level": "L2",
-      "origin": "measured",
-      "effect": "read",
-      "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md",
-      "measured": {
-        "value": 204,
-        "unit": "항목",
-        "method": "assets/search-index.js --check 일치 — 장표 32 · 페이지 절 86 · 자료 11 · 도구·용어 75",
-        "date": "2026-12-14"
-      },
-      "tcm": ["T1"]
-    },
-    {
-      "id": "L03",
-      "group": "하네스",
-      "claim": "하네스 검사 527/527 통과",
-      "level": "L2",
-      "origin": "measured",
-      "effect": "read",
-      "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md",
-      "measured": {
-        "value": 527,
-        "unit": "검사",
-        "method": "kofiu-harness 브라우저↔CLI 교차검증 · 타 기관 프리셋 3종 포함",
-        "date": "2026-12-14"
-      },
-      "tcm": ["T1"]
-    },
-    {
-      "id": "L04",
-      "group": "실습",
-      "claim": "실무 프롬프트 12종(4분류) · 도구 추천 조합 18가지",
-      "level": "L2",
-      "origin": "measured",
-      "effect": "read",
-      "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/tree/main/prompts",
-      "measured": {
-        "value": 12,
-        "unit": "종",
-        "method": "prompts/ 항목 수 · 조합은 3×3×2 = 18가지(포털 #tool-finder)",
-        "date": "2026-12-14"
-      },
-      "tcm": ["T1", "T7"]
-    },
-    {
-      "id": "L05",
-      "group": "영상",
-      "claim": "설립 25주년 인트로 42초 · 1280×720",
-      "level": "L2",
-      "origin": "measured",
-      "effect": "read",
-      "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md",
-      "measured": {
-        "value": 42,
-        "unit": "초",
-        "method": "assets/video/fiu-25th-intro-720p.mp4 — H.264 High@4.0 · CRF 26 · faststart · 13.6MB",
-        "date": "2026-12-14"
-      },
-      "tcm": ["T1"]
-    },
-    {
-      "id": "L06",
-      "group": "자료",
-      "claim": "배포 PDF 8종 · 카드뉴스 5컷(1080×1080)",
-      "level": "L2",
-      "origin": "measured",
-      "effect": "read",
-      "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/tree/main/case-somungi/carousel",
-      "measured": {
-        "value": 5,
-        "unit": "컷",
-        "method": "case-somungi/carousel/card_1~5.png 1080×1080 확인 · PDF 8종은 README 목록과 대조",
-        "date": "2026-12-15"
-      },
-      "tcm": ["T1"]
-    },
-    {
-      "id": "L07",
-      "group": "AI",
-      "claim": "강의 자료의 AI 활용 범위는 도구 소개·프롬프트 예시이며 수치는 원문 출처를 붙임",
-      "level": "L1",
-      "origin": "hybrid",
-      "effect": "read",
-      "evidence": "",
-      "approval_gate": "P1 강사·담당자가 원문을 확인한 뒤 배포",
-      "fallback": "모델 없음 → 페이지 내 규칙 엔진·내장 표본 → 확인 필요 표시",
-      "tcm": ["T5", "T6"]
-    }
-  ],
-  "unmeasured": [
-    {
-      "id": "U01",
-      "claim": "수강 효과(교육 전후 역량 변화)",
-      "reason": "전후 시험 표본이 아직 없다 — 만족도·이해도 조사는 강의 뒤에 한다"
-    },
-    {
-      "id": "U02",
-      "claim": "기관 내부 문서로 실습 성공률",
-      "reason": "표본이 6개 기관 합성 데이터라 실제 내부 문서 성능을 보증하지 않는다"
-    }
-  ]
+  {
+   "id": "L02",
+   "group": "검색",
+   "claim": "통합 검색 인덱스 208항목",
+   "level": "L2",
+   "origin": "measured",
+   "effect": "read",
+   "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md",
+   "measured": {
+    "value": 208,
+    "unit": "항목",
+    "method": "assets/search-index.js --check 일치 — 장표 36 · 페이지 절 86 · 자료 11 · 도구·용어 75",
+    "date": "2026-12-18"
+   },
+   "tcm": [
+    "T1"
+   ]
+  },
+  {
+   "id": "L03",
+   "group": "하네스",
+   "claim": "하네스 검사 527/527 통과",
+   "level": "L2",
+   "origin": "measured",
+   "effect": "read",
+   "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md",
+   "measured": {
+    "value": 527,
+    "unit": "검사",
+    "method": "kofiu-harness 브라우저↔CLI 교차검증 · 타 기관 프리셋 3종 포함",
+    "date": "2026-12-14"
+   },
+   "tcm": [
+    "T1"
+   ]
+  },
+  {
+   "id": "L04",
+   "group": "실습",
+   "claim": "실무 프롬프트 12종(4분류) · 도구 추천 조합 18가지",
+   "level": "L2",
+   "origin": "measured",
+   "effect": "read",
+   "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/tree/main/prompts",
+   "measured": {
+    "value": 12,
+    "unit": "종",
+    "method": "prompts/ 항목 수 · 조합은 3×3×2 = 18가지(포털 #tool-finder)",
+    "date": "2026-12-14"
+   },
+   "tcm": [
+    "T1",
+    "T7"
+   ]
+  },
+  {
+   "id": "L05",
+   "group": "영상",
+   "claim": "설립 25주년 인트로 42초 · 1280×720",
+   "level": "L2",
+   "origin": "measured",
+   "effect": "read",
+   "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md",
+   "measured": {
+    "value": 42,
+    "unit": "초",
+    "method": "assets/video/fiu-25th-intro-720p.mp4 — H.264 High@4.0 · CRF 26 · faststart · 13.6MB",
+    "date": "2026-12-14"
+   },
+   "tcm": [
+    "T1"
+   ]
+  },
+  {
+   "id": "L06",
+   "group": "자료",
+   "claim": "배포 PDF 8종 · 카드뉴스 5컷(1080×1080)",
+   "level": "L2",
+   "origin": "measured",
+   "effect": "read",
+   "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/tree/main/case-somungi/carousel",
+   "measured": {
+    "value": 5,
+    "unit": "컷",
+    "method": "case-somungi/carousel/card_1~5.png 1080×1080 확인 · PDF 8종은 README 목록과 대조",
+    "date": "2026-12-15"
+   },
+   "tcm": [
+    "T1"
+   ]
+  },
+  {
+   "id": "L07",
+   "group": "AI",
+   "claim": "강의 자료의 AI 활용 범위는 도구 소개·프롬프트 예시이며 수치는 원문 출처를 붙임",
+   "level": "L1",
+   "origin": "hybrid",
+   "effect": "read",
+   "evidence": "",
+   "approval_gate": "P1 강사·담당자가 원문을 확인한 뒤 배포",
+   "fallback": "모델 없음 → 페이지 내 규칙 엔진·내장 표본 → 확인 필요 표시",
+   "tcm": [
+    "T5",
+    "T6"
+   ]
+  }
+ ],
+ "unmeasured": [
+  {
+   "id": "U01",
+   "claim": "수강 효과(교육 전후 역량 변화)",
+   "reason": "전후 시험 표본이 아직 없다 — 만족도·이해도 조사는 강의 뒤에 한다"
+  },
+  {
+   "id": "U02",
+   "claim": "기관 내부 문서로 실습 성공률",
+   "reason": "표본이 6개 기관 합성 데이터라 실제 내부 문서 성능을 보증하지 않는다"
+  }
+ ]
 }
