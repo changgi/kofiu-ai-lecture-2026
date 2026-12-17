@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""타 기관 프리셋 3종 빌드 — agency-presets/*.json → 화면용 JS · 배포용 agency_profile.json
+"""타 기관 프리셋 4종 빌드 — agency-presets/*.json → 화면용 JS · 배포용 agency_profile.json
 
     python3 tools/build_agency_presets.py            # JS·profile 파일 생성 (+ 기대값 재계산)
     python3 tools/build_agency_presets.py --check    # 생성물이 최신인지 확인만 (다르면 exit 1)
@@ -25,7 +25,7 @@ from datetime import datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRESETS = os.path.join(ROOT, "agency-presets")
 JS_OUT = os.path.join(ROOT, "harness", "assets", "agency-presets.js")
-KEYS = ("kofiu", "customs", "ftc")
+KEYS = ("kofiu", "customs", "ftc", "kamco")
 
 
 def load(key: str) -> dict:
@@ -59,7 +59,7 @@ def js_source(presets: dict[str, dict]) -> str:
     body = json.dumps(presets, ensure_ascii=False, indent=1)
     return (
         "/*!\n"
-        " * agency-presets.js — 타 기관 1클릭 체험 프리셋 (금융정보분석원 · 관세청 · 공정거래위원회)\n"
+        " * agency-presets.js — 타 기관 1클릭 체험 프리셋 (금융정보분석원 · 관세청 · 공정거래위원회 · 한국자산관리공사)\n"
         " * ---------------------------------------------------------------\n"
         " * 자동 생성 파일입니다. 고칠 때는 agency-presets/<key>.json 을 고치고\n"
         " *   python3 tools/build_agency_presets.py\n"

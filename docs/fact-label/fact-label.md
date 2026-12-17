@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 장표 32장(다크 표지 5장 포함 · 5개 모듈) (L2/measured) | 32 장 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
 | 통합 검색 인덱스 204항목 (L2/measured) | 204 항목 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
-| 하네스 검사 516/516 통과 (L2/measured) | 516 검사 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
+| 하네스 검사 527/527 통과 (L2/measured) | 527 검사 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
 | 실무 프롬프트 12종(4분류) · 도구 추천 조합 18가지 (L2/measured) | 12 종 | B | https://github.com/changgi/kofiu-ai-lecture-2026/tree/main/prompts |
 | 설립 25주년 인트로 42초 · 1280×720 (L2/measured) | 42 초 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
 | 배포 PDF 8종 · 카드뉴스 5컷(1080×1080) (L2/measured) | 5 컷 | B | https://github.com/changgi/kofiu-ai-lecture-2026/tree/main/case-somungi/carousel |

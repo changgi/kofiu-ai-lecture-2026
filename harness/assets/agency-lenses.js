@@ -1,5 +1,5 @@
 /*!
- * agency-lenses.js — 타 기관 1분 체험 (금융정보분석원 · 관세청 · 공정거래위원회)
+ * agency-lenses.js — 타 기관 1분 체험 (금융정보분석원 · 관세청 · 공정거래위원회 · 한국자산관리공사)
  * ---------------------------------------------------------------
  * "우리 기관이면 이렇게 읽는다"를 1클릭으로 보여 주는 패널.
  * 데이터는 agency-presets.js(자동 생성: agency-presets/<key>.json)에서 온다.
@@ -11,7 +11,7 @@
   "use strict";
 
   const PRESETS = () => window.KOFIU_AGENCY_PRESETS || {};
-  const ORDER = ["kofiu", "customs", "ftc"];
+  const ORDER = ["kofiu", "customs", "ftc", "kamco"];
   let current = "kofiu";
   let busy = false;
 

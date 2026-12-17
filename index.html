@@ -1197,8 +1197,8 @@
             <div class="l6-body">
               <p class="l6-k">Safety &amp; Eval · 가드레일</p>
               <h3>망분리에서도 돌고, 모든 변경은 승인과 로그로</h3>
-              <p class="l6-d">파일이 밖으로 나가지 않는 구조 자체가 첫 가드레일입니다. 회귀 검사 <b>516/516</b>, 교차검증 20개, 가상 2만 건에서 브라우저·CLI 경보 <b>231건 1:1 일치</b>. 결과가 애매하면 “왜 그렇게 묶었는지 근거를 표로” 되묻고, 마지막 판단은 사람이 합니다(Human Review).</p>
-              <ul class="l6-chips"><li>회귀 <b>516/516</b></li><li>망분리 · 0바이트</li><li>승인 · 로그</li><li>Human Review</li></ul>
+              <p class="l6-d">파일이 밖으로 나가지 않는 구조 자체가 첫 가드레일입니다. 회귀 검사 <b>527/527</b>, 교차검증 20개, 가상 2만 건에서 브라우저·CLI 경보 <b>231건 1:1 일치</b>. 결과가 애매하면 “왜 그렇게 묶었는지 근거를 표로” 되묻고, 마지막 판단은 사람이 합니다(Human Review).</p>
+              <ul class="l6-chips"><li>회귀 <b>527/527</b></li><li>망분리 · 0바이트</li><li>승인 · 로그</li><li>Human Review</li></ul>
             </div>
           </li>
           <li class="l6-row" data-flow="↓ 검증을 통과한 것만 손에 쥔다">
@@ -1884,7 +1884,7 @@
         </div>
 
         <div class="res-row">
-          <div class="name">FIU 실무 하네스 패키지<small>에이전트 4 · 스킬 5 · R1~R13 · 법령 DB · 테스트 516개 · 타 기관 프리셋 3종 · 가상 데이터 생성기 · run_full_audit.py</small></div>
+          <div class="name">FIU 실무 하네스 패키지<small>에이전트 4 · 스킬 5 · R1~R13 · 법령 DB · 테스트 527개 · 타 기관 프리셋 4종 · 가상 데이터 생성기 · run_full_audit.py</small></div>
           <div class="fmt">ZIP</div><div class="size mono">1.2M</div>
           <a class="dl" href="harness/kofiu-harness.zip" download>내려받기</a>
         </div>
@@ -2072,13 +2072,13 @@
 <div class="grp"><h3><span>하네스</span><span>1</span></h3>
 <div class="cl" data-claim="L03">
 <div class="hd2">
-<span class="nm">하네스 검사 516/516 통과</span>
-<span class="val">516 검사</span>
+<span class="nm">하네스 검사 527/527 통과</span>
+<span class="val">527 검사</span>
 <span class="bdg L2">L2</span>
 <span class="ogr">measured</span>
 </div>
 <div class="ev"><a href="https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md">https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md</a></div>
-<div class="grd">kofiu-harness 브라우저↔CLI 교차검증 · 타 기관 프리셋 3종 포함 · 2026-12-14</div>
+<div class="grd">kofiu-harness 브라우저↔CLI 교차검증 · 타 기관 프리셋 4종 포함 · 2026-12-18</div>
 </div>
 </div>
 <div class="grp"><h3><span>실습</span><span>1</span></h3>
@@ -2358,7 +2358,7 @@ document.addEventListener('DOMContentLoaded', function () {
       listEl.hidden = true;
       emptyEl.hidden = false;
       emptyEl.innerHTML = '‘' + esc(q) + '’에 맞는 항목이 없습니다.<br>' +
-        '한 단어로 줄이거나 영문 약어를 한글로 바꿔 보세요. 예) <b>마스킹</b> · <b>하네스</b> · <b>브라우저 유즈</b> · <b>516</b>';
+        '한 단어로 줄이거나 영문 약어를 한글로 바꿔 보세요. 예) <b>마스킹</b> · <b>하네스</b> · <b>브라우저 유즈</b> · <b>527</b>';
       return;
     }
     emptyEl.hidden = true;

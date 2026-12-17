@@ -46,13 +46,13 @@
     {
       "id": "L03",
       "group": "하네스",
-      "claim": "하네스 검사 516/516 통과",
+      "claim": "하네스 검사 527/527 통과",
       "level": "L2",
       "origin": "measured",
       "effect": "read",
       "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md",
       "measured": {
-        "value": 516,
+        "value": 527,
         "unit": "검사",
         "method": "kofiu-harness 브라우저↔CLI 교차검증 · 타 기관 프리셋 3종 포함",
         "date": "2026-12-14"

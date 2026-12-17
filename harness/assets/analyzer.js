@@ -20,7 +20,7 @@
   const FX_REPORT_USD = 10000, FX_KRW = 1300;
 
   const RULE_WEIGHTS = {
-    R1b_INTERBANK_ATM_RELAY: 28, R1_STRUCTURING_CASH: 18, R2_FAN_OUT: 18,
+    R1b_INTERBANK_ATM_RELAY: 28, R1_STRUCTURING_CASH: 18, R1c_CASH_RECEIPT_SPLIT: 12, R2_FAN_OUT: 18,
     R3_RAPID_PASS_THROUGH: 14, R6_VASP_TERMINATION: 12, R7_NAME_MULTI_ACCOUNT: 14,
     R4_CTR_THRESHOLD_HUGGING: 10, R5_NEAR_THRESHOLD_SINGLE: 6, R8_PASS_THROUGH_ACCOUNT: 8,
     R9_VA_CHANNEL_HOP: 16, R10_NEW_ACCOUNT_BURST: 15, R11_FX_SPLIT: 17,
@@ -34,6 +34,9 @@
     "9": "가상계좌 경유", "10": "신규계좌 급증", "11": "해외송금 분할", "12": "CTR 미보고·지연",
     "13": "CDD 누락·재확인",
   };
+  // R1c 처럼 하위 규칙(세부 17개)은 R1~R13 막대에는 묶어 세고(R1b 와 같은 방식),
+  // 문서·의견서에서는 자기 이름으로 적는다.
+  const RULE_LABELS_SUB = { "1b": "다기관 ATM 연쇄", "1c": "현금 수납 분할" };
 
   // ---------------------------------------------------------------- 탐지 민감도 프리셋
   // 같은 R1~R13 규칙을 임계값만 바꿔 다시 계산한다. 표준 = kofiu_core.py 기본값이며
@@ -886,6 +889,46 @@
         windowCount: best.n, windowSum: best.sum,
         detail: `${winLabel(th.r1b[0])} 내 ${best.banks}개 은행 ATM에서 ${best.n}회 인출, 합계 ${won(best.sum)}원`,
         legal_hook: "특정금융정보법 제4조(STR), 시행령 제8조(참고유형)", confidence: 0.95 });
+    }
+
+    // R1c 현금 '수납' 분할 — 같은 납부자가 짧은 시간에 현금으로 나눠 낸 경우(공공기관 수납·납부 원장)
+    //   R1·R1b·R4·R5 는 현금 '인출'만 본다. 기관 프리셋 th.r1c = [최소 건수, 합계 기준금액, 창(시간)] 이
+    //   기준금액 0 이면 꺼진다(금융회사 기준선 무손상). CLI(kofiu_core.detect_alerts)와 같은 순서로 센다.
+    const r1cTh = th.r1c || [2, 0, 24];
+    const receiptMin = Number(r1cTh[1]) || 0;
+    if (receiptMin > 0) {
+      const cashIn = tx.filter((t) => t.isCash && t.direction === "입금");
+      const receiptCnt = Math.max(2, Number(r1cTh[0]) || 2);
+      const receiptWin = (Number(r1cTh[2]) || 24) * 60;
+      const nearRatio = Number(th.r4 ? th.r4[0] : 0.9) || 0.9;
+      const cpKey = (t) => t.cpAcct.replace(/[^0-9A-Za-z]/g, "") || normName(t.counterparty);
+      groupBy(cashIn, (t) => `${t.bank}|${t.subject}|${cpKey(t)}`).forEach((rows) => {
+        const st = windowStats(rows, receiptWin, (t) => t.amount);
+        const cand = [];
+        rows.forEach((t, i) => { if (st[i].n >= receiptCnt && st[i].sum >= receiptMin) cand.push(i); });
+        if (!cand.length) return;
+        const groups = [];
+        let cur = [];
+        cand.forEach((i) => {
+          if (cur.length && rows[i].dt - rows[cur[cur.length - 1]].dt > receiptWin * MIN) { groups.push(cur); cur = []; }
+          cur.push(i);
+        });
+        if (cur.length) groups.push(cur);
+        groups.forEach((cl) => {
+          let bi = cl[0];
+          cl.forEach((i) => { if (st[i].n > st[bi].n) bi = i; });   // 군집 대표 = 첫 최대(CLI idxmax)
+          const r = rows[bi], s = st[bi];
+          const hugs = CTR_THRESHOLD * nearRatio <= s.sum && s.sum < CTR_THRESHOLD;
+          push({ rule: "R1c_CASH_RECEIPT_SPLIT", severity: "HIGH", bank: r.bank, subject: r.subject,
+            dt: r.dt, amount: r.amount, counterparty: r.counterparty,
+            windowCount: s.n, windowSum: s.sum,
+            detail: `${winLabel(receiptWin)} 내 현금 수납 ${s.n}회, 합계 ${won(s.sum)}원(건당 ${won(r.amount)}원)`
+              + (hugs ? " — CTR 기준 직하" : "") + " · 분납 승인 여부 확인",
+            legal_hook: ("특정금융정보법 제4조의2제2항(분할보고) 준용 — 공공기관 수납 원장은 "
+              + "기관 내부통제·자체감사 근거(프리셋 legal_basis)로 판정"),
+            confidence: 0.8 });
+        });
+      });
     }
 
     // R2 단기 분할 이체
@@ -1809,7 +1852,7 @@
       const map = new Map();
       const order = [];
       alerts.forEach((a) => {
-        const m = String(a.rule).match(/^(R\d+b?)_/);
+        const m = String(a.rule).match(/^(R\d+[a-z]?)_/);
         const no = m ? m[1].replace(/^R/, "") : String(a.rule);
         if (!map.has(no)) { map.set(no, []); order.push(no); }
         map.get(no).push(a);
@@ -1819,7 +1862,7 @@
       return order.map((no) => {
         const list = map.get(no);
         const info = strRuleInfo(no);
-        const label = RULE_LABELS[no] || info.names[0] || String(list[0].rule);
+        const label = RULE_LABELS[no] || RULE_LABELS_SUB[no] || info.names[0] || String(list[0].rule);
         const sev = list.reduce((s, a) => (SEV_ORDER[a.severity] < SEV_ORDER[s] ? a.severity : s), "MEDIUM");
         const related = list.reduce((s, a) => s + (Number(a.windowCount) || 0), 0) || list.length;
         const amount = list.reduce((s, a) => s + (Number(a.windowSum) || Number(a.amount) || 0), 0);
@@ -2749,8 +2792,8 @@
       flt: flt("split" + n, `분할 이체 ${n + 1} · ${t.bank}`,
         (a) => a.subject === oSubject && /^R(2|3|8)/.test(a.rule)) }));
     const cash = L.atm.length ? add({ k: "cash", label: "현금 인출", amount: L.atmSum, g: { x: 730, y: 0, w: 274, h: 76 },
-      sub: `${L.atm.length}회 · 전체 기관`, rules: rulesFor(/^R(1|4|5)(_|b)/),
-      flt: flt("cash", `현금 인출 · R1·R4·R5`, (a) => /^R(1|4|5)(_|b)/.test(a.rule)) }) : null;
+      sub: `${L.atm.length}회 · 전체 기관`, rules: rulesFor(/^R(1[bc]?|4|5)_/),
+      flt: flt("cash", `현금 인출 · R1·R4·R5`, (a) => /^R(1[bc]?|4|5)_/.test(a.rule)) }) : null;
     const vn = vasp.length ? add({ k: "vasp", label: "가상자산 이체", amount: sum(vasp), g: { x: 730, y: 0, w: 274, h: 76 },
       sub: `${vasp.length}건 · VASP`, rules: rulesFor(/^R(6|9)/),
       flt: flt("vasp", `가상자산 이체 · R6·R9`, (a) => /^R(6|9)/.test(a.rule)) }) : null;

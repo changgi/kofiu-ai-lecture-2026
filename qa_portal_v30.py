@@ -102,7 +102,7 @@ def static_checks():
     check("심사기준 카드 4개", len(re.findall(r'<article class="crit-card">', idx)) == 4)
     check("4대 기준 이름 — 문제인식·구현·완성도·확산",
           all(f"<b>{k}</b>" in idx for k in ("문제인식", "구현", "완성도", "확산")))
-    nums = ("1,084,143건", "0 B", "516/516", "0.31초", "13", "7", "3종 ZIP", "120분",
+    nums = ("1,084,143건", "0 B", "527/527", "0.31초", "13", "7", "3종 ZIP", "120분",
             "5종", "9건→3경보", "2만 건")
     check("실측 수치 표기", all(n in idx for n in nums), [n for n in nums if n not in idx])
     links = ('href="#analyzer"', 'href="#masker"', 'href="#missions"',

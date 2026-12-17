@@ -231,7 +231,7 @@ async def agency_checks(base):
         page.on("console", lambda m: errs.append("console:" + m.text) if m.type == "error" else None)
         await page.goto(f"{base}/harness/#analyzer", wait_until="load")
         await page.wait_for_timeout(600)
-        check("프리셋 3종 로드", await page.evaluate("() => Object.keys(window.KOFIU_AGENCY_PRESETS||{}).length") == 3)
+        check("프리셋 3종 이상 로드", await page.evaluate("() => Object.keys(window.KOFIU_AGENCY_PRESETS||{}).length") >= 3)
         page.on("request", lambda r: reqs.append(r.url))
 
         for key, (tx, al, sc) in PRESET_EXPECT.items():
