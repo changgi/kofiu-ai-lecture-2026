@@ -6,8 +6,8 @@
 
 | claim | 값 | 등급 | 근거 |
 |---|---|---|---|
-| 장표 37장(다크 표지 5장 포함 · 5개 모듈) (L2/measured) | 36 장 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
-| 통합 검색 인덱스 209항목 (L2/measured) | 208 항목 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
+| 장표 37장(다크 표지 5장 포함 · 5개 모듈) (L2/measured) | 37 장 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
+| 통합 검색 인덱스 209항목 (L2/measured) | 209 항목 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
 | 하네스 검사 527/527 통과 (L2/measured) | 527 검사 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
 | 실무 프롬프트 12종(4분류) · 도구 추천 조합 18가지 (L2/measured) | 12 종 | B | https://github.com/changgi/kofiu-ai-lecture-2026/tree/main/prompts |
 | 설립 25주년 인트로 42초 · 1280×720 (L2/measured) | 42 초 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
