@@ -9,13 +9,13 @@
   'use strict';
 
   var DICT = {
-"33 의도적 마찰(사례)": "33 Intentional friction (case)",
+"33 서비스 두 개(사례)": "33 Two services (case)",
 "34 ANA 패키지": "34 The ANA package",
 "35 붙임 PDF": "35 Attached PDFs",
 "36 정리·퀴즈": "36 Wrap-up · quiz",
-"의도적 마찰 — AI는 멈추고, 사람은 설득": "Intentional friction — the AI stops, the person persuades",
-"카카오뱅크 「AI-Safety 콜봇」(도입 한 달 10만 건·이체취소율 +54%)과 우리가 만든 「Voice AML Desk」 — Twilio ConversationRelay 실시간 음성 준법 감독관. 라이브 +1 650-252-2401 · /simulator.": "KakaoBank's AI-Safety call bot (100k prevention notices in the first month, suspicious transfer cancellations up 54%) beside our Voice AML Desk — a live voice compliance supervisor on Twilio ConversationRelay. Call +1 650-252-2401 or open /simulator.",
-"33장 사례로 가기 →": "Go to the case (slide 33) →",
+"은행은 고객을, 우리는 담당자를 지킵니다": "Banks protect their customers; we protect the officers",
+"카카오뱅크 「AI-Safety 콜봇」(도입 첫 달 10만 건·이체 취소율 +54%)과 우리가 만든 「음성 자금세탁방지 상담 데스크」 — 전화 한 통으로 법 조문 근거까지, 개인정보는 자동으로 가립니다. 라이브 +1 650-252-2401.": "KakaoBank's AI-Safety call bot (about 100,000 notices in its first month, suspicious transfer cancellations up 54%) beside our Voice AML desk — statute citations over a single phone call, with personal data masked automatically. Live on +1 650-252-2401.",
+"33장 서비스 보기 →": "See the two services (slide 33) →",
 "10 글로벌 5 vs 한국 5": "10 Global five vs Korean five",
 "11 포피 v1.0": "11 Poppy v1.0",
 "22 MCP 주소": "22 MCP addresses",
@@ -160,7 +160,7 @@
 "ANA 실행방법 가이드 1쪽 미리보기": "ANA run guide, page 1 preview",
 "ANA 압축 해제 →": "Unzip ANA →",
 "ANA 패키지 받기": "Get the ANA package",
-"API · 플러그인 · 커넥터 · 스킬 · MCP 다섯 층을 비유로 구분하고, 추천 스택과 프롬프트 한 줄로 직접 만드는 법을 거쳐 하네스 팀 구성, ANA(앱을 고치는 에이전트), 에이전트에 브라우저를 붙이는 6가지 방법, 다중 은행 추적, 그리고 카카오뱅크 「AI-Safety 콜봇」과 우리가 만든 「Voice AML Desk」로 보는 의도적 마찰(AI는 멈추고 사람은 설득)까지 갑니다.": "Tell apart the five layers — API, plugin, connector, skill, MCP — with plain analogies, then build with a recommended stack and a single prompt line, and go on to assembling a harness team, ANA (an agent that repairs apps), six ways to give an agent a browser, multi-bank tracing, and intentional friction as seen in KakaoBank's AI-Safety call bot and our own Voice AML Desk (the AI stops, the person persuades).",
+"API · 플러그인 · 커넥터 · 스킬 · MCP 다섯 층을 비유로 구분하고, 추천 스택과 프롬프트 한 줄로 직접 만드는 법을 거쳐 하네스 팀 구성, ANA(앱을 고치는 에이전트), 에이전트에 브라우저를 붙이는 6가지 방법, 다중 은행 추적, 그리고 카카오뱅크가 고객을 지키는 서비스와 우리가 만든 음성 자금세탁방지 상담 데스크 — AI가 먼저 멈추고 사람이 마지막에 판단하는 두 서비스까지 갑니다.": "Tell apart the five layers — API, plugin, connector, skill, MCP — with plain analogies, then build with a recommended stack and a single prompt line, and go on to assembling a harness team, ANA (an agent that repairs apps), six ways to give an agent a browser, multi-bank tracing, and two services — KakaoBank protecting its customers and our own voice AML desk protecting the officer (the AI stops first, the person decides last).",
 "CSV는 Excel에서 바로 열리고, .doc는 Word·한글에서 [파일 → 불러오기]로 엽니다.": "The CSVs open straight in Excel; the .doc files open in Word or Hangul through [File → Import].",
 "Claude × Blender 3D 제작": "Claude × Blender 3D work",
 "Claude × Blender — 라이브·헤드리스 3D 제작": "Claude × Blender — live and headless 3D work",
