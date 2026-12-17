@@ -1,0 +1,75 @@
+  <section class="blk" id="onsite">
+    <div class="wrap">
+      <p class="eyebrow kicker">On-premise inference</p>
+      <h2>One Mac Studio, then a cluster — the local back end for a team</h2>
+      <p class="sub">A field experiment with a 512 GB workstation, not a product pitch. One machine runs a lightweight model all day and
+        attempts the large ones from SSD; when the queue is longer than one person, the machines are cabled together. Everything below
+        is what an isolated public or financial institution has to decide before buying.</p>
+
+      <div class="tablewrap">
+      <table>
+        <caption>Three ways to use the same device — one person, a team of four, and an institution</caption>
+        <thead><tr><th scope="col">Scope</th><th scope="col">What you run</th><th scope="col">What decides the experience</th></tr></thead>
+        <tbody>
+          <tr><td><b>One machine</b><br>an individual or a small team</td>
+            <td>About KRW 38 million for a workstation with 512 GB of unified memory at 1.2 TB/s. An MLX-based inference server
+              (oMLX) exposes an OpenAI-compatible endpoint, so coding agents such as Claude Code and OpenCode attach to it unchanged.</td>
+            <td>Memory is the licence to try: a 55 GB class model stays resident for everyday coding, while a 500 GB weight set is
+              served from SSD. The gap to the top commercial models on hard reasoning is real and is not hidden here.</td></tr>
+          <tr><td><b>Four people at once</b><br>the harder case</td>
+            <td>Each developer runs a coding agent that spawns several sub-agents, so the load is not four sessions but dozens.</td>
+            <td>Not capacity — contention. Memory bandwidth is shared, KV cache grows with every long conversation, and continuous
+              batching trades one person's first token for overall throughput. Prompt and queue observability becomes the new
+              "who is running which query on the database".</td></tr>
+          <tr><td><b>N machines</b><br>an institution</td>
+            <td>Thunderbolt 5 RDMA (macOS 26.2 and later) with MLX distributed (jaccl) or exo turns several Macs into one model:
+              a fully connected mesh, one cable per pair, four machines needing six cables.</td>
+            <td>Three gains. A memory pool large enough to hold a model no single unit can; node-level separation so each department
+              gets its own bandwidth and cache; and incremental purchase — validate on one unit, add units as demand is proven, instead
+              of a dedicated GPU room with cooling and a one-off capital outlay.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="lead-line"><b>The package already deployed joins here.</b> The ANA stand-alone bundle — the KoFIU harness,
+        R1–R13 detection rules, the 0-byte PII masker and the harness-100 skill set — already runs offline on a Windows or Linux PC.
+        Point it at a Mac Studio inference endpoint and the analysis, coding and document-review agents run entirely on premises with
+        zero bytes leaving for an external API. An individual uses one machine and ANA directly; an institution gives every department
+        the same ANA build against a shared cluster endpoint.</div>
+
+      <h3 style="margin-top:26px">Subscription API versus local — four axes, one decision</h3>
+      <div class="tablewrap">
+      <table>
+        <caption>What changes when the inference moves inside the building</caption>
+        <thead><tr><th scope="col">Axis</th><th scope="col">Subscription · API</th><th scope="col">Mac Studio local + ANA</th></tr></thead>
+        <tbody>
+          <tr><td><b>Cost structure</b></td>
+            <td>Zero to start, then a monthly bill that keeps growing with people, sub-agents and long contexts.</td>
+            <td>A one-off hardware cost, then no token fee — electricity and operations only. Judged on cost per completed task,
+              not on the invoice.</td></tr>
+          <tr><td><b>Isolation and security</b></td>
+            <td>Every prompt leaves for an external API; personal data and internal documents meet a transfer restriction first.</td>
+            <td>Zero bytes out. ANA masks identifiers locally, and the model itself runs inside the isolated network, so classified
+              work does not need an exemption.</td></tr>
+          <tr><td><b>Performance and operations</b></td>
+            <td>Frontier models immediately, no operations burden — and the model, price and policy change under you whenever
+              the vendor decides.</td>
+            <td>Scale from one unit to N as demand is proven; someone must watch bandwidth, KV cache and queue depth; the largest
+              local models still trail the best hosted ones.</td></tr>
+          <tr><td><b>Decision</b></td>
+            <td colspan="2">Not a replacement but a division of labour. Measure cost per finished task — hardware depreciation plus
+              staff hours, not tokens saved. Keep isolated and repetitive work local (Mac Studio plus ANA); keep hard architecture
+              and verification on a subscription model. Where security dominates, an N-machine cluster internalises the capability
+              instead of renting it.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p class="src">Sources — the field experiment account shared by the instructor (December 2026) ·
+        <a href="https://support.apple.com/guide/deployment/rdma-over-thunderbolt-depc4b0f3f4f/web" target="_blank" rel="noopener">Apple TN3205, RDMA over Thunderbolt</a>
+        (macOS 26.2 and later) · MLX distributed (jaccl) and <a href="https://github.com/exo-explore/exo" target="_blank" rel="noopener">exo</a>
+        · Apple Machine Learning Research, “Local and Distributed Large LLM Inference with MLX and RDMA on Mac Studio” (15 October 2026).
+        Prices and model sizes are quoted from the case and public material, not measured inside an institution. Slide 09 of the Korean deck.</p>
+    </div>
+  </section>
+
