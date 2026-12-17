@@ -23,7 +23,7 @@ AI 신뢰성 사실 라벨(AI-TFL)로 **어느 정도 믿어도 되는지**를 �
 |---|---|---|---|
 | 장표 33장(다크 표지 5장 포함 · 5개 모듈) (L2/measured) | 33 장 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
 | 통합 검색 인덱스 205항목 (L2/measured) | 205 항목 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
-| 하네스 검사 357/357 통과 (L2/measured) | 357 검사 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
+| 하네스 검사 516/516 통과 (L2/measured) | 516 검사 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
 | 실무 프롬프트 12종(4분류) · 도구 추천 조합 18가지 (L2/measured) | 12 종 | B | https://github.com/changgi/kofiu-ai-lecture-2026/tree/main/prompts |
 | 설립 25주년 인트로 42초 · 1280×720 (L2/measured) | 42 초 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
 | 배포 PDF 8종 · 카드뉴스 5컷(1080×1080) (L2/measured) | 5 컷 | B | https://github.com/changgi/kofiu-ai-lecture-2026/tree/main/case-somungi/carousel |
@@ -133,8 +133,20 @@ AI 신뢰성 사실 라벨(AI-TFL)로 **어느 정도 믿어도 되는지**를 �
 | 실무 프롬프트 워크북 | A4 16쪽 `.doc` | `prompts/#workbook` — 부서 6·난이도 3 필터 → 프롬프트 전문 12종 + Q&A 21문항 + 망분리 6 + 체크 8 · WordML·UTF-8 BOM·0B |
 | 통합 검색 인덱스 | 207항목 | 장표 35 · 페이지 절 86 · 자료 11 · 도구·용어 75 (`assets/search-index.js`, 장표는 덱에서 자동 추출) |
 | 도구 추천 조합 | 18가지 (3×3×2) | 포털 `#tool-finder` |
-| 하네스 검사 | 357/357 | `kofiu-harness` — 2026-12-17 `python3 scripts/run_all_tests.py` 실측 합계(스위트 8종) |
+| 하네스 검사 | 516/516 | `kofiu-harness` — 2026-12-17 22:15 `python3 scripts/run_all_tests.py --fast` 실측 합계(스위트 12종 · 0 실패 · 0 건너뜀) |
 | 배포 PDF | 8종 | 계획서 · 소문기 · 실행 가이드 · 실무 매뉴얼 · Q&A · 큐시트 · 치트시트 · 전체 강의안 |
+
+## 2026-12-17 (3)
+
+하네스 검사 수 통일 — `417` · `357` → **`516`** (전 표면 · 실측)
+
+`kofiu-harness` 최신 main(`394f227`, 2026-12-17)과 이 저장소를 나란히 두고 통합 테스트를 그대로 돌린 값으로 맞췄습니다. 이전 표기(`417`은 12-04, `357`은 12-17 오전)는 **캠코 프리셋 38검사와 발행 게이트 리팩터링 이전 값**이라 지금 실측이 아닙니다. `kofiu-harness`의 `scripts/doc_sync_facts.json`도 `526`·`357`·`417`을 stale로 잡고 있습니다.
+
+- **실측 근거** — `python3 scripts/run_all_tests.py --fast` → `46 + 41 + 37 + 28 + 121 + 46 + 26 + 47 + 17 + 14 + 55 + 38 = **516**` (스위트 12종 · 실패 0 · **건너뜀 0**). `--edge`까지 돌리면 **687**(+171 엣지 스트레스). 하네스만 단독 클론하면 자산 의존 3개 suite가 SKIP 되어 **395**입니다.
+- **표면** — 포털(`index.html`) · 영문판(`/en/`) · FAQ(검사 구성 표를 **12행**으로 다시 적음) · 퀴즈 · `/harness/`(한글·영문) · 시각 가이드(도해 SVG 텍스트 포함) · 확장 가이드 · 웹 덱 27·33장과 발표자 노트 · `/presenter/`(`deck-data.js`·`qa-data.js`) · `i18n.js` 사전 · 통합 검색 인덱스 207항목 · `docs/claims.json` · AI 신뢰성 사실 라벨 3종 · `agency-presets/`(kofiu.json·agency-presets.js) · `qa_portal_v30.py`.
+- **발표자료 재생성** — 네이티브 PPTX는 도형 좌표를 그대로 두고 `<a:t>` 런 텍스트만 바꿨습니다(26·32장 5곳 + 노트 3장 · 레이아웃 변화 0) · PDF **35쪽·30쪽** · 장표 PNG **35장**을 덱에서 다시 떴습니다.
+- **검증** — `tools/check_deck.py` **35장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0**(1920×1080) · `qa_portal_v33.py` **119/119** · `check_lang_boot` 18/18 · `lang_boot_patch --check --strict` 0건 · `build_presenter --check` 최신(장표 35·큐시트 36구간) · `build_search_index --check` 최신 · `qa_package_v34.py` **134/137**(실패 3건은 `/harness/` 가로 넘침으로 **12-17 이전 커밋에서도 동일** — 이번 변경과 무관).
+- **영상 표기** — 1분 54초 〈화룡진군〉 MP4·자막은 12-07 렌더 그대로라 카드에 `417 / 417`이 박혀 있습니다. 화면과 어긋나지 않게 포털의 구간 버튼·설명에서 숫자 표기만 **`회귀 검사`**로 바꿨습니다(BGM 원본이 있어 516으로 다시 렌더할 수는 있습니다).
 
 ## 2026-12-17 (2)
 
@@ -160,6 +172,7 @@ AI 신뢰성 사실 라벨(AI-TFL)로 **어느 정도 믿어도 되는지**를 �
 - **사실 확인** — Sierra `sierra.ai/blog/poppy-in-korea`(2026-12-17) · `personalagentprotocol.org` 스펙 1.0(2026-11-14 발행)·Operations 확장 v3 · ZDNet Korea(2026-12-17). 카카오뱅크가 합류 발표 당일 밝힌 「외부 AI 에이전트에 금융서비스를 개방하는 것은 아니다」를 카드로 남겨, **표준 참여와 서비스 개통은 다르다**는 선을 장표에 그대로 적었습니다.
 - **정합성** — 쪽번호 `01/34`~`34/34` · 목차 재생성(34항목) · HUD·오버뷰·meta 34장 · 섹션 꼬리말 `장표 07–11 · 19분` / `13–15` / `17–18` / `20–34` · 인쇄 쪽번호 분모 `/ 26` → `/ 29` · TK_REC에 11장 3분 삽입(07장 6→5 · 09장 4→3 · 10장 3→2, 합계 103분 유지) · MODULE 02 표지 노트 「네 장」 → 「다섯 장」.
 - **수치 동기화(실측)** — `kofiu-harness` `python3 scripts/run_all_tests.py` = **357개**(스위트 8종: 46·41·37·121·26·17·14·55, 0 실패). 포털·덱 퀴즈·FAQ·하네스·영문판·i18n 사전의 `417` 표기를 357로 바꾸고, FAQ 검사 구성 표도 실측 스위트로 다시 적었습니다. `--edge`까지 돌리면 **528개**(+171 엣지 스트레스). (`--verify` 단독은 122개 — 종전과 같습니다.)
+  → 같은 날 (3)에서 **516개**로 다시 맞췄습니다(캠코 프리셋 38검사 포함 · 스위트 12종 · `--edge` 687). 아래 「2026-12-17 (3)」 참조.
 - **검색 인덱스** — `tools/build_search_index.py` 재생성 205 → **206항목**(장표 34). showcase의 204항목 표기도 206으로 통일.
 - **동선** — 포털 퀵카드(실습 → 모바일 CSV 체험 · 설치 카드 → 1분 온보딩), `practice/` 4장 끝, `harness/` 푸터에 링크를 걸고 이 문서의 잘못된 경로(`mobile-csv.html`)를 `docs/mobile-csv.html`로 바로잡았습니다.
 - **검증** — `tools/check_deck.py` **34장 · OUT OF BOUNDS 0**(잘림 7건은 09장 아바타 이미지의 기존 값) · 포털 `scripts/check_lang_boot.py` 14/14 · `lang_boot_patch.py --check --strict` 0건 · 장표 11 PNG 1920×1080 육안 확인(`deliverables/kofiu-poppy-20261217/`).
@@ -359,7 +372,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | `assets/lecture/previews/` | 장표에 삽입된 실제 사이트·앱 캡처 34종 + 시각 가이드 도해 3종 |
 | `assets/plan/` | 공식 교육계획서 — PDF · HWPX · MD, 페이지 미리보기 |
 | `assets/docs/` | ANA 스탠드얼론 실행 가이드(10쪽) · 실무 매뉴얼(8쪽) · **120분 실강연 큐시트**(A4 9쪽) · **수강생 1쪽 치트시트** · **현장 Q&A 예상답변집**(8쪽) + 1쪽 미리보기 |
-| `harness/` | **KoFIU 전용 하네스** — 무전송 분석기(R1~R13 · 탐지 민감도 3단 · **⚙️ 규칙 임계치 직접 조정(15항목 즉시 재분석 · `agency_profile.json` → CLI `--rules`)** · **📂 다중 엑셀 일괄 병합(기관명 자동 추론·개별 제거)** · **🛡️ 0B 무전송 실증 모니터** · 열 매핑 · 타 기관 1분 체험 · SVG 자금 흐름 · CSV · STR 초안 · A4 리포트 인쇄) · **0바이트 개인정보 마스킹·비식별화(`#masker`)** · 법령 탐색기 · **🏛️ 타 기관 3종 프리셋 1클릭 전환(금융정보분석원·관세청·공정위 · 표본 내장 · 네트워크 0)** · **🎯 1분 핵심 시연 투어(심사위원·초심자 3단계)** · **🎬 30초 원클릭 자동 시연(6개 기관 52건 → 0B 마스킹 → 23경보 → STR 공문서 .doc 미리보기 · 15초 완주)** · **📊 4대 심사기준 실측 근거 패널(문제인식·구현·완성도·확산 · 수치·바로가기)** · **📄 공문서 보고서(.doc) 원클릭(공문서 서식·0B 실증 서명)** · **🎯 실전 실습 미션 5종(직접 조작 자동 채점 · 5/5 수료 배지·인증 코드·요약 리포트)** · **⚡ 60초 KoFIU AI 보안·실무 핵심 퀴즈 5문항(망분리·0바이트·R1~R13·특금법 조문·결재 전 검증 · 즉시 채점·해설)** · **🎓 특강 이수 확인서·실습 결과 요약서(.doc · WordprocessingML·UTF-8 BOM · 소속·성명+미션 5종 현황+퀴즈 자가진단 · 브라우저 로컬 생성 0B)** · **🧭 현업 AI 도입 자가진단 5문항(업무 유형·데이터 민감도·망분리 환경·반복 보고서 빈도·팀 AI 경험 → 즉시 100점 환산 준비도·등급·추천 하네스 기능 3종 순위 + A4 「우리 부서 AI 현업 도입 자가진단 결과서」(.doc) · 브라우저 로컬 생성 0B)** · **📝 현업 AI 적용 계획서(.doc · 부서 5종+등급 A/B/C+실행 흐름·프롬프트 선택 → 적용 목표·보안 체크리스트 8항목·4주 실행 계획 · 브라우저 로컬 생성 0B)** · **📄 개인정보 비식별 처리 확인서(.doc · 마스킹 실행 직후 항목별 건수+0바이트 비전송 실측+KST+담당자·확인자 결재란 → A4 공문서형 · 브라우저 로컬 생성 0B)** · 시각적 아키텍처 가이드, 에이전트 4 · 스킬 5 · **검사 357개**, ZIP 배포 |
+| `harness/` | **KoFIU 전용 하네스** — 무전송 분석기(R1~R13 · 탐지 민감도 3단 · **⚙️ 규칙 임계치 직접 조정(15항목 즉시 재분석 · `agency_profile.json` → CLI `--rules`)** · **📂 다중 엑셀 일괄 병합(기관명 자동 추론·개별 제거)** · **🛡️ 0B 무전송 실증 모니터** · 열 매핑 · 타 기관 1분 체험 · SVG 자금 흐름 · CSV · STR 초안 · A4 리포트 인쇄) · **0바이트 개인정보 마스킹·비식별화(`#masker`)** · 법령 탐색기 · **🏛️ 타 기관 3종 프리셋 1클릭 전환(금융정보분석원·관세청·공정위 · 표본 내장 · 네트워크 0)** · **🎯 1분 핵심 시연 투어(심사위원·초심자 3단계)** · **🎬 30초 원클릭 자동 시연(6개 기관 52건 → 0B 마스킹 → 23경보 → STR 공문서 .doc 미리보기 · 15초 완주)** · **📊 4대 심사기준 실측 근거 패널(문제인식·구현·완성도·확산 · 수치·바로가기)** · **📄 공문서 보고서(.doc) 원클릭(공문서 서식·0B 실증 서명)** · **🎯 실전 실습 미션 5종(직접 조작 자동 채점 · 5/5 수료 배지·인증 코드·요약 리포트)** · **⚡ 60초 KoFIU AI 보안·실무 핵심 퀴즈 5문항(망분리·0바이트·R1~R13·특금법 조문·결재 전 검증 · 즉시 채점·해설)** · **🎓 특강 이수 확인서·실습 결과 요약서(.doc · WordprocessingML·UTF-8 BOM · 소속·성명+미션 5종 현황+퀴즈 자가진단 · 브라우저 로컬 생성 0B)** · **🧭 현업 AI 도입 자가진단 5문항(업무 유형·데이터 민감도·망분리 환경·반복 보고서 빈도·팀 AI 경험 → 즉시 100점 환산 준비도·등급·추천 하네스 기능 3종 순위 + A4 「우리 부서 AI 현업 도입 자가진단 결과서」(.doc) · 브라우저 로컬 생성 0B)** · **📝 현업 AI 적용 계획서(.doc · 부서 5종+등급 A/B/C+실행 흐름·프롬프트 선택 → 적용 목표·보안 체크리스트 8항목·4주 실행 계획 · 브라우저 로컬 생성 0B)** · **📄 개인정보 비식별 처리 확인서(.doc · 마스킹 실행 직후 항목별 건수+0바이트 비전송 실측+KST+담당자·확인자 결재란 → A4 공문서형 · 브라우저 로컬 생성 0B)** · 시각적 아키텍처 가이드, 에이전트 4 · 스킬 5 · **검사 516개**, ZIP 배포 |
 | `harness/visual-guide.html` | 시각적 아키텍처 가이드 — Maarten 6축 · 7개 SVG 도해 · 그림마다 `SVG 저장`/`PNG 저장 ×2` · `PDF 저장 / 인쇄`(A4 약 14쪽) |
 | `browser-agents/` | **AI 에이전트용 브라우저 도구 6종 비교** — 컴퓨터 유즈 vs 브라우저 유즈 3계층, 인라인 SVG 두 축, 6종 카드·비교표, **빅테크 크롬 에디션 3사**(Claude in Chrome · Gemini in Chrome · ChatGPT 확장), 상황별 선택, 보안 8체크, 용어 11개, **2026-12 실시간 컴퓨터 유즈(Groktimus·Skydive)** (S25 상세판) |
 | `blender/` | **Claude × Blender — 라이브·헤드리스 3D 제작 5원칙** — 연결 2방식(라이브·헤드리스, 세팅 A·B·C, 헤드리스 규칙 3), 프롬프트가 아니라 **숫자 5원칙**(물건 구분 · 직무 기술서 · 직교뷰 3장 · `parts.json` · 1 프롬프트 = 1 부품 · 최대 3바퀴), 감독·일꾼 역할 분담, 처방전 4, **부품 프롬프트 조립기**·**최종 검수 8항목**(브라우저 로컬·0B), 출처 표기 |
@@ -606,7 +619,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 ## 검증
 
 ```bash
-# ① 하네스 통합 테스트 — 357/357
+# ① 하네스 통합 테스트 — 516/516
 cd repos/kofiu-harness && bash scripts/run_all_tests.sh
 
 # ② 포털 검색·추천기 브라우저 점검
@@ -669,7 +682,7 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 ```
 
 `check_rehearsal.py`가 보는 것:
-1. `run_all_tests.sh` — **357/357**
+1. `run_all_tests.sh` — **516/516**
 2. 라이브 **11개 페이지 + 5개 PDF + 4개 ZIP** (`https://kofiu.archives.ai.kr`) — HTTP 200 · 최신 문구 · **로컬 파일과 SHA 일치**
 3. `kofiu-ana-standalone.zip` — `testzip` 무결성 · 필수 구성원 12종 · 금지 항목(`__pycache__`·`.git`) 0
 4. 로컬 산출물 — 포털·검색 인덱스·웹 덱·PDF·ZIP·퀴즈·슬라이드 PNG 35장
@@ -745,7 +758,7 @@ cd ../ui-craft-harness && python3 tests/verify_ui_craft.py --url https://kofiu.a
 ## ANA 스탠드얼론 올인원 패키지
 
 구글 드라이브 배포 폴더: <https://drive.google.com/drive/folders/1gfsO1tI_j9Z7i5p3t1gsPFHhf02yG4AK>
-`start.bat`(Windows)·`start.sh`(macOS/Linux), KoFIU 하네스(에이전트 4·스킬 5·타 기관 프리셋 3종·검사 357개), revfactory harness + harness-100,
+`start.bat`(Windows)·`start.sh`(macOS/Linux), KoFIU 하네스(에이전트 4·스킬 5·타 기관 프리셋 3종·검사 516개), revfactory harness + harness-100,
 6개 기관 실습 데이터, 실행 가이드·실무 매뉴얼·현장 Q&A, 타 기관 확장 가이드가 한 묶음입니다.
 
 ```bash
