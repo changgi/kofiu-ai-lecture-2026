@@ -136,6 +136,17 @@ AI 신뢰성 사실 라벨(AI-TFL)로 **어느 정도 믿어도 되는지**를 �
 | 하네스 검사 | 516/516 | `kofiu-harness` — 2026-12-17 22:15 `python3 scripts/run_all_tests.py --fast` 실측 합계(스위트 12종 · 0 실패 · 0 건너뜀) |
 | 배포 PDF | 8종 | 계획서 · 소문기 · 실행 가이드 · 실무 매뉴얼 · Q&A · 큐시트 · 치트시트 · 전체 강의안 |
 
+## 2026-12-17 (4)
+
+`/harness/` 가로 넘침 3건 수정 — **qa_package_v34 137/137**
+
+12-17 (3)에서 「이번 변경과 무관」으로 남겨 둔 실패 3건(`/harness/` 360·1440·1920 가로 넘침)을 실제로 고쳤습니다. 원인은 두 곳이었고, 라이브 화면에서는 눈에 보이는 결함이었습니다.
+
+- **데스크톱 내비** — 링크 **22개**(총 **1,277px**)가 1,200px 컨테이너 한 줄에 들어가야 했는데 들어가지 않아 링크가 화면 밖으로 밀렸습니다(1440에서 `nav.links` 오른쪽 끝 **1,549px** · 1920에서 `nav-cta` **2,096px**). 브랜드가 두 줄로 접히고 「하네스 내려받기」 버튼은 화면 밖이었습니다. → 1181px 이상에서 바를 화면 폭까지 넓히고(`.nav-in{max-width:none}`) 브랜드·버튼은 줄지 않게(`flex:0 0 auto`) 두었습니다. 1920에서는 전 링크가 한 줄에 서고, 그보다 좁으면 **링크 줄만** 가로 스크롤하며 넘칠 때에만 오른쪽 끝을 흐리게(`is-scroll` 페이드 · 스크립트 5줄) 합니다. 폭에 따라 맞춰 둔 간격 미디어쿼리 6줄은 지웠습니다.
+- **Z3 절 3열 격자** — `#z3`의 `crit-grid` 가 인라인 `repeat(3,1fr)` 이라 미디어쿼리를 이기고, 360px에서 칸 폭이 **92px**로 눌려 글자가 칸을 넘었습니다(오른쪽 끝 **377px**). → 인라인 스타일을 `.cols3` 클래스로 옮기고, 1040px 이하 2열(칸 사이 위 구분선) · 620px 이하 1열로 내려가게 했습니다. 칸에는 `min-width:0`.
+- **검증** — `qa_package_v34.py` **137/137**(실패 0) · `qa_portal_v33.py` **119/119** · `check_lang_boot` 18/18 · `lang_boot_patch --check --strict` 0건 · `tools/check_deck.py` 35장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0 · `build_search_index --check` 207항목 최신 · `build_presenter --check` 최신(35장·36구간) · **320~2,560px 25개 폭 스윕 가로 넘침 0**(`/harness/`·`/harness/en.html`) · 콘솔 오류 0.
+- **영문판** — `harness/en_build.py` 로 `/harness/en.html` 의 CSS 를 같은 값으로 다시 뽑았습니다(링크 12개라 페이드 없이 한 줄).
+
 ## 2026-12-17 (3)
 
 하네스 검사 수 통일 — `417` · `357` → **`516`** (전 표면 · 실측)
@@ -145,7 +156,7 @@ AI 신뢰성 사실 라벨(AI-TFL)로 **어느 정도 믿어도 되는지**를 �
 - **실측 근거** — `python3 scripts/run_all_tests.py --fast` → `46 + 41 + 37 + 28 + 121 + 46 + 26 + 47 + 17 + 14 + 55 + 38 = **516**` (스위트 12종 · 실패 0 · **건너뜀 0**). `--edge`까지 돌리면 **687**(+171 엣지 스트레스). 하네스만 단독 클론하면 자산 의존 3개 suite가 SKIP 되어 **395**입니다.
 - **표면** — 포털(`index.html`) · 영문판(`/en/`) · FAQ(검사 구성 표를 **12행**으로 다시 적음) · 퀴즈 · `/harness/`(한글·영문) · 시각 가이드(도해 SVG 텍스트 포함) · 확장 가이드 · 웹 덱 27·33장과 발표자 노트 · `/presenter/`(`deck-data.js`·`qa-data.js`) · `i18n.js` 사전 · 통합 검색 인덱스 207항목 · `docs/claims.json` · AI 신뢰성 사실 라벨 3종 · `agency-presets/`(kofiu.json·agency-presets.js) · `qa_portal_v30.py`.
 - **발표자료 재생성** — 네이티브 PPTX는 도형 좌표를 그대로 두고 `<a:t>` 런 텍스트만 바꿨습니다(26·32장 5곳 + 노트 3장 · 레이아웃 변화 0) · PDF **35쪽·30쪽** · 장표 PNG **35장**을 덱에서 다시 떴습니다.
-- **검증** — `tools/check_deck.py` **35장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0**(1920×1080) · `qa_portal_v33.py` **119/119** · `check_lang_boot` 18/18 · `lang_boot_patch --check --strict` 0건 · `build_presenter --check` 최신(장표 35·큐시트 36구간) · `build_search_index --check` 최신 · `qa_package_v34.py` **134/137**(실패 3건은 `/harness/` 가로 넘침으로 **12-17 이전 커밋에서도 동일** — 이번 변경과 무관).
+- **검증** — `tools/check_deck.py` **35장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0**(1920×1080) · `qa_portal_v33.py` **119/119** · `check_lang_boot` 18/18 · `lang_boot_patch --check --strict` 0건 · `build_presenter --check` 최신(장표 35·큐시트 36구간) · `build_search_index --check` 최신 · `qa_package_v34.py` **134/137**(실패 3건은 `/harness/` 가로 넘침으로 **12-17 이전 커밋에서도 동일** — 이번 변경과 무관) → 같은 날 (4)에서 **137/137** 로 마무리.
 - **영상 표기** — 1분 54초 〈화룡진군〉 MP4·자막은 12-07 렌더 그대로라 카드에 `417 / 417`이 박혀 있습니다. 화면과 어긋나지 않게 포털의 구간 버튼·설명에서 숫자 표기만 **`회귀 검사`**로 바꿨습니다(BGM 원본이 있어 516으로 다시 렌더할 수는 있습니다).
 
 ## 2026-12-17 (2)

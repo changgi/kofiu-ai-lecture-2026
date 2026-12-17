@@ -58,6 +58,21 @@ header.nav{position:sticky;top:0;z-index:60;background:rgba(7,11,20,.82);
 nav.links{margin-left:auto;display:flex;gap:22px;font-size:13px;color:var(--muted)}
 nav.links a{padding:3px 0;border-bottom:1px solid transparent;transition:.18s;white-space:nowrap}
 nav.links a:hover,nav.links a.on{color:var(--ink);border-bottom-color:var(--gold)}
+/* 데스크톱 내비 — 링크 22개는 1200 컨테이너 한 줄에 들어가지 않는다(실측 1,277px).
+   바를 화면 폭까지 넓혀 1920에서 전 링크가 한 줄에 서고, 그보다 좁으면 링크 줄만
+   가로로 스크롤한다. 브랜드·버튼은 줄지 않고, 페이지 가로 넘침은 0이다. */
+.brand{flex:0 0 auto;white-space:nowrap}
+.nav-tour,.nav-cta{flex:0 0 auto}
+@media(min-width:1181px){
+  .nav-in{max-width:none;gap:20px}
+  nav.links{flex:1 1 auto;min-width:0;gap:12px;font-size:12.5px;align-items:center;
+    overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;padding:2px 0}
+  nav.links::-webkit-scrollbar{display:none}
+  /* 넘칠 때만 오른쪽 끝을 흐리게 — nav 스크립트가 is-scroll 을 붙인다 */
+  nav.links.is-scroll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+}
 .nav-tour{display:none;font-size:12.5px;font-weight:700;color:var(--gold2);border:1px solid rgba(212,175,55,.5);
   padding:7px 12px;border-radius:2px;white-space:nowrap;cursor:pointer;transition:.18s;background:rgba(212,175,55,.06)}
 .nav-tour:hover{background:rgba(212,175,55,.16);border-color:var(--gold)}
@@ -65,13 +80,6 @@ nav.links a:hover,nav.links a.on{color:var(--ink);border-bottom-color:var(--gold
 .nav-cta{font-size:12.5px;font-weight:700;color:#0A101C;background:var(--gold);padding:8px 14px;border-radius:2px;
   white-space:nowrap;transition:.18s}
 .nav-cta:hover{background:var(--gold2)}
-@media(max-width:1320px){nav.links{gap:11px;font-size:12.5px}.nav-in{gap:16px}}
-/* 1321~1839px — 링크 17개가 1920 화면에서도 한 줄에 들어오도록 간격을 좁혀 둔다(가로 넘침 0) */
-@media(min-width:1321px) and (max-width:1839px){nav.links{gap:12px}}
-@media(min-width:1840px){nav.links{gap:12px}.nav-in{gap:20px}}
-@media(max-width:1240px){nav.links{gap:11px;font-size:12px}.nav-in{gap:14px}}
-@media(max-width:1400px){nav.links{gap:8px;font-size:11.5px}.nav-in{gap:14px}}
-@media(min-width:1081px) and (max-width:1190px){nav.links a[href="visual-guide.html"]{display:none}}
 @media(max-width:1180px){nav.links{display:none}}
 /* 모바일 메뉴 — 390px에서도 같은 링크가 닿는다 */
 .mnav{display:none}
@@ -385,6 +393,9 @@ footer a{color:var(--muted)}
 /* ── 4대 심사기준 실측 근거 패널 ───────────────────────────────── */
 #criteria{padding:62px 0 66px;background:#0A101C}
 .crit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2)}
+/* 3열 변형(Z3 절) — 좁은 화면에서 2열·1열로 내려간다. 칸은 min-width:0 으로 줄어든다. */
+.crit-grid.cols3{grid-template-columns:repeat(3,1fr)}
+.crit-grid>.crit{min-width:0}
 .crit-card{background:var(--panel);padding:24px 22px 20px;display:flex;flex-direction:column;position:relative;transition:background .2s}
 .crit-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--line2);transition:.2s}
 .crit-card:hover{background:var(--panel2)}
@@ -406,6 +417,12 @@ footer a{color:var(--muted)}
 @media(max-width:1040px){.crit-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.crit-grid{grid-template-columns:1fr}.crit-card{padding:20px 17px 18px}
   #criteria{padding:46px 0 50px}.crit-num b{font-size:14.5px}}
+/* 3열 변형(Z3 절) — 좁은 화면은 2열·1열로 내려가고, 1px 격자선 대신 위 구분선으로 나눈다 */
+@media(max-width:1040px){
+  .crit-grid.cols3{grid-template-columns:repeat(2,1fr);gap:0;background:none;border:0;column-gap:26px}
+  .crit-grid.cols3>.crit{padding:15px 0 4px;border-top:1px solid var(--line2)}
+}
+@media(max-width:620px){.crit-grid.cols3{grid-template-columns:1fr}}
 
 /* ── 30초 자동 시연 무대 ─────────────────────────────────────── */
 .sr-stage{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(1120px,calc(100vw - 24px));
@@ -2600,7 +2617,7 @@ body.sr-on .ms-toast{display:none}
       <p>CTR 기준금액을 1천만원에서 2천만원으로 올리면, 900만원·2회 거래는 종전 경보에서 정상으로 떨어집니다.
          표본으로는 안 보이는 사각지대를 <b>로컬 Z3</b>가 경계값에서 찾아냅니다. 외부 LLM 전송은 0바이트입니다.</p>
     </div>
-    <div class="crit-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="crit-grid cols3">
       <div class="crit">
         <p class="crit-k">무엇을 하나</p>
         <h3>R1~R13을 술어로</h3>
@@ -3234,6 +3251,13 @@ $("#next").addEventListener("click",()=>go(idx+1));
 // nav active + reveal
 const secs=[...document.querySelectorAll("section[id]")];
 const navLinks=[...document.querySelectorAll("nav.links a")];
+// 링크 줄이 화면 폭보다 길 때만 오른쪽 페이드(넘침 0 · 1920은 페이드 없음)
+const navStrip=document.querySelector("nav.links");
+function markNavScroll(){if(!navStrip)return;
+  navStrip.classList.toggle("is-scroll",navStrip.scrollWidth>navStrip.clientWidth+1)}
+markNavScroll();
+addEventListener("resize",()=>requestAnimationFrame(markNavScroll),{passive:true});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(markNavScroll);
 const io=new IntersectionObserver(es=>{
   es.forEach(e=>{if(e.isIntersecting){
     navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));
