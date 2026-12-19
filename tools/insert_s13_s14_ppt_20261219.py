@@ -341,7 +341,7 @@ def main() -> int:
     all_now = list(ids)
     id13, id14 = all_now[-2], all_now[-1]
     desired = old[: AT - 1] + [id13, id14] + old[AT - 1:]
-    assert len(desired) == TOTAL, len(desired)
+    assert len(desired) == TOTAL, len(desired)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치 도구의 패치 전제 확인(보안 검증 아님)
     for e in list(ids):
         ids.remove(e)
     for e in desired:

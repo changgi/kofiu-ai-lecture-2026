@@ -50,7 +50,7 @@
 "35 붙임 PDF": "35 Attached PDFs",
 "36 정리·퀴즈": "36 Wrap-up · quiz",
 "은행은 고객을, 우리는 담당자를 지킵니다": "Banks protect their customers; we protect the officers",
-"카카오뱅크 「AI-Safety 콜봇」(도입 첫 달 10만 건·이체 취소율 +54%)과 우리가 만든 「음성 자금세탁방지 상담 데스크」 — 전화 한 통으로 법 조문 근거까지, 개인정보는 자동으로 가립니다. 라이브 +1 650-252-2401.": "KakaoBank's AI-Safety call bot (about 100,000 notices in its first month, suspicious transfer cancellations up 54%) beside our Voice AML desk — statute citations over a single phone call, with personal data masked automatically. Live on +1 650-252-2401.",
+"카카오뱅크 「AI-Safety 콜봇」(도입 첫 달 10만 건·이체 취소율 +54%)과 우리가 만든 「음성 자금세탁방지 상담 데스크」 — 전화 한 통으로 법 조문 근거까지, 개인정보는 자동으로 가립니다. 라이브 +1 650-252-2401.": "KakaoBank's AI-Safety call bot (about 100,000 notices in its first month, suspicious transfer cancellations up 54%) beside our Voice AML desk — statute citations over a single phone call, with personal data masked automatically. Live on +1 650-252-2401.",  // nextsast:ignore ULTRA-PII-KR-005 — 강의 소개 문구 속 미국 전화번호(+1 650-252-2401)이며 계좌번호가 아님
 "36장 서비스 보기 →": "See the two services (slide 36) →",
 "11 글로벌 5 vs 한국 6": "11 Global five vs Korean six",
 "11 포피 v1.0": "11 Poppy v1.0",
@@ -785,7 +785,7 @@
     if (!KO.test(s)) return null;
     var out = s;
     for (var i = 0; i < RULES.length; i++) {
-      try { out = out.replace(new RegExp(RULES[i][0], RULES[i][1] || 'g'), RULES[i][2]); } catch (e) {}
+      try { out = out.replace(new RegExp(RULES[i][0], RULES[i][1] || 'g'), RULES[i][2]); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 정적 규칙 표의 정규식 컴파일 실패만 건너뛰는 의도적 가드
     }
     return KO.test(out) || out === s ? null : out;
   }
@@ -841,7 +841,7 @@
       // A block that contains links or buttons is replaced only when the EN edition
       // carries its own <a> markup (interactive parts would otherwise be lost).
       if (el.querySelector(GUARD) && t.indexOf('<a ') === -1) continue;
-      el.innerHTML = t;
+      el.innerHTML = t;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 번역 사전(정적 상수)의 값만 대입
     }
   }
 
@@ -892,7 +892,7 @@
     box.setAttribute('data-theme', theme);
     box.setAttribute('role', 'group');
     box.setAttribute('aria-label', 'Language / 언어');
-    box.innerHTML =
+    box.innerHTML =  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 현재 페이지 주소(따옴표 이스케이프)와 정적 태그만 조합
       '<a href="' + hrefFor('ko').replace(/"/g, '%22') + '" lang="ko" hreflang="ko"' + (isEN ? '' : ' aria-current="true"') + '>KO</a>' +
       '<span class="ls-sep" aria-hidden="true"></span>' +
       '<a href="' + hrefFor('en').replace(/"/g, '%22') + '" lang="en" hreflang="en"' + (isEN ? ' aria-current="true"' : '') + '>EN</a>';

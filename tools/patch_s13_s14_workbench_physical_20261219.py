@@ -73,7 +73,7 @@ def rebuild_toc(src: str, titles: list[str]) -> str:
         for i, t in enumerate(titles)
     )
     new, n = re.subn(r'<ol class="toc-list">.*?</ol>', lambda _: f'<ol class="toc-list">{items}</ol>', src, flags=re.S)
-    assert n == 1, f"toc-list 를 {n}개 찾음"
+    assert n == 1, f"toc-list 를 {n}개 찾음"  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치 도구의 패치 전제 확인(보안 검증 아님)
     return new
 
 
@@ -101,31 +101,31 @@ def main() -> int:
         return 2
 
     # 8) 참조 정정 (장 번호와 무관하게 먼저)
-    assert src.count(OLD_REF) == 1, src.count(OLD_REF)
+    assert src.count(OLD_REF) == 1, src.count(OLD_REF)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치 도구의 패치 전제 확인(보안 검증 아님)
     src = src.replace(OLD_REF, NEW_REF)
-    assert src.count(OLD_NOTE_REF) == 1, src.count(OLD_NOTE_REF)
+    assert src.count(OLD_NOTE_REF) == 1, src.count(OLD_NOTE_REF)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치 도구의 패치 전제 확인(보안 검증 아님)
     src = src.replace(OLD_NOTE_REF, NEW_NOTE_REF)
 
     # 1) 새 장 두 장 삽입
     f13 = FRAG13.read_text(encoding="utf-8").strip("\n")
     f14 = FRAG14.read_text(encoding="utf-8").strip("\n")
-    assert src.count(SPLIT) == 1, src.count(SPLIT)
+    assert src.count(SPLIT) == 1, src.count(SPLIT)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치 도구의 패치 전제 확인(보안 검증 아님)
     src = src.replace(SPLIT, f13 + "\n\n    " + f14 + "\n\n    " + SPLIT, 1)
 
     # 3) TK_REC
     m = re.search(r"const TK_REC=\[([0-9,\s]+)\]", src)
     old = [int(x) for x in m.group(1).split(",")]
-    assert len(old) == OLD_TOTAL, len(old)
+    assert len(old) == OLD_TOTAL, len(old)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치 도구의 패치 전제 확인(보안 검증 아님)
     before = sum(old)
     head, tail = old[:12], old[12:]
     for i, d in TK_OLD_DROP.items():
-        assert head[i] > d, (i, head[i])
+        assert head[i] > d, (i, head[i])  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치 도구의 패치 전제 확인(보안 검증 아님)
         head[i] -= d
     for i, d in TK_OLD_DROP_AFTER.items():
-        assert tail[i] > d, (i, tail[i])
+        assert tail[i] > d, (i, tail[i])  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치 도구의 패치 전제 확인(보안 검증 아님)
         tail[i] -= d
     rec = head + TK_INSERT + tail
-    assert len(rec) == NEW_TOTAL and sum(rec) == before, (len(rec), sum(rec), before)
+    assert len(rec) == NEW_TOTAL and sum(rec) == before, (len(rec), sum(rec), before)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치 도구의 패치 전제 확인(보안 검증 아님)
     src = src[: m.start()] + "const TK_REC=[" + ",".join(str(x) for x in rec) + "]" + src[m.end():]
 
     # 4) 장수 표기
@@ -135,24 +135,24 @@ def main() -> int:
 
     # 7) 인쇄 쪽번호 분모
     non_sect = NEW_TOTAL - len(re.findall(r'<section class="slide sect', src))
-    assert non_sect == 34, non_sect
-    assert src.count(PRINT_OLD) == 1, src.count(PRINT_OLD)
+    assert non_sect == 34, non_sect  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치 도구의 패치 전제 확인(보안 검증 아님)
+    assert src.count(PRINT_OLD) == 1, src.count(PRINT_OLD)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치 도구의 패치 전제 확인(보안 검증 아님)
     src = src.replace(PRINT_OLD, f'content:counter(pgc,decimal-leading-zero) " / {non_sect}"')
 
     # 5) 섹션 꼬리말 · 2부 문 노트
     for a, b in SECT_FOOT:
-        assert src.count(a) == 1, (a, src.count(a))
+        assert src.count(a) == 1, (a, src.count(a))  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치 도구의 패치 전제 확인(보안 검증 아님)
         src = src.replace(a, b)
-    assert src.count(SECT_NOTE_OLD) == 1, src.count(SECT_NOTE_OLD)
+    assert src.count(SECT_NOTE_OLD) == 1, src.count(SECT_NOTE_OLD)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치 도구의 패치 전제 확인(보안 검증 아님)
     src = src.replace(SECT_NOTE_OLD, SECT_NOTE_NEW)
 
     # 2) 쪽번호 재매김
     src, n = renumber(src, NEW_TOTAL)
-    assert n == NEW_TOTAL, n
+    assert n == NEW_TOTAL, n  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치 도구의 패치 전제 확인(보안 검증 아님)
 
     # 6) 목차 재생성
     titles = [slide_title(s) for s in SECT_RE.findall(src)]
-    assert len(titles) == NEW_TOTAL and all(titles), titles
+    assert len(titles) == NEW_TOTAL and all(titles), titles  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치 도구의 패치 전제 확인(보안 검증 아님)
     src = rebuild_toc(src, titles)
 
     DECK.write_text(src, encoding="utf-8")
