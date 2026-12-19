@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<script id="lang-boot">/* KO/EN — English edition. `?lang=ko` always returns to the Korean page it came from. */
+(function(){try{var r=document.documentElement;r.setAttribute('lang','en');r.setAttribute('data-lang','en');var m=location.search.match(/[?&]lang=(ko|en)\b/),q=m?m[1]:'';function safe(p){if(!p)return'';try{var d=decodeURIComponent(p);if(d.charAt(0)!=='/'||d.charAt(1)==='/'||d.indexOf('://')>-1||d.indexOf('/en')===0)return'';return d}catch(e){return''}}var from=safe((location.search.match(/[?&]from=([^&]+)/)||[])[1]||'');if(q==='ko'){try{localStorage.setItem('pickle-lang','ko')}catch(e){}location.replace('/agent-stack/?lang=ko');return}if(q==='en'){try{localStorage.setItem('pickle-lang','en')}catch(e){}}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal AI Workbench — How to Compose Your Tools · Physical AI | FIU 2026 lecture appendix (English)</title>
+<link rel="canonical" href="https://kofiu.archives.ai.kr/en/agent-stack/">
+<link rel="alternate" hreflang="ko" href="https://kofiu.archives.ai.kr/agent-stack/">
+<link rel="alternate" hreflang="en" href="https://kofiu.archives.ai.kr/en/agent-stack/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://kofiu.archives.ai.kr/en/agent-stack/">
+<meta property="og:title" content="Personal AI Workbench — How to Compose Your Tools | FIU 2026 appendix">
+<meta property="og:description" content="One professor's real AI agent setup — AI assistants, orchestration (Orca · Paseo · Tailscale), agent browsers (Aside Browser · ego lite), subscription + local LLM. Tools expire in a month; what remains is skill, harness and memory standards. Then the next wave: Physical AI.">
+<meta property="og:image" content="https://kofiu.archives.ai.kr/assets/og/og-1200x630.png?v=39">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Generative AI for public records and financial analysis — FIU 2026 staff training">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kofiu.archives.ai.kr/assets/og/og-1200x630.png?v=39">
+<meta name="description" content="Personal AI Workbench — how to compose your tools: AI assistants (Hermes · Pickle · Muse · Dots), orchestration (Orca · Paseo · Tailscale), agent browsers (Aside Browser · ego lite), and a subscription + local LLM hybrid. What lasts is the skill · harness · memory standard. Next wave: Physical AI — AI Baduk robot at Yongsan, Seoul Digital Companions Plaza, CES 2027 humanoids, VLA models. As of 2026-12-19.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — design-17 G4 · ui-craft mobile_clip */
+  :root{
+    --ink:#0F172A; --ink2:#1E293B; --body:#334155; --muted:#556274; --soft:#5B6472;
+    --line:#E2E8F0; --line2:#CBD5E1; --bg:#FFFFFF; --surf:#F8FAFC; --surf2:#F1F5F9;
+    --blue:#2563EB; --blue-d:#1D4ED8; --blue-t:#EFF6FF; --blue-t2:#DBEAFE;
+    --teal:#0D9488; --teal-d:#0F766E; --teal-t:#F0FDFA; --teal-t2:#CCFBF1;
+    --amber:#B45309; --amber-t:#FFFBEB; --amber-t2:#FDE68A;
+    --violet:#6D28D9; --violet-t:#F5F3FF; --violet-t2:#EDE9FE;
+    --rose:#BE123C; --rose-t:#FFF1F2;
+    --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    --mono:'D2Coding',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:92px}
+  body{touch-action:manipulation;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;
+    word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+  code{font-family:var(--mono);font-size:1em;background:var(--surf2);border:1px solid var(--line);
+    border-radius:2px;padding:1px 6px;color:var(--ink2);white-space:nowrap}
+  .url{display:inline-flex;width:fit-content;font-size:13px;font-weight:700;color:var(--blue-d);
+    border-bottom:1px solid var(--blue-t2);padding-bottom:1px;word-break:break-all}
+  .url:hover{color:var(--blue);border-bottom-color:var(--blue)}
+  .url::after{content:" ↗";font-size:12px;color:var(--soft)}
+
+  /* header */
+  header.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+  .top-in{max-width:var(--max);margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:26px}
+  .brand{display:flex;flex-direction:column;line-height:1.3;white-space:nowrap}
+  .brand b{font-size:14px;letter-spacing:.02em}
+  .brand span{font-size:11.5px;color:var(--soft)}
+  nav.main{margin-left:auto;display:flex;gap:20px;font-size:13px;color:var(--body);flex-wrap:wrap}
+  nav.main a{padding:4px 0;border-bottom:1px solid transparent;transition:color .18s,border-color .18s;white-space:nowrap}
+  nav.main a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+  .top-cta{font-size:12.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:3px;
+    padding:9px 15px;transition:background-color .18s;white-space:nowrap}
+  .top-cta:hover{background:var(--blue-d)}
+  @media(max-width:1020px){nav.main{display:none}}
+  .mnav{display:none}
+  @media(max-width:1020px){
+    .top-in{padding:11px 16px 0;gap:10px}
+    .mnav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px 9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .mnav::-webkit-scrollbar{display:none}
+    .mnav a{flex:none;font-size:11.5px;line-height:1.4;color:var(--body);background:#fff;
+      border:1px solid var(--line2);border-radius:3px;padding:4px 10px;white-space:nowrap}
+    html{scroll-padding-top:112px}
+  }
+
+  /* hero */
+  .hero{padding:66px 0 54px;border-bottom:1px solid var(--line);background:#fff}
+  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:54px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;letter-spacing:.22em;color:var(--blue)}
+  .eyebrow::before{content:"";display:inline-block;width:30px;height:1px;background:currentColor}
+  h1{font-size:clamp(32px,4.1vw,54px);line-height:1.16;letter-spacing:-.045em;margin-top:16px}
+  h1 em{font-style:normal;color:var(--blue)}
+  .lead{font-size:16.5px;color:var(--muted);line-height:1.85;margin-top:20px;max-width:640px}
+  .lead b{color:var(--ink)}
+  .facts{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+  .facts li{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .facts span{font-size:11.5px;font-weight:700;letter-spacing:.7px;color:var(--soft)}
+  .facts b{font-size:14.5px;font-weight:600}
+  .hero-note{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .hero-note b{color:var(--amber)}
+  .hero-fig{border:1px solid var(--line);border-radius:3px;background:#fff;padding:18px 18px 10px}
+  .hero-fig figcaption{font-size:11.5px;color:var(--soft);padding:8px 4px 6px;letter-spacing:.02em}
+
+  section.block{padding:80px 0}
+  section.tint{background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:38px;flex-wrap:wrap}
+  .sec-k{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:600;letter-spacing:.22em;color:var(--blue)}
+  .sec-k::before{content:"";display:inline-block;width:24px;height:1px;background:currentColor}
+  .sec-head h2{font-size:clamp(24px,2.9vw,36px);letter-spacing:-.035em;line-height:1.25;margin-top:10px}
+  .sec-head p{font-size:14px;color:var(--muted);max-width:470px;line-height:1.75}
+
+  /* 4 layer cards */
+  .layer-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:38px;align-items:start}
+  .layer-cards{display:grid;gap:14px}
+  .lcard{border:1px solid var(--line);border-radius:3px;padding:20px 22px;background:#fff;position:relative}
+  .lcard .lt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .lcard .num{font-size:11px;font-weight:700;letter-spacing:1px;color:#fff;background:var(--ink2);border-radius:2px;padding:3px 8px}
+  .lcard h3{font-size:18px;letter-spacing:-.02em}
+  .lcard .en{font-size:12px;color:var(--soft);font-family:var(--mono)}
+  .lcard p{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+  .lcard p b{color:var(--ink2)}
+  .lcard .ex{font-size:12.5px;color:var(--body);margin-top:8px;display:flex;flex-wrap:wrap;gap:5px}
+  .lcard .ex span{font-size:11.5px;font-weight:700;border-radius:3px;padding:2px 8px;background:var(--surf2);border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+  .lcard.ly1{border-left:3px solid var(--ink2)}
+  .lcard.ly2{border-left:3px solid var(--blue)}
+  .lcard.ly3{border-left:3px solid var(--teal)}
+  .lcard.ly4{border-left:3px solid var(--violet)}
+  .svg-frame{border:1px solid var(--line);border-radius:3px;background:#fff;padding:14px}
+  .axis-mobile{display:none}
+
+  /* flow steps */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  .fl{border:1px solid var(--line);border-radius:3px;background:#fff;padding:16px 18px}
+  .fl .fk{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--blue-d)}
+  .fl b{display:block;font-size:15.5px;letter-spacing:-.02em;margin-top:5px}
+  .fl p{font-size:12.5px;color:var(--muted);line-height:1.68;margin-top:5px}
+
+  /* quote */
+  .quote{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:3px;background:#fff;padding:22px 26px;margin-top:26px}
+  .quote p{font-size:14.5px;color:var(--ink2);line-height:1.85}
+  .quote p b{color:var(--blue-d)}
+  .quote .src{font-size:12px;color:var(--soft);margin-top:12px}
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .pr{border:1px solid var(--line);border-radius:3px;background:#fff;padding:20px 22px}
+  .pr .pk{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--teal-d)}
+  .pr b{display:block;font-size:17px;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+  .pr p{font-size:13px;color:var(--muted);line-height:1.72;margin-top:6px}
+
+  /* tools */
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .tool{border:1px solid var(--line);border-radius:3px;background:#fff;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+  .tool .th{display:flex;gap:14px;align-items:flex-start}
+  .glyph{width:42px;height:42px;border-radius:3px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;flex:none;letter-spacing:-.02em}
+  .g1{background:#1D4ED8}.g2{background:#0F172A}.g3{background:#0F766E}.g4{background:#6D28D9}.g5{background:#B45309}.g6{background:#BE123C}
+  .tool .name{font-size:19px;letter-spacing:-.025em;line-height:1.3}
+  .tool .maker{font-size:12px;color:var(--soft);margin-top:2px}
+  .tool .pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .pill{font-size:11px;font-weight:700;border-radius:3px;padding:2px 8px;background:var(--surf2);color:var(--muted);border:1px solid var(--line)}
+  .pill.blue{background:var(--blue-t);color:var(--blue-d);border-color:var(--blue-t2)}
+  .pill.teal{background:var(--teal-t);color:var(--teal-d);border-color:var(--teal-t2)}
+  .pill.violet{background:var(--violet-t);color:var(--violet);border-color:var(--violet-t2)}
+  .pill.amber{background:var(--amber-t);color:var(--amber);border-color:var(--amber-t2)}
+  .tool .oneliner{font-size:14px;line-height:1.72;color:var(--body)}
+  .tool .oneliner b{color:var(--ink)}
+  .tool .fit{font-size:12.5px;border-top:1px dashed var(--line);padding-top:11px;margin-top:auto;color:var(--body)}
+  .tool .fit b{color:var(--teal-d)}
+  .tool .warn{font-size:12px;color:var(--amber)}
+
+  /* tables */
+  .tbl-wrap{border:1px solid var(--line);border-radius:3px;overflow-x:auto;background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:700px}
+  caption{caption-side:top;text-align:left;font-size:12px;color:var(--soft);padding:12px 16px 0}
+  th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+  thead th{background:var(--surf);font-size:11.5px;letter-spacing:.04em;color:var(--muted);font-weight:700;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  td b{font-weight:700}
+  .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:2px;padding:1px 7px;margin-right:4px;white-space:nowrap}
+  .t-blue{background:var(--blue-t);color:var(--blue-d)}
+  .t-teal{background:var(--teal-t);color:var(--teal-d)}
+  .t-violet{background:var(--violet-t);color:var(--violet)}
+  .t-amber{background:var(--amber-t);color:var(--amber)}
+  .t-gray{background:var(--surf2);color:var(--muted)}
+
+  /* physical */
+  .phys-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+  .scene{display:grid;gap:12px}
+  .sc{border:1px solid var(--line);border-radius:3px;background:#fff;padding:18px 20px}
+  .sc .sk{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .sc .sk .no{font-size:11px;font-weight:800;letter-spacing:.8px;color:#fff;background:var(--ink2);border-radius:2px;padding:2px 7px}
+  .sc h3{font-size:17px;letter-spacing:-.02em}
+  .sc .when{margin-left:auto;font-size:12px;font-weight:700;color:var(--soft);white-space:nowrap}
+  .sc p{font-size:13.5px;color:var(--muted);line-height:1.72;margin-top:7px}
+  .sc p b{color:var(--ink2)}
+  .triad{display:grid;gap:10px}
+  .tr{border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:3px;background:#FCFDFE;padding:14px 18px}
+  .tr .tk{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--teal-d)}
+  .tr b{display:block;font-size:16px;margin-top:3px;letter-spacing:-.02em}
+  .tr p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.68}
+  .fiu-box{margin-top:24px;border:1px solid var(--teal-t2);border-radius:3px;background:var(--teal-t);padding:22px 26px}
+  .fiu-box .fbk{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--teal-d)}
+  .fiu-box h3{font-size:19px;letter-spacing:-.025em;margin-top:5px;line-height:1.4}
+  .fiu-list{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 22px;margin-top:14px}
+  .fiu-list li{font-size:13px;color:var(--body);line-height:1.7}
+  .fiu-list li b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:3px}
+
+  /* message band */
+  .msg{border:1.5px solid var(--teal);border-radius:3px;background:var(--teal-t);padding:24px 28px;margin-top:22px}
+  .msg .mk{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--teal-d)}
+  .msg b{display:block;font-size:clamp(19px,2.2vw,26px);letter-spacing:-.03em;margin-top:6px;line-height:1.35}
+  .msg p{font-size:14px;color:var(--body);line-height:1.78;margin-top:8px}
+  .msg p b{display:inline;font-size:inherit;letter-spacing:0}
+
+  /* sources */
+  .srcs{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;list-style:none}
+  .srcs li{font-size:12.8px;border-bottom:1px solid var(--line);padding:9px 0;display:flex;gap:10px;align-items:baseline}
+  .srcs li span{font-size:11.5px;color:var(--soft);min-width:78px}
+  .srcs a{color:var(--blue-d);word-break:break-all}
+  .srcs a:hover{text-decoration:underline}
+
+  /* CTA */
+  .cta{border:1px solid var(--line);border-radius:3px;background:#fff;padding:34px 36px;display:flex;align-items:center;gap:28px;justify-content:space-between;flex-wrap:wrap}
+  .cta h2{font-size:23px;letter-spacing:-.03em}
+  .cta p{font-size:13.5px;color:var(--muted);margin-top:6px;max-width:640px;line-height:1.7}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;border:1px solid var(--line2);
+    border-radius:3px;padding:11px 18px;background:#fff;transition:border-color .18s,background-color .18s;white-space:nowrap}
+  .btn:hover{border-color:var(--ink)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-d)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 46px;font-size:12.5px;color:var(--soft)}
+  .foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  footer b{color:var(--body);font-size:13px}
+  footer p{line-height:1.8}
+
+  .hero-note,.sec-head p,.lcard p,.tool .oneliner,.tool .warn,.tool .fit,.sc p,.tr p,.pr p,.fl p,
+  .quote p,.quote .src,.fiu-list li,.msg p,.srcs li,.cta p,footer p{font-size:16px}
+  table{font-size:16px}
+  .flinks{display:flex;flex-wrap:wrap;gap:6px 20px}
+  .flinks a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--body);font-weight:600;border-bottom:1px solid transparent}
+  .flinks a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+  footer .fnote{color:var(--muted);margin-top:8px;font-weight:600}
+  .fsrc{text-align:right}
+  @media(max-width:700px){
+    .foot{flex-direction:column;gap:14px}
+    .fsrc{text-align:left}
+    .flinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;width:100%}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+  @media(max-width:1020px){
+    .brand{min-height:44px;justify-content:center}
+    .top-cta{min-height:44px;display:inline-flex;align-items:center}
+    .mnav a{min-height:44px;display:inline-flex;align-items:center;padding:2px 12px}
+    .url{min-height:44px;align-items:center}
+    .srcs li a{display:inline-flex;align-items:center;min-height:44px}
+  }
+  @media(max-width:900px){
+    .hero-grid,.layer-grid,.tools,.phys-grid{grid-template-columns:1fr}
+    .hero-fig{order:-1}
+    section.block{padding:60px 0}
+    .flow{grid-template-columns:1fr 1fr}
+    .principles{grid-template-columns:1fr}
+    .fiu-list{grid-template-columns:1fr}
+    .axis-mobile{display:block;font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.7}
+  }
+  @media(max-width:640px){
+    .wrap{padding:0 20px}
+    .top-in{padding:12px 20px;gap:12px}
+    .brand span{display:none}
+    .tools{grid-template-columns:1fr}
+    .srcs{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr}
+    .cta{padding:26px 22px}
+  }
+  a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../">
+      <b>FIU 2026</b>
+      <span>Staff training · Appendix · EN</span>
+    </a>
+    <nav class="main">
+      <a href="#stack">4-layer stack</a>
+      <a href="#session">The session</a>
+      <a href="#tools">Tool notes</a>
+      <a href="#lesson">What survives</a>
+      <a href="#physical">Physical AI</a>
+      <a href="#fiu">FIU view</a>
+      <a href="#sources">Sources</a>
+      <a href="../../agent-stack/" hreflang="ko" lang="ko">한국어 페이지</a>
+    </nav>
+    <a class="top-cta" href="../">English portal →</a>
+  </div>
+  <nav class="mnav" aria-label="Mobile menu">
+    <a href="../">Home</a>
+    <a href="#stack">4-layer stack</a>
+    <a href="#session">The session</a>
+    <a href="#tools">Tool notes</a>
+    <a href="#lesson">What survives</a>
+    <a href="#physical">Physical AI</a>
+    <a href="#sources">Sources</a>
+    <a href="../../agent-stack/" hreflang="ko" lang="ko">한국어</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">TOOL BRIEF · APPENDIX · 2026-12-19</p>
+        <h1>Personal AI Workbench —<br><em>how to compose your tools</em></h1>
+        <p class="lead">So far we looked at tools one by one. This appendix shows <b>how one practitioner actually ties
+          those tools together</b>. A professor trained in engineering who now teaches business shared his real December 2026 setup:
+          four layers — <b>AI assistant · orchestration · agent browser · subscription and local LLM</b>.
+          And his confession that <b>this setup also expires in under a month</b> — which is why what remains is not a tool
+          but the <b>skill · harness · memory standard</b>. Then the next wave: <b>Physical AI</b>.</p>
+        <ul class="facts">
+          <li><span>4 layers</span><b>AI assistant · orchestration · agent browser · subscription + local LLM</b></li>
+          <li><span>Case</span><b>A professor's 2026-12 memo — Orca + Tailscale + Paseo, with Hermes · Pickle · Muse</b></li>
+          <li><span>Next wave</span><b>Physical AI — AI Baduk robot at Yongsan · Seoul Digital Companions Plaza · CES 2027 humanoids</b></li>
+          <li><span>As of</span><b>2026-12-19 · official docs and press cross-checked</b></li>
+        </ul>
+        <p class="hero-note">Versions and pricing move fast — <b>re-check each official page before installing</b>.
+          This page is not an endorsement of any product. In public-sector use, <b>network separation, 0-byte transfer and approval gates</b> come first.</p>
+      </div>
+      <figure class="hero-fig">
+        <svg viewBox="0 0 560 430" role="img" aria-label="Diagram of the four layers of a personal AI workbench">
+          <text x="16" y="22" font-size="15" font-weight="700" fill="#0F172A" font-family="Pretendard,sans-serif">One person's AI team — four layers</text>
+          <text x="544" y="22" text-anchor="end" font-size="12" fill="#94A3B8" font-family="Pretendard,sans-serif">top = the front door</text>
+          <rect x="16" y="38" width="528" height="82" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/><rect x="16" y="38" width="4" height="82" rx="2" fill="#0F172A"/>
+          <text x="34" y="62" font-size="12" font-weight="800" fill="#1E293B" font-family="Pretendard,sans-serif">01 · AI assistant — always-on coordination</text>
+          <text x="34" y="82" font-size="12.5" fill="#334155" font-family="Pretendard,sans-serif">Hermes · Pickle · Muse · Dots — the front door you message</text>
+          <text x="34" y="102" font-size="11.5" fill="#64748B" font-family="Pretendard,sans-serif">One conversation window instead of ten</text>
+          <rect x="16" y="130" width="528" height="92" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/><rect x="16" y="130" width="4" height="92" rx="2" fill="#2563EB"/>
+          <text x="34" y="154" font-size="12" font-weight="800" fill="#1D4ED8" font-family="Pretendard,sans-serif">02 · Orchestration — bundling multiple models</text>
+          <text x="34" y="174" font-size="12.5" fill="#334155" font-family="Pretendard,sans-serif">Orca (Claude · GPT · Antigravity) · lighter Paseo · Tailscale</text>
+          <text x="34" y="194" font-size="11.5" fill="#64748B" font-family="Pretendard,sans-serif">Claude orchestrates the big jobs; home · laptop · lab · phone on one private network</text>
+          <rect x="16" y="232" width="528" height="76" rx="10" fill="#F0FDFA" stroke="#99F6E4"/><rect x="16" y="232" width="4" height="76" rx="2" fill="#0D9488"/>
+          <text x="34" y="256" font-size="12" font-weight="800" fill="#0F766E" font-family="Pretendard,sans-serif">03 · Agent browser — your own logins</text>
+          <text x="34" y="276" font-size="12.5" fill="#334155" font-family="Pretendard,sans-serif">Aside Browser (built-in agent + approvals) · ego lite (lends a browser to your agent)</text>
+          <text x="34" y="296" font-size="11.5" fill="#64748B" font-family="Pretendard,sans-serif">Payments and sends wait for a human</text>
+          <rect x="16" y="318" width="528" height="84" rx="10" fill="#F5F3FF" stroke="#DDD6FE"/><rect x="16" y="318" width="4" height="84" rx="2" fill="#6D28D9"/>
+          <text x="34" y="342" font-size="12" font-weight="800" fill="#6D28D9" font-family="Pretendard,sans-serif">04 · Subscription + local LLM hybrid</text>
+          <text x="34" y="362" font-size="12.5" fill="#334155" font-family="Pretendard,sans-serif">Subscription: Claude · GPT · Antigravity · Suno · Higgsfield · Typecast</text>
+          <text x="34" y="382" font-size="12.5" fill="#334155" font-family="Pretendard,sans-serif">Local: Ollama · ComfyUI · Wan · QWEN · Fish Audio</text>
+          <text x="34" y="398" font-size="11.5" fill="#64748B" font-family="Pretendard,sans-serif">Flat-rate for daily work, local for sensitive data</text>
+        </svg>
+        <figcaption>Figure · the professor's setup memo arranged into four layers (the front door → the board → hands → the floor).</figcaption>
+        <p class="axis-mobile">01 AI assistant (Hermes·Pickle·Muse·Dots) → 02 orchestration (Orca·Paseo·Tailscale) → 03 agent browser (Aside Browser·ego lite) → 04 subscription + local LLM.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="stack">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="sec-k">01 · THE STACK</p><h2>Four layers of a personal AI workbench</h2></div>
+        <p>Instead of betting on one tool, stack layers with different jobs: front door (assistant) · board (orchestration) · hands (browser) · floor (subscription and local).</p>
+      </div>
+      <div class="layer-grid">
+        <div class="layer-cards">
+          <div class="lcard ly1"><div class="lt"><span class="num">01</span><h3>AI assistant — always-on coordination</h3><span class="en">always-on assistant</span></div>
+            <div class="ex"><span>Hermes</span><span>Pickle</span><span>Muse</span><span>Dots</span></div>
+            <p>Awake around the clock — <b>you speak, it wakes and hands work out</b>. One door to remember.</p></div>
+          <div class="lcard ly2"><div class="lt"><span class="num">02</span><h3>Orchestration — bundling multiple models</h3><span class="en">orchestration</span></div>
+            <div class="ex"><span>Orca</span><span>Paseo</span><span>Tailscale</span></div>
+            <p>Hook <b>Claude · GPT · Antigravity</b> into Orca and let Claude direct the big jobs. Orca feels heavy — so <b>lighter Paseo</b> sits beside it, and <b>Tailscale</b> links home · laptop · lab · phone.</p></div>
+          <div class="lcard ly3"><div class="lt"><span class="num">03</span><h3>Agent browser</h3><span class="en">agent browser</span></div>
+            <div class="ex"><span>Aside Browser</span><span>ego lite</span></div>
+            <p>The agent uses the websites you are already logged into. <b>Irreversible actions — pay, post, send — wait for human approval.</b></p></div>
+          <div class="lcard ly4"><div class="lt"><span class="num">04</span><h3>Subscription + local LLM hybrid</h3><span class="en">subscription + local</span></div>
+            <div class="ex"><span>Claude</span><span>GPT</span><span>Antigravity</span><span>Suno</span><span>Higgsfield</span><span>Typecast</span><span>Ollama</span><span>ComfyUI</span><span>Wan</span><span>QWEN</span><span>Fish Audio</span></div>
+            <p>Flat-rate subscriptions for everyday general and creative work; <b>local for sensitive material and repeated generation</b> — cost and network separation on one map.</p></div>
+        </div>
+        <div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 460 380" role="img" aria-label="How a request flows — speak, orchestrate, act in a browser, split subscription and local">
+              <text x="14" y="22" font-size="13.5" font-weight="700" fill="#0F172A" font-family="Pretendard,sans-serif">You say one thing — where does it flow?</text>
+              <rect x="14" y="38" width="432" height="56" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+              <text x="30" y="61" font-size="12" font-weight="800" fill="#1E293B" font-family="Pretendard,sans-serif">You speak — KakaoTalk · phone · messenger</text>
+              <text x="30" y="80" font-size="11.5" fill="#64748B" font-family="Pretendard,sans-serif">“Clean this sheet and draft the memo”</text>
+              <rect x="14" y="112" width="432" height="62" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+              <text x="30" y="135" font-size="12" font-weight="800" fill="#1D4ED8" font-family="Pretendard,sans-serif">Assistant receives → orchestrator (Orca) directs</text>
+              <text x="30" y="154" font-size="11.5" fill="#64748B" font-family="Pretendard,sans-serif">Claude for the big job; swap models per task</text>
+              <rect x="14" y="192" width="206" height="78" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+              <text x="28" y="214" font-size="11.5" font-weight="800" fill="#0F766E" font-family="Pretendard,sans-serif">Hands — agent browser</text>
+              <text x="28" y="232" font-size="11.5" fill="#334155" font-family="Pretendard,sans-serif">Aside · ego lite</text>
+              <text x="28" y="248" font-size="11" fill="#64748B" font-family="Pretendard,sans-serif">Uses your login session,</text>
+              <text x="28" y="262" font-size="11" fill="#64748B" font-family="Pretendard,sans-serif">approval before pay/send</text>
+              <rect x="240" y="192" width="206" height="78" rx="8" fill="#F5F3FF" stroke="#DDD6FE"/>
+              <text x="254" y="214" font-size="11.5" font-weight="800" fill="#6D28D9" font-family="Pretendard,sans-serif">Floor — subscription + local</text>
+              <text x="254" y="232" font-size="11.5" fill="#334155" font-family="Pretendard,sans-serif">Sub: Claude · GPT · Suno …</text>
+              <text x="254" y="248" font-size="11" fill="#64748B" font-family="Pretendard,sans-serif">Local: Ollama · ComfyUI · QWEN</text>
+              <text x="254" y="262" font-size="11" fill="#64748B" font-family="Pretendard,sans-serif">Sensitive data stays on the PC</text>
+              <rect x="14" y="286" width="432" height="50" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+              <text x="30" y="308" font-size="11.5" font-weight="800" fill="#B45309" font-family="Pretendard,sans-serif">Result returns to the assistant as a message — you just check</text>
+              <text x="30" y="325" font-size="11" fill="#64748B" font-family="Pretendard,sans-serif">Irreversible actions stop at an approval gate</text>
+              <text x="14" y="362" font-size="10.5" fill="#94A3B8" font-family="Pretendard,sans-serif">Tool names as of 2026-12 — they change. The flow standard remains.</text>
+            </svg>
+          </div>
+          <div class="flow" style="grid-template-columns:1fr 1fr">
+            <div class="fl"><div class="fk">LAYER 01 → 02</div><b>One door, one board</b><p>Don't juggle conversation windows — tell the assistant and the orchestrator picks the model and tool.</p></div>
+            <div class="fl"><div class="fk">LAYER 03 → 04</div><b>Split hands and floor</b><p>The browser uses your login; models are split between subscription and local by sensitivity.</p></div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:12.5px;color:var(--soft);margin-top:18px;line-height:1.75">Note · Layer names and examples rearrange the professor's shared setup memo (2026-12-19) in this lecture's vocabulary. Any tool in the same role can be swapped in.</p>
+    </div>
+  </section>
+
+  <section class="block tint" id="session">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="sec-k">02 · THE SESSION</p><h2>The real setup — one practitioner's memo</h2></div>
+        <p>Why Orca became the settled choice after many setups — and the confession that it expires faster than a month.</p>
+      </div>
+      <blockquote class="quote">
+        <p>“I tried many agent setups; now I seem to have settled on <b>Orca</b>. I hooked <b>Claude, GPT and Antigravity</b> into Orca and usually give <b>orchestration to Claude</b>. With Orca + <b>Tailscale</b>, the biggest advantage is being able to work with continuity from home, laptop, lab and phone. But Orca is definitely heavy… so I end up using <b>Paseo</b> too. The catch: it works well now, but <b>this setup probably won't last a month</b>. ㅠㅠ”</p>
+        <p class="src">— Shared 2026-12-19 · memo of a professor (engineering-trained, now teaching business) · AI assistants: Hermes · Pickle · Muse / dev tools: Orca · Paseo / agent browser: Aside Browser · ego lite / subscription: Claude · GPT · Antigravity · Higgsfield · Suno · Typeless · Typecast / local LLM: QWEN · Wan · Fish + ComfyUI · Ollama</p>
+      </blockquote>
+      <div class="principles">
+        <div class="pr"><div class="pk">01 · FRONT DOOR</div><b>Speak to one assistant</b><p>Tell Pickle, Muse or Hermes and it hands off to the right tool — you remember one door.</p></div>
+        <div class="pr"><div class="pk">02 · BOARD</div><b>One orchestrator, many models</b><p>Hook Claude·GPT·Antigravity into Orca and pick per task — the map of “what goes where” outlives any tool.</p></div>
+        <div class="pr"><div class="pk">03 · CONNECTIVITY</div><b>Link your machines</b><p>Orca + Tailscale puts home, laptop, lab and phone on the same workbench — your PC becomes a workshop on your private network.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tools">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="sec-k">03 · TOOL NOTES</p><h2>Tools you have only heard of — one line each</h2></div>
+        <p>What it is, where it lives, and what to watch in the public sector. Check versions and pricing on each official page.</p>
+      </div>
+      <div class="tools">
+        <article class="tool"><div class="th"><div class="glyph g1">H</div><div><h3 class="name">Hermes Agent</h3><div class="maker">Nous Research · open source</div><div class="pills"><span class="pill blue">AI assistant</span><span class="pill">writes its own skills</span><span class="pill">messenger gateway</span></div></div></div>
+          <p class="oneliner">A self-improving agent: after a task it <b>saves the method as a skill and refines it</b>. Talk to it from Telegram, Discord, Slack or WhatsApp; it runs on your PC, a server or cloud.</p>
+          <p class="fit"><b>Public sector</b> — keep the bot address private, allow only named people and the folders it needs.</p>
+          <a class="url" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">github.com/NousResearch/hermes-agent</a></article>
+
+        <article class="tool"><div class="th"><div class="glyph g2">O</div><div><h3 class="name">Orca</h3><div class="maker">Stably · open source (MIT) · orca.dev</div><div class="pills"><span class="pill blue">orchestration</span><span class="pill">parallel worktrees</span><span class="pill">desktop · mobile · remote</span></div></div></div>
+          <p class="oneliner">Puts CLI agents — Claude Code, Codex, Antigravity and more — <b>on one board</b>. Hand it a big job and it splits the work, starts workers in their own workspaces and brings results back — <b>with Claude orchestrating</b>.</p>
+          <p class="fit"><b>Public sector</b> — the more parallelism, the more human review. Keep a diff and pull-request review gate.</p>
+          <a class="url" href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">github.com/stablyai/orca</a></article>
+
+        <article class="tool"><div class="th"><div class="glyph g3">P</div><div><h3 class="name">Paseo</h3><div class="maker">getpaseo · open source (Apache-2.0) · paseo.sh</div><div class="pills"><span class="pill teal">lighter orchestration</span><span class="pill">iOS · Android · web · CLI</span><span class="pill">local-first</span></div></div></div>
+          <p class="oneliner">One interface for Claude Code, Codex, Copilot, OpenCode, Antigravity and Muse Code. Runs many agents in parallel, each in its own worktree; agents can launch and talk to each other. The lighter alternative when Orca feels heavy.</p>
+          <p class="fit"><b>Public sector</b> — no telemetry, no forced login (local-first). Remote access over direct connection, VPN, own tunnel or optional encrypted relay.</p>
+          <a class="url" href="https://paseo.sh/" target="_blank" rel="noopener noreferrer">paseo.sh</a></article>
+
+        <article class="tool"><div class="th"><div class="glyph g4">T</div><div><h3 class="name">Tailscale</h3><div class="maker">WireGuard-based private mesh VPN</div><div class="pills"><span class="pill violet">connectivity</span><span class="pill">private network</span><span class="pill">NAT traversal</span></div></div></div>
+          <p class="oneliner">Puts home, laptop, lab and phone on <b>one private network</b>, so you can reach the PC running Orca from anywhere — the base of “work from any device”.</p>
+          <p class="fit"><b>Public sector</b> — putting a work or air-gapped PC on a private network must match agency security rules first. Start with personal devices.</p>
+          <a class="url" href="https://tailscale.com/" target="_blank" rel="noopener noreferrer">tailscale.com</a></article>
+
+        <article class="tool"><div class="th"><div class="glyph g5">A</div><div><h3 class="name">Aside Browser</h3><div class="maker">Aside · macOS · Windows · built-in agent</div><div class="pills"><span class="pill amber">agent browser</span><span class="pill">memory</span><span class="pill">approval gate</span></div></div></div>
+          <p class="oneliner">A Chromium browser with its <b>own agent</b> that uses your logins, cookies and history. Memory, a password manager (Aside Vault) — the agent never sees the password, and <b>payments, posts and messages wait for human approval</b>. Also driven from CLI, MCP or messengers.</p>
+          <p class="fit"><b>Public sector</b> — browsing data and session cookies are the permission. Check approval-gate settings first.</p>
+          <a class="url" href="https://aside.com/" target="_blank" rel="noopener noreferrer">aside.com</a></article>
+
+        <article class="tool"><div class="th"><div class="glyph g6">E</div><div><h3 class="name">ego lite</h3><div class="maker">Citro Labs · free · macOS · Windows</div><div class="pills"><span class="pill">agent browser</span><span class="pill">no model — your agent drives it</span><span class="pill">isolated Spaces</span></div></div></div>
+          <p class="oneliner">No AI inside the browser — instead <b>your own agent (Claude Code, Codex…) borrows it</b>. Each job gets its own <b>Space</b> so your tabs stay untouched; it inherits your Chrome logins and cookies to get past sign-in screens. Agents write one JS script for many steps.</p>
+          <p class="fit"><b>Public sector</b> — inheriting your logins means handing over that account's rights. Start with an isolated Space and a separate profile.</p>
+          <a class="url" href="https://github.com/citrolabs/ego-lite" target="_blank" rel="noopener noreferrer">github.com/citrolabs/ego-lite</a></article>
+      </div>
+      <div class="tbl-wrap" style="margin-top:22px">
+        <table><caption>Subscription + local LLM hybrid — split the same job two ways (examples)</caption>
+          <thead><tr><th scope="col">Layer</th><th scope="col">Tools (examples)</th><th scope="col">What it takes</th><th scope="col">Public-sector rule</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag t-blue">Sub · general</span></td><td><b>Claude</b> · <b>GPT</b> · <b>Antigravity</b></td><td>Reading long documents, judgement, cleaning and summarising, agentic coding (IDE)</td><td>Public or de-identified data only — never the original</td></tr>
+            <tr><td><span class="tag t-violet">Sub · creative</span></td><td><b>Suno</b> · <b>Higgsfield</b> · <b>Typecast</b> · Typeless</td><td>Music · video · speech synthesis · voice input</td><td>Check portrait and voice rights; watch agency names</td></tr>
+            <tr><td><span class="tag t-teal">Local LLM</span></td><td><b>Ollama</b> · <b>QWEN</b> · <b>Wan</b> · <b>Fish Audio</b></td><td>Summarising or classifying sensitive data; video and voice generation</td><td>Never leaves the PC — 0 bytes</td></tr>
+            <tr><td><span class="tag t-teal">Local studio</span></td><td><b>ComfyUI</b></td><td>Image and video workflows assembled as nodes</td><td>Check model and data provenance; mind GPU spec</td></tr>
+          </tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tint" id="lesson">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="sec-k">04 · WHAT SURVIVES</p><h2>A one-month shelf life — and what remains</h2></div>
+        <p>Tools change. Features built on top of an app vanish with the app. The standard that lets you switch is the real edge.</p>
+      </div>
+      <div class="msg">
+        <div class="mk">THE POINT</div>
+        <b>“This setup expires in under a month — the real edge is setting skill, harness and memory standards so you can switch tools any time without being tied to one app.”</b>
+        <p>Don't memorise today's tool names. Understand the <b>layers</b> (assistant · orchestration · browser · subscription/local) and make your own the <b>skill (SKILL.md) · harness (roles) · memory (context and record)</b> that work on top of any tool.</p>
+      </div>
+      <div class="principles">
+        <div class="pr"><div class="pk">SKILL</div><b>Skill — judgement as a document</b><p>A manual of “when, what, in which order”. Survives a tool change — today's <code>SKILL.md</code> pattern.</p></div>
+        <div class="pr"><div class="pk">HARNESS</div><b>Harness — agent team and supervision</b><p>Roles, approval gates and review checklists. You leave a team structure, not a prompt.</p></div>
+        <div class="pr"><div class="pk">MEMORY</div><b>Memory — context and record</b><p>Keep the context, decisions and reasons of your work. The next tool shouldn't need a fresh explanation — the record is the asset.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="physical">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="sec-k">05 · NEXT WAVE · PHYSICAL AI</p><h2>Next wave — Physical AI steps out of the screen</h2></div>
+        <p>The chatbot era stayed inside a screen. Now AI with a body meets people on the street and on the floor — already in our neighbourhood.</p>
+      </div>
+      <div class="phys-grid">
+        <div class="scene">
+          <article class="sc"><div class="sk"><span class="no">01</span><h3>Yongsan Electronics Market · AI Baduk robot</h3><span class="when">seen 2026-12</span></div>
+            <p>Play a game of Baduk (Go) against the AI and <b>the coffee is free</b>. An elder plays a real game with an AI Baduk robot and mutters “I think I won” — the robot plays with <b>hands and eyes</b>. <a class="url" href="https://www.threads.com/@jinhongsindang/post/DhHGwd_iXjd" target="_blank" rel="noopener noreferrer">threads.com/@jinhongsindang</a></p></article>
+          <article class="sc"><div class="sk"><span class="no">02</span><h3>Seoul Digital Companions Plaza · robot docents</h3><span class="when">2023 – 2026 · 5 sites</span></div>
+            <p>Robot Baduk, robot coffee and a <b>robot docent</b> greet senior visitors. From Eunpyeong and Yeongdeungpo in 2023 to Gangdong and Dobong in 2025 and <b>Dongdaemun</b> in March 2026 — five centres, per Seoul city and Yonhap reports.</p></article>
+          <article class="sc"><div class="sk"><span class="no">03</span><h3>CES 2027 · humanoids</h3><span class="when">2027-01-06 to 09</span></div>
+            <p>WIRobotics' <b>ALLEX-02</b> (180 cm, 120 kg, 52 DoF) feels <b>50 gf</b> at the fingertips and reaches a <b>2 m shelf</b>. Samsung prepares bulb-changing and finger dancing; LG Electronics earned a Physical AI <b>safety certification</b> — not a demo, but the shop floor.</p></article>
+        </div>
+        <div>
+          <div class="triad">
+            <div class="tr"><div class="tk">01 · SEES — sensors</div><b>Camera · LiDAR · touch</b><p>Not text on paper — it sees <b style="display:inline;font-size:inherit">real objects</b> and reads light, distance and force.</p></div>
+            <div class="tr"><div class="tk">02 · DECIDES — VLA</div><b>Vision-Language-Action models</b><p>Gemini Robotics and NVIDIA GR00T turn language into <b style="display:inline;font-size:inherit">motion</b> — thinking before acting.</p></div>
+            <div class="tr"><div class="tk">03 · ACTS — body</div><b>Hands · arms · wheels · joints</b><p>It moves real things — unlike an answer on a screen, <b style="display:inline;font-size:inherit">it cannot be undone</b>.</p></div>
+          </div>
+          <div class="msg" style="margin-top:14px"><div class="mk">WHY NOW</div>
+            <b style="font-size:20px">Chatbot → agent → Physical AI</b>
+            <p>AI that answered inside a screen learned to use tools, and now <b>got a body and walked into the field</b>. Seoul National University opened a Humanoid AI Robotics Center on 2026-12-16.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tint" id="fiu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="sec-k">06 · FIU VIEW</p><h2>The public-sector view — the job now is not buying robots</h2></div>
+        <p>The more AI steps outside the screen, the more “leaving a record of what was done” matters. Today's lecture tools carry straight over.</p>
+      </div>
+      <div class="fiu-box">
+        <div class="fbk">FIU · PUBLIC-SECTOR VIEW</div>
+        <h3>Read it · stop it · record it — start there</h3>
+        <ul class="fiu-list">
+          <li><b>① Let AI read the field first</b>Photos, documents, video and voice — start with reading unstructured field material, not with robots.</li>
+          <li><b>② Stop irreversible actions</b>A robot's hand and an agent's click both cannot be undone — put a human approval gate before pay, send, delete or actuate.</li>
+          <li><b>③ The record feeds the next era</b>Leaving what was done and why it stopped (R1–R13, review logs) is the base of the Physical AI era.</li>
+        </ul>
+      </div>
+      <div class="cta" style="margin-top:22px">
+        <div><h2>Meet it in slides 13 and 14 of the deck</h2>
+          <p>Slide 13 “Personal AI Workbench — how to compose your tools” and slide 14 “Next wave — Physical AI steps out of the screen” summarise this page in two minutes each.</p></div>
+        <div class="btns">
+          <a class="btn primary" href="../../lecture_deck.html#p13" hreflang="ko" lang="ko">Deck slide 13 (KO)</a>
+          <a class="btn" href="../../lecture_deck.html#p14" hreflang="ko" lang="ko">Deck slide 14 (KO)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sources">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="sec-k">07 · SOURCES</p><h2>Sources and check date</h2></div>
+        <p>Official docs, press and public posts as of 2026-12-19. Re-check versions, pricing and dates at each source.</p>
+      </div>
+      <ul class="srcs">
+        <li><span>Setup memo</span>A professor's AI agent setup, shared 2026-12-19 — assistants, dev tools, browser, subscription and local LLM list</li>
+        <li><span>Orca</span><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">github.com/stablyai/orca</a> · <a href="https://orca.dev" target="_blank" rel="noopener noreferrer">orca.dev</a> — MIT · CLI agent orchestration</li>
+        <li><span>Paseo</span><a href="https://paseo.sh/" target="_blank" rel="noopener noreferrer">paseo.sh</a> · <a href="https://github.com/getpaseo/paseo" target="_blank" rel="noopener noreferrer">github.com/getpaseo/paseo</a> — Apache-2.0 · multi-provider</li>
+        <li><span>Tailscale</span><a href="https://tailscale.com/" target="_blank" rel="noopener noreferrer">tailscale.com</a> — WireGuard-based private mesh</li>
+        <li><span>Aside</span><a href="https://aside.com/" target="_blank" rel="noopener noreferrer">aside.com</a> · <a href="https://docs.aside.com/help/how-aside-works" target="_blank" rel="noopener noreferrer">docs.aside.com</a> — agent browser with approvals</li>
+        <li><span>ego lite</span><a href="https://github.com/citrolabs/ego-lite" target="_blank" rel="noopener noreferrer">github.com/citrolabs/ego-lite</a> — MIT skill/CLI · free browser app · isolated Spaces</li>
+        <li><span>Hermes</span><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">github.com/NousResearch/hermes-agent</a> — learning loop · messenger gateway</li>
+        <li><span>Baduk robot</span><a href="https://www.threads.com/@jinhongsindang/post/DhHGwd_iXjd" target="_blank" rel="noopener noreferrer">Threads @jinhongsindang</a> (2026-12-19) — Yongsan electronics market, free coffee</li>
+        <li><span>Digital plaza</span><a href="https://www.yna.co.kr/view/AKR20260320086400004" target="_blank" rel="noopener noreferrer">Yonhap</a> (2026-03-22) · <a href="https://go.seoul.co.kr/news/newsView.php?id=20260312500074" target="_blank" rel="noopener noreferrer">SeoulPn</a> (2026-03-12) — robot Baduk, coffee, docents, 5 centres</li>
+        <li><span>CES 2027</span><a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01594086645678520" target="_blank" rel="noopener noreferrer">Edaily</a> (2026-12-14) · <a href="https://www.joongang.co.kr/article/25485128" target="_blank" rel="noopener noreferrer">JoongAng</a> (2026-12-06) · <a href="https://www.mk.co.kr/news/business/12233891" target="_blank" rel="noopener noreferrer">MK</a> (2026-12-14)</li>
+        <li><span>SNU SHARC</span><a href="https://eng.snu.ac.kr/communication/promotion/news?bbsidx=8621&amp;md=v" target="_blank" rel="noopener noreferrer">SNU Engineering</a> (2026-12-17) — Humanoid AI Robotics Center opened</li>
+        <li><span>VLA</span><a href="https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/" target="_blank" rel="noopener noreferrer">Google DeepMind · Gemini Robotics 1.5</a> (2025-09-25) · <a href="https://research.nvidia.com/labs/gear/gr00t-n1_5/" target="_blank" rel="noopener noreferrer">NVIDIA · GR00T N1.5</a> (2025-06-11)</li>
+      </ul>
+      <p style="font-size:12.5px;color:var(--soft);margin-top:18px;line-height:1.75">Note · This page is not an endorsement or warranty of any product; features, pricing and terms follow each official page. Dates and figures in the cases are as of the cited source. Public-sector use must first follow agency security rules (network separation, transfer, approval).</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>Personal AI Workbench — how to compose your tools · Physical AI</b>
+      <p>FIU 2026 staff records-management training · appendix · 2026-12-21<br>Instructor Song Chang-gi · National Archives of Korea</p></div>
+    <nav class="flinks" aria-label="Lecture links">
+      <a href="../">English portal</a>
+      <a href="../../agent-stack/" hreflang="ko" lang="ko">한국어 페이지</a>
+      <a href="../#programme">Programme</a>
+      <a href="../../lecture_deck.html" hreflang="ko" lang="ko">Web deck (KO)</a>
+    </nav>
+    <div class="fsrc"><p>Versions, pricing and dates checked 2026-12-19 and may change.<br>Tool names are examples, not an endorsement.</p>
+      <p class="fnote">© 2026 Song Chang-gi · v1.0.0 · last updated 2026-12-19</p></div>
+  </div>
+</footer>
+</body>
+</html>

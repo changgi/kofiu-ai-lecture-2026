@@ -1,0 +1,107 @@
+<section class="slide p14" data-notes="2부의 마지막 장, 다음 물결입니다. 지금까지 본 도구는 모두 화면 안에 있었습니다. 그런데 AI는 이제 화면 밖으로 걸어 나왔습니다. 왼쪽 세 장면만 보시죠. 첫째, 용산전자상가입니다. AI와 바둑을 두면 커피를 무료로 준다는 곳인데, 어르신이 직접 AI 바둑 로봇과 한 판을 두고 계십니다. 둘째, 서울 디지털동행플라자입니다. 로봇 바둑·로봇 커피·로봇 도슨트가 어르신을 맞이하고, 2023년 은평·영등포에서 올해 동대문까지 다섯 곳으로 늘었습니다. 셋째, 내년 1월 CES 2027입니다. 삼성·LG·위로보틱스가 휴머노이드를 내놓는데, 이제는 시연이 아니라 공장을 겨냥합니다. 손끝에 50그램의 힘을 느끼고 2미터 선반까지 손이 닿는다고 하죠. 오른쪽, 화면 속 AI와 무엇이 다른가. 세 단계입니다. 본다 — 카메라·센서·촉각으로 현장을 읽고, 판단한다 — Gemini Robotics나 NVIDIA GR00T 같은 시각-언어-행동 모델이 언어를 움직임으로 바꾸고, 움직인다 — 손·팔·바퀴가 실제로 물건을 옮깁니다. 화면 속 답은 틀려도 다시 쓰면 되지만, 로봇의 손은 한 번 움직이면 되돌릴 수 없습니다. 그래서 아래 띠가 중요합니다. 우리가 지금 할 일은 로봇 도입이 아니라, ① 현장의 사진·문서·영상을 먼저 읽히는 것, ② 되돌릴 수 없는 동작은 승인 경계를 두는 것, ③ 무엇을 했는지 기록으로 남기는 것입니다. 그 기록이 다음 시대의 연료입니다. 2분.">
+      <div class="kicker">MODULE 02 · PHYSICAL AI<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
+      <h2 class="slide-h">다음 물결 — 화면 밖으로 나온 피지컬 AI</h2>
+      <p class="sub">챗봇이 화면 속에 머문 시대가 지났다 — 일상과 현장에서 몸을 가진 AI가 사람을 만난다</p>
+      <div class="rule"></div>
+      <style>
+      .p14 .pg2{display:grid;grid-template-columns:1.30fr 1fr;gap:0 42px;flex:1;min-height:0}
+      .p14 .col{display:flex;flex-direction:column;min-width:0}
+      .p14 .ch{display:flex;align-items:baseline;gap:11px;padding-bottom:9px;border-bottom:2px solid #2563EB;flex:none}
+      .p14 .ch>b{font-size:19px;font-weight:800;letter-spacing:1.7px;color:#1D4ED8}
+      .p14 .ch>span{font-size:15px;color:#64748B;font-weight:500}
+      .p14 .ch>em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:800;letter-spacing:.6px;color:#94A3B8}
+      .p14 .col.r .ch{border-bottom-color:#0D9488}
+      .p14 .col.r .ch>b{color:#0F766E}
+      .p14 .rows{display:flex;flex-direction:column;gap:8px;padding-top:8px;flex:1;min-height:0}
+      .p14 .row{position:relative;display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center;
+        flex:1;min-height:0;border:1px solid #E2E8F0;border-radius:11px;background:#fff;padding:6px 18px 7px 18px}
+      .p14 .row::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:#2563EB}
+      .p14 .row.r2::before{background:#0D9488}
+      .p14 .row.r3::before{background:#B45309}
+      .p14 .num{width:36px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+        background:#EFF6FF;border:1px solid #DBEAFE;color:#1D4ED8;font-size:15px;font-weight:800}
+      .p14 .row.r2 .num{background:#F0FDFA;border-color:#CCFBF1;color:#0F766E}
+      .p14 .row.r3 .num{background:#FFF7ED;border-color:#FDE68A;color:#B45309}
+      .p14 .tx{min-width:0}
+      .p14 .hd{display:flex;align-items:baseline;gap:10px}
+      .p14 .hd>b{font-size:20px;font-weight:700;letter-spacing:-.03em;color:#0F172A;line-height:1.1}
+      .p14 .hd>em{margin-left:auto;font-style:normal;font-size:13px;font-weight:800;letter-spacing:.3px;color:#64748B;white-space:nowrap}
+      .p14 .tx p{font-size:15px;line-height:1.3;color:#475569;margin-top:3px}
+      .p14 .tx p b{color:#0F172A;font-weight:700}
+      .p14 .pcsteps{display:flex;flex-direction:column;gap:7px;padding-top:8px;flex:1;min-height:0}
+      .p14 .pcstep{position:relative;flex:1;min-height:0;border:1px solid #E2E8F0;border-radius:11px;background:#FCFDFE;
+        padding:5px 16px 6px 18px;display:flex;flex-direction:column;justify-content:center}
+      .p14 .pcstep::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:#0D9488}
+      .p14 .pcstep .pcsh{display:flex;align-items:baseline;gap:10px}
+      .p14 .pcstep .pcsh b{font-size:18px;font-weight:700;color:#0F172A;letter-spacing:-.02em}
+      .p14 .pcstep .pcsh span{font-size:13px;font-weight:800;letter-spacing:.4px;color:#0F766E}
+      .p14 .pcstep p{font-size:14px;line-height:1.3;color:#475569;margin-top:2px}
+      .p14 .pcstep p b{color:#0F172A;font-weight:700;font-size:inherit}
+      .p14 .why{margin-top:5px;border:1px solid #DBEAFE;border-radius:11px;background:#EFF6FF;padding:4px 16px 5px;flex:none}
+      .p14 .why span{display:block;font-size:12.5px;font-weight:800;letter-spacing:.6px;color:#1D4ED8}
+      .p14 .why b{display:block;font-size:17px;font-weight:700;color:#0F172A;margin-top:2px;letter-spacing:-.02em}
+      .p14 .why p{font-size:13.5px;line-height:1.3;color:#334155;margin-top:2px}
+      .p14 .why p b{display:inline;font-size:inherit;margin:0;letter-spacing:0}
+      .p14 .why span b{display:inline;font-size:inherit;margin:0}
+      .p14 .band{margin-top:4px;border:1.5px solid #0D9488;border-radius:11px;background:#F0FDFA;padding:5px 20px 5px;
+        display:grid;grid-template-columns:auto 1fr;gap:3px 16px;align-items:baseline;flex:none}
+      .p14 .band>span{font-size:12.5px;font-weight:800;letter-spacing:1.1px;color:#0F766E;white-space:nowrap}
+      .p14 .band>b{font-size:18px;font-weight:800;color:#0F172A;letter-spacing:-.025em}
+      .p14 .band>p{grid-column:1/-1;font-size:14px;line-height:1.35;color:#334155}
+      .p14 .band>p b{color:#0F172A;font-weight:700}
+      @media (max-width:1200px){
+        .p14 .pg2{grid-template-columns:1fr;gap:12px}
+        .p14 .hd>b{font-size:16px}
+        .p14 .tx p{font-size:12.5px}
+        .p14 .pcstep .pcsh b{font-size:16px}
+        .p14 .pcstep p{font-size:12.5px;line-height:1.3}
+        .p14 .band>b{font-size:16px}
+      }
+      </style>
+      <div class="content">
+        <div class="pg2">
+          <div class="col l">
+            <div class="ch"><b>ON SITE</b><span>현장에서 먼저 만나는 세 장면</span><em>2024 → 2027</em></div>
+            <div class="rows">
+              <div class="row r1">
+                <span class="num">01</span>
+                <div class="tx"><div class="hd"><b>용산전자상가 · AI 바둑 로봇</b><em>2026. 12. 포착</em></div>
+                  <p>AI와 바둑을 두면 <b>커피가 무료</b> — 어르신이 직접 한 판 두고 “이긴 것 같다”고 수군수군. 로봇이 <b>손과 눈으로</b> 바둑을 둔다</p></div>
+              </div>
+              <div class="row r2">
+                <span class="num">02</span>
+                <div class="tx"><div class="hd"><b>서울 디지털동행플라자 · 로봇 도슨트</b><em>2023 ~ 2026 · 5곳</em></div>
+                  <p>로봇 바둑 · 로봇 커피 · 로봇 도슨트가 어르신을 맞는다 — 은평·영등포에서 강동·도봉·<b>동대문까지 다섯 센터</b></p></div>
+              </div>
+              <div class="row r3">
+                <span class="num">03</span>
+                <div class="tx"><div class="hd"><b>CES 2027 · 휴머노이드</b><em>2027. 1. 6 ~ 9</em></div>
+                  <p>삼성 · LG · 위로보틱스가 <b>공장</b>을 겨냥한다 — 손끝 <b>50gf</b>를 느끼고 <b>2m 선반</b>까지 손이 닿는다. 시연이 아니라 현장 투입</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="col r">
+            <div class="ch"><b>WHAT'S DIFFERENT</b><span>화면 속 AI와 무엇이 다른가</span></div>
+            <div class="pcsteps">
+              <div class="pcstep"><div class="pcsh"><span>01</span><b>본다 — 센서</b></div>
+                <p>카메라 · 라이다 · <b>촉각</b>으로 현장을 읽는다 — 종이 위 글자가 아니라 <b>진짜 사물</b>을 본다</p></div>
+              <div class="pcstep"><div class="pcsh"><span>02</span><b>판단한다 — VLA</b></div>
+                <p>시각-언어-행동 모델 <b>Gemini Robotics · NVIDIA GR00T</b> — 언어를 <b>움직임</b>으로 바꾼다</p></div>
+              <div class="pcstep"><div class="pcsh"><span>03</span><b>움직인다 — 몸</b></div>
+                <p>손 · 팔 · 바퀴 · 관절이 <b>실제로 물건을 옮긴다</b> — 화면 속 답과 달리 <b>되돌릴 수 없다</b></p></div>
+            </div>
+            <div class="why">
+              <span>WHY NOW</span><b>챗봇 → 에이전트 → 피지컬 AI</b>
+              <p>화면 안에서 답하던 AI가 도구를 쓰고, 이제 <b>몸을 얻어 현장으로</b> 나온다 — 서울대도 12-16 휴머노이드 AI 로봇 센터를 열었다</p>
+            </div>
+          </div>
+        </div>
+        <div class="band">
+          <span>FIU · 공직의 눈높이</span><b>로봇 도입이 아니라, 읽고 · 멈추고 · 남기는 것부터</b>
+          <p>① 현장의 <b>사진 · 문서 · 영상</b>부터 읽히는 AI ② 되돌릴 수 없는 동작은 <b>승인 경계</b> ③ 무엇을 했는지 <b>기록으로 남기는 일</b>(R1~R13)이 다음 시대의 연료다</p>
+        </div>
+        <p class="source">출처 · Threads @jinhongsindang(2026-12-19 · threads.com/@jinhongsindang/post/DhHGwd_iXjd) · 연합뉴스(2026-03-22) · 서울Pn(2026-03-12) · 중앙일보(2026-12-06) · 이데일리(2026-12-14) · 서울대 공대(2026-12-17) · Google DeepMind 「Gemini Robotics 1.5」(2025-09-25) · NVIDIA 「GR00T N1.5」(2025-06-11) · 버전·일정은 발표 시점 기준</p>
+      </div>
+      <div class="foot"><span class="mark"></span>금융정보분석원(FIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
+        <span class="pg">14 / 39</span></div>
+    </section>

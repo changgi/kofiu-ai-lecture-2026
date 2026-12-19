@@ -1,0 +1,117 @@
+<section class="slide p13" data-notes="2부의 마지막 두 장 중 첫째입니다. 지금까지는 도구를 하나씩 봤다면, 이 장은 현업의 한 사람이 그 도구들을 어떻게 한데 묶어 쓰는지 보여 줍니다. 공대를 나와 경영학을 가르치는 교수님의 실제 세팅인데, 오늘 보여 드린 피클·뮤즈와 오늘 아침 소개한 오르카까지 거의 겹칩니다. 왼쪽 네 층을 아래에서 위로 읽지 말고, 위에서 아래로 — 앞문(비서)이 있고, 그 뒤에 오케스트레이션 판이 있고, 손발로 브라우저가 있고, 바닥에 구독과 로컬 LLM이 있다고 보시면 됩니다. 첫째 층, AI 비서는 헤르메스·피클·뮤즈·닷츠입니다. 메신저로 말을 걸면 상시 깨어나 일을 나눠 맡기는 앞문이죠. 둘째 층, 오케스트레이션은 Orca입니다. Claude·GPT·Antigravity를 한 판에 연동해 두고, 큰 작업은 Claude에게 지휘를 맡깁니다. 오르카가 무겁다고 느낄 때는 가벼운 Paseo를 함께 쓰고, 집·노트북·연구실·휴대폰을 오가는 연결은 Tailscale로 묶습니다. 셋째 층, 에이전트 브라우저는 Aside Browser와 ego lite입니다. 내가 로그인해 둔 웹을 에이전트가 그대로 씁니다. 넷째 층, 정액 구독과 로컬 LLM을 나눠 씁니다. Claude·GPT·Antigravity 같은 범용 모델, Suno·힉스필드·Typecast 같은 제작 도구는 구독으로, 민감한 자료와 반복 생성은 Ollama·ComfyUI·Wan·QWEN·Fish Audio 같은 로컬로 돌립니다. 오른쪽 세 줄이 오늘 가져가실 관점입니다. 하나, 앞문은 비서 하나로 둡니다. 둘, 판은 오케스트레이터 하나에 여러 모델을 꽂습니다. 셋, 이 세팅도 유통기한이 한 달도 안 갑니다. 그래서 특정 앱에 묶이지 않게 스킬·하네스·메모리 표준을 잡아 두는 것이 진짜 경쟁력입니다. 맨 아래 띠를 그대로 읽고 넘어갑니다. 2분.">
+      <div class="kicker">MODULE 02 · PERSONAL AI WORKBENCH<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
+      <h2 class="slide-h">개인 AI 워크벤치 — 도구를 조합하는 법</h2>
+      <p class="sub">현업의 실제 세팅 — 비서 · 오케스트레이션 · 에이전트 브라우저 · 구독과 로컬을 층으로 쌓으면 내 업무용 AI 팀이 된다</p>
+      <div class="rule"></div>
+      <style>
+      .p13 .pg2{display:grid;grid-template-columns:1.34fr 1fr;gap:0 42px;flex:1;min-height:0}
+      .p13 .col{display:flex;flex-direction:column;min-width:0}
+      .p13 .ch{display:flex;align-items:baseline;gap:11px;padding-bottom:9px;border-bottom:2px solid #2563EB;flex:none}
+      .p13 .ch>b{font-size:19px;font-weight:800;letter-spacing:1.7px;color:#1D4ED8}
+      .p13 .ch>span{font-size:15px;color:#64748B;font-weight:500}
+      .p13 .ch>em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:800;letter-spacing:.6px;color:#94A3B8}
+      .p13 .col.r .ch{border-bottom-color:#0D9488}
+      .p13 .col.r .ch>b{color:#0F766E}
+      .p13 .rows{display:flex;flex-direction:column;gap:10px;padding-top:12px;flex:1;min-height:0}
+      .p13 .row{position:relative;display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center;
+        flex:1;min-height:0;border:1px solid #E2E8F0;border-radius:11px;background:#fff;padding:10px 18px 11px 18px}
+      .p13 .row::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:#2563EB}
+      .p13 .row.l4::before{background:#0D9488}
+      .p13 .row.l3::before{background:#6D28D9}
+      .p13 .row.l2::before{background:#B45309}
+      .p13 .num{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+        background:#EFF6FF;border:1px solid #DBEAFE;color:#1D4ED8;font-size:14px;font-weight:800}
+      .p13 .row.l4 .num{background:#F0FDFA;border-color:#CCFBF1;color:#0F766E}
+      .p13 .row.l3 .num{background:#F5F3FF;border-color:#EDE9FE;color:#6D28D9}
+      .p13 .row.l2 .num{background:#FFF7ED;border-color:#FDE68A;color:#B45309}
+      .p13 .tx{min-width:0}
+      .p13 .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+      .p13 .hd>b{font-size:23px;font-weight:700;letter-spacing:-.03em;color:#0F172A;line-height:1.1}
+      .p13 .hd>span{font-size:14px;font-weight:700;color:#64748B}
+      .p13 .tx p{font-size:16px;line-height:1.32;color:#475569;margin-top:4px}
+      .p13 .tx p b{color:#0F172A;font-weight:700}
+      .p13 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+      .p13 .chips code{font-family:var(--mono);font-size:12.5px;font-weight:600;color:#1D4ED8;background:#F2F6FE;
+        border-radius:4px;padding:1px 7px;white-space:nowrap}
+      .p13 .row.l4 .chips code{color:#0F766E;background:#ECFDF5}
+      .p13 .row.l3 .chips code{color:#6D28D9;background:#F5F3FF}
+      .p13 .row.l2 .chips code{color:#B45309;background:#FFF7ED}
+      .p13 .cards{display:flex;flex-direction:column;gap:12px;padding-top:12px;flex:1;min-height:0}
+      .p13 .card{border:1px solid #E2E8F0;border-left:4px solid #0D9488;border-radius:10px;background:#FCFDFE;
+        padding:12px 16px 13px;display:flex;flex-direction:column;justify-content:center;flex:1;min-height:0}
+      .p13 .card>span{display:block;font-size:12.5px;font-weight:800;letter-spacing:.5px;color:#0F766E}
+      .p13 .card>b{display:block;font-size:19px;font-weight:700;color:#0F172A;margin-top:3px;letter-spacing:-.025em}
+      .p13 .card>p{font-size:15px;line-height:1.36;color:#475569;margin-top:5px}
+      .p13 .card>p b{color:#0F172A;font-weight:700}
+      .p13 .band{margin-top:12px;border:1.5px solid #0D9488;border-radius:11px;background:#F0FDFA;padding:12px 20px 13px;
+        display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline;flex:none}
+      .p13 .band>span{font-size:12.5px;font-weight:800;letter-spacing:1.1px;color:#0F766E;white-space:nowrap}
+      .p13 .band>b{font-size:20px;font-weight:800;color:#0F172A;letter-spacing:-.025em}
+      .p13 .band>p{grid-column:1/-1;font-size:15.5px;line-height:1.4;color:#334155}
+      .p13 .band>p b{color:#0F172A;font-weight:700}
+      .p13 .band>p q{font-style:normal;color:#0F766E;font-weight:700}
+      @media (max-width:1200px){
+        .p13 .pg2{grid-template-columns:1fr;gap:12px}
+        .p13 .hd>b{font-size:17px}
+        .p13 .tx p{font-size:13px}
+        .p13 .band>b{font-size:17px}
+        .p13 .card{padding:9px 13px 10px}
+        .p13 .card>b{font-size:16px}
+        .p13 .card>p{font-size:12.5px;line-height:1.3}
+      }
+      </style>
+      <div class="content">
+        <div class="pg2">
+          <div class="col l">
+            <div class="ch"><b>4 LAYERS</b><span>한 사람의 AI 팀 — 위에서 아래로</span><em>2026.12.19 공유 세팅</em></div>
+            <div class="rows">
+              <div class="row l1">
+                <span class="num">01</span>
+                <div class="tx"><div class="hd"><b>AI 비서 — 상시 조율</b><span>메신저로 말 거는 앞문</span></div>
+                  <div class="chips"><code>헤르메스</code><code>피클</code><code>뮤즈</code><code>닷츠</code></div>
+                  <p>24시간 깨어 있어 <b>말을 받아 일을 나눠 맡긴다</b> — 도구 창을 여러 개 띄우지 않는다</p></div>
+              </div>
+              <div class="row l2">
+                <span class="num">02</span>
+                <div class="tx"><div class="hd"><b>오케스트레이션 — 멀티 모델 묶기</b><span>한 판에서 지휘</span></div>
+                  <div class="chips"><code>Orca</code><code>Paseo</code><code>Tailscale</code></div>
+                  <p>Orca에 <b>Claude · GPT · Antigravity</b>를 모두 연동 — 큰 작업은 Claude가 지휘. 가볍게 쓸 땐 Paseo, 밖에서 붙을 땐 Tailscale</p></div>
+              </div>
+              <div class="row l3">
+                <span class="num">03</span>
+                <div class="tx"><div class="hd"><b>에이전트 브라우저</b><span>내 로그인 그대로</span></div>
+                  <div class="chips"><code>Aside Browser</code><code>ego lite</code></div>
+                  <p>내가 로그인해 둔 웹을 에이전트가 그대로 쓴다 — <b>결제·발송 같은 되돌릴 수 없는 일은 사람 승인</b></p></div>
+              </div>
+              <div class="row l4">
+                <span class="num">04</span>
+                <div class="tx"><div class="hd"><b>구독 + 로컬 LLM 하이브리드</b><span>비용과 망분리를 둘 다</span></div>
+                  <div class="chips"><code>Claude</code><code>GPT</code><code>Antigravity</code><code>Suno</code><code>힉스필드</code><code>Typecast</code><code>Ollama</code><code>ComfyUI</code><code>Wan</code><code>QWEN</code><code>Fish Audio</code></div>
+                  <p>정액 구독은 늘 쓰는 범용·제작에, <b>민감한 자료와 반복 생성</b>은 로컬로 — 같은 업무를 두 길로 나눠 쓴다</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="col r">
+            <div class="ch"><b>WHY IT WORKS</b><span>조합을 읽는 세 줄</span></div>
+            <div class="cards">
+              <div class="card"><span>① 앞문은 비서 하나</span>
+                <b>“대화 창을 하나만 연다”</b>
+                <p>피클·뮤즈·헤르메스 같은 비서에게 말을 걸면 알아서 알맞은 도구로 넘긴다 — 사람은 <b>문 하나만</b> 기억하면 된다</p></div>
+              <div class="card"><span>② 판은 오케스트레이터 하나</span>
+                <b>모델은 갈아 끼우고, 표는 남긴다</b>
+                <p>Orca에 여러 모델을 꽂아 두고 작업마다 고른다 — <b>“어디에 무엇을 맡기나”</b>의 표가 도구보다 오래간다</p></div>
+              <div class="card"><span>③ 갈아타도 남는 것</span>
+                <b>스킬 · 하네스 · 메모리 표준</b>
+                <p>앱 위에 세운 기능은 앱과 함께 사라진다 — <b>어디로 옮겨도 그대로 쓰는 자산</b>이 진짜 실력이다</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="band">
+          <span>THE POINT</span><b>이 세팅의 유통기한도 한 달이 안 간다</b>
+          <p>특정 앱에 묶이지 않고 <b>언제든 갈아탈 수 있게</b> — <q>스킬 · 하네스 · 메모리 표준</q>을 잡아 두는 것이 진짜 경쟁력이다. 도구는 바뀌고, 표준은 남는다</p>
+        </div>
+        <p class="source">출처 · 2026-12-19 공유된 현업자(공대 출신 경영학 교수) 세팅 메모 · paseo.sh(Paseo, Apache-2.0) · aside.com(Aside) · ego lite(Citro Labs) · github.com/NousResearch/hermes-agent · github.com/stablyai/orca · tailscale.com · 도구 버전·요금은 수시로 바뀌므로 설치 전 최신 값 확인</p>
+      </div>
+      <div class="foot"><span class="mark"></span>금융정보분석원(FIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화
+        <span class="pg">13 / 39</span></div>
+    </section>

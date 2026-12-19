@@ -1,6 +1,6 @@
 # kofiu-ai-lecture-2026 (kofiu.archives.ai.kr)
 
-> 2026년 금융정보분석원(FIU) 전 직원 대상 「생성형 인공지능(AI) 활용 역량 강화」 특강의 웹 포털. 장표 37장·실습 6개 기관·프롬프트 12종·인트로 영상 42초·PDF 8종을 한곳에 두고, 설치 없이 브라우저에서 실습까지 끝낸다.
+> 2026년 금융정보분석원(FIU) 전 직원 대상 「생성형 인공지능(AI) 활용 역량 강화」 특강의 웹 포털. 장표 39장·실습 6개 기관·프롬프트 12종·인트로 영상 42초·PDF 8종을 한곳에 두고, 설치 없이 브라우저에서 실습까지 끝낸다.
 
 - 사이트: https://kofiu.archives.ai.kr/
 - 저장소: https://github.com/changgi/kofiu-ai-lecture-2026
@@ -13,11 +13,12 @@
 | 자산 | 내용 |
 |---|---|
 | 포털 `index.html` | 10초 요약 · 실측 벤치마크 · 30초 자동 시연 · 부서별 실행 카드 |
-| 웹 덱 `lecture_deck.html` | 37장(5개 모듈) · 발표자 콘솔 · 큐시트 120분 |
+| 웹 덱 `lecture_deck.html` | 39장(5개 모듈) · 발표자 콘솔 · 큐시트 120분 |
 | 하네스 `harness/` | 6개 기관 52건 실습 · R1~R13 · 마스킹 · 공문서 .doc |
 | 실습 `practice/` · 퀴즈 `quiz/` | 설치 없이 브라우저에서 · 5문항 |
 | 프롬프트 `prompts/` | 12종 · 워크북 A4 16쪽 |
 | 사례 `case-somungi/` | 1870년 소문기 · 카드뉴스 5컷(1080×1080) |
+| 부록 `agent-stack/` | 개인 AI 워크벤치 4계층(비서·오케스트레이션·에이전트 브라우저·구독/로컬 LLM) · 피지컬 AI · 출처 (영문 `en/agent-stack/`) |
 | 영상 | 25주년 인트로 42초 · 시네마 키네틱 51초 · 히어로 루프 3초 |
 
 ## 규칙과 한도
@@ -30,9 +31,9 @@
 ## 점검 명령
 
 ```bash
-python3 tools/check_deck.py            # 37장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0
+python3 tools/check_deck.py            # 39장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0
 python3 qa_portal_v33.py               # 포털 119검사
-python3 tools/build_search_index.py --check   # 검색 인덱스 203항목 일치
+python3 tools/build_search_index.py --check   # 검색 인덱스 226항목 일치
 ```
 
 ## 이 자료를 믿을 때 알아야 할 것

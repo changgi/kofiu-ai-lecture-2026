@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script id="lang-boot">/* KO/EN — 영문 접속이면 첫 페인트 전에 영문판으로 넘긴다(국문은 그대로). */
+(function(){try{var r=document.documentElement;var K=['pickle-lang','ls-lang:'+(location.pathname.split('/')[1]||'root')],m=location.search.match(/[?&]lang=(en|ko)\b/),q=m?m[1]:'',s='';try{for(var i=0;i<K.length;i++){var v=(localStorage.getItem(K[i])||'').toLowerCase();if(v==='en'||v==='ko'){s=v;break}}}catch(e){}var bot=/bot|crawl|spider|slurp|preview|facebookexternalhit|kakaotalk|naver|daum|twitterbot|linkedinbot|telegrambot|whatsapp|slackbot|discordbot|embedly|quora/i.test(navigator.userAgent||'');var L=bot?'ko':(q||s||(function(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'',nl=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();if(tz==='Asia/Seoul'||nl.indexOf('ko')===0)return 'ko'}catch(e){}return 'en'})());r.setAttribute('lang',L);r.setAttribute('data-lang',L);if(L==='en'){location.replace('/en/agent-stack/?from='+encodeURIComponent(location.pathname))}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인 AI 워크벤치 — 도구를 조합하는 법 · 다음 물결 피지컬 AI | 금융정보분석원(FIU) 2026 특강 부록</title>
+<link rel="canonical" href="https://kofiu.archives.ai.kr/agent-stack/">
+<link rel="alternate" hreflang="en" href="https://kofiu.archives.ai.kr/en/agent-stack/">
+<meta property="og:url" content="https://kofiu.archives.ai.kr/agent-stack/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="개인 AI 워크벤치 — 도구를 조합하는 법 | FIU 2026 특강 부록">
+<meta property="og:description" content="현업 교수 한 명의 실제 AI 에이전트 세팅 — AI 비서 · 오케스트레이션(Orca·Paseo·Tailscale) · 에이전트 브라우저(Aside·ego lite) · 구독과 로컬 LLM. 유통기한 한 달, 남는 것은 스킬·하네스·메모리 표준. 그리고 다음 물결, 화면 밖으로 나온 피지컬 AI.">
+<meta property="og:image" content="https://kofiu.archives.ai.kr/assets/og/og-1200x630.png?v=39">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="생성형 인공지능(AI) 활용 역량 강화 — 2026 금융정보분석원(FIU) 전직원 특강">
+<meta name="description" content="개인 AI 워크벤치 — 도구를 조합하는 법: AI 비서(헤르메스·피클·뮤즈·닷츠), 오케스트레이션(Orca·Paseo·Tailscale), 에이전트 브라우저(Aside Browser·ego lite), 구독 + 로컬 LLM 하이브리드. 핵심은 스킬·하네스·메모리 표준. 다음 물결 — 화면 밖으로 나온 피지컬 AI(용산전자상가 AI 바둑 로봇 · 서울 디지털동행플라자 · CES 2027 휴머노이드 · VLA 모델). 2026-12-19 기준.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+html,body{overflow-x:clip} /* 390px 로딩 전환 프레임 폭 가드 — design-17 G4 · ui-craft mobile_clip */
+  :root{
+    --ink:#0F172A; --ink2:#1E293B; --body:#334155; --muted:#556274; --soft:#5B6472;
+    --line:#E2E8F0; --line2:#CBD5E1; --bg:#FFFFFF; --surf:#F8FAFC; --surf2:#F1F5F9;
+    --blue:#2563EB; --blue-d:#1D4ED8; --blue-t:#EFF6FF; --blue-t2:#DBEAFE;
+    --teal:#0D9488; --teal-d:#0F766E; --teal-t:#F0FDFA; --teal-t2:#CCFBF1;
+    --amber:#B45309; --amber-t:#FFFBEB; --amber-t2:#FDE68A;
+    --violet:#6D28D9; --violet-t:#F5F3FF; --violet-t2:#EDE9FE;
+    --rose:#BE123C; --rose-t:#FFF1F2;
+    --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    --mono:'D2Coding',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:92px}
+  body{touch-action:manipulation;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;
+    word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+  code{font-family:var(--mono);font-size:1em;background:var(--surf2);border:1px solid var(--line);
+    border-radius:2px;padding:1px 6px;color:var(--ink2);white-space:nowrap}
+  .url{display:inline-flex;width:fit-content;font-size:13px;font-weight:700;color:var(--blue-d);
+    border-bottom:1px solid var(--blue-t2);padding-bottom:1px;word-break:break-all}
+  .url:hover{color:var(--blue);border-bottom-color:var(--blue)}
+  .url::after{content:" ↗";font-size:12px;color:var(--soft)}
+
+  /* header */
+  header.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+  .top-in{max-width:var(--max);margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:26px}
+  .brand{display:flex;flex-direction:column;line-height:1.3;white-space:nowrap}
+  .brand b{font-size:14px;letter-spacing:.02em}
+  .brand span{font-size:11.5px;color:var(--soft)}
+  nav.main{margin-left:auto;display:flex;gap:20px;font-size:13px;color:var(--body);flex-wrap:wrap}
+  nav.main a{padding:4px 0;border-bottom:1px solid transparent;transition:color .18s,border-color .18s;white-space:nowrap}
+  nav.main a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+  .top-cta{font-size:12.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:3px;
+    padding:9px 15px;transition:background-color .18s;white-space:nowrap}
+  .top-cta:hover{background:var(--blue-d)}
+  @media(max-width:1020px){nav.main{display:none}}
+  .mnav{display:none}
+  @media(max-width:1020px){
+    .top-in{padding:11px 16px 0;gap:10px}
+    .mnav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px 9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .mnav::-webkit-scrollbar{display:none}
+    .mnav a{flex:none;font-size:11.5px;line-height:1.4;color:var(--body);background:#fff;
+      border:1px solid var(--line2);border-radius:3px;padding:4px 10px;white-space:nowrap}
+    html{scroll-padding-top:112px}
+  }
+
+  /* hero */
+  .hero{padding:66px 0 54px;border-bottom:1px solid var(--line);background:#fff}
+  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:54px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;letter-spacing:.22em;color:var(--blue)}
+  .eyebrow::before{content:"";display:inline-block;width:30px;height:1px;background:currentColor}
+  h1{font-size:clamp(32px,4.1vw,54px);line-height:1.16;letter-spacing:-.045em;margin-top:16px}
+  h1 em{font-style:normal;color:var(--blue)}
+  .lead{font-size:16.5px;color:var(--muted);line-height:1.85;margin-top:20px;max-width:640px}
+  .lead b{color:var(--ink)}
+  .facts{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+  .facts li{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .facts span{font-size:11.5px;font-weight:700;letter-spacing:.7px;color:var(--soft)}
+  .facts b{font-size:14.5px;font-weight:600}
+  .hero-note{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .hero-note b{color:var(--amber)}
+  .hero-fig{border:1px solid var(--line);border-radius:3px;background:#fff;padding:18px 18px 10px}
+  .hero-fig figcaption{font-size:11.5px;color:var(--soft);padding:8px 4px 6px;letter-spacing:.02em}
+
+  section.block{padding:80px 0}
+  section.tint{background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:38px;flex-wrap:wrap}
+  .sec-k{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:600;letter-spacing:.22em;color:var(--blue)}
+  .sec-k::before{content:"";display:inline-block;width:24px;height:1px;background:currentColor}
+  .sec-head h2{font-size:clamp(24px,2.9vw,36px);letter-spacing:-.035em;line-height:1.25;margin-top:10px}
+  .sec-head p{font-size:14px;color:var(--muted);max-width:470px;line-height:1.75}
+
+  /* 4 layer cards */
+  .layer-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:38px;align-items:start}
+  .layer-cards{display:grid;gap:14px}
+  .lcard{border:1px solid var(--line);border-radius:3px;padding:20px 22px;background:#fff;position:relative}
+  .lcard .lt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .lcard .num{font-size:11px;font-weight:700;letter-spacing:1px;color:#fff;background:var(--ink2);border-radius:2px;padding:3px 8px}
+  .lcard h3{font-size:18px;letter-spacing:-.02em}
+  .lcard .en{font-size:12px;color:var(--soft);font-family:var(--mono)}
+  .lcard p{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+  .lcard p b{color:var(--ink2)}
+  .lcard .ex{font-size:12.5px;color:var(--body);margin-top:8px;display:flex;flex-wrap:wrap;gap:5px}
+  .lcard .ex span{font-size:11.5px;font-weight:700;border-radius:3px;padding:2px 8px;background:var(--surf2);border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+  .lcard.ly1{border-left:3px solid var(--ink2)}
+  .lcard.ly2{border-left:3px solid var(--blue)}
+  .lcard.ly3{border-left:3px solid var(--teal)}
+  .lcard.ly4{border-left:3px solid var(--violet)}
+  .svg-frame{border:1px solid var(--line);border-radius:3px;background:#fff;padding:14px}
+  .axis-mobile{display:none}
+
+  /* flow steps */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  .fl{border:1px solid var(--line);border-radius:3px;background:#fff;padding:16px 18px}
+  .fl .fk{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--blue-d)}
+  .fl b{display:block;font-size:15.5px;letter-spacing:-.02em;margin-top:5px}
+  .fl p{font-size:12.5px;color:var(--muted);line-height:1.68;margin-top:5px}
+
+  /* quote */
+  .quote{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:3px;background:#fff;padding:22px 26px;margin-top:26px}
+  .quote p{font-size:14.5px;color:var(--ink2);line-height:1.85}
+  .quote p b{color:var(--blue-d)}
+  .quote .src{font-size:12px;color:var(--soft);margin-top:12px}
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .pr{border:1px solid var(--line);border-radius:3px;background:#fff;padding:20px 22px}
+  .pr .pk{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--teal-d)}
+  .pr b{display:block;font-size:17px;letter-spacing:-.02em;margin-top:6px;line-height:1.4}
+  .pr p{font-size:13px;color:var(--muted);line-height:1.72;margin-top:6px}
+
+  /* tools */
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .tool{border:1px solid var(--line);border-radius:3px;background:#fff;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+  .tool .th{display:flex;gap:14px;align-items:flex-start}
+  .glyph{width:42px;height:42px;border-radius:3px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;flex:none;letter-spacing:-.02em}
+  .g1{background:#1D4ED8}.g2{background:#0F172A}.g3{background:#0F766E}.g4{background:#6D28D9}.g5{background:#B45309}.g6{background:#BE123C}
+  .tool .name{font-size:19px;letter-spacing:-.025em;line-height:1.3}
+  .tool .maker{font-size:12px;color:var(--soft);margin-top:2px}
+  .tool .pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .pill{font-size:11px;font-weight:700;border-radius:3px;padding:2px 8px;background:var(--surf2);color:var(--muted);border:1px solid var(--line)}
+  .pill.blue{background:var(--blue-t);color:var(--blue-d);border-color:var(--blue-t2)}
+  .pill.teal{background:var(--teal-t);color:var(--teal-d);border-color:var(--teal-t2)}
+  .pill.violet{background:var(--violet-t);color:var(--violet);border-color:var(--violet-t2)}
+  .pill.amber{background:var(--amber-t);color:var(--amber);border-color:var(--amber-t2)}
+  .tool .oneliner{font-size:14px;line-height:1.72;color:var(--body)}
+  .tool .oneliner b{color:var(--ink)}
+  .tool .fit{font-size:12.5px;border-top:1px dashed var(--line);padding-top:11px;margin-top:auto;color:var(--body)}
+  .tool .fit b{color:var(--teal-d)}
+  .tool .warn{font-size:12px;color:var(--amber)}
+
+  /* tables */
+  .tbl-wrap{border:1px solid var(--line);border-radius:3px;overflow-x:auto;background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:700px}
+  caption{caption-side:top;text-align:left;font-size:12px;color:var(--soft);padding:12px 16px 0}
+  th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+  thead th{background:var(--surf);font-size:11.5px;letter-spacing:.04em;color:var(--muted);font-weight:700;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  td b{font-weight:700}
+  .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:2px;padding:1px 7px;margin-right:4px;white-space:nowrap}
+  .t-blue{background:var(--blue-t);color:var(--blue-d)}
+  .t-teal{background:var(--teal-t);color:var(--teal-d)}
+  .t-violet{background:var(--violet-t);color:var(--violet)}
+  .t-amber{background:var(--amber-t);color:var(--amber)}
+  .t-gray{background:var(--surf2);color:var(--muted)}
+
+  /* physical */
+  .phys-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+  .scene{display:grid;gap:12px}
+  .sc{border:1px solid var(--line);border-radius:3px;background:#fff;padding:18px 20px}
+  .sc .sk{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .sc .sk .no{font-size:11px;font-weight:800;letter-spacing:.8px;color:#fff;background:var(--ink2);border-radius:2px;padding:2px 7px}
+  .sc h3{font-size:17px;letter-spacing:-.02em}
+  .sc .when{margin-left:auto;font-size:12px;font-weight:700;color:var(--soft);white-space:nowrap}
+  .sc p{font-size:13.5px;color:var(--muted);line-height:1.72;margin-top:7px}
+  .sc p b{color:var(--ink2)}
+  .triad{display:grid;gap:10px}
+  .tr{border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:3px;background:#FCFDFE;padding:14px 18px}
+  .tr .tk{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--teal-d)}
+  .tr b{display:block;font-size:16px;margin-top:3px;letter-spacing:-.02em}
+  .tr p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.68}
+  .fiu-box{margin-top:24px;border:1px solid var(--teal-t2);border-radius:3px;background:var(--teal-t);padding:22px 26px}
+  .fiu-box .fbk{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--teal-d)}
+  .fiu-box h3{font-size:19px;letter-spacing:-.025em;margin-top:5px;line-height:1.4}
+  .fiu-list{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 22px;margin-top:14px}
+  .fiu-list li{font-size:13px;color:var(--body);line-height:1.7}
+  .fiu-list li b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:3px}
+
+  /* message band */
+  .msg{border:1.5px solid var(--teal);border-radius:3px;background:var(--teal-t);padding:24px 28px;margin-top:22px}
+  .msg .mk{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--teal-d)}
+  .msg b{display:block;font-size:clamp(19px,2.2vw,26px);letter-spacing:-.03em;margin-top:6px;line-height:1.35}
+  .msg p{font-size:14px;color:var(--body);line-height:1.78;margin-top:8px}
+  .msg p b{display:inline;font-size:inherit;letter-spacing:0}
+
+  /* sources */
+  .srcs{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;list-style:none}
+  .srcs li{font-size:12.8px;border-bottom:1px solid var(--line);padding:9px 0;display:flex;gap:10px;align-items:baseline}
+  .srcs li span{font-size:11.5px;color:var(--soft);min-width:78px}
+  .srcs a{color:var(--blue-d);word-break:break-all}
+  .srcs a:hover{text-decoration:underline}
+
+  /* CTA */
+  .cta{border:1px solid var(--line);border-radius:3px;background:#fff;padding:34px 36px;display:flex;align-items:center;gap:28px;justify-content:space-between;flex-wrap:wrap}
+  .cta h2{font-size:23px;letter-spacing:-.03em}
+  .cta p{font-size:13.5px;color:var(--muted);margin-top:6px;max-width:640px;line-height:1.7}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;border:1px solid var(--line2);
+    border-radius:3px;padding:11px 18px;background:#fff;transition:border-color .18s,background-color .18s;white-space:nowrap}
+  .btn:hover{border-color:var(--ink)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-d)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 46px;font-size:12.5px;color:var(--soft)}
+  .foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  footer b{color:var(--body);font-size:13px}
+  footer p{line-height:1.8}
+
+  .hero-note,.sec-head p,.lcard p,.tool .oneliner,.tool .warn,.tool .fit,.sc p,.tr p,.pr p,.fl p,
+  .quote p,.quote .src,.fiu-list li,.msg p,.srcs li,.cta p,footer p{font-size:16px}
+  table{font-size:16px}
+  .flinks{display:flex;flex-wrap:wrap;gap:6px 20px}
+  .flinks a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--body);font-weight:600;border-bottom:1px solid transparent}
+  .flinks a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+  footer .fnote{color:var(--muted);margin-top:8px;font-weight:600}
+  .fsrc{text-align:right}
+  @media(max-width:700px){
+    .foot{flex-direction:column;gap:14px}
+    .fsrc{text-align:left}
+    .flinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;width:100%}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+  @media(max-width:1020px){
+    .brand{min-height:44px;justify-content:center}
+    .top-cta{min-height:44px;display:inline-flex;align-items:center}
+    .mnav a{min-height:44px;display:inline-flex;align-items:center;padding:2px 12px}
+    .url{min-height:44px;align-items:center}
+    .srcs li a{display:inline-flex;align-items:center;min-height:44px}
+  }
+  @media(max-width:900px){
+    .hero-grid,.layer-grid,.tools,.phys-grid{grid-template-columns:1fr}
+    .hero-fig{order:-1}
+    section.block{padding:60px 0}
+    .flow{grid-template-columns:1fr 1fr}
+    .principles{grid-template-columns:1fr}
+    .fiu-list{grid-template-columns:1fr}
+    .axis-mobile{display:block;font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.7}
+  }
+  @media(max-width:640px){
+    .wrap{padding:0 20px}
+    .top-in{padding:12px 20px;gap:12px}
+    .brand span{display:none}
+    .tools{grid-template-columns:1fr}
+    .srcs{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr}
+    .cta{padding:26px 22px}
+  }
+  a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../">
+      <b>FIU 2026</b>
+      <span>전직원 기록물관리 기본 교육 · 부록</span>
+    </a>
+    <nav class="main">
+      <a href="#stack">4계층 스택</a>
+      <a href="#session">실제 세팅</a>
+      <a href="#tools">도구 한 줄</a>
+      <a href="#lesson">남는 것</a>
+      <a href="#physical">피지컬 AI</a>
+      <a href="#fiu">FIU 눈높이</a>
+      <a href="#sources">출처</a>
+      <a href="../lecture_deck.html#p13">덱 13·14장</a>
+    </nav>
+    <a class="top-cta" href="../lecture_deck.html">웹 덱 열기 →</a>
+  </div>
+  <nav class="mnav" aria-label="모바일 메뉴">
+    <a href="../">강의 홈</a>
+    <a href="#stack">4계층 스택</a>
+    <a href="#session">실제 세팅</a>
+    <a href="#tools">도구 한 줄</a>
+    <a href="#lesson">남는 것</a>
+    <a href="#physical">피지컬 AI</a>
+    <a href="#fiu">FIU 눈높이</a>
+    <a href="#sources">출처</a>
+    <a href="../faq/">현장 Q&amp;A</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">TOOL BRIEF · 부록 · 2026-12-19</p>
+        <h1>개인 AI 워크벤치 —<br><em>도구를 조합하는 법</em></h1>
+        <p class="lead">지금까지는 도구를 하나씩 봤습니다. 이 페이지는 <b>현업의 한 사람이 그 도구들을 어떻게 한데 묶어 쓰는지</b>를
+          한 장에 펼친 부록입니다. 공대를 나와 경영학을 가르치는 교수님이 2026년 12월에 공유한 실제 세팅은
+          <b>AI 비서 · 오케스트레이션 · 에이전트 브라우저 · 구독과 로컬 LLM</b>의 네 층으로 서 있습니다.
+          그리고 이 세팅의 <b>유통기한도 한 달이 안 간다</b>는 고백 — 그래서 마지막에 남는 것은 도구가 아니라
+          <b>스킬 · 하네스 · 메모리 표준</b>이라는 이야기까지, 그리고 다음 물결 <b>피지컬 AI</b>로 이어집니다.</p>
+        <ul class="facts">
+          <li><span>층 4개</span><b>AI 비서 · 오케스트레이션 · 에이전트 브라우저 · 구독 + 로컬 LLM</b></li>
+          <li><span>실제 사례</span><b>공대 출신 경영학 교수의 2026-12 세팅 메모 — Orca + Tailscale + Paseo</b></li>
+          <li><span>다음 물결</span><b>피지컬 AI — 용산전자상가 AI 바둑 로봇 · 서울 디지털동행플라자 · CES 2027 휴머노이드</b></li>
+          <li><span>기준일</span><b>2026년 12월 19일 · 공식 문서·보도 교차 확인</b></li>
+        </ul>
+        <p class="hero-note">버전과 요금제는 빠르게 바뀝니다. <b>설치 전에 각 공식 문서의 최신 값을 다시 확인</b>하세요.
+          이 페이지는 특정 제품의 추천이나 보증이 아니며, 공직 환경에서는 <b>망분리·0바이트·승인 경계</b>가 먼저입니다.</p>
+      </div>
+      <figure class="hero-fig">
+        <svg viewBox="0 0 560 430" role="img" aria-label="개인 AI 워크벤치의 네 계층 도해 — AI 비서, 오케스트레이션, 에이전트 브라우저, 구독과 로컬 LLM">
+          <defs>
+            <marker id="ar-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+            </marker>
+          </defs>
+          <text x="16" y="22" font-size="15" font-weight="700" fill="#0F172A" font-family="Pretendard,sans-serif">한 사람의 AI 팀 — 네 층</text>
+          <text x="544" y="22" text-anchor="end" font-size="12" fill="#94A3B8" font-family="Pretendard,sans-serif">위 → 아래로 읽지 않는다 · 위 = 앞문</text>
+
+          <rect x="16" y="38" width="528" height="82" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+          <rect x="16" y="38" width="4" height="82" rx="2" fill="#0F172A"/>
+          <text x="34" y="62" font-size="12" font-weight="800" fill="#1E293B" font-family="Pretendard,sans-serif">01 · AI 비서 — 상시 조율</text>
+          <text x="34" y="82" font-size="12.5" fill="#334155" font-family="Pretendard,sans-serif">헤르메스 · 피클 · 뮤즈 · 닷츠 — 메신저로 말 거는 앞문</text>
+          <text x="34" y="102" font-size="11.5" fill="#64748B" font-family="Pretendard,sans-serif">대화 창 여러 개 대신, 말을 받아 일을 나눠 맡긴다</text>
+
+          <rect x="16" y="130" width="528" height="92" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+          <rect x="16" y="130" width="4" height="92" rx="2" fill="#2563EB"/>
+          <text x="34" y="154" font-size="12" font-weight="800" fill="#1D4ED8" font-family="Pretendard,sans-serif">02 · 오케스트레이션 — 멀티 모델 묶기</text>
+          <text x="34" y="174" font-size="12.5" fill="#334155" font-family="Pretendard,sans-serif">Orca(Claude · GPT · Antigravity 연동) · 가벼운 Paseo · Tailscale</text>
+          <text x="34" y="194" font-size="11.5" fill="#64748B" font-family="Pretendard,sans-serif">큰 작업은 Claude가 지휘 — 집·노트북·연구실·휴대폰을 한 사설망으로</text>
+          <text x="34" y="212" font-size="11.5" fill="#64748B" font-family="Pretendard,sans-serif">“오르카는 무겁다 — 그래서 가벼운 Paseo를 함께”</text>
+
+          <rect x="16" y="232" width="528" height="76" rx="10" fill="#F0FDFA" stroke="#99F6E4"/>
+          <rect x="16" y="232" width="4" height="76" rx="2" fill="#0D9488"/>
+          <text x="34" y="256" font-size="12" font-weight="800" fill="#0F766E" font-family="Pretendard,sans-serif">03 · 에이전트 브라우저 — 내 로그인 그대로</text>
+          <text x="34" y="276" font-size="12.5" fill="#334155" font-family="Pretendard,sans-serif">Aside Browser(자체 에이전트 + 승인) · ego lite(내 에이전트에 빌려주는 브라우저)</text>
+          <text x="34" y="296" font-size="11.5" fill="#64748B" font-family="Pretendard,sans-serif">내가 로그인해 둔 웹을 그대로 — 결제·발송 전에는 사람</text>
+
+          <rect x="16" y="318" width="528" height="84" rx="10" fill="#F5F3FF" stroke="#DDD6FE"/>
+          <rect x="16" y="318" width="4" height="84" rx="2" fill="#6D28D9"/>
+          <text x="34" y="342" font-size="12" font-weight="800" fill="#6D28D9" font-family="Pretendard,sans-serif">04 · 구독 + 로컬 LLM 하이브리드</text>
+          <text x="34" y="362" font-size="12.5" fill="#334155" font-family="Pretendard,sans-serif">구독 Claude · GPT · Antigravity · Suno · 힉스필드 · Typecast</text>
+          <text x="34" y="382" font-size="12.5" fill="#334155" font-family="Pretendard,sans-serif">로컬 Ollama · ComfyUI · Wan · QWEN · Fish Audio</text>
+          <text x="34" y="398" font-size="11.5" fill="#64748B" font-family="Pretendard,sans-serif">늘 쓰는 일은 정액 구독, 민감한 자료·반복 생성은 로컬로</text>
+
+          <line x1="280" y1="120" x2="280" y2="130" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ar-w)"/>
+          <line x1="280" y1="222" x2="280" y2="232" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ar-w)"/>
+          <line x1="280" y1="308" x2="280" y2="318" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ar-w)"/>
+        </svg>
+        <figcaption>그림 · 교수가 공유한 세팅 메모를 네 층으로 정리(왼쪽부터 읽지 않고, 위에서 아래로 「앞문 → 판 → 손발 → 바닥」).</figcaption>
+        <p class="axis-mobile">01 AI 비서(헤르메스·피클·뮤즈·닷츠) → 02 오케스트레이션(Orca·Paseo·Tailscale) → 03 에이전트 브라우저(Aside Browser·ego lite) → 04 구독 + 로컬 LLM 하이브리드.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="stack">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">01 · THE STACK</p>
+          <h2>네 층으로 쌓는 개인 AI 워크벤치</h2>
+        </div>
+        <p>도구를 하나만 고르는 대신, 역할이 다른 층을 나눠 쌓는다. 앞문(비서) · 판(오케스트레이션) · 손발(브라우저) · 바닥(구독과 로컬).</p>
+      </div>
+      <div class="layer-grid">
+        <div class="layer-cards">
+          <div class="lcard ly1">
+            <div class="lt"><span class="num">01</span><h3>AI 비서 — 상시 조율</h3><span class="en">always-on assistant</span></div>
+            <div class="ex"><span>헤르메스</span><span>피클</span><span>뮤즈</span><span>닷츠</span></div>
+            <p>24시간 깨어 있어 <b>메신저로 말을 걸면 알아서 깨어나 일을 나눠 맡긴다</b> — 사람이 기억할 문은 하나.</p>
+          </div>
+          <div class="lcard ly2">
+            <div class="lt"><span class="num">02</span><h3>오케스트레이션 — 멀티 모델 묶기</h3><span class="en">orchestration</span></div>
+            <div class="ex"><span>Orca</span><span>Paseo</span><span>Tailscale</span></div>
+            <p>Orca에 <b>Claude · GPT · Antigravity를 모두 연동</b>해 두고, 큰 작업은 Claude가 지휘. 오르카가 무거울 땐 <b>가벼운 Paseo</b>를 함께 쓰고, <b>Tailscale</b>로 집·노트북·연구실·휴대폰을 잇는다.</p>
+          </div>
+          <div class="lcard ly3">
+            <div class="lt"><span class="num">03</span><h3>에이전트 브라우저</h3><span class="en">agent browser</span></div>
+            <div class="ex"><span>Aside Browser</span><span>ego lite</span></div>
+            <p>내가 로그인해 둔 웹을 에이전트가 그대로 쓴다. <b>결제·게시·발송 같은 되돌릴 수 없는 동작은 사람 승인</b> — 권한을 얼마나 넘기느냐가 도구를 고른다.</p>
+          </div>
+          <div class="lcard ly4">
+            <div class="lt"><span class="num">04</span><h3>구독 + 로컬 LLM 하이브리드</h3><span class="en">subscription + local</span></div>
+            <div class="ex"><span>Claude</span><span>GPT</span><span>Antigravity</span><span>Suno</span><span>힉스필드</span><span>Typecast</span><span>Ollama</span><span>ComfyUI</span><span>Wan</span><span>QWEN</span><span>Fish Audio</span></div>
+            <p>정액 구독은 늘 쓰는 범용·제작에, <b>민감한 자료와 반복 생성은 로컬로</b> 돌린다 — 비용과 망분리를 같은 지도 위에서 고른다.</p>
+          </div>
+        </div>
+        <div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 460 380" role="img" aria-label="도구 조합의 흐름 — 말을 건다, 지휘한다, 브라우저로 실행한다, 구독과 로컬로 나눈다">
+              <text x="14" y="22" font-size="13.5" font-weight="700" fill="#0F172A" font-family="Pretendard,sans-serif">한 번 말 걸면, 어디로 흐르나</text>
+              <rect x="14" y="38" width="432" height="56" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+              <text x="30" y="61" font-size="12" font-weight="800" fill="#1E293B" font-family="Pretendard,sans-serif">말을 건다 — 카카오톡 · 전화 · 메신저</text>
+              <text x="30" y="80" font-size="11.5" fill="#64748B" font-family="Pretendard,sans-serif">“이 자료 정리해서 초안까지 만들어 줘”</text>
+              <line x1="230" y1="94" x2="230" y2="112" stroke="#94A3B8" marker-end="url(#ar-w)"/>
+
+              <rect x="14" y="112" width="432" height="62" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+              <text x="30" y="135" font-size="12" font-weight="800" fill="#1D4ED8" font-family="Pretendard,sans-serif">비서가 받아 → 오케스트레이터(Orca)가 지휘</text>
+              <text x="30" y="154" font-size="11.5" fill="#64748B" font-family="Pretendard,sans-serif">큰 작업은 Claude · 판단은 모델을 갈아 끼운다</text>
+              <line x1="230" y1="174" x2="230" y2="192" stroke="#94A3B8" marker-end="url(#ar-w)"/>
+
+              <rect x="14" y="192" width="206" height="78" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+              <text x="28" y="214" font-size="11.5" font-weight="800" fill="#0F766E" font-family="Pretendard,sans-serif">손발 — 에이전트 브라우저</text>
+              <text x="28" y="232" font-size="11.5" fill="#334155" font-family="Pretendard,sans-serif">Aside · ego lite</text>
+              <text x="28" y="248" font-size="11" fill="#64748B" font-family="Pretendard,sans-serif">로그인 세션 그대로 쓰되</text>
+              <text x="28" y="262" font-size="11" fill="#64748B" font-family="Pretendard,sans-serif">결제·발송은 사람 승인</text>
+
+              <rect x="240" y="192" width="206" height="78" rx="8" fill="#F5F3FF" stroke="#DDD6FE"/>
+              <text x="254" y="214" font-size="11.5" font-weight="800" fill="#6D28D9" font-family="Pretendard,sans-serif">바닥 — 구독 + 로컬 LLM</text>
+              <text x="254" y="232" font-size="11.5" fill="#334155" font-family="Pretendard,sans-serif">구독: Claude · GPT · Suno …</text>
+              <text x="254" y="248" font-size="11" fill="#64748B" font-family="Pretendard,sans-serif">로컬: Ollama · ComfyUI · QWEN</text>
+              <text x="254" y="262" font-size="11" fill="#64748B" font-family="Pretendard,sans-serif">민감한 자료는 PC를 떠나지 않게</text>
+
+              <rect x="14" y="286" width="432" height="50" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+              <text x="30" y="308" font-size="11.5" font-weight="800" fill="#B45309" font-family="Pretendard,sans-serif">결과는 다시 비서의 메시지로 — 사람은 확인만</text>
+              <text x="30" y="325" font-size="11" fill="#64748B" font-family="Pretendard,sans-serif">되돌릴 수 없는 일(결제·발송·삭제)은 승인 게이트에서 멈춘다</text>
+
+              <text x="14" y="362" font-size="10.5" fill="#94A3B8" font-family="Pretendard,sans-serif">도구 이름은 2026-12 시점 예시 — 바뀐다. 남는 것은 흐름의 표준.</text>
+            </svg>
+          </div>
+          <div class="flow" style="grid-template-columns:1fr 1fr">
+            <div class="fl"><div class="fk">LAYER 01 → 02</div><b>앞문은 하나, 판은 하나</b><p>대화 창을 여러 개 띄우지 않는다 — 비서에게 말하면 판이 알아서 모델과 도구를 고른다.</p></div>
+            <div class="fl"><div class="fk">LAYER 03 → 04</div><b>손발과 바닥을 나눈다</b><p>브라우저는 내 로그인을 쓰고, 모델은 구독과 로컬을 업무 민감도로 나눈다.</p></div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:12.5px;color:var(--soft);margin-top:18px;line-height:1.75">참고 · 층 구분과 도구 예시는 교수님이 공개한 세팅 메모(2026-12-19 공유)를 이 강의의 언어로 다시 정리한 것입니다. 같은 역할의 다른 도구로 언제든 바꿔 끼울 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="block tint" id="session">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">02 · THE SESSION</p>
+          <h2>실제 세팅 — 한 현업자의 기록</h2>
+        </div>
+        <p>여러 세팅을 거쳐 Orca로 정착한 이유, 그리고 “유통기한이 한 달도 안 된다”는 고백. 그대로 옮깁니다.</p>
+      </div>
+      <blockquote class="quote">
+        <p>“다양한 에이전트 세팅을 했었는데, 현재는 <b>Orca로 정착</b>을 하게 된 것 같다. Orca에
+          <b>Claude, GPT, Antigravity 전부 연동</b>해 놓고, 주로 <b>오케스트레이션은 Claude</b>에게 맡긴다.
+          Orca + <b>Tailscale</b> 조합으로 집, 노트북, 연구실, 휴대폰에서 연결성을 가지고 작업 할 수 있다는 것이 가장 큰 장점.
+          하지만 오르카 확실히 무겁다…. 그래서 <b>파세오(Paseo)도 함께</b> 쓰게 되는 듯.
+          문제는 지금은 이 세팅으로 잘 쓰지만, <b>유통기간이 1달도 안 될 것 같다</b>는 점. ㅠㅠ”</p>
+        <p class="src">— 2026-12-19 공유 · 공대 출신 경영학 교수의 AI 에이전트 세팅 메모 · AI 비서: 헤르메스·피클·뮤즈 / 개발툴: Orca·Paseo / 에이전트 브라우저: Aside Browser·ego lite / 구독: Claude·GPT·Antigravity·힉스필드·Suno·Typeless·Typecast / 로컬 LLM: QWEN·Wan·Fish + ComfyUI·Ollama</p>
+      </blockquote>
+      <div class="principles">
+        <div class="pr"><div class="pk">01 · 앞문</div><b>비서 하나로 말한다</b><p>피클·뮤즈·헤르메스 같은 비서에게 말을 걸면 알맞은 도구로 넘긴다 — 사람은 문 하나만 기억하면 된다.</p></div>
+        <div class="pr"><div class="pk">02 · 판</div><b>오케스트레이터 하나에 모델을 꽂는다</b><p>Orca에 Claude·GPT·Antigravity를 연동해 두고 작업마다 고른다 — “어디에 무엇을 맡기나”의 표가 도구보다 오래간다.</p></div>
+        <div class="pr"><div class="pk">03 · 연결성</div><b>기기 사이를 잇는다</b><p>Orca + Tailscale 조합으로 집·노트북·연구실·휴대폰에서 같은 작업 판에 붙는다 — 내 PC가 내 사설망 안의 작업장이 된다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tools">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">03 · TOOL NOTES</p>
+          <h2>이름만 들어본 도구, 한 줄씩</h2>
+        </div>
+        <p>무엇인지·어디서 다운로드하는지·공직에서 조심할 점만 짧게. 버전·요금은 각 공식 페이지에서 확인하세요.</p>
+      </div>
+      <div class="tools">
+        <article class="tool">
+          <div class="th"><div class="glyph g1">H</div>
+            <div><h3 class="name">헤르메스 (Hermes Agent)</h3><div class="maker">Nous Research · 오픈소스</div>
+              <div class="pills"><span class="pill blue">AI 비서</span><span class="pill">스스로 스킬을 만든다</span><span class="pill">메신저 게이트웨이</span></div></div></div>
+          <p class="oneliner">일을 끝내면 그 방법을 <b>스킬로 저장하고 스스로 고치는</b> 학습 고리형 에이전트. 텔레그램·디스코드·슬랙·왓츠앱으로 말을 걸 수 있고, 내 PC·서버·클라우드 어디서든 돌아간다.</p>
+          <p class="fit"><b>공직엔</b> — 내 계정의 메신저 봇 주소가 새지 않게, 허용한 사람만·필요한 폴더만.</p>
+          <a class="url" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">github.com/NousResearch/hermes-agent</a>
+        </article>
+
+        <article class="tool">
+          <div class="th"><div class="glyph g2">O</div>
+            <div><h3 class="name">Orca</h3><div class="maker">Stably · 오픈소스(MIT) · orca.dev</div>
+              <div class="pills"><span class="pill blue">오케스트레이션</span><span class="pill">병렬 worktree</span><span class="pill">데스크톱·모바일·원격</span></div></div></div>
+          <p class="oneliner">Claude Code·Codex·Antigravity 등 <b>CLI 에이전트를 한 판에</b> 올려 둔다. 큰 작업을 맡기면 쪼개서 워커를 자기 작업 공간에서 돌리고 결과를 모아 온다 — <b>오케스트레이션은 Claude에게</b>.</p>
+          <p class="fit"><b>공직엔</b> — 병렬 분업이 편할수록 결과 검토자(사람)도 병렬로 필요하다. PR·diff 리뷰 게이트를 남긴다.</p>
+          <a class="url" href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">github.com/stablyai/orca</a>
+        </article>
+
+        <article class="tool">
+          <div class="th"><div class="glyph g3">P</div>
+            <div><h3 class="name">Paseo</h3><div class="maker">getpaseo · 오픈소스(Apache-2.0) · paseo.sh</div>
+              <div class="pills"><span class="pill teal">가벼운 오케스트레이션</span><span class="pill">iOS·Android·웹·CLI</span><span class="pill">로컬 우선</span></div></div></div>
+          <p class="oneliner">Claude Code·Codex·Copilot·OpenCode·Antigravity·Muse Code를 <b>같은 인터페이스</b>로 다루는 개발 환경. 각 작업을 자기 worktree에서 병렬로 돌리고, <b>에이전트끼리 서로 부르는</b> 오케스트레이션이 들어 있다. “오르카가 무거울 때”의 대안.</p>
+          <p class="fit"><b>공직엔</b> — 텔레메트리·강제 로그인 없음(로컬 우선). 원격은 직접 연결·VPN·자체 터널 또는 선택형 암호화 릴레이.</p>
+          <a class="url" href="https://paseo.sh/" target="_blank" rel="noopener noreferrer">paseo.sh</a>
+        </article>
+
+        <article class="tool">
+          <div class="th"><div class="glyph g4">T</div>
+            <div><h3 class="name">Tailscale</h3><div class="maker">WireGuard 기반 사설망(메시 VPN)</div>
+              <div class="pills"><span class="pill violet">연결성</span><span class="pill">기기 간 사설망</span><span class="pill">NAT 통과</span></div></div></div>
+          <p class="oneliner">집·노트북·연구실·휴대폰을 <b>하나의 사설 네트워크</b>로 묶는다. Orca가 도는 PC에 밖에서 안전하게 붙어 같은 작업 판을 이어 간다 — “어디서든 연결”의 바탕.</p>
+          <p class="fit"><b>공직엔</b> — 업무망·망분리 PC를 사설망에 넣는 일은 기관 보안 규정과 먼저 맞춰야 한다. 개인 기기·개인 프로젝트부터.</p>
+          <a class="url" href="https://tailscale.com/" target="_blank" rel="noopener noreferrer">tailscale.com</a>
+        </article>
+
+        <article class="tool">
+          <div class="th"><div class="glyph g5">A</div>
+            <div><h3 class="name">Aside Browser</h3><div class="maker">Aside · macOS·Windows · 자체 에이전트 내장</div>
+              <div class="pills"><span class="pill amber">에이전트 브라우저</span><span class="pill">메모리</span><span class="pill">승인 게이트</span></div></div></div>
+          <p class="oneliner">내 로그인·쿠키·히스토리를 쓰는 Chromium 브라우저 안에 <b>자체 에이전트</b>가 있다. 기억(Memory)·비밀번호 관리(Aside Vault) — 비밀번호를 에이전트에게 보여 주지 않고, <b>결제·게시·메시지는 사람 승인</b>을 기다린다. CLI·MCP·메신저로 밖에서도 부린다.</p>
+          <p class="fit"><b>공직엔</b> — 브라우징 데이터와 로그인 세션이 넘어가는 범위가 곧 권한. 승인 게이트 설정을 먼저 확인.</p>
+          <a class="url" href="https://aside.com/" target="_blank" rel="noopener noreferrer">aside.com</a>
+        </article>
+
+        <article class="tool">
+          <div class="th"><div class="glyph g6">E</div>
+            <div><h3 class="name">ego lite</h3><div class="maker">Citro Labs · 무료 · macOS·Windows</div>
+              <div class="pills"><span class="pill">에이전트 브라우저</span><span class="pill">모델 없음 — 내 에이전트가 부린다</span><span class="pill">작업 공간(Space) 격리</span></div></div></div>
+          <p class="oneliner">브라우저 안에 AI가 없는 대신, <b>Claude Code·Codex 같은 내 에이전트가 빌려 쓰는</b> Chromium 브라우저. 작업마다 <b>Space</b>를 따로 줘 내 탭을 건드리지 않고, 내 Chrome 로그인·쿠키를 물려받아 로그인 화면을 넘는다. 에이전트가 JS 스크립트 한 번으로 여러 단계를 처리.</p>
+          <p class="fit"><b>공직엔</b> — 내 로그인을 물려받는다는 뜻은 그 계정 권한을 준다는 뜻. 격리 Space와 따로 만든 프로필부터.</p>
+          <a class="url" href="https://github.com/citrolabs/ego-lite" target="_blank" rel="noopener noreferrer">github.com/citrolabs/ego-lite</a>
+        </article>
+      </div>
+
+      <div class="tbl-wrap" style="margin-top:22px">
+        <table>
+          <caption>구독 + 로컬 LLM 하이브리드 — 같은 일을 두 길로 나눠 맡긴다(예시)</caption>
+          <thead><tr><th scope="col">층</th><th scope="col">도구(예시)</th><th scope="col">무엇을 맡기나</th><th scope="col">공직 기준</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag t-blue">구독 · 범용</span></td><td><b>Claude</b> · <b>GPT</b> · <b>Antigravity</b></td><td>긴 문서 읽기·판단, 정제·집계, 에이전틱 개발(IDE)</td><td>공개·가명 자료만 · 원문 반출 금지</td></tr>
+            <tr><td><span class="tag t-violet">구독 · 제작</span></td><td><b>Suno</b> · <b>힉스필드</b> · <b>Typecast</b> · Typeless</td><td>음악 · 영상 · 음성 합성 · 음성 입력</td><td>초상·음성 권리 확인, 기관 명칭 사용 주의</td></tr>
+            <tr><td><span class="tag t-teal">로컬 LLM</span></td><td><b>Ollama</b> · <b>QWEN</b> · <b>Wan</b> · <b>Fish Audio</b></td><td>민감 자료 요약·분류, 영상·음성 생성</td><td>PC를 떠나지 않는다 — 0바이트</td></tr>
+            <tr><td><span class="tag t-teal">로컬 제작</span></td><td><b>ComfyUI</b></td><td>이미지·영상 생성 워크플로를 노드로 조립</td><td>모델·데이터 출처 확인, GPU 사양 고려</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tint" id="lesson">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">04 · WHAT SURVIVES</p>
+          <h2>유통기한 한 달 — 그래도 남는 것</h2>
+        </div>
+        <p>도구는 바뀐다. 앱 위에 세운 기능은 앱과 함께 사라진다. 갈아탈 수 있게 해 두는 표준이 진짜 경쟁력이다.</p>
+      </div>
+      <div class="msg">
+        <div class="mk">THE POINT</div>
+        <b>“이 세팅의 유통기한도 한 달이 안 간다 — 특정 앱에 묶이지 않고 언제든 갈아탈 수 있게 스킬·하네스·메모리 표준을 잡아두는 것이 진짜 경쟁력이다.”</b>
+        <p>오늘 보여 드린 도구 이름을 외우시라는 말이 아닙니다. <b>층(비서·오케스트레이션·브라우저·구독/로컬)</b>을 이해하고, 어느 도구 위에서든 그대로 쓰이는 <b>스킬(SKILL.md)·하네스(역할 분담)·메모리(맥락과 기록)</b>를 내 것으로 만들어 두시라는 말입니다.</p>
+      </div>
+      <div class="principles">
+        <div class="pr"><div class="pk">SKILL</div><b>스킬 — 판단 지침을 문서로</b><p>“언제 무엇을 어떤 순서로” 쓴지 적은 매뉴얼. 도구가 바뀌어도 그대로 읽힌다 — 오늘의 <code>SKILL.md</code> 패턴.</p></div>
+        <div class="pr"><div class="pk">HARNESS</div><b>하네스 — 에이전트 팀과 감독</b><p>역할을 나눈 에이전트 팀, 승인 게이트, 검수 체크리스트. 프롬프트가 아니라 팀 구성을 남긴다.</p></div>
+        <div class="pr"><div class="pk">MEMORY</div><b>메모리 — 맥락과 기록</b><p>내 업무의 맥락·결정·이유를 남긴다. 다음 도구가 와도 처음부터 설명하지 않게 — 기록이 곧 자산.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="physical">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">05 · NEXT WAVE · PHYSICAL AI</p>
+          <h2>다음 물결 — 화면 밖으로 나온 피지컬 AI</h2>
+        </div>
+        <p>챗봇이 화면 속에 머문 시대가 지났다. 일상과 현장에서 몸을 가진 AI가 사람을 만난다 — 이미 동네에서 만나고 있다.</p>
+      </div>
+      <div class="phys-grid">
+        <div class="scene">
+          <article class="sc">
+            <div class="sk"><span class="no">01</span><h3>용산전자상가 · AI 바둑 로봇</h3><span class="when">2026. 12. 포착</span></div>
+            <p>AI와 바둑을 두면 <b>커피가 무료</b>. 어르신이 직접 AI 바둑 로봇과 한 판을 두고 “이긴 것 같다”고 수군수군 — 로봇이 <b>손과 눈으로</b> 바둑을 둔다.
+              <a class="url" href="https://www.threads.com/@jinhongsindang/post/DhHGwd_iXjd" target="_blank" rel="noopener noreferrer">threads.com/@jinhongsindang</a></p>
+          </article>
+          <article class="sc">
+            <div class="sk"><span class="no">02</span><h3>서울 디지털동행플라자 · 로봇 도슨트</h3><span class="when">2023 ~ 2026 · 5곳</span></div>
+            <p>로봇 바둑 · 로봇 커피 · <b>로봇 도슨트</b>가 어르신을 맞이한다. 2023년 은평·영등포에서 시작해 2025년 강동·도봉, 2026년 3월 <b>동대문</b>까지 다섯 센터 — 서울시·연합뉴스 보도.</p>
+          </article>
+          <article class="sc">
+            <div class="sk"><span class="no">03</span><h3>CES 2027 · 휴머노이드</h3><span class="when">2027. 1. 6 ~ 9</span></div>
+            <p>위로보틱스 <b>알렉스-02</b>(180cm·120kg·52자유도)는 손끝 <b>50gf</b>를 느끼고 <b>2m 선반</b>에 손이 닿는다. 삼성은 전구 교체·손가락 춤을 준비 중, LG전자는 피지컬 AI <b>안전 인증</b>을 받았다 — 시연이 아니라 현장 투입.</p>
+          </article>
+        </div>
+        <div>
+          <div class="triad">
+            <div class="tr"><div class="tk">01 · 본다 — 센서</div><b>카메라 · 라이다 · 촉각</b><p>종이 위 글자가 아니라 <b style="display:inline;font-size:inherit">진짜 사물</b>을 본다 — 현장의 빛·거리·힘을 읽는다.</p></div>
+            <div class="tr"><div class="tk">02 · 판단한다 — VLA</div><b>시각-언어-행동 모델</b><p>Gemini Robotics · NVIDIA GR00T가 언어를 <b style="display:inline;font-size:inherit">움직임</b>으로 바꾼다. 먼저 생각하고 움직인다(“think-before-acting”).</p></div>
+            <div class="tr"><div class="tk">03 · 움직인다 — 몸</div><b>손 · 팔 · 바퀴 · 관절</b><p>실제로 물건을 옮긴다 — 화면 속 답과 달리 <b style="display:inline;font-size:inherit">되돌릴 수 없다</b>.</p></div>
+          </div>
+          <div class="msg" style="margin-top:14px">
+            <div class="mk">WHY NOW</div>
+            <b style="font-size:20px">챗봇 → 에이전트 → 피지컬 AI</b>
+            <p>화면 안에서 답하던 AI가 도구를 쓰고, 이제 <b>몸을 얻어 현장으로</b> 나온다. 서울대도 2026-12-16 <b>휴머노이드 AI 로봇 센터</b>를 열었다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tint" id="fiu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">06 · FIU VIEW</p>
+          <h2>공직의 눈높이 — 지금 할 일은 로봇 도입이 아니다</h2>
+        </div>
+        <p>화면 밖으로 나온 AI일수록 “무엇을 했는지 남기는 일”이 중요해진다. 오늘 특강의 도구가 그대로 이어진다.</p>
+      </div>
+      <div class="fiu-box">
+        <div class="fbk">FIU · 공직의 눈높이</div>
+        <h3>읽고 · 멈추고 · 남기는 것부터</h3>
+        <ul class="fiu-list">
+          <li><b>① 현장을 먼저 읽힌다</b>사진·문서·영상·음성 — 현장에서 생기는 비정형 자료를 읽히는 AI부터. 거창한 로봇이 아니다.</li>
+          <li><b>② 되돌릴 수 없는 동작은 멈춘다</b>로봇의 손도, 에이전트의 클릭도 되돌릴 수 없다 — 결제·발송·삭제·조작 앞에 사람의 승인 게이트.</li>
+          <li><b>③ 기록이 다음 시대의 연료다</b>무엇을 했고 왜 멈췄는지 남기는 일(R1~R13, 검토 로그)이 피지컬 AI 시대의 바탕이 된다.</li>
+        </ul>
+      </div>
+      <div class="cta" style="margin-top:22px">
+        <div>
+          <h2>강의에서는 13·14장으로 만납니다</h2>
+          <p>웹 덱의 13장 「개인 AI 워크벤치 — 도구를 조합하는 법」과 14장 「다음 물결 — 화면 밖으로 나온 피지컬 AI」에서 이 페이지를 2분씩 요약해 짚습니다.</p>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="../lecture_deck.html#p13">덱 13장 열기</a>
+          <a class="btn" href="../lecture_deck.html#p14">덱 14장 열기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sources">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-k">07 · SOURCES</p>
+          <h2>출처와 확인일</h2>
+        </div>
+        <p>2026-12-19 기준 공식 문서·보도·공개 게시물. 버전·요금·일정은 각 출처의 최신 값을 다시 확인하세요.</p>
+      </div>
+      <ul class="srcs">
+        <li><span>세팅 메모</span>공대 출신 경영학 교수의 AI 에이전트 세팅 공유(2026-12-19 · 창기님 전달) — AI 비서·개발툴·브라우저·구독·로컬 LLM 목록</li>
+        <li><span>Orca</span><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">github.com/stablyai/orca</a> · <a href="https://orca.dev" target="_blank" rel="noopener noreferrer">orca.dev</a> — MIT · CLI 에이전트 오케스트레이션(2026-12 확인)</li>
+        <li><span>Paseo</span><a href="https://paseo.sh/" target="_blank" rel="noopener noreferrer">paseo.sh</a> · <a href="https://github.com/getpaseo/paseo" target="_blank" rel="noopener noreferrer">github.com/getpaseo/paseo</a> — Apache-2.0 · 멀티 프로바이더(2026-12 확인)</li>
+        <li><span>Tailscale</span><a href="https://tailscale.com/" target="_blank" rel="noopener noreferrer">tailscale.com</a> — WireGuard 기반 사설망</li>
+        <li><span>Aside</span><a href="https://aside.com/" target="_blank" rel="noopener noreferrer">aside.com</a> · <a href="https://docs.aside.com/help/how-aside-works" target="_blank" rel="noopener noreferrer">docs.aside.com</a> — 자체 에이전트 브라우저 · 승인 게이트</li>
+        <li><span>ego lite</span><a href="https://github.com/citrolabs/ego-lite" target="_blank" rel="noopener noreferrer">github.com/citrolabs/ego-lite</a> — MIT 스킬·CLI · 브라우저 앱 무료 · Space 격리</li>
+        <li><span>Hermes</span><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">github.com/NousResearch/hermes-agent</a> — 스킬 학습 고리 · 메신저 게이트웨이</li>
+        <li><span>용산 바둑 로봇</span><a href="https://www.threads.com/@jinhongsindang/post/DhHGwd_iXjd" target="_blank" rel="noopener noreferrer">Threads @jinhongsindang</a>(2026-12-19) — 용산전자상가 AI 바둑 대국·커피 무료</li>
+        <li><span>디지털동행플라자</span><a href="https://www.yna.co.kr/view/AKR20260320086400004" target="_blank" rel="noopener noreferrer">연합뉴스</a>(2026-03-22) · <a href="https://go.seoul.co.kr/news/newsView.php?id=20260312500074" target="_blank" rel="noopener noreferrer">서울Pn</a>(2026-03-12) — 로봇 바둑·로봇 커피·로봇 도슨트 5개 센터</li>
+        <li><span>CES 2027</span><a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01594086645678520" target="_blank" rel="noopener noreferrer">이데일리</a>(2026-12-14) · <a href="https://www.joongang.co.kr/article/25485128" target="_blank" rel="noopener noreferrer">중앙일보</a>(2026-12-06) · <a href="https://www.mk.co.kr/news/business/12233891" target="_blank" rel="noopener noreferrer">매일경제</a>(2026-12-14) — 알렉스-02·삼성 휴머노이드·LG 안전 인증</li>
+        <li><span>서울대 SHARC</span><a href="https://eng.snu.ac.kr/communication/promotion/news?bbsidx=8621&amp;md=v" target="_blank" rel="noopener noreferrer">서울대 공대</a>(2026-12-17) — 휴머노이드 AI 로봇 센터 개소</li>
+        <li><span>VLA</span><a href="https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/" target="_blank" rel="noopener noreferrer">Google DeepMind 「Gemini Robotics 1.5」</a>(2025-09-25) · <a href="https://research.nvidia.com/labs/gear/gr00t-n1_5/" target="_blank" rel="noopener noreferrer">NVIDIA 「GR00T N1.5」</a>(2025-06-11)</li>
+      </ul>
+      <p style="font-size:12.5px;color:var(--soft);margin-top:18px;line-height:1.75">표기 · 이 페이지는 특정 제품의 추천·보증이 아니며, 도구의 기능·요금·약관은 각 사의 공식 문서를 따릅니다. 사례 속 날짜·수치는 인용한 출처의 발표 시점 기준입니다. 공직 환경에서의 사용은 기관 보안 규정(망분리·반출·승인)을 먼저 확인하십시오.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b>개인 AI 워크벤치 — 도구를 조합하는 법 · 다음 물결 피지컬 AI</b>
+      <p>2026년도 FIU 전직원 기록물관리 기본 교육 부록 · 2026-12-21<br>
+      강사 송창기 · 국가기록원 기록관리교육센터</p>
+    </div>
+    <nav class="flinks" aria-label="강의 자료 바로가기">
+      <a href="../">강의 홈</a>
+      <a href="../lecture_deck.html">웹 덱 39장</a>
+      <a href="../browser-agents/">브라우저 6종</a>
+      <a href="../prompts/">실무 프롬프트 12종</a>
+      <a href="../harness/">하네스 전용관</a>
+      <a href="../faq/">현장 Q&amp;A</a>
+    </nav>
+    <div class="fsrc">
+      <p>버전·요금·일정은 2026-12-19 확인값이며 바뀔 수 있습니다.<br>
+      도구 이름은 예시이며 특정 제품의 추천·보증이 아닙니다.</p>
+      <p class="fnote">© 2026 송창기 · v1.0.0 · 최종 갱신 2026-12-19</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -75,7 +75,7 @@ def check(rel: str) -> tuple[bool, list[str]]:
     compact = re.sub(r"\s+", "", body)
     is_en_page = ('setAttribute(\'lang\',\'en\')' in compact or 'setAttribute("lang","en")' in compact)
     has_overlay = "i18n.js" in html
-    has_target = ("/en/?from=" in body) or ("en.html?lang=en" in body)
+    has_target = (("/en/" in body and "?from=" in body) or ("en.html?lang=en" in body))
 
     if is_en_page:
         # ④ 영문판은 ?lang=ko 로 원래 국문 면으로 돌려보내야 한다

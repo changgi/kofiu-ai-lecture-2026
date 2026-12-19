@@ -47,6 +47,8 @@ PAGES = {
     "case-somungi/index.html": ("redirect", NEW_EN),
     "faq/index.html": ("redirect", NEW_EN),
     "browser-agents/index.html": ("redirect", NEW_EN),
+    "agent-stack/index.html": ("redirect", "'/en/agent-stack/?from='+encodeURIComponent(location.pathname)"),
+    "en/agent-stack/index.html": ("en", "'/agent-stack/?lang=ko'"),
     "blender/index.html": ("redirect", NEW_EN),
     "lecture_deck.html": ("redirect", NEW_EN),
     "harness/visual-guide.html": ("redirect", NEW_EN),
