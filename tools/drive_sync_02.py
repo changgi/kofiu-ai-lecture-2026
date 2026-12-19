@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """02_전체_강의안_슬라이드 교체 — 로컬 파일을 같은 이름의 드라이브 파일에 --replace 로 덮고 MD5 를 대조한다.
 
-37장 체제(2026-12-18, 467b887) 기준.
+39장 체제(2026-12-19) 기준.
 
     python3 tools/drive_sync_02.py --dry        # 무엇을 바꿀지 출력
     python3 tools/drive_sync_02.py --only 1-12  # 일부만
@@ -29,20 +29,20 @@ ROOT = Path(__file__).resolve().parent.parent
 LEC = ROOT / "assets" / "lecture"
 DOCS = ROOT / "assets" / "docs"
 BASE = "생성형AI_활용_역량_강화_전체강의안"
-SLIDES = 37
+SLIDES = 39
 
 TARGETS = [f"slide_{i:02d}.png" for i in range(1, SLIDES + 1)] + [
     f"{BASE}.pptx",
     f"{BASE}_{SLIDES}장.pdf",
-    f"{BASE}_32장.pdf",
+    f"{BASE}_34장.pdf",
     "lecture_deck.html",
     "120분_강연_큐시트.pdf",
 ]
 
 PRESENTER = ["index.html", "deck-data.js", "cuesheet-data.js"]
 
-# 37장 체제에서 더 이상 쓰지 않는 옛 산출물(휴지통 이동)
-STALE = [f"{BASE}_30장.pdf", f"{BASE}_35장.pdf"]
+# 39장 체제에서 더 이상 쓰지 않는 옛 산출물(휴지통 이동)
+STALE = [f"{BASE}_30장.pdf", f"{BASE}_35장.pdf", f"{BASE}_37장.pdf", f"{BASE}_32장.pdf"]
 
 
 def local_path(name: str) -> Path:
