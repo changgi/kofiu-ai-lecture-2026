@@ -370,7 +370,7 @@
 "문의": "Contact",
 "물건부터 구분 — 코드 vs 생성기": "Classify the thing first — code or generator",
 "민감도": "Sensitivity",
-"바로 쓰는 열두 가지": "Twelve things you can use today",
+"바로 쓰는 열네 가지": "Fourteen things you can use today",
 "바로가기": "Shortcuts",
 "발표자 콘솔": "Presenter console",
 "발표자 콘솔 — 보조 모니터용(덱과 동기화)": "Presenter console — for a second monitor (synced to the deck)",
