@@ -785,6 +785,16 @@ python3 repos/kofiu-harness/scripts/check_rehearsal.py
 점검 결과는 `downloads/kofiu-rehearsal/latest.json` · `latest.md` 에 남습니다.
 빠른 확인: `--skip-tests`(라이브만) · `--offline`(로컬만) · `--skip-ui`.
 
+## 게이트 (자기시험 · 문서 수치)
+
+```bash
+python3 scripts/gate_selftest.py            # 게이트 자기시험 — 결함을 넣어 실제로 멈추는지(4케이스 · python3 만 쓴다)
+python3 scripts/verify_doc_sync.py --gate   # 문서–코드 수치 동기화 — 지난 값이 현재 주장으로 남으면 실패
+```
+
+`scripts/gate_selftest.json` 이 CI 의 `scripts/check_lang_boot.py`(공개 HTML 면 20 · 실패 0)와 `scripts/lang_boot_patch.py --check --strict` 를 결함 주입 대상으로 삼는다(lang-boot 제거 · 자동 판별 규칙 파괴 · 패처와 어긋남).
+문서 수치는 `scripts/doc_sync_facts.json`(공개 HTML 면 20 · 통합 검색 인덱스 226항목 · 실무 프롬프트 12종)을 저장소 실물과 대조한다.
+
 ## 디자인 · 접근성 — AI 디자인 17선 감사
 
 포털 첫 화면과 하네스 페이지를 「AI 디자인 · UI/UX 레퍼런스 17선」 자동 감사(`scripts/design_17_audit.py`)로 재측정했습니다.

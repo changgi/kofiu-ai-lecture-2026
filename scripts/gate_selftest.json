@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — kofiu-ai-lecture-2026. '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리). 실측(2026-12-19): check_lang_boot.py 면 20개 · 실패 0 (python3 만 쓴다 · node 불필요).",
+  "root": "..",
+  "timeout": 120,
+  "cases": [
+    {
+      "id": "clean-lang-boot",
+      "why": "망가뜨리지 않은 상태에서 공개 HTML 면 20곳의 lang-boot 검사가 초록인가",
+      "mutations": [],
+      "gate": "{py} scripts/check_lang_boot.py",
+      "expect": { "exit": "zero" }
+    },
+    {
+      "id": "lang-boot-removed",
+      "why": "공개 면 하나에서 lang-boot 스크립트가 사라지면 검사가 0이 아닌 코드로 멈추는가 — 그 면만 해외 방문자에게 국문으로 열린다",
+      "mutations": [
+        { "file": "faq/index.html", "find": "<script id=\"lang-boot\">", "replace": "<script id=\"lang-boot-removed\">" }
+      ],
+      "gate": "{py} scripts/check_lang_boot.py",
+      "expect": { "exit": "nonzero", "output_has": ["lang-boot 0개"] }
+    },
+    {
+      "id": "auto-detect-broken",
+      "why": "홈의 자동 판별 규칙(Asia/Seoul)이 망가지면 국문 면 검사가 멈추는가 — 서울에서 연 영문 접속이 영문으로 잘못 넘어간다",
+      "mutations": [
+        { "file": "index.html", "find": "tz==='Asia/Seoul'", "replace": "tz==='Asia/Tokyo'" }
+      ],
+      "gate": "{py} scripts/check_lang_boot.py",
+      "expect": { "exit": "nonzero", "output_has": ["자동 판별(Asia/Seoul) 없음"] }
+    },
+    {
+      "id": "patch-drift",
+      "why": "면의 lang-boot 이 패처가 심는 내용과 달라지면(수기 수정·누락) 패처 검사가 0이 아닌 코드로 멈추는가",
+      "mutations": [
+        { "file": "quiz/index.html", "find": "'/en/?from='+encodeURIComponent(location.pathname)", "replace": "'/en/'" }
+      ],
+      "gate": "{py} scripts/lang_boot_patch.py --check --strict",
+      "expect": { "exit": "nonzero", "output_has": ["필요"] }
+    }
+  ]
+}
