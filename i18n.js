@@ -9,6 +9,9 @@
   'use strict';
 
   var DICT = {
+"5개 모듈, 39장": "Five modules, 39 slides",
+"39장 마스터 키노트 웹 덱 열기": "Open the 39-slide master keynote web deck",
+"공직 실무자를 위한 생성형 AI 기초 활용법과 금융·기록 분석. 도구 소개에서 멈추지 않고 39장에 오늘 쓰는 절차를 담았습니다.": "Generative AI fundamentals and financial-records analysis for public officials. The deck does not stop at introducing tools — all 39 slides carry a procedure you can use today.",
 "09 Mac Studio·ANA": "09 Mac Studio · ANA",
 "10 AI 비서 8종": "10 AI assistants (eight)",
 "12 포피 v1.0": "12 Poppy v1.0",
@@ -40,7 +43,7 @@
 "개인 AI 워크벤치 · 피지컬 AI": "Personal AI workbench · Physical AI",
 "부록 열기 →": "Open appendix →",
 "현업 교수의 실제 세팅 — AI 비서 · 오케스트레이션(Orca·Paseo·Tailscale) · 에이전트 브라우저(Aside·ego lite) · 구독과 로컬 LLM. 유통기한 한 달, 남는 것은 스킬·하네스·메모리 표준. 다음 물결은 화면 밖 피지컬 AI.": "One professor's real setup — AI assistant · orchestration (Orca·Paseo·Tailscale) · agent browser (Aside·ego lite) · subscription and local LLM. A one-month shelf life; what remains is the skill · harness · memory standard. Next wave: Physical AI outside the screen.",
-"브라우저 · 데스크톱 · 터미널은 성능이 아니라 권한이 다릅니다. 망분리 환경을 위한 로컬 LLM(Ollama · LM Studio · vLLM)과 클라우드 GPU 임대, 온프레미스 Mac Studio 1대·N대 연결 가이드(ANA 결합·구독형 비교), 상시가동형 에이전트 8종, 글로벌 5 vs 한국 6(카카오 「하츠」 29일 시범 서비스), 그리고 에이전트가 기업의 문을 여는 표준 포피(Poppy) v1.0까지 봅니다.": "Browser, desktop and terminal differ in permissions, not performance. Local LLMs for air-gapped networks (Ollama, LM Studio, vLLM) and rented cloud GPUs, an on-premise Mac Studio guide for one unit or N joined together (with ANA and subscription comparison), eight always-on agents, global five vs Korean six (Kakao Hats pilot service on the 29th), the Poppy v1.0 standard for how agents open a company's door, a personal AI workbench (assistant · orchestration · browser · subscription/local LLM), and Physical AI stepping out of the screen.",
+"브라우저 · 데스크톱 · 터미널은 성능이 아니라 권한이 다릅니다. 망분리 환경을 위한 로컬 LLM(Ollama · LM Studio · vLLM)과 클라우드 GPU 임대, 온프레미스 Mac Studio 1대·N대 연결 가이드(ANA 결합·구독형 비교), 상시가동형 에이전트 8종, 글로벌 5 vs 한국 6(카카오 「하츠」 29일 시범 서비스), 에이전트가 기업의 문을 여는 표준 포피(Poppy) v1.0, 현업의 실제 세팅을 묶은 개인 AI 워크벤치(비서·오케스트레이션·브라우저·구독/로컬 LLM), 그리고 화면 밖으로 나온 피지컬 AI까지 봅니다.": "Browser, desktop and terminal differ in permissions, not performance. Local LLMs for air-gapped networks (Ollama, LM Studio, vLLM) and rented cloud GPUs, an on-premise Mac Studio guide for one unit or N joined together (with ANA and subscription comparison), eight always-on agents, global five vs Korean six (Kakao Hats pilot service on the 29th), the Poppy v1.0 standard for how agents open a company's door, a personal AI workbench built from a real practitioner's setup (assistant · orchestration · browser · subscription/local LLM), and Physical AI stepping out of the screen.",
 "에이전트가 기업의 문을 여는 표준 포피(Poppy) v1.0, 현업의 실제 세팅을 묶은 개인 AI 워크벤치(비서·오케스트레이션·브라우저·구독/로컬 LLM), 그리고 화면 밖으로 나온 피지컬 AI까지 봅니다.": "the Poppy v1.0 standard for how agents open a company's door, a personal AI workbench built from a real practitioner's setup (assistant · orchestration · browser · subscription/local LLM), and Physical AI stepping out of the screen.",
 "34 서비스 두 개(사례)": "34 Two services (case)",
 "34 ANA 패키지": "34 The ANA package",
