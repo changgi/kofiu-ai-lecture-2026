@@ -242,6 +242,37 @@
     var o = loadJSON(MS_KEY, {});
     return (o && o.code) || "";
   }
+  /* 발급 코드 난수 — CSPRNG(crypto.getRandomValues)로 8자리(base36 대문자, 기존 관례 그대로).
+     Math.random 은 내부 상태를 되짚을 수 있어 발급 코드에 쓰지 않는다(추측·재현 가능).
+     256 % 36 = 4 → 252 이상 바이트는 버려 글자별 확률을 같게 한다(나머지 편향 0). */
+  var CODE_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  var codeSeq = 0;
+  function codeChars(n) {
+    n = n || 8;
+    var out = "";
+    var cs = null;
+    try {
+      cs = (typeof window !== "undefined" && (window.crypto || window.msCrypto)) ||
+           (typeof crypto !== "undefined" ? crypto : null);
+    } catch (e) { cs = null; }
+    if (cs && typeof cs.getRandomValues === "function") {
+      var buf = new Uint8Array(n * 2);
+      while (out.length < n) {
+        cs.getRandomValues(buf);
+        for (var i = 0; i < buf.length && out.length < n; i++) {
+          if (buf[i] < 252) out += CODE_CHARS.charAt(buf[i] % 36);
+        }
+      }
+      return out;
+    }
+    /* crypto 가 없는 구형 브라우저에서만 — 발급을 막지 않도록 시간·호출 수를 섞는다(보안용 난수 아님). */
+    var seed = ((Date.now() >>> 0) ^ (++codeSeq * 2654435761)) >>> 0;
+    for (var j = 0; j < n; j++) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      out += CODE_CHARS.charAt((seed >>> 16) % 36);
+    }
+    return out;
+  }
   /* 발급 코드 — 미션 기록이 없어도 같은 코드를 쓴다(미리보기와 내려받은 문서가 어긋나지 않게).
      localStorage 를 못 쓰는 환경(사생활 보호 모드·저장소 차단)에서도 이 탭 안에서는 고정되도록 메모리 값을 함께 둔다. */
   var memCode = null;
@@ -250,7 +281,7 @@
     if (memCode && memCode.day === today) return memCode.code;
     var o = loadJSON(CODE_KEY, null);
     if (o && o.code && o.day === today) { memCode = o; return o.code; }
-    var code = "C" + today.slice(2) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    var code = "C" + today.slice(2) + "-" + codeChars(8);
     memCode = { code: code, day: today };
     saveJSON(CODE_KEY, memCode);
     return code;
