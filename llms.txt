@@ -33,7 +33,7 @@
 ```bash
 python3 tools/check_deck.py            # 47장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0
 python3 qa_portal_v33.py               # 포털 119검사
-python3 tools/build_search_index.py --check   # 검색 인덱스 226항목 일치
+python3 tools/build_search_index.py --check   # 검색 인덱스 234항목 일치
 ```
 
 ## 이 자료를 믿을 때 알아야 할 것

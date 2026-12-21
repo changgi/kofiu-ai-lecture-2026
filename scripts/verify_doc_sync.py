@@ -318,8 +318,9 @@ def report(result: dict, facts_path: pathlib.Path) -> str:
             lines.append(f"  · 느린 실측 {len(skipped)}건은 --measure 로 확인한다: {', '.join(p['fact'] for p in skipped)}")
         lines.append("")
 
-    verdict = "실패" if fails else ("통과 (확인 필요 있음)" if warns else "통과")
-    lines.append(f"판정: {verdict} — 어긋남 {len(fails)} · 확인 {len(warns)} · 봐줌 {len(quiet)}")
+    probe_bad = [p for p in probes if p["measured"] and not p["ok"]]
+    verdict = "실패" if (fails or probe_bad) else ("통과 (확인 필요 있음)" if warns else "통과")
+    lines.append(f"판정: {verdict} — 어긋남 {len(fails)} · 실물 불일치 {len(probe_bad)} · 확인 {len(warns)} · 봐줌 {len(quiet)}")
     return "\n".join(lines)
 
 

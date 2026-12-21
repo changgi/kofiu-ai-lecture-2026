@@ -1,6 +1,6 @@
 {
  "product": "kofiu-ai-lecture-2026 (kofiu.archives.ai.kr)",
- "version": "2026 FIU 전직원 특강 포털 · 장표 39장",
+ "version": "2026 FIU 전직원 특강 포털 · 장표 47장",
  "audience": "금융정보분석원 전 직원, 공직 실무자",
  "transmission": {
   "mode": "none",
@@ -14,16 +14,16 @@
   {
    "id": "L01",
    "group": "강의",
-   "claim": "장표 39장(다크 표지 5장 포함 · 5개 모듈)",
+   "claim": "장표 47장(다크 표지 5장 포함 · 5개 모듈)",
    "level": "L2",
    "origin": "measured",
    "effect": "read",
    "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md",
    "measured": {
-    "value": 39,
+    "value": 47,
     "unit": "장",
-    "method": "tools/check_deck.py — OUT OF BOUNDS 0 · TEXT OVERFLOW 0 · PPTX·PNG·PDF 39쪽·34쪽 재생성",
-    "date": "2026-12-18"
+    "method": "tools/check_deck.py — slides 47 · runs 47 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0 · 최종 PPTX 53장 · PDF 41쪽·36쪽 · 2026-12-21",
+    "date": "2026-12-21"
    },
    "tcm": [
     "T1"
@@ -32,16 +32,16 @@
   {
    "id": "L02",
    "group": "검색",
-   "claim": "통합 검색 인덱스 226항목",
+   "claim": "통합 검색 인덱스 234항목",
    "level": "L2",
    "origin": "measured",
    "effect": "read",
    "evidence": "https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md",
    "measured": {
-    "value": 226,
+    "value": 234,
     "unit": "항목",
-    "method": "assets/search-index.js --check 일치 — 장표 39 · 페이지 절 93 · 자료 11 · 도구·용어 83",
-    "date": "2026-12-18"
+    "method": "assets/search-index.js --check 일치 — 장표 47 · 페이지 절 93 · 자료 11 · 도구·용어 83",
+    "date": "2026-12-21"
    },
    "tcm": [
     "T1"
