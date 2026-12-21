@@ -1,6 +1,6 @@
 # kofiu-ai-lecture-2026 (kofiu.archives.ai.kr)
 
-> 2026년 금융정보분석원(FIU) 전 직원 대상 「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」 특강의 웹 포털. 장표 41장·실습 6개 기관·프롬프트 12종·인트로 영상 42초·PDF 8종을 한곳에 두고, 설치 없이 브라우저에서 실습까지 끝낸다.
+> 2026년 금융정보분석원(FIU) 전 직원 대상 「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」 특강의 웹 포털. 장표 47장·실습 6개 기관·프롬프트 12종·인트로 영상 42초·PDF 8종을 한곳에 두고, 설치 없이 브라우저에서 실습까지 끝낸다.
 
 - 사이트: https://kofiu.archives.ai.kr/
 - 저장소: https://github.com/changgi/kofiu-ai-lecture-2026
@@ -13,7 +13,7 @@
 | 자산 | 내용 |
 |---|---|
 | 포털 `index.html` | 10초 요약 · 실측 벤치마크 · 30초 자동 시연 · 부서별 실행 카드 |
-| 웹 덱 `lecture_deck.html` | 41장(5개 모듈) · 발표자 콘솔 · 큐시트 120분 |
+| 웹 덱 `lecture_deck.html` | 47장(5개 모듈) · 발표자 콘솔 · 큐시트 120분 |
 | 하네스 `harness/` | 6개 기관 52건 실습 · R1~R13 · 마스킹 · 공문서 .doc |
 | 실습 `practice/` · 퀴즈 `quiz/` | 설치 없이 브라우저에서 · 5문항 |
 | 프롬프트 `prompts/` | 12종 · 워크북 A4 16쪽 |
@@ -31,7 +31,7 @@
 ## 점검 명령
 
 ```bash
-python3 tools/check_deck.py            # 41장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0
+python3 tools/check_deck.py            # 47장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0
 python3 qa_portal_v33.py               # 포털 119검사
 python3 tools/build_search_index.py --check   # 검색 인덱스 226항목 일치
 ```

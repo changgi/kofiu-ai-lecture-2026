@@ -9,9 +9,9 @@
   'use strict';
 
   var DICT = {
-"5개 모듈, 41장": "Five modules, 41 slides",
-"41장 마스터 키노트 웹 덱 열기": "Open the 41-slide master keynote web deck",
-"공직 실무자를 위한 생성형 AI 기초 활용법과 금융·기록 분석. 도구 소개에서 멈추지 않고 41장에 오늘 쓰는 절차를 담았습니다.": "Generative AI fundamentals and financial-records analysis for public officials. The deck does not stop at introducing tools — all 41 slides carry a procedure you can use today.",
+"5개 모듈, 47장": "Five modules, 47 slides",
+"47장 마스터 키노트 웹 덱 열기": "Open the 41-slide master keynote web deck",
+"공직 실무자를 위한 생성형 AI 기초 활용법과 금융·기록 분석. 도구 소개에서 멈추지 않고 47장에 오늘 쓰는 절차를 담았습니다.": "Generative AI fundamentals and financial-records analysis for public officials. The deck does not stop at introducing tools — all 47 slides carry a procedure you can use today.",
 "09 Mac Studio·ANA": "09 Mac Studio · ANA",
 "10 AI 비서 8종": "10 AI assistants (eight)",
 "12 포피 v1.0": "12 Poppy v1.0",
