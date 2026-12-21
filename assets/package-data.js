@@ -17,7 +17,7 @@
     updated: "2026-12-06",
     event: {
       title: "2026년도 FIU 전직원 기록물관리 기본 교육",
-      course: "생성형 인공지능(AI) 활용 역량 강화",
+      course: "FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화",
       when: "2026-12-21 (월) 14:00–16:00 · 온나라 PC 영상회의 · 120분",
       lecturer: "송창기 · 국가기록원 기록관리교육센터(인공지능 담당)",
       home: "https://kofiu.archives.ai.kr/",

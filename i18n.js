@@ -9,9 +9,9 @@
   'use strict';
 
   var DICT = {
-"5개 모듈, 39장": "Five modules, 39 slides",
-"39장 마스터 키노트 웹 덱 열기": "Open the 39-slide master keynote web deck",
-"공직 실무자를 위한 생성형 AI 기초 활용법과 금융·기록 분석. 도구 소개에서 멈추지 않고 39장에 오늘 쓰는 절차를 담았습니다.": "Generative AI fundamentals and financial-records analysis for public officials. The deck does not stop at introducing tools — all 39 slides carry a procedure you can use today.",
+"5개 모듈, 41장": "Five modules, 41 slides",
+"41장 마스터 키노트 웹 덱 열기": "Open the 41-slide master keynote web deck",
+"공직 실무자를 위한 생성형 AI 기초 활용법과 금융·기록 분석. 도구 소개에서 멈추지 않고 41장에 오늘 쓰는 절차를 담았습니다.": "Generative AI fundamentals and financial-records analysis for public officials. The deck does not stop at introducing tools — all 41 slides carry a procedure you can use today.",
 "09 Mac Studio·ANA": "09 Mac Studio · ANA",
 "10 AI 비서 8종": "10 AI assistants (eight)",
 "12 포피 v1.0": "12 Poppy v1.0",
@@ -113,7 +113,7 @@
 "1 프롬프트 = 1 부품, 최대 3바퀴": "One prompt, one part — three rounds at most",
 "1,084,143건": "1,084,143 STRs",
 "15 테크트리": "15 Tech tree",
-"100% 네이티브 PPTX · 다크 섹션 표지 5 + 화이트 본문 34 · 39장 전부 발표자 노트(장 번호·권장 시간·멘트) 내장": "100% native PPTX · five dark section covers plus 32 white body slides · speaker notes on all 37 (slide number, suggested time, talking points)",
+"100% 네이티브 PPTX · 다크 섹션 표지 5 + 화이트 본문 36 · 41장 전부 발표자 노트(장 번호·권장 시간·멘트) 내장": "100% native PPTX · five dark section covers plus 32 white body slides · speaker notes on all 37 (slide number, suggested time, talking points)",
 "17 소문기 스포트라이트": "17 Loan-note spotlight",
 "18 어휘 해제": "18 Unpacking the words",
 "120분 · 상시학습 2시간 인정": "120 min · 2 hours of recognised in-service training",
@@ -154,7 +154,7 @@
 "29장 마스터 키노트 실습 · 열 이름과 날짜 형식이 모두 다름": "The 29-slide master keynote exercise · every file uses different column names and date formats",
 "29장 마스터 키노트 웹 덱": "29-slide master keynote web deck",
 "29장 마스터 키노트 웹 덱 열기": "Open the 29-slide master keynote",
-"39장 전부가 도형과 텍스트 상자로 구성되어, 파워포인트에서 문구·표를 그대로 고칠 수 있습니다. 다크 섹션 표지 5장 + 화이트 본문 34장.": "All 39 slides are real shapes and text boxes, so wording and tables can be edited directly in PowerPoint. Five dark section covers plus 32 white body slides.",
+"41장 전부가 도형과 텍스트 상자로 구성되어, 파워포인트에서 문구·표를 그대로 고칠 수 있습니다. 다크 섹션 표지 5장 + 화이트 본문 36장.": "All 41 slides are real shapes and text boxes, so wording and tables can be edited directly in PowerPoint. Five dark section covers plus 32 white body slides.",
 "29장 전체를 읽지 않아도 됩니다. 오늘의 줄기는 두 장에 다 있습니다.": "You do not need all 29 slides. Today's thread is in two of them.",
 "2단계": "Step 2",
 "3단계": "Step 3",
@@ -415,7 +415,11 @@
 "샘플": "Samples",
 "샘플 6종 바로 분석": "Analyse the six samples now",
 "생성형 인공지능(AI)": "Generative AI",
-"생성형 인공지능(AI) 활용 역량 강화": "Building practical capability with generative AI",
+"FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화": "FIU-Tailored Generative AI Competency Enhancement",
+"FIU 맞춤형 생성형 인공지능(AI)": "FIU-tailored generative AI",
+"생성형 인공지능(AI) 에이전트(Claude, ChatGPT, Gemini) 및 최신 AI 비서(에이전틱) 도구 소개": "Generative AI agents (Claude, ChatGPT, Gemini) and the latest agentic AI assistant tools",
+"AI 하네스 기반 FIU 데이터* 분석기 제작 및 활용 시연 등": "Building and demonstrating an AI-harness-based FIU data* analyser",
+"* FIU 홈페이지 게시 제재 공시, 법령, 자금세탁방지 연차보고서 정보 활용": "* Based on information published on the FIU website: sanctions disclosures, statutes and the annual anti-money-laundering report",
 "생성형AI 활용 역량 강화 — 전체 강의안 (29장)": "Building capability with generative AI — full deck (29 slides)",
 "서버 전송": "Sent to server",
 "선택: 공개·일반 × 공문·법령·보고서 × 노코드 웹 · 근거: FAQ Q3·Q5·Q8": "Selection: public · notices/statutes/reports · no-code web — basis: FAQ Q3, Q5, Q8",
@@ -593,7 +597,7 @@
 "포털 통합 검색 결과": "Portal search results",
 "폴더 열기 ↗": "Open folder ↗",
 "표준 · 정밀 · 광역으로 같은 자료 다시 보기": "Re-read the same data as standard, precise or wide",
-"표지 슬라이드 — 생성형 인공지능(AI) 활용 역량 강화": "Cover slide — Building practical capability with generative AI",
+"표지 슬라이드 — FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화": "Cover slide — FIU-tailored generative AI competency enhancement",
 "프롬프트 12종 · R1~R13 탐지규칙 · 자가진단 안내 · 1장 핸드아웃 · 안내문을 이 브라우저 안에서 ZIP으로 조립해 내려받습니다. 서버로 보내는 파일은": "Twelve prompts, the R1–R13 detection rules, the adoption self-check, a one-page handout and a read-me are assembled into a ZIP inside this browser and downloaded. Bytes sent to a server:",
 "프롬프트 12종 · R1~R13 탐지규칙 · 자가진단 안내 · 1장 핸드아웃 · 안내문을 이 브라우저 안에서 ZIP으로 조립해 내려받습니다. 서버로 보내는 파일은 0바이트, 한글 파일명은 UTF-8 플래그(0x0800)로 Windows·macOS·Linux에서 그대로 열립니다.": "Twelve prompts, the R1–R13 detection rules, the adoption self-check, a one-page handout and a read-me are assembled into a ZIP inside this browser and downloaded. Bytes sent to a server: <b>zero</b>. Korean filenames carry the UTF-8 flag (0x0800) and open unchanged on Windows, macOS and Linux.",
 "프롬프트가 아니라 숫자로 짓는 3D. 연결 2방식과 숫자 5원칙, 감독·꾼 역할 분담, 막혔을 때 처방전 4가지 — 5분 요약과 바로 쓰는 실습 템플릿.": "3D built from numbers, not prompts. Two ways to connect, five numerical rules, the split between director and worker, and four prescriptions for when it stalls — a five-minute summary plus templates you can use now.",
@@ -623,7 +627,7 @@
 "확인서": "Certificate",
 "환경": "Environment",
 "환경 · 로컬 LLM · 비서": "Environment · local LLMs · assistants",
-"활용 역량 강화": "Building practical capability",
+"활용 역량 강화": "Competency enhancement",
 "회귀": "Regression",
 "회귀 527/527": "Regression 527/527",
 "720p 가벼운본": "720p light copy",
@@ -705,7 +709,7 @@
   DICT["Slide 01 / 34 · 클린 모던 라이트 테마"] = "Slide 01 / 34 · clean modern light theme";
   DICT["다섯 모듈, 서른두 장"] = "Five modules, thirty-two slides";
   var RULES = [];
-  var TITLE_EN = "Building AI Capability with Generative AI | 2026 FIU All-Staff Lecture · Changgi Song";
+  var TITLE_EN = "FIU-Tailored Generative AI Competency Enhancement | 2026 FIU All-Staff Lecture · Changgi Song";
   var SITE_CSS = "\nhtml[lang=\"en\"] .facts li{grid-template-columns:90px 1fr}\nhtml[lang=\"en\"] .top-in{gap:12px}\nhtml[lang=\"en\"] nav.main{gap:12px;font-size:12.5px}\nhtml[lang=\"en\"] .eyebrow{letter-spacing:0}\n@media (max-width:1500px){html[lang=\"en\"] nav.main{gap:10px;font-size:12px}}\n@media (max-width:640px){html[lang=\"en\"] .facts li{grid-template-columns:78px 1fr}}\n";
 
   var KO = /[\uac00-\ud7af]/;

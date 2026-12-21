@@ -357,7 +357,7 @@
     }).join("");
 
     return (forPreview ? "<h2 class='doc-t'>" : "<h1>") + "현업 AI 적용 계획서" + (forPreview ? "</h2>" : "</h1>") +
-      "<p class='sub'>2026년도 FIU 전직원 기록물관리 기본 교육 — 「생성형 인공지능(AI) 활용 역량 강화」</p>" +
+      "<p class='sub'>2026년도 FIU 전직원 기록물관리 기본 교육 — 「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」</p>" +
       "<table class='meta'><tbody>" +
         "<tr><th>문서번호</th><td>" + esc("KF-AI-PLAN-" + ymdOf(d.issuedAt) + "-" + d.code.replace(/[^A-Za-z0-9]/g, "").slice(-4)) + "</td>" +
         "<th>작성일</th><td>" + esc(stampOf(d.issuedAt)) + "</td></tr>" +
@@ -506,7 +506,7 @@
     var metaGrid = [1500, 3319, 1500, 3319];
 
     body.push(para(run("현업 AI 적용 계획서", { b: 1, sz: 34 }), { align: "center", after: 40, line: 260 }));
-    body.push(para(run("2026년도 FIU 전직원 기록물관리 기본 교육 — 「생성형 인공지능(AI) 활용 역량 강화」", { sz: 16, color: "374151" }),
+    body.push(para(run("2026년도 FIU 전직원 기록물관리 기본 교육 — 「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」", { sz: 16, color: "374151" }),
       { align: "center", after: 150 }));
 
     body.push(tbl(metaGrid, [

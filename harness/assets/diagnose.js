@@ -317,7 +317,7 @@
 
     return head +
       "<h2 class='doc-t'>우리 부서 AI 현업 도입 자가진단 결과서</h2>" +
-      "<p class='sub'>2026년도 FIU 전직원 기록물관리 기본 교육 — 「생성형 인공지능(AI) 활용 역량 강화」 · 2026-12-21 특강 연계</p>" +
+      "<p class='sub'>2026년도 FIU 전직원 기록물관리 기본 교육 — 「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」 · 2026-12-21 특강 연계</p>" +
       "<table class='meta'><tbody>" +
       "<tr><th>진단번호</th><td>" + esc("KF-DG-" + ymdOf(d.issuedAt) + "-" + d.code.replace(/[^A-Za-z0-9]/g, "").slice(-4)) + "</td>" +
       "<th>진단 일시</th><td>" + esc(stampOf(d.issuedAt)) + "</td></tr>" +
@@ -455,7 +455,7 @@
     var bodyRows = [];
 
     bodyRows.push(para(run("우리 부서 AI 현업 도입 자가진단 결과서", { b: 1, sz: 32 }), { align: "center", after: 40, line: 260 }));
-    bodyRows.push(para(run("2026년도 FIU 전직원 기록물관리 기본 교육 — 「생성형 인공지능(AI) 활용 역량 강화」 · 2026-12-21 특강 연계", { sz: 16, color: "374151" }),
+    bodyRows.push(para(run("2026년도 FIU 전직원 기록물관리 기본 교육 — 「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」 · 2026-12-21 특강 연계", { sz: 16, color: "374151" }),
       { align: "center", after: 160 }));
 
     /* 기본 정보 */

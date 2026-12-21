@@ -1,0 +1,68 @@
+    <section class="slide r13s" data-notes="kofiu-harness가 실제로 돌리는 탐지 규칙, 세부 열일곱 개를 한 장으로 봅니다. 번호 규칙은 R1~R13이고, 여기에 하위 변형이 넷 붙습니다 — 다기관 ATM 연쇄 인출 R1b, 공공기관 수납 원장의 현금 수납 분할 R1c, 그리고 R13의 EDD 미실시와 재확인 기한 초과입니다. 왼쪽 위부터 시계 방향으로 봅니다. ① 분할·쪼개기 — 같은 계좌에서 30분 내 현금 인출 3회면 R1, 서로 다른 은행 ATM에서 30분 내 3회면 R1b(CRITICAL), 1일 현금 합계 900만원 이상 1천만원 미만이 두 번이면 R4, 900만원대 단건이면 R5입니다. ② 계좌·이체 우회 — 30분 내 세 계좌로 500만원 넘게 보내면 R2, 입금 60분 내 80%가 빠지면 R3, 같은 상대명의 계좌가 세 개 이상이면 R7, 입금 대비 출금 95% 이상이면 R8입니다. ③ 가상자산·신규·해외 — 가상자산사업자 상대 이체 R6, 가상계좌·오픈뱅킹·간편송금 경유 다중우회 R9, 신규·휴면계좌 일괄출금 R10, 미화 1만불 미만 분할 해외송금 R11입니다. ④ 자체감사 — CTR 30일 지연·미보고 R12, CDD 누락·EDD 미실시·재확인 기한 초과 세 가지 R13입니다. 모든 규칙은 data/detection_rules.json을 CLI와 브라우저 분석기가 같은 임계값으로 돌리고, 경보마다 근거 조문·대응 절차·오탐 사유를 함께 냅니다. 임계값은 기관 위험기반접근(RBA)에 따라 프리셋에서 조정합니다. 2분.">
+      <div class="kicker">MODULE 05 · DETECTION RULES R1~R13<span class="venue">2026. 12. 21. 14:00 · 온나라 PC 영상회의</span></div>
+      <h2 class="slide-h">kofiu-harness 탐지 규칙 R1~R13 한눈에 보기</h2>
+      <p class="sub">번호 규칙 13개 + 하위 변형 4개 = 세부 17개 — 6개 기관 52건 → 경보 23건 · 위험도 100 · 0.31초 · 브라우저 무전송</p>
+      <div class="rule"></div>
+      <div class="content">
+        <style>
+        .r13s .content{padding-top:14px}
+        .r13s .r13-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;flex:1;min-height:0}
+        .r13s .r13-card{border:1px solid #DDE3EC;border-radius:12px;background:#F7F9FC;padding:12px 18px 10px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+        .r13s .r13-hd{display:flex;align-items:baseline;gap:9px;padding-bottom:7px;border-bottom:1px solid #DDE3EC;flex:none}
+        .r13s .r13-hd .gn{font-size:13px;font-weight:800;letter-spacing:1.2px;color:#1D4ED8}
+        .r13s .r13-hd h3{font-size:20px;font-weight:800;color:#0B1020;margin:0;letter-spacing:-.02em;line-height:1.2}
+        .r13s .r13-hd em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:700;color:#5B6879;white-space:nowrap}
+        .r13s .r13-list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;justify-content:space-around;flex:1;min-height:0}
+        .r13s .r13-list li{display:grid;grid-template-columns:42px 1fr auto;grid-template-rows:auto auto;column-gap:8px;align-items:baseline;padding:3.5px 0;border-top:1px dashed #D9E0EA;min-width:0}
+        .r13s .r13-list li:first-child{border-top:none}
+        .r13s .rc{grid-row:1 / span 2;font-size:15px;font-weight:800;color:#1D4ED8;letter-spacing:.2px;white-space:nowrap}
+        .r13s .rc.sev{color:#B91C1C}
+        .r13s .r13-t{grid-column:2;font-size:16.5px;font-weight:700;color:#0B1020;line-height:1.28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .r13s .r13-l{grid-column:3;font-size:11.5px;color:#5B6879;font-weight:600;line-height:1.28;white-space:nowrap;text-align:right}
+        .r13s .r13-d{grid-column:2 / span 2;font-size:13.5px;color:#334155;line-height:1.38}
+        </style>
+        <div class="r13-grid">
+          <article class="r13-card g1">
+            <div class="r13-hd"><span class="gn">01</span><h3>분할·쪼개기 — 현금 구조화</h3><em>5개 변형</em></div>
+            <ul class="r13-list">
+              <li><span class="rc">R1</span><span class="r13-t">동일 계좌 분할 현금 인출</span><span class="r13-l">특금법 §4조의2②·§4조</span><span class="r13-d">동일 계좌에서 30분 내 현금 인출 3회 이상</span></li>
+              <li><span class="rc sev">R1b</span><span class="r13-t">다기관 ATM 연쇄 인출</span><span class="r13-l">특금법 §4조·시행령 §8조</span><span class="r13-d">서로 다른 은행 ATM에서 30분 내 3회 이상 인출 · CRITICAL</span></li>
+              <li><span class="rc">R1c</span><span class="r13-t">현금 수납 분할 (수납·납부 원장)</span><span class="r13-l">특금법 §4조의2② 준용</span><span class="r13-d">같은 납부자가 24시간 내 2회 이상·합계 500만원 이상 현금 납부 (기관 프리셋 r1c)</span></li>
+              <li><span class="rc">R4</span><span class="r13-t">CTR 임계 직하 분할</span><span class="r13-l">특금법 §4조의2①·②</span><span class="r13-d">기관별 1일 현금 합계가 1천만원의 90% 이상~1천만원 미만, 2회 이상</span></li>
+              <li><span class="rc">R5</span><span class="r13-t">CTR 직하 단건</span><span class="r13-l">특금법 §4조의2</span><span class="r13-d">900만원 이상 1천만원 미만 현금 거래</span></li>
+            </ul>
+          </article>
+          <article class="r13-card g2">
+            <div class="r13-hd"><span class="gn">02</span><h3>계좌·이체 우회</h3><em>4개 규칙</em></div>
+            <ul class="r13-list">
+              <li><span class="rc">R2</span><span class="r13-t">단기 분할 이체</span><span class="r13-l">특금법 §4조·시행령 §8조</span><span class="r13-d">30분 내 3개 이상 상대 계좌로 이체, 합계 500만원 이상</span></li>
+              <li><span class="rc">R3</span><span class="r13-t">신속 통과 계좌</span><span class="r13-l">특금법 §4조·시행령 §8조</span><span class="r13-d">입금 후 60분 내 유출 합계가 입금액의 80% 이상</span></li>
+              <li><span class="rc">R7</span><span class="r13-t">동일 명의 다계좌</span><span class="r13-l">특금법 §5조의2·시행령 §8조</span><span class="r13-d">동일 상대명의로 3개 이상 계좌 등장</span></li>
+              <li><span class="rc">R8</span><span class="r13-t">통과형 계좌</span><span class="r13-l">특금법 §4조</span><span class="r13-d">입금 대비 출금 95% 이상, 출금 3건 이상</span></li>
+            </ul>
+          </article>
+          <article class="r13-card g3">
+            <div class="r13-hd"><span class="gn">03</span><h3>가상자산·신규·해외</h3><em>4개 규칙</em></div>
+            <ul class="r13-list">
+              <li><span class="rc">R6</span><span class="r13-t">가상자산 종결</span><span class="r13-l">특금법 §5조의3·§4조</span><span class="r13-d">가상자산사업자(VASP) 추정 상대에게 이체</span></li>
+              <li><span class="rc">R9</span><span class="r13-t">가상계좌·오픈뱅킹·간편송금 경유 다중우회</span><span class="r13-l">§4조·전자금융거래법 §6조</span><span class="r13-d">60분 내 가상계좌·오픈뱅킹·간편송금 출금 3회 이상 & 상대 3곳 이상 또는 채널 2종 이상</span></li>
+              <li><span class="rc">R10</span><span class="r13-t">신규·휴면계좌 자금유입 후 일괄출금</span><span class="r13-l">§4조·§5조의2·시행령 §8조</span><span class="r13-d">신규·휴면(개설 30일 내) 계좌에 500만원 이상 유입 후 24시간 내 3회 이상 출금, 80% 이상</span></li>
+              <li><span class="rc">R11</span><span class="r13-t">해외송금·환치기 의심 분할</span><span class="r13-l">외국환거래법 §8·§16·§18조</span><span class="r13-d">환치·역송금·송금대행 표기(CRITICAL) 또는 미화 1만불 미만 7일 내 2회 이상</span></li>
+            </ul>
+          </article>
+          <article class="r13-card g4">
+            <div class="r13-hd"><span class="gn">04</span><h3>자체감사 — CTR · CDD</h3><em>4개 변형</em></div>
+            <ul class="r13-list">
+              <li><span class="rc">R12</span><span class="r13-t">CTR 지연·미보고 자체감사</span><span class="r13-l">§4조의2①·시행령 §8조의2</span><span class="r13-d">1거래일 현금 1천만원 이상 거래 중 보고일이 거래일부터 30일 초과 또는 보고일 없음</span></li>
+              <li><span class="rc">R13</span><span class="r13-t">CDD 필수항목 누락·미실시</span><span class="r13-l">§5조의2①·시행령 §10조의2</span><span class="r13-d">성명·신분증 종류·번호·생년월일·국적·주소·주소증빙·연락처 중 누락, 개설 후 고객확인일 없음</span></li>
+              <li><span class="rc">R13</span><span class="r13-t">고위험·PEP·VASP EDD 미실시</span><span class="r13-l">§5조의2①2호·시행령 §10조의4</span><span class="r13-d">고위험·PEP·VASP·카지노·대부업·고위험국·비거주인데 EDD 실시일 없음</span></li>
+              <li><span class="rc">R13</span><span class="r13-t">CDD 주기적 재확인 기한 초과</span><span class="r13-l">§5조의2①·감독규정</span><span class="r13-d">고위험 1년·일반 3년 경과 후 재확인 이력 없음</span></li>
+            </ul>
+          </article>
+        </div>
+        <div class="strip"><span>한눈에</span><p>번호 규칙 13개(R1~R13) + 하위 변형 4개(R1b · R1c · R13 세부 3) = 세부 17개 — 경보마다 근거 조문·대응 절차·오탐 사유를 함께 제시</p></div>
+        <p class="source">출처 · kofiu-harness data/detection_rules.json(16규칙) · harness/assets/analyzer.js(R1c 포함 17규칙 — 같은 임계값) · 특금법 = 특정금융정보법 · 임계값은 기관 위험기반접근(RBA)으로 조정</p>
+      </div>
+      <div class="foot"><span class="mark"></span>금융정보분석원(FIU) 전직원 특강 · FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화
+        <span class="pg">31 / 40</span></div>
+    </section>

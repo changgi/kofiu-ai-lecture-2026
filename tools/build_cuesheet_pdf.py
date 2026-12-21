@@ -117,7 +117,7 @@ tr {{ page-break-inside:avoid; }}
 <div class="cover">
   <div class="k">FIU · 2026 전직원 기록물관리 기본 교육 · 운영 문서</div>
   <h1>120분 실강연 큐시트</h1>
-  <p class="sub">「생성형 인공지능(AI) 활용 역량 강화」 — 기록에서 금융으로, 그리고 실습까지</p>
+  <p class="sub">「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」 — 기록에서 금융으로, 그리고 실습까지</p>
   <div class="meta">
     <div>일시<b>2026-12-21(월) {clock_line}</b></div>
     <div>대상·방식<b>전 직원 · 온나라 PC 영상회의</b></div>

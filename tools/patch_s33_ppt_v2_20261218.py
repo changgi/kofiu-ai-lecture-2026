@@ -139,7 +139,7 @@ def page_furniture(slide, no: int):
     B.hairline(slide, X, Y_FOOT, W, LINE, 0.75)
     B.rect(slide, X, Y_FOOT + 7, 8, 1.5, "9A7418")
     B.textbox(slide, X + 16, Y_FOOT + 4, 620, 12,
-              [("금융정보분석원(FIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화", 8, SOFT, False, 0, 1.3)])
+              [("금융정보분석원(FIU) 전직원 특강 · FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화", 8, SOFT, False, 0, 1.3)])
     B.textbox(slide, X + W - 115, Y_FOOT + 4, 115, 12, [(f"{no:02d} / {TOTAL}", 8, SOFT, True, 0, 1.3)],
               align=PP_ALIGN.RIGHT)
 

@@ -384,7 +384,7 @@ def _page_furniture(slide, no: int):
     hairline(slide, 55, 508, 850, LINE, 0.75)
     rect(slide, 55, 515, 8, 1.5, "9A7418")
     textbox(slide, 71, 512, 620, 12,
-            [("금융정보분석원(FIU) 전직원 특강 · 생성형 인공지능(AI) 활용 역량 강화", 8, SOFT, False, 0, 1.3)])
+            [("금융정보분석원(FIU) 전직원 특강 · FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화", 8, SOFT, False, 0, 1.3)])
     textbox(slide, 790, 512, 115, 12, [(f"{no:02d} / 31", 8, SOFT, True, 0, 1.3)], align=PP_ALIGN.RIGHT)
 
 
@@ -548,7 +548,7 @@ def main() -> int:
     for slide in prs.slides:
         add_ink_frame(slide)
 
-    prs.core_properties.title = "생성형 인공지능(AI) 활용 역량 강화 — 2026 FIU 전직원 기록물관리 기본 교육"
+    prs.core_properties.title = "FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화 — 2026 FIU 전직원 기록물관리 기본 교육"
     prs.core_properties.subject = "금융정보분석원(FIU) 전직원 특강 · 31장(다크 섹션 표지 5 + 화이트 본문 26)"
     prs.core_properties.keywords = "FIU, 생성형 AI, 기록관리, 강의안, 29장"
     prs.core_properties.author = "송창기"

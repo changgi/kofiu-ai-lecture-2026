@@ -1,6 +1,6 @@
-# FIU 전직원 특강 — 생성형 AI 활용 역량 강화
+# FIU 전직원 특강 — FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화
 
-금융정보분석원(FIU) 전 직원 대상 **「생성형 인공지능(AI) 활용 역량 강화」** 특강의 발표·배포 자산입니다.
+금융정보분석원(FIU) 전 직원 대상 **「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」** 특강의 발표·배포 자산입니다.
 *공직 실무자를 위한 생성형 AI 기초 활용법과 금융·기록 분석 쉽게 따라하기*
 
 - **일시** 2026. 12. 21.(월) 14:00–16:00 (120분, 상시학습 2시간 인정)
@@ -22,8 +22,8 @@ AI 신뢰성 사실 라벨(AI-TFL)로 **어느 정도 믿어도 되는지**를 �
 
 | claim | 값 | 등급 | 근거 |
 |---|---|---|---|
-| 장표 39장(다크 표지 5장 포함 · 5개 모듈) (L2/measured) | 39 장 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
-| 통합 검색 인덱스 226항목 (L2/measured) | 226 항목 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
+| 장표 41장(다크 표지 5장 포함 · 5개 모듈) (L2/measured) | 41 장 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
+| 통합 검색 인덱스 228항목 (L2/measured) | 228 항목 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
 | 하네스 검사 527/527 통과 (L2/measured) | 527 검사 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
 | 실무 프롬프트 12종(4분류) · 도구 추천 조합 18가지 (L2/measured) | 12 종 | B | https://github.com/changgi/kofiu-ai-lecture-2026/tree/main/prompts |
 | 설립 25주년 인트로 42초 · 1280×720 (L2/measured) | 42 초 | B | https://github.com/changgi/kofiu-ai-lecture-2026/blob/main/README.md |
@@ -129,13 +129,22 @@ AI 신뢰성 사실 라벨(AI-TFL)로 **어느 정도 믿어도 되는지**를 �
 | 항목 | 수 | 어디에 |
 |---|---|---|
 | 웹 페이지 | 13 | 포털 · 웹 덱 · 하네스 · 시각 가이드 · 브라우저 에이전트 · **개인 AI 워크벤치 부록(국·영문)** · 실습 · 현장 Q&A · 소문기 사례 · **실무 프롬프트** · **실전 퀴즈/체크리스트** · **Claude × Blender 3D 부록** |
-| 강의 장표 | **39장**(다크 섹션 표지 5장 포함 · 5개 모듈 · 12-17 11장 포피 v1.0 · 12-17 9장 Mac Studio · **12-18 20장 체감 시간 화두 · 33장 서비스 도판 · 11장 카카오 「하츠」**) | `lecture_deck.html` · PPTX 39장 · PNG 39장 · PDF **39쪽·34쪽**(2026-12-18 재생성) |
+| 강의 장표 | **41장**(다크 섹션 표지 5장 포함 · 5개 모듈 · 12-21 6장 주간 AI 업데이트 13선 · 32장 kofiu-harness 탐지 규칙 R1~R13 신설 · 12-17 11장 포피 v1.0 · 12-17 9장 Mac Studio · 12-18 20장 체감 시간 화두 · 33장 서비스 도판) | `lecture_deck.html` · 오프라인 완결판 PPTX 46장 · PNG 40장 · PDF 40쪽·35쪽 |
 | 실무 프롬프트 | 12종 (4분류) | `prompts/` — 변수 치환 · 마스킹 슬롯 · 출력 형식 고정 · 원클릭 복사 |
 | 실무 프롬프트 워크북 | A4 16쪽 `.doc` | `prompts/#workbook` — 부서 6·난이도 3 필터 → 프롬프트 전문 12종 + Q&A 21문항 + 망분리 6 + 체크 8 · WordML·UTF-8 BOM·0B |
-| 통합 검색 인덱스 | 226항목 | 장표 39 · 페이지 절 93 · 자료 11 · 도구·용어 83 (`assets/search-index.js`, 장표는 덱에서 자동 추출) |
+| 통합 검색 인덱스 | 228항목 | 장표 41 · 페이지 절 93 · 자료 11 · 도구·용어 83 (`assets/search-index.js`, 장표는 덱에서 자동 추출) |
 | 도구 추천 조합 | 18가지 (3×3×2) | 포털 `#tool-finder` |
 | 하네스 검사 | 527/527 | `kofiu-harness` — 2026-12-18 `python3 scripts/run_all_tests.py --fast` 실측 합계(스위트 12종 · 0 실패 · 0 건너뜀 · 브라우저↔CLI 32 = 캠코 프리셋 포함) — `--edge` 698 |
 | 배포 PDF | 8종 | 계획서 · 소문기 · 실행 가이드 · 실무 매뉴얼 · Q&A · 큐시트 · 치트시트 · 전체 강의안 |
+
+## 2026-12-21 — 새 공식 제목 · 6장 「이번 주 AI 업데이트 13선」 · 32장 「kofiu-harness 탐지 규칙 R1~R13 한눈에 보기」 신설 (39장 → 41장)
+
+- **공식 제목 변경** — 「생성형 인공지능(AI) 활용 역량 강화」 → **「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」**. 소주제는 ① 생성형 인공지능(AI) 에이전트(Claude, ChatGPT, Gemini) 및 최신 AI 비서(에이전틱) 도구 소개 ② AI 하네스 기반 FIU 데이터* 분석기 제작 및 활용 시연 등 (* FIU 홈페이지 게시 제재 공시, 법령, 자금세탁방지 연차보고서 정보 활용). 포털 히어로·덱 표지·44개 꼬리말·발표자 콘솔·`/en/` 영문 제목(`FIU-Tailored Generative AI Competency Enhancement`)·i18n 사전 동기화.
+- **6장 신설** — 5장(4대 Agent Tool) 바로 뒤, 2부 문(구 6장→7장) 앞. 인스타그램 @prompt_what 2026-12-20 게시 「이제 딸깍의 시대도 끝났습니다」(Period 2026.12.14–12.20) 13건을 아이콘 카드 인포그래픽으로 정리(1,337만 회·45초·4K 등 본문 사실 그대로). TK_REC — 4장 5→4 · 5장 4→3 · 신설 6장 2분.
+- **32장 신설(구 31장)** — kofiu-harness 소개(31장) 바로 뒤, 브라우저 6종(33장) 앞. `data/detection_rules.json` 16규칙 + `harness/assets/analyzer.js`의 R1c를 합친 세부 17개를 4칸(① 분할·현금 구조화 ② 계좌·이체 우회 ③ 가상자산·신규·해외 ④ 자체감사 CTR·CDD)으로 정리. 신설 2분은 30장 5→4분·구 34장(무전송 분석기) 6→5분으로 조정해 합계 103분 유지.
+- **동기화** — 쪽번호 `01/41`~`41/41` · 목차 41항목 · TK_REC 41개 · 섹션 꼬리말 `04–06·14분` / `08–15` / `17–19` / `21–23` / `26–41·55분` · 인쇄 분모 `/ 36` · `og:image?v=41` 41장 · `presenter/deck-data.js` 41장·큐시트 42구간(120분) · 검색 인덱스 228항목(장표 41) · `tools/patch_s31_rules_r13_20261221.py` · `tools/patch_s06_weekly_20261221.py`.
+- **이미지 자산** — 6장·32장을 1920×1080 인포그래픽 PNG로 오프라인 PPTX에 풀블리드 삽입 · `slide_01.png`·OG 카드 `og-1200x630.png` 새 제목으로 재생성 · PDF 41쪽·36쪽 재생성 · 온라인 PPTX 41장.
+- **검증** — `tools/check_deck.py` 41장 · OUT OF BOUNDS 0 · TEXT OVERFLOW 0 · `build_presenter --check` · `build_search_index --check` · `check_lang_boot` 20/20.
 
 ## 2026-12-19 — 39장 · /agent-stack/ 부록 · 피지컬 AI
 
@@ -451,7 +460,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 특강 포털 — **3D 리빙 포스터 「KOFIU 25」(16:9 · 3초 무음 루프 · 활자 고정, 사람만 모션)**, 개요, **설립 25주년 인트로 영상(42초·6구간) + 시네마 키네틱(51초·9구간) 탭 전환·720p 스트리밍**, **FIU 2026 최신 지표 6장**, **통합 검색(Ctrl K)**, **우리 부서 AI 도구 1분 추천기**, 12·21 3단계 체험 코스, 5개 모듈 커리큘럼, 바로가기, 자료실(붙임 PDF 미리보기) |
-| `assets/search-index.js` | **정적 검색 인덱스 226항목** — 장표 제목·키워드, 페이지 절, PDF·ZIP, 도구·용어. 생성기 `tools/build_search_index.py` |
+| `assets/search-index.js` | **정적 검색 인덱스 228항목** — 장표 제목·키워드, 페이지 절, PDF·ZIP, 도구·용어. 생성기 `tools/build_search_index.py` |
 | `lecture_deck.html` | **39장 웹 덱**(단일 HTML · 다크 섹션 표지 5장) — ←/→ 이동, `N` 발표자 노트(세로 발화 호흡 지침), `F` 전체화면, `G` 39장 전체 보기, **`P` 발표자 콘솔**, 프롬프트·명령 원클릭 복사, 모바일 하단 고정 내비·스와이프 |
 | `presenter/` | **발표자 콘솔(듀얼 창)** — 공유 창은 덱 하나만 두고 보조 모니터에서 현재·다음 장표 미리보기 · 발표자 노트 39장(A-/A+) · 세로 발화 호흡 지침 · **⏱️ 120분 라이브 큐시트(40구간 · 시작/일시정지/다음 구간 · 구간을 누르면 공유 창 장표 이동 · 지연 시 컷 제안)** · 1클릭 시연 런처 · **🎞 인트로 영상 모달 3편(42초 오프닝 · 51초 시네마 키네틱 · 1분 54초 화룡진군)** · **🏛️ 기관별 전환 시연(FIU→관세청→공정위 · 리허설 체크 저장)** · **🎙️ 현장 Q&A 15선 빠른 검색기** · **네트워크 끊김·오프라인 비상 전환 6단계**. 덱과 `BroadcastChannel`(미지원 시 `localStorage`) **0바이트 양방향 동기화** — 콘솔에서 넘기면 공유 화면이 따라오고, 덱에서 넘겨도 콘솔이 따라온다 |
 | `presenter/deck-data.js` | 콘솔 데이터(장표 39장 노트·권장 시간) — 원본은 덱의 `data-notes`, 생성기 `tools/build_presenter.py --check` |
@@ -494,7 +503,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 
 ### 1. 통합 검색 — `Ctrl K` 또는 `/`
 
-- 상단 내비 오른쪽 입력창에서 **네트워크 요청 0건**으로 즉시 필터링합니다(정적 인덱스 226항목).
+- 상단 내비 오른쪽 입력창에서 **네트워크 요청 0건**으로 즉시 필터링합니다(정적 인덱스 228항목).
 - 결과를 누르면 해당 위치로 바로 이동합니다 — `lecture_deck.html#p18`, `harness/#masker`, `harness/#analyzer`, `browser-agents/#chrome`, `faq/#q3` 처럼 앵커까지 정확히 붙습니다.
 - `↑↓` 이동 · `Enter` 열기 · `Esc` 닫기. 모바일에서는 돋보기 버튼이 전체 화면 검색 시트를 엽니다.
 - 자주 찾는 검색어 칩: 마스킹 · 0바이트 · 하네스 · 브라우저 유즈 · 소문기 · 시행령 제7조 · STR · 로컬 LLM
@@ -655,7 +664,7 @@ PowerShell 스크립트는 UTF-8(BOM)+CRLF, 배치는 UTF-8+CRLF+`chcp 65001`, �
 
 | # | 모듈 | 장 |
 |---|---|---|
-| 01 | 표지 | 생성형 인공지능(AI) 활용 역량 강화 — 일시·방식·강사, 오늘의 다섯 모듈 |
+| 01 | 표지 | FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화 — 일시·방식·강사, 오늘의 다섯 모듈 |
 | 02 | 표지 | 여는 다리 — 지난주 뉴스가 이미 답을 말했다 (MBC 뉴스 3건 · 2026.12.13) |
 | 03 | 표지 | 섹션 표지 · MODULE 01 · AI PERFORMANCE & AGENT TOOLS — 성능 리더보드로 판을 읽고, 4대 Agent Tool로 무엇을 어디에 맡길지 가른다 (장표 04–05 · 12분) |
 | 04 | 01 | 실시간 AI 성능 리더보드 |
@@ -794,7 +803,7 @@ python3 scripts/verify_doc_sync.py --gate   # 문서–코드 수치 동기화 �
 ```
 
 `scripts/gate_selftest.json` 이 CI 의 `scripts/check_lang_boot.py`(공개 HTML 면 20 · 실패 0)와 `scripts/lang_boot_patch.py --check --strict` 를 결함 주입 대상으로 삼는다(lang-boot 제거 · 자동 판별 규칙 파괴 · 패처와 어긋남).
-문서 수치는 `scripts/doc_sync_facts.json`(공개 HTML 면 20 · 통합 검색 인덱스 226항목 · 실무 프롬프트 12종)을 저장소 실물과 대조한다.
+문서 수치는 `scripts/doc_sync_facts.json`(공개 HTML 면 20 · 통합 검색 인덱스 228항목 · 실무 프롬프트 12종)을 저장소 실물과 대조한다.
 
 ## 디자인 · 접근성 — AI 디자인 17선 감사
 
@@ -891,7 +900,7 @@ python3 repos/kofiu-harness/scripts/make_standalone_zip.py      # kofiu-ana-stan
 
 ```bash
 cd repos/kofiu-ai-lecture-2026
-python3 tools/build_search_index.py     # assets/search-index.js (226항목)
+python3 tools/build_search_index.py     # assets/search-index.js (228항목)
 python3 tools/build_search_index.py --check
 ```
 

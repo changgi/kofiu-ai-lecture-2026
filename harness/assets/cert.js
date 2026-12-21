@@ -306,7 +306,7 @@
       "<div class='stamp'>연습용</div>";
     return head +
       (forDoc ? "<h1" : "<h2 class='doc-t'") + ">특강 이수 확인서 · 실습 결과 요약서" + (forDoc ? "</h1>" : "</h2>") +
-      "<p class='sub'>2026년도 FIU 전직원 기록물관리 기본 교육 — 「생성형 인공지능(AI) 활용 역량 강화」</p>" +
+      "<p class='sub'>2026년도 FIU 전직원 기록물관리 기본 교육 — 「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」</p>" +
       "<table class='meta'><tbody>" +
       "<tr><th>발급번호</th><td>" + esc("KF-AI-" + ymdOf(d.issuedAt) + "-" + d.code.replace(/[^A-Za-z0-9]/g, "").slice(-6)) + "</td>" +
       "<th>발급 일시</th><td>" + esc(stampOf(d.issuedAt)) + "</td></tr>" +
@@ -435,7 +435,7 @@
     var body = [];
 
     body.push(para(run("특강 이수 확인서 · 실습 결과 요약서 (연습용)", { b: 1, sz: 32 }), { align: "center", after: 40, line: 260 }));
-    body.push(para(run("2026년도 FIU 전직원 기록물관리 기본 교육 — 「생성형 인공지능(AI) 활용 역량 강화」", { sz: 17, color: "374151" }),
+    body.push(para(run("2026년도 FIU 전직원 기록물관리 기본 교육 — 「FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화」", { sz: 17, color: "374151" }),
       { align: "center", after: 160 }));
 
     /* 기본 정보 */

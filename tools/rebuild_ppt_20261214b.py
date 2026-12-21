@@ -271,7 +271,7 @@ def main() -> int:
         if not any(getattr(sh, "name", "") == "ink-frame" for sh in slide.shapes):
             B.add_ink_frame(slide)
 
-    prs.core_properties.title = "생성형 인공지능(AI) 활용 역량 강화 — 2026 FIU 전직원 기록물관리 기본 교육"
+    prs.core_properties.title = "FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화 — 2026 FIU 전직원 기록물관리 기본 교육"
     prs.core_properties.subject = f"금융정보분석원(FIU) 전직원 특강 · {TOTAL}장(다크 섹션 표지 5 + 화이트 본문 27)"
     prs.core_properties.keywords = f"FIU, 생성형 AI, 기록관리, 강의안, {TOTAL}장"
     prs.core_properties.author = "송창기"
