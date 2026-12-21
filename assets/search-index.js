@@ -1,15 +1,15 @@
 /* KoFIU 2026 포털 통합 검색 인덱스 — 정적 파일, 네트워크 요청 0건.
    생성: python3 tools/build_search_index.py (직접 고치지 말고 생성기를 고친다)
-   갱신 2026-12-19 · 항목 228개 — 장표 41 · 페이지 절 93 · 자료 11 · 도구·용어 83
+   갱신 2026-12-19 · 항목 234개 — 장표 47 · 페이지 절 93 · 자료 11 · 도구·용어 83
    항목: c 분류 · n 장표번호 · t 제목 · d 설명 · u 이동 주소 · k 키워드 */
 window.KOFIU_SEARCH_INDEX = {
   updated: "2026-12-19",
-  count: 228,
+  count: 234,
   items: [
     {"c": "slide", "n": 1, "t": "FIU 맞춤형 생성형 인공지능(AI) 활용 역량 강화", "d": "2026.12.21 14:00–16:00 · 온나라 PC 영상회의 · 강사 송창기 · 오늘의 다섯 모듈", "u": "lecture_deck.html#p1", "k": "FIU 맞춤형 생성형 인공지능 AI 활용 역량 강화 에이전트 Claude ChatGPT Gemini 최신 비서 에이전틱 도구 소개 하네스 기반 데이터 분석기 제작 시연 2026 12 21 14 00 16 온나라 PC 영상회의 강사 송창기 오늘의 다섯 모듈"},
     {"c": "slide", "n": 2, "t": "지난주 뉴스가 이미 답을 말했다", "d": "「쿠팡·네이버 시대의 종말 — AI 에이전트 패권 전쟁」 · 세 장면만 짚는다", "u": "lecture_deck.html#p2", "k": "OPENING BRIDGE 2026 12 13 MBC 뉴스 지난주 뉴스가 이미 답을 말했다 쿠팡 네이버 시대의 종말 AI 에이전트 패권 전쟁 장면만 짚는다"},
     {"c": "slide", "n": 3, "t": "01 · AI 지형 읽기 — 섹션 표지", "d": "성능 리더보드로 판을 읽고 4대 Agent Tool로 역할을 가른다 (12분)", "u": "lecture_deck.html#p3", "k": "섹션 표지 모듈 01 AI 지형 리더보드 에이전트 도구"},
-    {"c": "slide", "n": 4, "t": "실시간 AI 성능 리더보드", "d": "마케팅 문구가 아니라 실측 지표로 고른다 — 2026년 12월 공개 수치", "u": "lecture_deck.html#p4", "k": "MODULE 01 AI PERFORMANCE 실시간 성능 리더보드 마케팅 문구가 아니라 실측 지표로 고른다 2026년 12월 공개 수치"},
+    {"c": "slide", "n": 4, "t": "실시간 AI 성능 리더보드", "d": "마케팅 문구가 아니라 실측 지표로 고른다 — 2026. 12. 21. 접속 실측", "u": "lecture_deck.html#p4", "k": "MODULE 01 AI PERFORMANCE 실시간 성능 리더보드 마케팅 문구가 아니라 실측 지표로 고른다 2026 12 21 접속"},
     {"c": "slide", "n": 5, "t": "4대 Agent Tool: 무엇을 맡길까", "d": "Claude · ChatGPT · Gemini · Manus — 체급이 아니라 역할이 다르다", "u": "lecture_deck.html#p5", "k": "MODULE 01 FOUR AGENT TOOLS 4대 Agent Tool 무엇을 맡길까 Claude ChatGPT Gemini Manus 체급이 아니라 역할이 다르다"},
     {"c": "slide", "n": 6, "t": "02 · 실행 환경과 비서 — 섹션 표지", "d": "브라우저·데스크톱·터미널의 권한, 로컬 LLM, 비서 8종, 글로벌 5 vs 한국 6, 포피 v1.0 (19분)", "u": "lecture_deck.html#p6", "k": "섹션 표지 모듈 02 실행 환경 로컬 LLM 비서 포피 Poppy"},
     {"c": "slide", "n": 6, "t": "이번 주 AI 업데이트 13선", "d": "인스타그램 @prompt_what · 2026-12-20 게시 「이제 딸깍의 시대도 끝났습니다」 · Period 2026.12.14–12.20", "u": "lecture_deck.html#p6", "k": "MODULE 01 WEEKLY AI BRIEF 2026 12 14 20 이번 업데이트 13선 인스타그램 prompt what 게시 이제 딸깍의 시대도 끝났습니다 Period"},
@@ -42,11 +42,17 @@ window.KOFIU_SEARCH_INDEX = {
     {"c": "slide", "n": 34, "t": "여섯 기관 엑셀, 하나의 자금 생애주기", "d": "은행 4 + 가상자산거래소 + 핀테크 6개 파일 — 입금 → 분할 → 인출 → 종결", "u": "lecture_deck.html#p34", "k": "MODULE 05 HANDS ON 여섯 기관 엑셀 하나의 자금 생애주기 은행 가상자산거래소 핀테크 6개 파일 입금 분할 인출 종결"},
     {"c": "slide", "n": 35, "t": "공식 PDF 75건이 말하는 세 개의 숫자", "d": "2024 STR 1,084,143 · CTR 약 2,059만 · 분석해 33,286건 제공 — 7대 금융법령과 제재 31건이 R1~R13의 근거", "u": "lecture_deck.html#p35", "k": "MODULE 05 EVIDENCE BASE 공식 PDF 75건이 말하는 개의 숫자 2024 STR 084 143 CTR 059만 분석해 33 286건 제공 7대 금융법령과 제재 31건이 R1 R13의 근거"},
     {"c": "slide", "n": 36, "t": "6개 기관 실습 — 무전송 분석기 3단계", "d": "파일은 PC를 떠나지 않는다 · 브라우저 안에서 R1~R13 → STR 초안까지 0.31초", "u": "lecture_deck.html#p36", "k": "MODULE 05 HANDS ON LAB 6개 기관 실습 무전송 분석기 3단계 파일은 PC를 떠나지 않는다 브라우저 안에서 R1 R13 STR 초안까지 31초"},
-    {"c": "slide", "n": 37, "t": "규정을 바꾸면, 어떤 거래가 뒤집히는가", "d": "CTR 기준금액 1천만 → 2천만원 · Z3가 찾은 경계 반례 · 외부 전송 0바이트", "u": "lecture_deck.html#p37", "k": "MODULE 05 LAW SEMANTIC DIFF 규정을 바꾸면 어떤 거래가 뒤집히는가 CTR 기준금액 1천만 2천만원 Z3가 찾은 경계 반례 외부 전송 0바이트"},
-    {"c": "slide", "n": 38, "t": "은행은 고객을, 우리는 담당자를 지킵니다", "d": "카카오뱅크 「AI-Safety 콜봇」과 우리가 만든 「음성 자금세탁방지 상담 데스크」 — 같은 원리, 두 개의 서비스", "u": "lecture_deck.html#p38", "k": "MODULE 05 SERVICE STORY 은행은 고객을 우리는 담당자를 지킵니다 카카오뱅크 AI Safety 콜봇 우리가 만든 음성 자금세탁방지 상담 데스크 같은 원리 개의 서비스"},
-    {"c": "slide", "n": 39, "t": "ANA 스탠드얼론 올인원 패키지", "d": "start.bat 더블클릭(Windows) · start.sh(macOS/Linux) — 하네스 4·5 + harness-100 + 실습 6기관 + 가이드 2종", "u": "lecture_deck.html#p39", "k": "MODULE 05 DELIVERY PACKAGE ANA 스탠드얼론 올인원 패키지 start bat 더블클릭 Windows sh macOS Linux 하네스 harness 100 실습 6기관 가이드 2종"},
-    {"c": "slide", "n": 40, "t": "붙임 PDF 4종 — 1쪽부터 그대로", "d": "교육계획서 2쪽 · 소문기 분석 2쪽 · ANA 실행 가이드 10쪽 · 실무 매뉴얼 8쪽", "u": "lecture_deck.html#p40", "k": "MODULE 05 ATTACHED PDF 붙임 4종 1쪽부터 그대로 교육계획서 2쪽 소문기 분석 ANA 실행 가이드 10쪽 실무 매뉴얼 8쪽"},
-    {"c": "slide", "n": 41, "t": "정리와 퀴즈", "d": "3문항 · 정답자 2명에게 스타벅스 충전식 카드 2만원권", "u": "lecture_deck.html#p41", "k": "MODULE 05 WRAP UP 정리와 퀴즈 3문항 정답자 2명에게 스타벅스 충전식 카드 2만원권"},
+    {"c": "slide", "n": 37, "t": "", "d": "이제 화면을 직접 보여 드립니다.", "u": "lecture_deck.html#p37", "k": "MODULE 05 HARNESS 실습 캡처 01 06 이제 화면을 직접 보여 드립니다"},
+    {"c": "slide", "n": 38, "t": "", "d": "엑셀 분석기에서 6개 기관 통합 시연을 누르면 이 화면이 됩니다.", "u": "lecture_deck.html#p38", "k": "MODULE 05 HARNESS 실습 캡처 02 06 엑셀 분석기에서 6개 기관 통합 시연을 누르면 화면이 됩니다"},
+    {"c": "slide", "n": 39, "t": "", "d": "경보 하나하나에는 규칙 코드·심각도·판단 근거·근거 조문이 붙습니다.", "u": "lecture_deck.html#p39", "k": "MODULE 05 HARNESS 실습 캡처 03 06 경보 하나하나에는 규칙 코드 심각도 판단 근거 조문이 붙습니다"},
+    {"c": "slide", "n": 40, "t": "", "d": "개인정보는 지우고 나서 넣습니다.", "u": "lecture_deck.html#p40", "k": "MODULE 05 HARNESS 실습 캡처 04 06 개인정보는 지우고 나서 넣습니다"},
+    {"c": "slide", "n": 41, "t": "", "d": "실습은 다섯 개의 미션입니다 — 지운다, 찾는다, 넓힌다, 보고한다, 돌려쓴다.", "u": "lecture_deck.html#p41", "k": "MODULE 05 HARNESS 실습 캡처 06 실습은 다섯 개의 미션입니다 지운다 찾는다 넓힌다 보고한다 돌려쓴다"},
+    {"c": "slide", "n": 42, "t": "", "d": "다섯 미션을 완주하면 이 화면이 됩니다 — 5/5, 총 17초, 외부 전송 0바이트, 인증 코드 KOFIU-5M-KC6W-5OOU입니다.", "u": "lecture_deck.html#p42", "k": "MODULE 05 HARNESS 실습 캡처 06 다섯 미션을 완주하면 화면이 됩니다 17초 외부 전송 0바이트 인증 코드 KOFIU 5M KC6W 5OOU입니다"},
+    {"c": "slide", "n": 43, "t": "규정을 바꾸면, 어떤 거래가 뒤집히는가", "d": "CTR 기준금액 1천만 → 2천만원 · Z3가 찾은 경계 반례 · 외부 전송 0바이트", "u": "lecture_deck.html#p43", "k": "MODULE 05 LAW SEMANTIC DIFF 규정을 바꾸면 어떤 거래가 뒤집히는가 CTR 기준금액 1천만 2천만원 Z3가 찾은 경계 반례 외부 전송 0바이트"},
+    {"c": "slide", "n": 44, "t": "은행은 고객을, 우리는 담당자를 지킵니다", "d": "카카오뱅크 「AI-Safety 콜봇」과 우리가 만든 「음성 자금세탁방지 상담 데스크」 — 같은 원리, 두 개의 서비스", "u": "lecture_deck.html#p44", "k": "MODULE 05 SERVICE STORY 은행은 고객을 우리는 담당자를 지킵니다 카카오뱅크 AI Safety 콜봇 우리가 만든 음성 자금세탁방지 상담 데스크 같은 원리 개의 서비스"},
+    {"c": "slide", "n": 45, "t": "ANA 스탠드얼론 올인원 패키지", "d": "start.bat 더블클릭(Windows) · start.sh(macOS/Linux) — 하네스 4·5 + harness-100 + 실습 6기관 + 가이드 2종", "u": "lecture_deck.html#p45", "k": "MODULE 05 DELIVERY PACKAGE ANA 스탠드얼론 올인원 패키지 start bat 더블클릭 Windows sh macOS Linux 하네스 harness 100 실습 6기관 가이드 2종"},
+    {"c": "slide", "n": 46, "t": "붙임 PDF 4종 — 1쪽부터 그대로", "d": "교육계획서 2쪽 · 소문기 분석 2쪽 · ANA 실행 가이드 10쪽 · 실무 매뉴얼 8쪽", "u": "lecture_deck.html#p46", "k": "MODULE 05 ATTACHED PDF 붙임 4종 1쪽부터 그대로 교육계획서 2쪽 소문기 분석 ANA 실행 가이드 10쪽 실무 매뉴얼 8쪽"},
+    {"c": "slide", "n": 47, "t": "정리와 퀴즈", "d": "3문항 · 정답자 2명에게 스타벅스 충전식 카드 2만원권", "u": "lecture_deck.html#p47", "k": "MODULE 05 WRAP UP 정리와 퀴즈 3문항 정답자 2명에게 스타벅스 충전식 카드 2만원권"},
     {"c": "page", "t": "설립 25주년 인트로 영상 (42초 · 오프닝 필름)", "d": "고지도 → 빛의 궤적 → 광화문의 밤 → 정부서울청사 → AI 분석 상황실 → 타이틀 · 720p 13.6MB 스트리밍과 원본 29.2MB · 여섯 구간 이동 · 같은 자리에서 51초 시네마 키네틱으로 1클릭 전환", "u": "#intro", "k": "인트로 영상 오프닝 필름 25주년 설립 25주년 mp4 42초 스트리밍 내려받기 광화문 정부서울청사 AI 상황실 타이틀 구간 이동 한국어 내레이션 성우 탭 전환"},
     {"c": "page", "t": "숫자로 보는 FIU 25주년 — 시네마 키네틱 영상 (51초 · 1부 도입)", "d": "가상자산 STR 62,055건 · 312배 · 누적 1,333,391건 · 43명 · 평균 5개월 · 2027년 100억 원 · 2028 FATF RBA — 끊이지 않는 시네마 B-roll 위에 Pillow로 그린 결정적 숫자(오탈자 0건) · 720p 23.3MB 스트리밍 · 아홉 구간 이동 · 제작 키트 tools/cinema-kinetic-harness", "u": "#intro", "k": "시네마 키네틱 숫자로 보는 FIU 25주년 51초 영상 mp4 62,055 312배 1,333,391 43명 5개월 100억 RBA FATF 2028 키네틱 타이포 스트리밍 내려받기 cinema kinetic"},
     {"c": "page", "t": "화룡진군 에디션 — 개조식 브리핑 영상 (1분 54초 · 1080p)", "d": "삼국지 V 「화룡진군」 102 BPM 다운비트마다 넘어가는 14개 개조식 카드 — 일시 · 120분 구성 · 52→23 · 보안 3단계 · 0B · 기관 프리셋 · 회귀 검사 · 12.21 · 자막 .srt 16큐 · 1920×1080 27.7MB", "u": "#intro", "k": "화룡진군 개조식 브리핑 영상 1분54초 1080p mp4 삼국지V BGM 다운비트 컷 52건 23경보 0B 49건 3ms 회귀검사 12.21 자막 srt 내려받기 개조식 불릿 hualong bullet briefing"},

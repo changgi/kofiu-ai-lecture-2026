@@ -45,7 +45,7 @@ BREAK_AFTER_SLIDE = 24   # 23장(체감 시간 화두) → 24장 실전 문 섹�
 BREAK_MIN = 10
 S34_SPLIT = (("s34a", 3), ("s34b", 2))   # S35 안에서 분석기 → #masker (5분)
 SPLIT_SLIDE = 36         # 무전송 분석기 장표의 번호(41장 체제)
-TAIL = [("quiz", 3, 41), ("qa", 3, 41), ("close", 1, 41)]
+TAIL = [("quiz", 3, 47), ("qa", 3, 47), ("close", 1, 47)]
 
 START_CLOCK = "14:00"
 TOTAL_MIN = 120
@@ -157,6 +157,45 @@ CUTS = [
     {"slide": 33, "min": 2, "alt": "“포털 /browser-agents/에 정리” 한 문장"},
 ]
 
+# ── 47장 체제(2026-12-21) — 37~42에 kofiu-harness 실습 캡처 6장이 들어와 기존 37~41이 43~47로 밀렸다.
+SHIFT_AT = 37
+SHIFT_BY = 6
+HARNESS_SAY = {
+    37: "첫 화면부터 / 실측 숫자로 시작합니다 — / 6개 기관 52건, / 경보 23건, / 0.31초.",
+    38: "여섯 파일이 / 52건으로 묶여 / 23경보 — / 37밀리초, / 전송 0회.",
+    39: "경보에는 / 근거가, / 초안에는 / 서명이 붙습니다.",
+    40: "지우고 나서 / 넣습니다 — / 49건 마스킹, / 0바이트.",
+    41: "실행한 결과만 / 채점됩니다 — / 다섯 미션, / 5/5.",
+    42: "5/5 · 17초 · / 인증 코드 KOFIU-5M-KC6W-5OOU — / 확인서까지 / 한 번에.",
+}
+HARNESS_DO = {
+    37: "하네스 첫 화면 — LIVE RESULT 숫자(52건·23경보·100/100·0.31s·527/527)와 4 에이전트·5 스킬·R1~R13 띠를 짚는다.",
+    38: "왼쪽 병합 목록 6파일 → 아래 KPI 52·23·100·37ms → 오른쪽 경보 A001·A002·A003·A004.",
+    39: "왼쪽 경보 목록 → 오른쪽 STR 초안 카드 → 오른쪽 세 factbox(R1b·R11·R7)와 STR 3문서.",
+    40: "왼쪽 전/후 비교 표 → 오른쪽 마스킹 49건 6칸 → 0바이트 factbox.",
+    41: "왼쪽 미션 5종 행 → 오른쪽 배지·5/5·관세청 9건→3경보·복원 9건.",
+    42: "왼쪽 배지·인증 코드·수료 리포트 3버튼 → 오른쪽 확인서(.doc) 미리보기.",
+}
+HARNESS_TARGET = {n: "../harness/" for n in range(37, 43)}
+
+
+def _shift_keys(mapping: dict, harness: dict | None = None) -> dict:
+    out = {}
+    for k, v in mapping.items():
+        if isinstance(k, int) and k >= SHIFT_AT:
+            out[k + SHIFT_BY] = v
+        else:
+            out[k] = v
+    if harness:
+        out.update(harness)
+    return out
+
+
+SAY = _shift_keys(SAY, HARNESS_SAY)
+DO = _shift_keys(DO, HARNESS_DO)
+TARGET = _shift_keys(TARGET, HARNESS_TARGET)
+CUTS = [dict(c, slide=(c["slide"] + SHIFT_BY if c["slide"] >= SHIFT_AT else c["slide"])) for c in CUTS]
+
 def plain(s: str) -> str:
     # 태그는 공백으로 바꾼다 — `<b>AI</b>활용` 같은 경계에서 낱말이 붙지 않게.
     s = TAG_RE.sub(" ", s)
@@ -234,7 +273,7 @@ def cue_segments(slides: list[dict]) -> list[dict]:
         say = {"quiz": "정답을 채팅에 먼저 올리신 두 분께 스타벅스 카드 2만원.",
                "qa": "답하지 못한 질문은 자료와 함께 회신드리겠습니다.",
                "close": "자료는 포털에 그대로 있습니다. 오늘 오후에 한 번만 직접 돌려 보세요."}[sid]
-        do = {"quiz": "41장 퀴즈 3문항 → 채팅 정답 확인",
+        do = {"quiz": "47장 퀴즈 3문항 → 채팅 정답 확인",
               "qa": "채팅 질문 읽기 — Q&A 15선 카드로 15초 답변",
               "close": "마무리 한 줄 · 자료 링크 채팅에 남기기"}[sid]
         label = {"quiz": "퀴즈 3문항", "qa": "현장 Q&A", "close": "마무리"}[sid]

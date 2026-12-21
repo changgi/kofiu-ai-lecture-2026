@@ -1,6 +1,6 @@
 /* 자동 생성 — tools/build_presenter.py
    원본: lecture_deck.html (TK_REC) + documents/fiu-lecture-plan/120분_강연_큐시트.md
-   구간 42개 · 합계 120분 (14:00–16:00) */
+   구간 48개 · 합계 120분 (14:00–16:00) */
 window.KOFIU_CUESHEET={
  "date": "2026-12-21",
  "startClock": "14:00",
@@ -55,7 +55,7 @@ window.KOFIU_CUESHEET={
   },
   {
    "id": "s04",
-   "min": 4,
+   "min": 3,
    "kind": "slide",
    "slide": 4,
    "code": "S04",
@@ -66,7 +66,7 @@ window.KOFIU_CUESHEET={
    "i": 3,
    "t": 7,
    "clock": "14:07",
-   "end": "14:11"
+   "end": "14:10"
   },
   {
    "id": "s05",
@@ -79,9 +79,9 @@ window.KOFIU_CUESHEET={
    "do": "네 도구의 역할 차이.",
    "target": null,
    "i": 4,
-   "t": 11,
-   "clock": "14:11",
-   "end": "14:14"
+   "t": 10,
+   "clock": "14:10",
+   "end": "14:13"
   },
   {
    "id": "s06",
@@ -94,13 +94,13 @@ window.KOFIU_CUESHEET={
    "do": "01~12 카드 네 장씩 세 줄 → 맨 아래 13번 헬륨 띠. ChatGPT·Anthropic 두 장만 한 줄씩, 나머지는 도구 이름과 한 줄만 훑기.",
    "target": null,
    "i": 5,
-   "t": 14,
-   "clock": "14:14",
-   "end": "14:16"
+   "t": 13,
+   "clock": "14:13",
+   "end": "14:15"
   },
   {
    "id": "s08",
-   "min": 4,
+   "min": 3,
    "kind": "slide",
    "slide": 8,
    "code": "S08",
@@ -109,9 +109,9 @@ window.KOFIU_CUESHEET={
    "do": "브라우저·데스크톱·터미널 권한 게이지.",
    "target": null,
    "i": 6,
-   "t": 16,
-   "clock": "14:16",
-   "end": "14:20"
+   "t": 15,
+   "clock": "14:15",
+   "end": "14:18"
   },
   {
    "id": "s09",
@@ -124,9 +124,9 @@ window.KOFIU_CUESHEET={
    "do": "위쪽 로컬 3종, 아래쪽 임대 GPU.",
    "target": null,
    "i": 7,
-   "t": 20,
-   "clock": "14:20",
-   "end": "14:23"
+   "t": 18,
+   "clock": "14:18",
+   "end": "14:21"
   },
   {
    "id": "s10",
@@ -139,9 +139,9 @@ window.KOFIU_CUESHEET={
    "do": "3칸 카드(1대·병목·N대) → 아래 표의 '망분리·보안' 줄 → 결론 줄(분업)만 짚습니다.",
    "target": null,
    "i": 8,
-   "t": 23,
-   "clock": "14:23",
-   "end": "14:25"
+   "t": 21,
+   "clock": "14:21",
+   "end": "14:23"
   },
   {
    "id": "s11",
@@ -154,9 +154,9 @@ window.KOFIU_CUESHEET={
    "do": "8종 마스터 표 — 활동 무대 → SELF-WAKE → HITL 세 열만 훑기.",
    "target": null,
    "i": 9,
-   "t": 25,
-   "clock": "14:25",
-   "end": "14:28"
+   "t": 23,
+   "clock": "14:23",
+   "end": "14:26"
   },
   {
    "id": "s12",
@@ -169,9 +169,9 @@ window.KOFIU_CUESHEET={
    "do": "글로벌 5 → 한국 6 카드만, 날짜 네 곳(10.14·12.15·12.16·12.29)과 아래 하루 사용자 띠만 짚습니다.",
    "target": null,
    "i": 10,
-   "t": 28,
-   "clock": "14:28",
-   "end": "14:30"
+   "t": 26,
+   "clock": "14:26",
+   "end": "14:28"
   },
   {
    "id": "s13",
@@ -184,9 +184,9 @@ window.KOFIU_CUESHEET={
    "do": "5 빌딩블록 → Operation Approvals 띠 → 오른쪽 FIU 관점 3줄만.",
    "target": null,
    "i": 11,
-   "t": 30,
-   "clock": "14:30",
-   "end": "14:33"
+   "t": 28,
+   "clock": "14:28",
+   "end": "14:31"
   },
   {
    "id": "s14",
@@ -199,9 +199,9 @@ window.KOFIU_CUESHEET={
    "do": "왼쪽 4층(비서→오케스트레이션→브라우저→구독·로컬)만 훑고, 맨 아래 띠 ‘유통기한 한 달 — 스킬·하네스·메모리’ 한 줄.",
    "target": "../agent-stack/",
    "i": 12,
-   "t": 33,
-   "clock": "14:33",
-   "end": "14:35"
+   "t": 31,
+   "clock": "14:31",
+   "end": "14:33"
   },
   {
    "id": "s15",
@@ -214,13 +214,13 @@ window.KOFIU_CUESHEET={
    "do": "왼쪽 세 장면(용산 바둑 로봇·디지털동행플라자·CES 2027) → 오른쪽 본다·판단한다·움직인다 → 아래 FIU 띠.",
    "target": "../agent-stack/#physical",
    "i": 13,
-   "t": 35,
-   "clock": "14:35",
-   "end": "14:37"
+   "t": 33,
+   "clock": "14:33",
+   "end": "14:35"
   },
   {
    "id": "s17",
-   "min": 5,
+   "min": 4,
    "kind": "slide",
    "slide": 17,
    "code": "S17",
@@ -229,13 +229,13 @@ window.KOFIU_CUESHEET={
    "do": "특화 AI 6종 카드만.",
    "target": null,
    "i": 14,
-   "t": 37,
-   "clock": "14:37",
-   "end": "14:42"
+   "t": 35,
+   "clock": "14:35",
+   "end": "14:39"
   },
   {
    "id": "s18",
-   "min": 4,
+   "min": 3,
    "kind": "slide",
    "slide": 18,
    "code": "S18",
@@ -244,9 +244,9 @@ window.KOFIU_CUESHEET={
    "do": "영상은 재생하지 않고 포스터만.",
    "target": null,
    "i": 15,
-   "t": 42,
-   "clock": "14:42",
-   "end": "14:46"
+   "t": 39,
+   "clock": "14:39",
+   "end": "14:42"
   },
   {
    "id": "s19",
@@ -259,13 +259,13 @@ window.KOFIU_CUESHEET={
    "do": "L1 → L4 네 단계.",
    "target": null,
    "i": 16,
-   "t": 46,
-   "clock": "14:46",
-   "end": "14:49"
+   "t": 42,
+   "clock": "14:42",
+   "end": "14:45"
   },
   {
    "id": "s21",
-   "min": 4,
+   "min": 3,
    "kind": "slide",
    "slide": 21,
    "code": "S21",
@@ -274,9 +274,9 @@ window.KOFIU_CUESHEET={
    "do": "소문기 탭 → 4단 읽기(원문·독음·국역·오늘의 계약서) → 구절 ①②③④.",
    "target": "../case-somungi/",
    "i": 17,
-   "t": 49,
-   "clock": "14:49",
-   "end": "14:53"
+   "t": 45,
+   "clock": "14:45",
+   "end": "14:48"
   },
   {
    "id": "s22",
@@ -289,9 +289,9 @@ window.KOFIU_CUESHEET={
    "do": "같은 탭 — 어휘 표 6개 + 구절 카드 왕복 1회.",
    "target": "../case-somungi/",
    "i": 18,
-   "t": 53,
-   "clock": "14:53",
-   "end": "14:56"
+   "t": 48,
+   "clock": "14:48",
+   "end": "14:51"
   },
   {
    "id": "s23",
@@ -304,9 +304,9 @@ window.KOFIU_CUESHEET={
    "do": "왼쪽 쇼츠 캡처 두 장(48.7초 · 53.7초) → 체감 시계 눈금 50%·76.5% → 화두 띠. 세로 호흡으로 한 문장씩 — 2분 뒤 휴식 선언.",
    "target": "https://www.youtube.com/shorts/YkQ6V5YGBbI",
    "i": 19,
-   "t": 56,
-   "clock": "14:56",
-   "end": "14:58"
+   "t": 51,
+   "clock": "14:51",
+   "end": "14:53"
   },
   {
    "id": "break",
@@ -319,9 +319,9 @@ window.KOFIU_CUESHEET={
    "do": "채팅 공지 → 분석기 샘플 6종 미리 한 번 돌리기 → 마이크 해제 확인",
    "target": null,
    "i": 20,
-   "t": 58,
-   "clock": "14:58",
-   "end": "15:08"
+   "t": 53,
+   "clock": "14:53",
+   "end": "15:03"
   },
   {
    "id": "s25",
@@ -334,9 +334,9 @@ window.KOFIU_CUESHEET={
    "do": "다섯 연결 계층.",
    "target": null,
    "i": 21,
-   "t": 68,
-   "clock": "15:08",
-   "end": "15:11"
+   "t": 63,
+   "clock": "15:03",
+   "end": "15:06"
   },
   {
    "id": "s26",
@@ -349,9 +349,9 @@ window.KOFIU_CUESHEET={
    "do": "4층 카드의 숫자만 → 아래 테크트리 3줄 → ‘절차→인증→표준→실행’ 한 줄.",
    "target": "../prompts/",
    "i": 22,
-   "t": 71,
-   "clock": "15:11",
-   "end": "15:12"
+   "t": 66,
+   "clock": "15:06",
+   "end": "15:07"
   },
   {
    "id": "s27",
@@ -364,9 +364,9 @@ window.KOFIU_CUESHEET={
    "do": "우리 MCP 4 · 영상 3 · 공공 4 · 개발 3 — 주소만 짚고 넘어갑니다.",
    "target": null,
    "i": 23,
-   "t": 72,
-   "clock": "15:12",
-   "end": "15:14"
+   "t": 67,
+   "clock": "15:07",
+   "end": "15:09"
   },
   {
    "id": "s28",
@@ -379,9 +379,9 @@ window.KOFIU_CUESHEET={
    "do": "다섯 문장 프롬프트.",
    "target": null,
    "i": 24,
-   "t": 74,
-   "clock": "15:14",
-   "end": "15:17"
+   "t": 69,
+   "clock": "15:09",
+   "end": "15:12"
   },
   {
    "id": "s29",
@@ -394,9 +394,9 @@ window.KOFIU_CUESHEET={
    "do": "harness 마켓 → 팀 구성.",
    "target": null,
    "i": 25,
-   "t": 77,
-   "clock": "15:17",
-   "end": "15:20"
+   "t": 72,
+   "clock": "15:12",
+   "end": "15:15"
   },
   {
    "id": "s30",
@@ -409,13 +409,13 @@ window.KOFIU_CUESHEET={
    "do": "ANA 화면.",
    "target": null,
    "i": 26,
-   "t": 80,
-   "clock": "15:20",
-   "end": "15:23"
+   "t": 75,
+   "clock": "15:15",
+   "end": "15:18"
   },
   {
    "id": "s31",
-   "min": 4,
+   "min": 3,
    "kind": "slide",
    "slide": 31,
    "code": "S31",
@@ -424,9 +424,9 @@ window.KOFIU_CUESHEET={
    "do": "하네스 탭 → 에이전트 4 카드 → R9~R13 카드 → 우측 숫자.",
    "target": "../harness/",
    "i": 27,
-   "t": 83,
-   "clock": "15:23",
-   "end": "15:27"
+   "t": 78,
+   "clock": "15:18",
+   "end": "15:21"
   },
   {
    "id": "s32",
@@ -439,9 +439,9 @@ window.KOFIU_CUESHEET={
    "do": "① 분할·현금 → ② 계좌 우회 → ③ 가상자산·신규·해외 → ④ 자체감사 순으로 4칸만 훑고, R12·R13 자체감사는 한 줄로.",
    "target": "../harness/",
    "i": 28,
-   "t": 87,
-   "clock": "15:27",
-   "end": "15:29"
+   "t": 81,
+   "clock": "15:21",
+   "end": "15:23"
   },
   {
    "id": "s33",
@@ -454,9 +454,9 @@ window.KOFIU_CUESHEET={
    "do": "browser-agents/ 상단 → 실시간 CUA → 3계층 띠 → 6종 카드.",
    "target": "../browser-agents/",
    "i": 29,
-   "t": 89,
-   "clock": "15:29",
-   "end": "15:31"
+   "t": 83,
+   "clock": "15:23",
+   "end": "15:25"
   },
   {
    "id": "s34",
@@ -469,9 +469,9 @@ window.KOFIU_CUESHEET={
    "do": "실습 탭 → 기관 카드 6개 스크롤.",
    "target": "../practice/",
    "i": 30,
-   "t": 91,
-   "clock": "15:31",
-   "end": "15:34"
+   "t": 85,
+   "clock": "15:25",
+   "end": "15:28"
   },
   {
    "id": "s35",
@@ -484,9 +484,9 @@ window.KOFIU_CUESHEET={
    "do": "세 숫자만.",
    "target": null,
    "i": 31,
-   "t": 94,
-   "clock": "15:34",
-   "end": "15:35"
+   "t": 88,
+   "clock": "15:28",
+   "end": "15:29"
   },
   {
    "id": "s34a",
@@ -499,9 +499,9 @@ window.KOFIU_CUESHEET={
    "do": "실습 탭 정답 토글 → 분석기 탭 샘플 6종 → 경보 1건 → STR 초안 → 가상 2만 건 → 열 매퍼 → 맨 아래 사례 박스(교보문고 10만 권 거절) 한 줄.",
    "target": "../harness/#analyzer",
    "i": 32,
-   "t": 95,
-   "clock": "15:35",
-   "end": "15:38"
+   "t": 89,
+   "clock": "15:29",
+   "end": "15:32"
   },
   {
    "id": "s34b",
@@ -514,81 +514,171 @@ window.KOFIU_CUESHEET={
    "do": "#masker 가상 샘플 → 마스킹 실행 → 프롬프트 복사 → 예시 AI 답변 → 0바이트 복원",
    "target": "../harness/#masker",
    "i": 33,
-   "t": 98,
-   "clock": "15:38",
-   "end": "15:40"
+   "t": 92,
+   "clock": "15:32",
+   "end": "15:34"
   },
   {
    "id": "s37",
-   "min": 3,
+   "min": 1,
    "kind": "slide",
    "slide": 37,
    "code": "S37",
+   "label": "kofiu-harness 첫 화면 — 실측 숫자로 시작합니다",
+   "say": "첫 화면부터 / 실측 숫자로 시작합니다 — / 6개 기관 52건, / 경보 23건, / 0.31초.",
+   "do": "하네스 첫 화면 — LIVE RESULT 숫자(52건·23경보·100/100·0.31s·527/527)와 4 에이전트·5 스킬·R1~R13 띠를 짚는다.",
+   "target": "../harness/",
+   "i": 34,
+   "t": 94,
+   "clock": "15:34",
+   "end": "15:35"
+  },
+  {
+   "id": "s38",
+   "min": 1,
+   "kind": "slide",
+   "slide": 38,
+   "code": "S38",
+   "label": "6개 기관 엑셀, 한 번에 — 52건 → 23경보",
+   "say": "여섯 파일이 / 52건으로 묶여 / 23경보 — / 37밀리초, / 전송 0회.",
+   "do": "왼쪽 병합 목록 6파일 → 아래 KPI 52·23·100·37ms → 오른쪽 경보 A001·A002·A003·A004.",
+   "target": "../harness/",
+   "i": 35,
+   "t": 95,
+   "clock": "15:35",
+   "end": "15:36"
+  },
+  {
+   "id": "s39",
+   "min": 1,
+   "kind": "slide",
+   "slide": 39,
+   "code": "S39",
+   "label": "R1~R13 판정 — 규칙 코드·근거 조문, 그리고 STR 초안",
+   "say": "경보에는 / 근거가, / 초안에는 / 서명이 붙습니다.",
+   "do": "왼쪽 경보 목록 → 오른쪽 STR 초안 카드 → 오른쪽 세 factbox(R1b·R11·R7)와 STR 3문서.",
+   "target": "../harness/",
+   "i": 36,
+   "t": 96,
+   "clock": "15:36",
+   "end": "15:37"
+  },
+  {
+   "id": "s40",
+   "min": 1,
+   "kind": "slide",
+   "slide": 40,
+   "code": "S40",
+   "label": "개인정보 비식별화 — 전 / 후 비교, 0바이트",
+   "say": "지우고 나서 / 넣습니다 — / 49건 마스킹, / 0바이트.",
+   "do": "왼쪽 전/후 비교 표 → 오른쪽 마스킹 49건 6칸 → 0바이트 factbox.",
+   "target": "../harness/",
+   "i": 37,
+   "t": 97,
+   "clock": "15:37",
+   "end": "15:38"
+  },
+  {
+   "id": "s41",
+   "min": 1,
+   "kind": "slide",
+   "slide": 41,
+   "code": "S41",
+   "label": "실습 미션 5종 — 지운다·찾는다·넓힌다·보고한다·돌려쓴다",
+   "say": "실행한 결과만 / 채점됩니다 — / 다섯 미션, / 5/5.",
+   "do": "왼쪽 미션 5종 행 → 오른쪽 배지·5/5·관세청 9건→3경보·복원 9건.",
+   "target": "../harness/",
+   "i": 38,
+   "t": 98,
+   "clock": "15:38",
+   "end": "15:39"
+  },
+  {
+   "id": "s42",
+   "min": 1,
+   "kind": "slide",
+   "slide": 42,
+   "code": "S42",
+   "label": "자동 채점 5/5 — 인증 코드와 확인서(.doc)까지",
+   "say": "5/5 · 17초 · / 인증 코드 KOFIU-5M-KC6W-5OOU — / 확인서까지 / 한 번에.",
+   "do": "왼쪽 배지·인증 코드·수료 리포트 3버튼 → 오른쪽 확인서(.doc) 미리보기.",
+   "target": "../harness/",
+   "i": 39,
+   "t": 99,
+   "clock": "15:39",
+   "end": "15:40"
+  },
+  {
+   "id": "s43",
+   "min": 3,
+   "kind": "slide",
+   "slide": 43,
+   "code": "S43",
    "label": "규정을 바꾸면, 어떤 거래가 뒤집히는가",
    "say": "규정을 바꾸면 / 어떤 거래가 뒤집히는지, / 표본이 아니라 / 경계값으로 확인합니다.",
    "do": "분석기 뒤, 왼쪽부터 30초씩 → 반례 두 줄만 크게 → 브라우저 데모.",
    "target": "../harness/semantic-diff.html",
-   "i": 34,
+   "i": 40,
    "t": 100,
    "clock": "15:40",
    "end": "15:43"
   },
   {
-   "id": "s38",
+   "id": "s44",
    "min": 3,
    "kind": "slide",
-   "slide": 38,
-   "code": "S38",
+   "slide": 44,
+   "code": "S44",
    "label": "은행은 고객을, 우리는 담당자를 지킵니다",
    "say": "은행은 이미 이렇게 합니다 — / AI가 먼저 멈춰 세우고, / 마지막 판단과 설득은 / 사람이 맡습니다.",
    "do": "왼쪽 3단 그림(카카오뱅크) → 오른쪽 4단과 실제 화면 한 컷 → 라이브 번호만 안내.",
    "target": "https://twilio-voice-law-agent.onrender.com/desk",
-   "i": 35,
+   "i": 41,
    "t": 103,
    "clock": "15:43",
    "end": "15:46"
   },
   {
-   "id": "s39",
+   "id": "s45",
    "min": 2,
    "kind": "slide",
-   "slide": 39,
-   "code": "S39",
+   "slide": 45,
+   "code": "S45",
    "label": "ANA 스탠드얼론 올인원 패키지",
    "say": "압축 풀고 / start.sh 한 줄이면 / 오늘 오후에 같은 화면입니다.",
    "do": "드라이브 ANA 스탠드얼론 폴더.",
    "target": null,
-   "i": 36,
+   "i": 42,
    "t": 106,
    "clock": "15:46",
    "end": "15:48"
   },
   {
-   "id": "s40",
+   "id": "s46",
    "min": 2,
    "kind": "slide",
-   "slide": 40,
-   "code": "S40",
+   "slide": 46,
+   "code": "S46",
    "label": "붙임 PDF 4종 — 1쪽부터 그대로",
    "say": "배포본 네 종, / 1쪽부터 그대로 보시면 됩니다.",
    "do": "붙임 PDF 4종.",
    "target": null,
-   "i": 37,
+   "i": 43,
    "t": 108,
    "clock": "15:48",
    "end": "15:50"
   },
   {
-   "id": "s41",
+   "id": "s47",
    "min": 3,
    "kind": "slide",
-   "slide": 41,
-   "code": "S41",
+   "slide": 47,
+   "code": "S47",
    "label": "정리와 퀴즈",
    "say": "오늘 가져가실 것은 / 세 문장입니다.",
    "do": "정리 3문장.",
    "target": null,
-   "i": 38,
+   "i": 44,
    "t": 110,
    "clock": "15:50",
    "end": "15:53"
@@ -597,13 +687,13 @@ window.KOFIU_CUESHEET={
    "id": "quiz",
    "min": 3,
    "kind": "quiz",
-   "slide": 41,
+   "slide": 47,
    "code": "QUIZ",
    "label": "퀴즈 3문항",
    "say": "정답을 채팅에 먼저 올리신 두 분께 스타벅스 카드 2만원.",
-   "do": "41장 퀴즈 3문항 → 채팅 정답 확인",
+   "do": "47장 퀴즈 3문항 → 채팅 정답 확인",
    "target": "../quiz/",
-   "i": 39,
+   "i": 45,
    "t": 113,
    "clock": "15:53",
    "end": "15:56"
@@ -612,13 +702,13 @@ window.KOFIU_CUESHEET={
    "id": "qa",
    "min": 3,
    "kind": "qa",
-   "slide": 41,
+   "slide": 47,
    "code": "Q&A",
    "label": "현장 Q&A",
    "say": "답하지 못한 질문은 자료와 함께 회신드리겠습니다.",
    "do": "채팅 질문 읽기 — Q&A 15선 카드로 15초 답변",
    "target": null,
-   "i": 40,
+   "i": 46,
    "t": 116,
    "clock": "15:56",
    "end": "15:59"
@@ -627,13 +717,13 @@ window.KOFIU_CUESHEET={
    "id": "close",
    "min": 1,
    "kind": "close",
-   "slide": 41,
+   "slide": 47,
    "code": "END",
    "label": "마무리",
    "say": "자료는 포털에 그대로 있습니다. 오늘 오후에 한 번만 직접 돌려 보세요.",
    "do": "마무리 한 줄 · 자료 링크 채팅에 남기기",
    "target": null,
-   "i": 41,
+   "i": 47,
    "t": 119,
    "clock": "15:59",
    "end": "16:00"
@@ -651,12 +741,12 @@ window.KOFIU_CUESHEET={
    "alt": "앞 장에서 이미 숫자를 말했으므로 생략"
   },
   {
-   "slide": 40,
+   "slide": 46,
    "min": 3,
    "alt": "배포 장표에서 “배포본은 포털에”로 통합"
   },
   {
-   "slide": 41,
+   "slide": 47,
    "min": 2,
    "alt": "채팅에 링크만"
   },
