@@ -1444,6 +1444,18 @@
     return { html: html.join(""), tsv: t.join("\n") };
   }
 
+  /* 발행 게이트(assets/publish-gate.js) — 내려보내기 전에 교정·서식·BOM을 점검하고 안전한 것만 고친다.
+     게이트가 없거나 오류가 나도 문서 생성은 막지 않는다(원문 그대로 내려받는다). */
+  function gateDoc(text, kind, name) {
+    const G = window.KOFIU_PUBLISH_GATE;
+    if (!G || typeof G.guard !== "function") return { text, gate: null, report: "" };
+    try {
+      const r = G.guard(text, { kind, name, profile: "official", bom: true });
+      return { text: r.text, gate: r.gate, report: r.report || "" };
+    } catch (e) {
+      return { text, gate: null, report: "" };
+    }
+  }
   function docMsg(text, bad) {
     const el = $("#anDocMsg");
     if (!el) return;
@@ -1678,7 +1690,8 @@
   function exportDocReport() {
     if (!STATE.tx.length && !STATE.alerts.length) return false;
     const { html, filename, sig } = docReport();
-    const blob = new Blob(["\ufeff" + html], { type: "application/msword;charset=utf-8" });
+    const gd = gateDoc("\ufeff" + html, "html", "AI 기반 거래·규정 자동 탐지 분석 보고서");
+    const blob = new Blob([gd.text], { type: "application/msword;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = filename;
@@ -1690,7 +1703,7 @@
       btn.textContent = "저장됨 ✓";
       setTimeout(() => { btn.textContent = before; }, 1800);
     }
-    docMsg(`공문서 보고서(.doc)를 저장했습니다 — 워드에서 바로 열리고, 한글은 [파일 → 불러오기]로 여세요 · 실증 서명 ${sig} · 네트워크 0건.`, false);
+    docMsg(`공문서 보고서(.doc)를 저장했습니다 — 워드에서 바로 열리고, 한글은 [파일 → 불러오기]로 여세요 · 실증 서명 ${sig} · 네트워크 0건.` + (gd.report ? ` · ${gd.report}` : ""), gd.gate ? gd.gate.verdict !== "PASS" : false);
     return true;
   }
 
@@ -2155,7 +2168,8 @@
   function exportStrReviewDoc() {
     if (!STATE.tx.length && !STATE.alerts.length) return false;
     const { html, filename, sig } = strReviewDoc();
-    const blob = new Blob(["\ufeff" + html], { type: "application/msword;charset=utf-8" });
+    const gd = gateDoc("\ufeff" + html, "html", "결재용 STR 검토 의견서");
+    const blob = new Blob([gd.text], { type: "application/msword;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = filename;
@@ -2167,7 +2181,7 @@
       btn.textContent = "생성됨 ✓";
       setTimeout(() => { btn.innerHTML = before; }, 1800);
     }
-    strMsg(`결재용 STR 검토 의견서(.doc)를 만들었습니다 — 결재란·규칙별 근거표·마스킹만 포함 · 실증 서명 ${sig} · 네트워크 0건.`, false);
+    strMsg(`결재용 STR 검토 의견서(.doc)를 만들었습니다 — 결재란·규칙별 근거표·마스킹만 포함 · 실증 서명 ${sig} · 네트워크 0건.` + (gd.report ? ` · ${gd.report}` : ""), gd.gate ? gd.gate.verdict !== "PASS" : false);
     return true;
   }
 

@@ -324,6 +324,18 @@
     if (r) r.textContent = reportText();
   }
 
+  /* 발행 게이트(assets/publish-gate.js) — 내려보내기 전에 교정·서식·BOM을 점검하고 안전한 것만 고친다.
+     게이트가 없거나 오류가 나도 리포트 생성은 막지 않는다(원문 그대로 내려받는다). */
+  function gateDoc(text, kind, name) {
+    var G = window.KOFIU_PUBLISH_GATE;
+    if (!G || typeof G.guard !== "function") return { text: text, gate: null };
+    try {
+      var r = G.guard(text, { kind: kind, name: name, profile: "guide", bom: true });
+      return { text: r.text, gate: r.gate };
+    } catch (e) {
+      return { text: text, gate: null };
+    }
+  }
   function download(name, text, mime) {
     var blob = new Blob([text], { type: mime });
     var a = document.createElement("a");
@@ -405,9 +417,8 @@
     });
     var doc = $("#msBdDoc");
     if (doc) doc.addEventListener("click", function () {
-      download("KoFIU_실습미션_수료리포트.doc",
-        "\ufeff<html><head><meta charset='utf-8'></head><body>" + reportHtml() + "</body></html>",
-        "application/msword;charset=utf-8");
+      var gd = gateDoc("\ufeff<html><head><meta charset='utf-8'></head><body>" + reportHtml() + "</body></html>", "html", "실습미션 수료리포트");
+      download("KoFIU_실습미션_수료리포트.doc", gd.text, "application/msword;charset=utf-8");
     });
     var pr = $("#msBdPrint");
     if (pr) pr.addEventListener("click", printReport);

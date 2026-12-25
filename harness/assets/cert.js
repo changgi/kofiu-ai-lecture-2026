@@ -584,6 +584,18 @@
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
   }
+  /* 발행 게이트(assets/publish-gate.js) — 내려보내기 전에 교정·서식·BOM을 점검하고 안전한 것만 고친다.
+     게이트가 없거나 오류가 나도 문서 생성은 막지 않는다(원문 그대로 내려받는다). */
+  function gateDoc(text, kind, name) {
+    var G = window.KOFIU_PUBLISH_GATE;
+    if (!G || typeof G.guard !== "function") return { text: text, gate: null, report: "" };
+    try {
+      var r = G.guard(text, { kind: kind, name: name, profile: "official", bom: true });
+      return { text: r.text, gate: r.gate, report: r.report || "" };
+    } catch (e) {
+      return { text: text, gate: null, report: "" };
+    }
+  }
   function flash(msg, warn) {
     var el = $("#ctMsg");
     if (!el) return;
@@ -600,16 +612,20 @@
   function issueWml() {
     var d = collect();
     var xml = "\ufeff" + wmlDoc(d);
+    var gd = gateDoc(xml, "wml", "이수 확인서");
+    xml = gd.text;
     download(baseName(d) + ".doc", xml, "application/msword;charset=utf-8");
-    flash("확인서를 내려받았습니다 — 워드에서 바로 열립니다. 형식 경고가 뜨면 [예]를 누르거나, 아래 「한글용 .doc」을 받으세요. · 브라우저 로컬 생성 · 외부 전송 0B", false);
-    return { name: baseName(d) + ".doc", xml: xml, data: d };
+    flash("확인서를 내려받았습니다 — 워드에서 바로 열립니다. 형식 경고가 뜨면 [예]를 누르거나, 아래 「한글용 .doc」을 받으세요. · 브라우저 로컬 생성 · 외부 전송 0B" + (gd.report ? " · " + gd.report : ""), gd.gate ? gd.gate.verdict !== "PASS" : false);
+    return { name: baseName(d) + ".doc", xml: xml, data: d, gate: gd.gate };
   }
   function issueHtmlDoc() {
     var d = collect();
     var html = htmlDoc(d);
+    var gd = gateDoc(html, "html", "이수 확인서");
+    html = gd.text;
     download(baseName(d) + "_한글용.doc", html, "application/msword;charset=utf-8");
-    flash("한글용 .doc를 내려받았습니다 — 한글은 [파일 → 불러오기]로 열고, 워드에서도 그대로 열립니다. · 외부 전송 0B", false);
-    return { name: baseName(d) + "_한글용.doc", html: html, data: d };
+    flash("한글용 .doc를 내려받았습니다 — 한글은 [파일 → 불러오기]로 열고, 워드에서도 그대로 열립니다. · 외부 전송 0B" + (gd.report ? " · " + gd.report : ""), gd.gate ? gd.gate.verdict !== "PASS" : false);
+    return { name: baseName(d) + "_한글용.doc", html: html, data: d, gate: gd.gate };
   }
   function printCert() {
     var d = collect();
