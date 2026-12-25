@@ -1,0 +1,48 @@
+{
+  "schema": "verify-recipe.v1",
+  "project": "kofiu-ai-lecture-2026",
+  "stack": "static",
+  "build": [
+    "python3 scripts/verify_doc_sync.py --gate",
+    "python3 scripts/check_lang_boot.py --list"
+  ],
+  "launch": {
+    "command": "python3 -m http.server 8080 --bind 127.0.0.1 --directory .",
+    "port": 8080,
+    "health_url": "http://127.0.0.1:8080/index.html",
+    "ready_timeout_s": 30
+  },
+  "checks": [
+    {
+      "name": "index-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8080/index.html",
+      "expect": { "exit_code": 0, "contains": "200" }
+    },
+    {
+      "name": "harness-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8080/harness/index.html",
+      "expect": { "exit_code": 0, "contains": "200" }
+    },
+    {
+      "name": "publish-gate-js-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8080/harness/assets/publish-gate.js",
+      "expect": { "exit_code": 0, "contains": "200" }
+    },
+    {
+      "name": "harness-gate-script-tag",
+      "command": "curl -s http://127.0.0.1:8080/harness/index.html | grep -c 'assets/publish-gate.js'",
+      "expect": { "exit_code": 0, "contains": "1" }
+    },
+    {
+      "name": "gate-selftest",
+      "command": "python3 scripts/gate_selftest.py",
+      "expect": { "exit_code": 0, "contains": "실패 0" }
+    }
+  ],
+  "budgets": {
+    "ready_ms": 1500,
+    "ci_p90_minutes": 2
+  },
+  "timeout_s": 300,
+  "skip_policy": "fail"
+}
