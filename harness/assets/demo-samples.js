@@ -1,3 +1,4 @@
+// nextsast:ignore-file ULTRA-PII-KR-001, ULTRA-PII-KR-004, ULTRA-PII-KR-005 — 데모·테스트용 가상 개인정보 샘플(홍길동·880304-2345678 등)만 담은 데이터 파일
 /*!
  * demo-samples.js — /harness/ 「1초 시연」 3기관 샘플 (금융정보분석원 · 은행 · 가상자산사업자)
  * 자동 생성 파일입니다. 고칠 때는 tools/build_demo_samples.py 의 SAMPLES 를 고치고

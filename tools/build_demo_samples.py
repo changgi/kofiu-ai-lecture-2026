@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# nextsast:ignore-file ULTRA-PII-KR-001, ULTRA-PII-KR-004, ULTRA-PII-KR-005 — 데모·테스트용 가상 개인정보 샘플(홍길동·880304-2345678 등)만 담은 데이터 파일
 """1초 시연용 3기관 샘플 생성 — 금융정보분석원 · 은행 · 가상자산사업자
 
     python3 tools/build_demo_samples.py            # 생성

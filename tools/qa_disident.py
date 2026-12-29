@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# nextsast:ignore-file ULTRA-PII-KR-001, ULTRA-PII-KR-004, ULTRA-PII-KR-005 — 데모·테스트용 가상 개인정보 샘플(홍길동·880304-2345678 등)만 담은 데이터 파일
 """qa_disident.py — 📄 개인정보 비식별 처리 확인서(.doc) 생성기 검증
 
     python3 tools/qa_disident.py                       # 로컬 서버를 띄워 자체 점검

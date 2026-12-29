@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# nextsast:ignore-file ULTRA-PII-KR-001, ULTRA-PII-KR-004, ULTRA-PII-KR-005 — 데모·테스트용 가상 개인정보 샘플(홍길동·880304-2345678 등)만 담은 데이터 파일
 """타 기관 1클릭 체험용 표본 엑셀 5종 생성기 — 관세청(외환·분할신고) · 공정위(하도급·자금)
 
     python3 tools/make_agency_samples.py            # practice/agency_presets/ 아래에 생성

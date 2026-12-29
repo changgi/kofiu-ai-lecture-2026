@@ -1,3 +1,4 @@
+// nextsast:ignore-file ULTRA-PII-KR-001, ULTRA-PII-KR-004, ULTRA-PII-KR-005 — 데모·테스트용 가상 개인정보 샘플(홍길동·880304-2345678 등)만 담은 데이터 파일
 /* masker.js — 0바이트 개인정보 마스킹·비식별화 (브라우저 로컬 전용)
  * 서버 전송 없음: FileReader + SheetJS 메모리 처리. 탭을 닫으면 사라집니다.
  * Python CLI(scripts/mask_pii.py)와 같은 규칙·같은 가명 코드를 씁니다.
