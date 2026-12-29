@@ -276,7 +276,7 @@ async def run(base):
                 await page.wait_for_timeout(200)
                 check("초기화 — 발급 다시 차단",
                       await page.evaluate("document.getElementById('mkDocWml').disabled"))
-                await page.fill("#mkPaste", "성명: 홍길동\n계좌 110-552-778811\n연락처 010-1234-5678")  # nextsast:ignore ULTRA-PII-KR-005 — 테스트·데모용 가상 데이터(홍길동·880304-2345678 등 명백한 샘플) — 실데이터 아님
+                await page.fill("#mkPaste", "성명: 홍길동\n계좌 110-552-778811\n연락처 010-1234-5678")  # nextsast:ignore ULTRA-PII-KR-005, ULTRA-PII-KR-004 — 테스트·데모용 가상 데이터(홍길동·880304-2345678 등 명백한 샘플) — 실데이터 아님
                 await page.click("#mkPasteRun")
                 await page.wait_for_timeout(250)
                 await page.click("#mkRun")

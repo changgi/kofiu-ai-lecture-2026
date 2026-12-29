@@ -387,7 +387,7 @@ async def browser_checks(base):
             else:
                 ov = await page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                 check("모바일 가로 넘침 0", ov <= 0, ov)
-                await page.evaluate("window.scrollTo(0, document.getElementById('deptcard').getBoundingClientRect().top + window.scrollY - 8)")
+                await page.evaluate("window.scrollTo(0, document.getElementById('deptcard').getBoundingClientRect().top + window.scrollY - 8)")  # nextsast:ignore ULTRA-XPATH-001 — Playwright page.evaluate(DOM 조회·스크롤 JS) — 사용자 입력 XPath 아님
                 await page.wait_for_timeout(500)
                 await page.screenshot(path=str(OUT / "v24-deptcard-390.png"))
                 await page.locator("#dcCard").screenshot(path=str(OUT / "v24-deptcard-card-390.png"))
