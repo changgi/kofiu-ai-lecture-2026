@@ -95,17 +95,17 @@ def main() -> int:
     chunks = split_sections(src)
     head, tail = src[: src.index(chunks[0])], src[src.index(chunks[-1]) + len(chunks[-1]):]
     old09 = chunks[8]
-    assert "에이전트형 AI 비서 7종" in old09, "09장을 찾지 못했습니다"
+    assert "에이전트형 AI 비서 7종" in old09, "09장을 찾지 못했습니다"  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     chunks[8] = FRAG09.read_text(encoding="utf-8").strip()
 
     # ── 3) 19장 다음에 20장 삽입
-    assert 'class="slide p19"' in chunks[18], "19장(p19)을 찾지 못했습니다"
+    assert 'class="slide p19"' in chunks[18], "19장(p19)을 찾지 못했습니다"  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     chunks.insert(19, FRAG20.read_text(encoding="utf-8").strip())
 
     # ── 5) TK_REC — 20번째 자리에 2분
     m = re.search(r"const TK_REC=\[([0-9,\s]+)\]", src)
     rec = [int(x) for x in m.group(1).split(",")]
-    assert len(rec) == 31, len(rec)
+    assert len(rec) == 31, len(rec)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     rec.insert(19, 0)              # 새 20장 몫은 아래에서 정확히 넣는다
     rec[19] = INSERT_MIN
     newsrc = "const TK_REC=[" + ",".join(str(x) for x in rec) + "]"

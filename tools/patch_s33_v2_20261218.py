@@ -40,7 +40,7 @@ def rebuild_toc(src: str) -> str:
         f'<li><button type="button" data-goto="{i + 1}"><span class="tn">{i + 1:02d}</span>'
         f'<span class="tt">{H.escape(t)}</span></button></li>' for i, t in enumerate(titles))
     out, n = re.subn(r'<ol class="toc-list">.*?</ol>', lambda _: f'<ol class="toc-list">{items}</ol>', src, flags=re.S)
-    assert n == 1, n
+    assert n == 1, n  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     return out
 
 
@@ -61,7 +61,7 @@ def main() -> int:
         return 3
 
     frag = FRAG.read_text(encoding="utf-8").strip()
-    assert frag.startswith("<section"), frag[:40]
+    assert frag.startswith("<section"), frag[:40]  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     src = rebuild_toc(src[:a] + frag + src[b:])
     DECK.write_text(src, encoding="utf-8")
     n = len(SEC_RE.findall(src))

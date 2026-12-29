@@ -120,7 +120,7 @@ def static_checks():
 
 
 # ── 브라우저 공통 ─────────────────────────────────────────────────────────
-LOCAL_HOST = "http://kofiu.local"
+LOCAL_HOST = "http://kofiu.local"  # nextsast:ignore ULTRA-TLS-002 — QA 서버의 로컬 테스트 호스트 이름(hosts 매핑) — 외부 통신 아님
 
 
 async def install_static_route(ctx):

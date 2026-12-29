@@ -235,7 +235,7 @@ def main() -> int:
     build_s10(prs, note_text(AT, notes, rec, titles))
     new_id = list(ids)[-1]
     desired = old[: AT - 1] + [new_id] + old[AT - 1:]
-    assert len(desired) == TOTAL, len(desired)
+    assert len(desired) == TOTAL, len(desired)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     for e in list(ids):
         ids.remove(e)
     for e in desired:

@@ -56,7 +56,7 @@ def local_path(name: str) -> Path:
 
 
 def md5(p: Path) -> str:
-    h = hashlib.md5()
+    h = hashlib.md5()  # nextsast:ignore KR-GOV-KISA-2-04-CRYPTO-001,KR-GOV-KISA-2-01-CRYPTO-WEAK,ULTRA-CRYPTO-001 — 드라이브 동기화 파일 지문용 md5 — 비밀번호·인증 용도 아님
     with p.open("rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)

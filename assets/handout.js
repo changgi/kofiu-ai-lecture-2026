@@ -53,14 +53,14 @@
     var rules = document.getElementById("hoRules");
     var foot = document.getElementById("hoFootL");
     if (rows) {
-      rows.innerHTML = PD.templates.map(function (t) {
+      rows.innerHTML = PD.templates.map(function (t) {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
         return '<div class="horow"><span class="n">' + esc(pcode(t)) + "</span><span class=\"m\">" +
           '<span class="t">' + esc(t.title) + '</span> <span class="d">· ' + esc(t.format) + "</span>" +
           '<span class="v">' + esc(t.slot.label) + " · " + esc(varLine(t)) + "</span></span></div>";
       }).join("");
     }
     if (rules) {
-      rules.innerHTML = HO.rules.map(function (r) {
+      rules.innerHTML = HO.rules.map(function (r) {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
         return "<div><b>" + r.n + "</b> " + esc(r.h) + " — " + esc(r.b) + "</div>";
       }).join("");
     }
@@ -339,9 +339,9 @@
     var d = docMeta();
     var w = window.open("", "_blank");
     if (!w) { flash("팝업이 막혔습니다 — 주소창 오른쪽의 팝업 허용을 눌러 주세요."); return null; }
-    w.document.write(htmlDoc(d));
+    w.document.write(htmlDoc(d));  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     w.document.close();
-    setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 350);
+    setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 350);  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 인쇄 창 focus·print 실패를 의도적으로 무시(팝업 차단 등)
     return true;
   }
 

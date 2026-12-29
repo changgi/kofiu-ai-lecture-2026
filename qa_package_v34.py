@@ -108,7 +108,7 @@ def static_checks():
           len(re.findall(r"\{ no: \d+, key:", data)) == 5 and data.count("· 선도형") == 1 and n_check == 8,
           (len(re.findall(r"\{ no: \d+, key:", data)), n_check))
 
-    built = os.system(f'cd "{ROOT}" && python3 tools/build_demo_samples.py --check >/dev/null 2>&1') == 0
+    built = os.system(f'cd "{ROOT}" && python3 tools/build_demo_samples.py --check >/dev/null 2>&1') == 0  # nextsast:ignore KR-GOV-KISA-1-05-CMD-001 — QA 스크립트가 저장소 내부 도구(상수 명령)를 os.system으로 실행해 --check 통과 확인 — 외부 입력 없음
     check("시연 표본 — build_demo_samples.py --check", built)
 
     # ── 시네마 키네틱 영상(51초) · 제작 키트 ──
@@ -315,7 +315,7 @@ async def browser_checks(base):
             await page.click(f'[data-demo="{key}"]')
             await page.wait_for_timeout(900)
             out = (await page.inner_text("#demoOut")).strip()
-            st = await page.evaluate("() => { const s = KOFIU_ANALYZER.state(); return {tx: s.tx.length, alerts: s.alerts.length, score: s.risk && s.risk.score, rules: [...new Set(s.alerts.map(a => (String(a.rule).match(/^R\\d+[a-z]?/) || [''])[0]).filter(Boolean))]}; }")
+            st = await page.evaluate("() => { const s = KOFIU_ANALYZER.state(); return {tx: s.tx.length, alerts: s.alerts.length, score: s.risk && s.risk.score, rules: [...new Set(s.alerts.map(a => (String(a.rule).match(/^R\\d+[a-z]?/) || [''])[0]).filter(Boolean))]}; }")  # nextsast:ignore ULTRA-XPATH-001 — Playwright page.evaluate(DOM 조회·스크롤 JS) — 사용자 입력 XPath 아님
             mk = await page.evaluate("() => { const s = KOFIU_MASKER.state(); return s.result ? s.result.total : 0; }")
             check(f"{key} — 거래 {tx}건", st["tx"] == tx, st["tx"])
             check(f"{key} — 경보 {alerts}건", st["alerts"] == alerts, st["alerts"])

@@ -94,13 +94,13 @@
     var deptBox = document.getElementById("wbDept");
     var lvlBox = document.getElementById("wbLevel");
     if (!deptBox || !lvlBox) return;
-    deptBox.innerHTML = WB.depts.map(function (o) {
+    deptBox.innerHTML = WB.depts.map(function (o) {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       var n = o.k === "all" ? ORDER.length : itemCount("dept", o.k);
       return '<button type="button" role="tab" data-dept="' + o.k + '"' +
         (o.k === state.dept ? ' class="on" aria-selected="true"' : ' aria-selected="false"') + ">" +
         "<b>" + esc(o.label) + "</b><em>" + n + "</em></button>";
     }).join("");
-    lvlBox.innerHTML = WB.levels.map(function (o) {
+    lvlBox.innerHTML = WB.levels.map(function (o) {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       var n = o.k === "all" ? ORDER.length : itemCount("level", o.k);
       return '<button type="button" role="tab" data-level="' + o.k + '"' +
         (o.k === state.level ? ' class="on" aria-selected="true"' : ' aria-selected="false"') + ">" +
@@ -118,7 +118,7 @@
     var box = document.getElementById("wbList");
     if (!box) return;
     var ids = visibleIds();
-    box.innerHTML = ids.map(function (id) {
+    box.innerHTML = ids.map(function (id) {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       var t = PD.byId(id), m = WB.meta(id);
       var depts = m.depts.map(function (k) { return WB.deptName(k); }).join(" · ");
       return '<article class="wbcard" data-id="' + id + '">' +
@@ -150,7 +150,7 @@
     });
     var cnt = document.getElementById("wbCount");
     if (cnt) {
-      cnt.innerHTML = "<b>" + ids.length + "</b>종 표시" +
+      cnt.innerHTML = "<b>" + ids.length + "</b>종 표시" +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
         (state.dept === "all" && state.level === "all" ? " · 12종 전체" :
           " · " + esc(state.dept === "all" ? "부서 전체" : WB.deptName(state.dept)) +
           " / " + esc(state.level === "all" ? "난이도 전체" : WB.levelName(state.level)));
@@ -633,9 +633,9 @@
     var d = docMeta();
     var w = window.open("", "_blank");
     if (!w) { flash("팝업이 막혔습니다 — 주소창 오른쪽의 팝업 허용을 눌러 주세요."); return null; }
-    w.document.write(htmlDoc(d));
+    w.document.write(htmlDoc(d));  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     w.document.close();
-    setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 350);
+    setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 350);  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 인쇄 창 focus·print 실패를 의도적으로 무시(팝업 차단 등)
     return true;
   }
 

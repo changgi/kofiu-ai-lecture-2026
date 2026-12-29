@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 KIT = os.path.dirname(os.path.dirname(HERE))
 W, H = 1280, 720
-random.seed(1210)
+random.seed(1210)  # nextsast:ignore ULTRA-CRYPTO-006 — 데모 영상용 난수 데이터 생성(재현 시드) — 보안 난수 아님
 
 
 def satellite(path):
@@ -38,7 +38,7 @@ def satellite(path):
     for _ in range(2200):
         x, y = random.gauss(W / 2, 240), random.gauss(H / 2, 130)
         if 0 < x < W and 0 < y < H:
-            r = random.random()
+            r = random.random()  # nextsast:ignore KR-GOV-KISA-2-09-RAND-001,KR-GOV-KISA-2-03-RAND-WEAK — 데모 영상용 난수 데이터 생성(재현 시드) — 보안 난수 아님
             col = (250, 240, 170) if r > 0.85 else ((150, 226, 226) if r > 0.5 else (60, 120, 170))
             d.point((x, y), fill=col)
     im.filter(ImageFilter.GaussianBlur(1.0)).save(path)

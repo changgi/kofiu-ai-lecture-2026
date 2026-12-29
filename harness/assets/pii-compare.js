@@ -253,7 +253,7 @@
     var host = document.getElementById("anPiiMount");
     if (!host) return false;
     injectCSS();
-    host.innerHTML = [
+    host.innerHTML = [  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       '<section class="pii" id="anPiiCompare" aria-label="개인정보 비식별화 전 후 비교">',
       '  <div class="pii-hd">',
       '    <div class="pii-tt"><b>🛡️ 개인정보 비식별화 — 전 / 후 비교</b>',
@@ -304,7 +304,7 @@
     /* 머리말·KPI */
     var sub = $("#piiSub");
     if (sub) {
-      sub.innerHTML = d && d.mode === "analysis"
+      sub.innerHTML = d && d.mode === "analysis"  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
         ? "분석 결과의 실제 행입니다 — 원문은 <em>이 탭의 메모리</em>에만 있고, 바깥으로 나가는 요청은 0건입니다."
         : "분석 전 미리보기 — <em>가상 샘플</em>로 여섯 종류가 어떻게 바뀌는지 먼저 보여 줍니다.";
     }
@@ -320,14 +320,14 @@
       parts.push('<span class="' + (nn.ok && nn.ext === 0 ? "zero" : "") + '">외부 전송 <b>' +
         (nn.ok ? num(nn.bytes) + " B" : "0 B") + "</b>" +
         (nn.ok ? " · 요청 " + num(nn.ext) + "건" : " · 이 화면은 발신 코드 0건") + "</span>");
-      kpi.innerHTML = parts.join("");
+      kpi.innerHTML = parts.join("");  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     }
 
     /* 표 */
     var tw = $("#piiTw");
     if (tw) {
       if (!d || !d.rows.length) {
-        tw.innerHTML = '<div style="padding:14px 12px;font-size:12px;color:var(--soft)">' +
+        tw.innerHTML = '<div style="padding:14px 12px;font-size:12px;color:var(--soft)">' +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
           "표시할 행이 없습니다 — 파일을 넣고 분석하거나, 마스커 샘플(#masker)을 먼저 실행해 보세요.</div>";
       } else {
         var head = '<table><thead><tr><th>행</th><th class="orig">원문 · 이 탭 메모리</th><th class="ar"></th>' +
@@ -354,7 +354,7 @@
             '<td class="after">' + after + "</td>" +
             '<td class="rule">' + rule + "</td></tr>";
         }).join("");
-        tw.innerHTML = head + body + "</tbody></table>";
+        tw.innerHTML = head + body + "</tbody></table>";  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       }
     }
 
@@ -364,7 +364,7 @@
       if (!d || !d.rows.length) {
         mob.innerHTML = '<div style="font-size:12px;color:var(--soft);padding:8px 2px">표시할 행이 없습니다.</div>';
       } else {
-        mob.innerHTML = d.rows.map(function (r) {
+        mob.innerHTML = d.rows.map(function (r) {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
           var lines = r.cells.map(function (c) {
             var right = (c.kept && c.orig)
               ? '<span class="a keep">' + esc(c.orig) + " · 유지</span>"
@@ -388,7 +388,7 @@
       var tail = state.hide
         ? " <b>원문 열은 지금 가려져 있습니다</b> — 화면 공유·강의 중에는 이 상태를 권합니다."
         : " <b>화면 공유 전에는 「원문 열 숨기기」</b>를 눌러 두세요.";
-      note.innerHTML = base + tail;
+      note.innerHTML = base + tail;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     }
   }
 

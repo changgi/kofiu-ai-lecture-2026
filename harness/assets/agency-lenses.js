@@ -74,7 +74,7 @@
     current = key;
     const panel = document.getElementById("anLensPanel");
     if (!panel) return;
-    panel.innerHTML = panelHtml(key);
+    panel.innerHTML = panelHtml(key);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     document.querySelectorAll("#anLens [data-lens]").forEach((b) => {
       if (b.dataset.lens === "toggle") return;
       const on = b.dataset.lens === key;

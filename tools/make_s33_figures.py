@@ -223,7 +223,7 @@ def render() -> None:
         pg.wait_for_timeout(900)
         for fid, name in (("fa", "s33-case1.png"), ("fb", "s33-case2.png")):
             el = pg.query_selector(f"#{fid}")
-            assert el, fid
+            assert el, fid  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
             el.screenshot(path=str(OUT / name))
             print(f"  {name} · {el.bounding_box()}")
         b.close()

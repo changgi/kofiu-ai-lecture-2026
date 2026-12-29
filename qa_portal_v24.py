@@ -380,7 +380,7 @@ async def browser_checks(base):
                 check("A4 인쇄 1쪽", pages == 1, pages)
                 await page.emulate_media(media="screen")
                 await page.wait_for_timeout(200)
-                await page.evaluate("window.scrollTo(0, document.getElementById('deptcard').getBoundingClientRect().top + window.scrollY - 8)")
+                await page.evaluate("window.scrollTo(0, document.getElementById('deptcard').getBoundingClientRect().top + window.scrollY - 8)")  # nextsast:ignore ULTRA-XPATH-001 — Playwright page.evaluate(DOM 조회·스크롤 JS) — 사용자 입력 XPath 아님
                 await page.wait_for_timeout(500)
                 await page.screenshot(path=str(OUT / "v24-deptcard-1440.png"))
                 await page.locator("#dcCard").screenshot(path=str(OUT / "v24-deptcard-card.png"))

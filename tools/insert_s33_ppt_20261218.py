@@ -79,7 +79,7 @@ COLS = [
 
 QUOTE = "“화면 안의 경고만으로는 사기범의 통제에서 고객을 꺼내기 어렵다는 것이 저희가 본 가장 큰 한계였습니다. 그래서 화면 밖에서 전화라는 물리적인 개입을 더했습니다.”"
 QUOTE_BY = "최경옥 카카오뱅크 금융사기예방팀 매니저 · 인사이트코리아 인터뷰(2026-11-30)"
-LIVE = ("지금 걸어 볼 수 있습니다", "+1 650-252-2401", "번호 없이 /simulator", "실시간 판정 /desk")
+LIVE = ("지금 걸어 볼 수 있습니다", "+1 650-252-2401", "번호 없이 /simulator", "실시간 판정 /desk")  # nextsast:ignore ULTRA-PII-KR-005 — 강의 소개 문구 속 미국 전화번호(+1 650-252-2401) — 계좌번호 아님
 BAND = ("같은 원리", "AI는 첫 번째 방어선에서 멈추고 검증하고, 사람은 마지막 방어선에서 설득하고 판단한다")
 SOURCE = [
     "출처 · 인사이트코리아 「[인터뷰] 카뱅 최경옥 매니저」 2026-11-30(idxno=260067) · 카카오뱅크 LinkedIn 2026-12 — 수치는 보도·당사 공개값",
@@ -267,7 +267,7 @@ def main() -> int:
     build_s33(prs, note_text(AT, notes, rec, titles))
     new_id = list(ids)[-1]
     desired = old[: AT - 1] + [new_id] + old[AT - 1:]
-    assert len(desired) == TOTAL, len(desired)
+    assert len(desired) == TOTAL, len(desired)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     for e in list(ids):
         ids.remove(e)
     for e in desired:

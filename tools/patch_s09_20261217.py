@@ -63,7 +63,7 @@ def rebuild_toc(src: str, titles: list[str]) -> str:
         for i, t in enumerate(titles)
     )
     new, n = re.subn(r'<ol class="toc-list">.*?</ol>', lambda _: f'<ol class="toc-list">{items}</ol>', src, flags=re.S)
-    assert n == 1, f"toc-list 를 {n}개 찾음"
+    assert n == 1, f"toc-list 를 {n}개 찾음"  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     return new
 
 
@@ -77,7 +77,7 @@ def renumber(src: str, total: int) -> str:
         return PG_RE.sub(rf"\g<1>{n:02d} / {total}\g<2>", m.group(0))
 
     out = SECT_RE.sub(rep, src)
-    assert n == total, n
+    assert n == total, n  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     return out
 
 
@@ -93,18 +93,18 @@ def main() -> int:
         return 2
 
     frag = FRAG.read_text(encoding="utf-8").strip("\n")
-    assert src.count(SPLIT) == 1, src.count(SPLIT)
+    assert src.count(SPLIT) == 1, src.count(SPLIT)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     src = src.replace(SPLIT, frag + "\n    " + SPLIT)
 
     # 3) TK_REC
     m = re.search(r"const TK_REC=\[([0-9,\s]+)\]", src)
     rec = [int(x) for x in m.group(1).split(",")]
-    assert len(rec) == OLD_TOTAL, len(rec)
+    assert len(rec) == OLD_TOTAL, len(rec)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     before = sum(rec)
     for i, v in TK_ADJUST.items():
         rec[i] = v
     rec.insert(AT - 1, TK_INSERT)
-    assert len(rec) == NEW_TOTAL and sum(rec) == before, (len(rec), sum(rec), before)
+    assert len(rec) == NEW_TOTAL and sum(rec) == before, (len(rec), sum(rec), before)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     src = src[: m.start()] + "const TK_REC=[" + ",".join(str(x) for x in rec) + "]" + src[m.end():]
 
     # 4) 장수 표기 — HUD·오버뷰·목차 머리·meta
@@ -113,14 +113,14 @@ def main() -> int:
 
     # 6) 인쇄 쪽번호 분모 — 섹션 표지를 뺀 장 수
     non_sect = NEW_TOTAL - len(re.findall(r'<section class="slide sect', src))
-    assert src.count(PRINT_OLD) == 1, src.count(PRINT_OLD)
+    assert src.count(PRINT_OLD) == 1, src.count(PRINT_OLD)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     src = src.replace(PRINT_OLD, f'content:counter(pgc,decimal-leading-zero) " / {non_sect}"')
 
     # 5) 섹션 꼬리말 · 2부 노트
     for a, b in SECT_FOOT:
-        assert src.count(a) == 1, (a, src.count(a))
+        assert src.count(a) == 1, (a, src.count(a))  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
         src = src.replace(a, b)
-    assert src.count(SECT_NOTE_OLD) == 1, src.count(SECT_NOTE_OLD)
+    assert src.count(SECT_NOTE_OLD) == 1, src.count(SECT_NOTE_OLD)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     src = src.replace(SECT_NOTE_OLD, SECT_NOTE_NEW)
 
     # 2) 쪽번호 재매김
@@ -128,7 +128,7 @@ def main() -> int:
 
     # 1·4) 목차 재생성
     titles = [slide_title(s) for s in SECT_RE.findall(src)]
-    assert len(titles) == NEW_TOTAL and all(titles), titles
+    assert len(titles) == NEW_TOTAL and all(titles), titles  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     src = rebuild_toc(src, titles)
 
     DECK.write_text(src, encoding="utf-8")

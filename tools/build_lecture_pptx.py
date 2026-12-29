@@ -536,7 +536,7 @@ def main() -> int:
     # 순서 재조합 — O1 · NEWS · N1 · O2 O3 · N2 · O4 O5 O6 · N3 · O7 O8 O9 · N4 · O10 O11 · N5 · O12..O21 · Z3 · O22..O24
     desired = ([old[0], news_id, new[0]] + old[1:3] + [new[1]] + old[3:6] + [new[2]]
                + old[6:9] + [new[3]] + old[9:11] + [new[4]] + old[11:21] + [z3_id] + old[21:])
-    assert len(desired) == TOTAL, len(desired)
+    assert len(desired) == TOTAL, len(desired)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     for e in list(sldIdLst):
         sldIdLst.remove(e)
     for e in desired:

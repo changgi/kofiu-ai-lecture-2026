@@ -90,7 +90,7 @@ function makeSandbox(opts) {
   const c = {
     console: console, document: document, localStorage: localStorage,
     navigator: { userAgent: 'node-csprng-test' },
-    location: { host: 'test', href: 'http://test/harness/' },
+    location: { host: 'test', href: 'http://test/harness/' },  # nextsast:ignore ULTRA-TLS-002 — 시험용 가짜 location 객체 — 요청 아님
     innerWidth: 1280, innerHeight: 900,
     setTimeout: noop, setInterval: noop, clearTimeout: noop, clearInterval: noop,
     Blob: function () {}, URL: { createObjectURL: function () { return 'blob:x'; }, revokeObjectURL: noop },

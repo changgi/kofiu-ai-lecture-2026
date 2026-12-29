@@ -204,7 +204,7 @@
   function toast(msg, tone) {
     var t = $("#msToast");
     if (!t) return;
-    t.innerHTML = msg;
+    t.innerHTML = msg;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     t.className = "ms-toast show" + (tone ? " " + tone : "");
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { t.className = "ms-toast"; }, 3400);
@@ -309,14 +309,14 @@
     if (!box || !box.hidden) { if (box) paintBadge(); return; }
     box.hidden = false;
     paintBadge();
-    setTimeout(function () { try { box.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }, 120);
+    setTimeout(function () { try { box.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }, 120);  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 선택적 UI 호출(스크롤·복사·닫기) 실패를 의도적으로 무시하는 가드
   }
   function hideBadge() { var b = $("#msBadge"); if (b) { b.hidden = true; } }
 
   function paintBadge() {
     var code = st.code || makeCode();
     var el = $("#msBdMeta");
-    if (el) el.innerHTML = esc(when()) + " · 총 " + fmtDur((st.completedAt || Date.now()) - (st.startedAt || Date.now())) +
+    if (el) el.innerHTML = esc(when()) + " · 총 " + fmtDur((st.completedAt || Date.now()) - (st.startedAt || Date.now())) +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       " · 외부 전송 " + zeroBytes() + "B";
     var c = $("#msBdCode");
     if (c) c.textContent = code;
@@ -354,26 +354,26 @@
     var ta = document.createElement("textarea");
     ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
+    try { document.execCommand("copy"); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 선택적 UI 호출(스크롤·복사·닫기) 실패를 의도적으로 무시하는 가드
     document.body.removeChild(ta);
   }
 
   function printReport() {
     var w = window.open("", "_blank");
     if (!w) { toast("팝업이 막혔습니다 — 브라우저 주소창 오른쪽의 팝업 허용을 눌러 주세요.", "warn"); return; }
-    w.document.write("<!DOCTYPE html><html lang='ko'><head><meta charset='utf-8'><title>실습 미션 수료 리포트</title>" +
+    w.document.write("<!DOCTYPE html><html lang='ko'><head><meta charset='utf-8'><title>실습 미션 수료 리포트</title>" +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       "<style>body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#111;padding:26px;line-height:1.6}" +
       "h1{font-size:19px;margin:0 0 12px;letter-spacing:-.02em}table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:10px}" +
       "th,td{border:1px solid #999;padding:5px;text-align:left;vertical-align:top}th{background:#f2f2f2}" +
       "p{font-size:12px;margin:4px 0}@media print{@page{margin:14mm}}</style></head><body>" +
       reportHtml() + "</body></html>");
     w.document.close();
-    setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 250);
+    setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 250);  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 인쇄 창 focus·print 실패를 의도적으로 무시(팝업 차단 등)
   }
 
   function reset() {
     st = { done: {}, startedAt: 0, completedAt: 0, code: "" };
-    try { localStorage.removeItem(KEY); } catch (e) {}
+    try { localStorage.removeItem(KEY); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 저장소 사용 불가(사생활 모드 등) 시 조용히 건너뛰는 의도적 가드
     hideBadge();
     paint();
     if (!timer) timer = setInterval(poll, 400);

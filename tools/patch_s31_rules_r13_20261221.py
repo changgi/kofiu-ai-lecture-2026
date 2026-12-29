@@ -62,7 +62,7 @@ def rebuild_toc(src: str, titles: list[str]) -> str:
         for i, t in enumerate(titles)
     )
     new, n = re.subn(r'<ol class="toc-list">.*?</ol>', lambda _: f'<ol class="toc-list">{items}</ol>', src, flags=re.S)
-    assert n == 1, f"toc-list 를 {n}개 찾음"
+    assert n == 1, f"toc-list 를 {n}개 찾음"  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     return new
 
 
@@ -90,32 +90,32 @@ def main() -> int:
         return 2
 
     # 1) 제목 변경
-    assert src.count(OLD_TITLE) > 10, src.count(OLD_TITLE)
+    assert src.count(OLD_TITLE) > 10, src.count(OLD_TITLE)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     src = src.replace(OLD_TITLE, NEW_TITLE)
-    assert src.count(COVER_H1_OLD) == 1, src.count(COVER_H1_OLD)
+    assert src.count(COVER_H1_OLD) == 1, src.count(COVER_H1_OLD)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     src = src.replace(COVER_H1_OLD, COVER_H1_NEW)
-    assert src.count(COVER_SUB_OLD) == 1, src.count(COVER_SUB_OLD)
+    assert src.count(COVER_SUB_OLD) == 1, src.count(COVER_SUB_OLD)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     src = src.replace(COVER_SUB_OLD, COVER_SUB_NEW)
     cover_anchor = '<div class="topline"></div>'
-    assert src.count(cover_anchor) == 1
+    assert src.count(cover_anchor) == 1  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     src = src.replace(cover_anchor, cover_anchor + "\n      " + COVER_STYLE, 1)
 
     # 2) 새 31장 삽입
     frag = FRAG.read_text(encoding="utf-8").strip("\n")
-    assert src.count(SPLIT) == 1, src.count(SPLIT)
+    assert src.count(SPLIT) == 1, src.count(SPLIT)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     src = src.replace(SPLIT, frag + "\n\n    " + SPLIT, 1)
 
     # 4) TK_REC
     m = re.search(r"const TK_REC=\[([0-9,\s]+)\]", src)
     old = [int(x) for x in m.group(1).split(",")]
-    assert len(old) == OLD_TOTAL, len(old)
+    assert len(old) == OLD_TOTAL, len(old)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     before = sum(old)
     rec = list(old)
-    assert rec[29] == 5 and rec[33] == 6, (rec[29], rec[33])
+    assert rec[29] == 5 and rec[33] == 6, (rec[29], rec[33])  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     rec[29] = 4          # 30장 kofiu-harness 소개 5→4분
     rec[33] = 5          # 구 34장 6개 기관 실습 6→5분
     rec = rec[:30] + [2] + rec[30:]   # 신설 31장 2분
-    assert len(rec) == NEW_TOTAL and sum(rec) == before, (len(rec), sum(rec), before)
+    assert len(rec) == NEW_TOTAL and sum(rec) == before, (len(rec), sum(rec), before)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     src = src[: m.start()] + "const TK_REC=[" + ",".join(str(x) for x in rec) + "]" + src[m.end():]
 
     # 5) 장수 표기
@@ -125,23 +125,23 @@ def main() -> int:
 
     # 3) 인쇄 쪽번호 분모
     non_sect = NEW_TOTAL - len(re.findall(r'<section class="slide sect', src))
-    assert non_sect == 35, non_sect
+    assert non_sect == 35, non_sect  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     old_print = 'content:counter(pgc,decimal-leading-zero) " / 34"'
-    assert src.count(old_print) == 1, src.count(old_print)
+    assert src.count(old_print) == 1, src.count(old_print)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     src = src.replace(old_print, f'content:counter(pgc,decimal-leading-zero) " / {non_sect}"')
 
     # 6) 섹션 꼬리말
     a, b = "장표 24–39 · 55분", "장표 25–40 · 55분"
-    assert src.count(a) == 1, (a, src.count(a))
+    assert src.count(a) == 1, (a, src.count(a))  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     src = src.replace(a, b)
 
     # 3) 쪽번호 재매김
     src, n = renumber(src, NEW_TOTAL)
-    assert n == NEW_TOTAL, n
+    assert n == NEW_TOTAL, n  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
 
     # 5) 목차 재생성
     titles = [slide_title(s).replace("\n", " ") for s in SECT_RE.findall(src)]
-    assert len(titles) == NEW_TOTAL and all(titles), titles
+    assert len(titles) == NEW_TOTAL and all(titles), titles  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     src = rebuild_toc(src, titles)
 
     DECK.write_text(src, encoding="utf-8")

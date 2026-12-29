@@ -45,7 +45,7 @@ RULES_NOTE = (
 
 def main() -> int:
     prs = Presentation(str(PPTX))
-    assert len(prs.slides) == 39, len(prs.slides)
+    assert len(prs.slides) == 39, len(prs.slides)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
 
     # 오프라인 빌더 함수가 페이지 분모로 SD.TOTAL을 쓰므로 40으로 맞춰 둔다
     OB.SD.TOTAL = 40
@@ -69,7 +69,7 @@ def main() -> int:
     sldIdLst.insert(30, new_id)
 
     n = len(prs.slides)
-    assert n == 40, n
+    assert n == 40, n  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
 
     # 3) 쪽번호 NN / 40 재매김 · 섹션 꼬리말 · 노트 머리말
     pg_re = re.compile(r"^\d\d / \d\d$")

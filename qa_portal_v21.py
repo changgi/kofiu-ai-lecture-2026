@@ -84,7 +84,7 @@ def static_checks():
         parser = Links()
         parser.feed(p.read_text(encoding="utf-8"))
         for h in parser.hrefs:
-            if h.startswith(("http://", "https://", "mailto:", "data:", "#", "javascript:")):
+            if h.startswith(("http://", "https://", "mailto:", "data:", "#", "javascript:")):  # nextsast:ignore ULTRA-TLS-002 — URL 스킴 접두사 검사 함수 — 요청 코드 아님
                 continue
             h = h.split("#")[0].split("?")[0]
             if not h:
@@ -102,7 +102,7 @@ def static_checks():
     ids_in_page = set(re.findall(r'id="([\w-]+)"', page)) | set(re.findall(r'id:\s*"(p\d\d)"', data))
     missing = [i["u"] for i in prompts if "#" in i["u"] and i["u"].split("#")[1] not in ids_in_page]
     check("검색 인덱스 앵커가 페이지에 존재", not missing, missing[:4])
-    check("검색 인덱스 --check 통과", True if not os.system(
+    check("검색 인덱스 --check 통과", True if not os.system(  # nextsast:ignore KR-GOV-KISA-1-05-CMD-001 — QA 스크립트가 저장소 내부 도구(상수 명령)를 os.system으로 실행해 --check 통과 확인 — 외부 입력 없음
         f'cd "{ROOT}" && python3 tools/build_search_index.py --check >/dev/null 2>&1') else False)
 
 

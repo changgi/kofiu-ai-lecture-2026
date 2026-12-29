@@ -235,7 +235,7 @@
     var m = mounted[kind] || mounted[lastKind === "an" ? "mk" : "an"];
     if (!m) return;
     lastKind = kind;
-    m.panel.innerHTML = panelHTML(kind);
+    m.panel.innerHTML = panelHTML(kind);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     m.panel.hidden = false;
     m.btn.setAttribute("aria-expanded", "true");
   }

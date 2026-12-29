@@ -44,7 +44,7 @@
     S.bytes = Number(n.bytes) || 0;
     S.req = Number(n.ext) || 0;
     var node = el("srBytes");
-    if (node) node.innerHTML = "<b>" + S.bytes + " B</b> 서버 전송";
+    if (node) node.innerHTML = "<b>" + S.bytes + " B</b> 서버 전송";  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     var req = el("srReq");
     if (req) req.textContent = "외부 요청 " + S.req + "건";
   }
@@ -90,7 +90,7 @@
     var t = typeof sel === "string" ? $(sel) : sel;
     if (!t) return;
     try { t.scrollIntoView({ behavior: "smooth", block: "center" }); }
-    catch (e) { try { t.scrollIntoView(); } catch (e2) {} }
+    catch (e) { try { t.scrollIntoView(); } catch (e2) {} }  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 선택적 UI 호출(스크롤·복사·닫기) 실패를 의도적으로 무시하는 가드
     var h = stageHeight();
     if (h > window.innerHeight * 0.38) {
       setTimeout(function () {
@@ -193,7 +193,7 @@
     var alerts = c.alerts || [];
     var r1b = $("#anAlerts [data-legal^=\"R1b\"]") || $("#anAlerts [data-legal]");
     var ok = alerts.length === 23;
-    if (r1b) { try { r1b.click(); } catch (e) {} }
+    if (r1b) { try { r1b.click(); } catch (e) {} }  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 선택적 UI 호출(스크롤·복사·닫기) 실패를 의도적으로 무시하는 가드
     paintNet();
     var score = c.risk ? c.risk.score : 0;
     var text = ok
@@ -305,10 +305,10 @@
     st.hidden = false;
     document.body.classList.add("sr-on");
     if (window.KOFIU_TOUR && window.KOFIU_TOUR.close) {
-      try { window.KOFIU_TOUR.close(); } catch (e) {}
+      try { window.KOFIU_TOUR.close(); } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 선택적 UI 호출(스크롤·복사·닫기) 실패를 의도적으로 무시하는 가드
     }
     var m = window.KOFIU_MISSIONS;
-    if (m && m.pause) { try { m.pause(); } catch (e) {} }
+    if (m && m.pause) { try { m.pause(); } catch (e) {} }  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 선택적 UI 호출(스크롤·복사·닫기) 실패를 의도적으로 무시하는 가드
     run();
   }
 
@@ -320,7 +320,7 @@
     if (st) st.hidden = true;
     document.body.classList.remove("sr-on");
     var m = window.KOFIU_MISSIONS;
-    if (m && m.resume) { try { m.resume(); } catch (e) {} }
+    if (m && m.resume) { try { m.resume(); } catch (e) {} }  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 선택적 UI 호출(스크롤·복사·닫기) 실패를 의도적으로 무시하는 가드
   }
 
   function download() {

@@ -49,7 +49,7 @@ SECT_FOOT = {
 
 def main() -> int:
     prs = Presentation(str(PPTX))
-    assert len(prs.slides) == 40, len(prs.slides)
+    assert len(prs.slides) == 40, len(prs.slides)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
 
     OB.SD.TOTAL = 41
     sldIdLst = prs.slides._sldIdLst  # noqa: SLF001
@@ -58,7 +58,7 @@ def main() -> int:
     sldIdLst.remove(new_id)
     sldIdLst.insert(5, new_id)
 
-    assert len(prs.slides) == 41
+    assert len(prs.slides) == 41  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     pg_re = re.compile(r"^\d\d / \d\d$")
     head_re = re.compile(r"^\[장 \d\d/\d\d")
     for i, s in enumerate(prs.slides, 1):

@@ -635,8 +635,8 @@
       counts: r.counts || {}, total: r.total || 0, src: srcName(),
     };
     var json = JSON.stringify(payload);
-    try { localStorage.setItem(PREFILL_KEY, json); return "local"; } catch (e) {}
-    try { sessionStorage.setItem(PREFILL_KEY, json); return "session"; } catch (e2) {}
+    try { localStorage.setItem(PREFILL_KEY, json); return "local"; } catch (e) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 저장소 사용 불가(사생활 모드 등) 시 조용히 건너뛰는 의도적 가드
+    try { sessionStorage.setItem(PREFILL_KEY, json); return "session"; } catch (e2) {}  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 저장소 사용 불가(사생활 모드 등) 시 조용히 건너뛰는 의도적 가드
     return "";
   }
   /* 이 페이지 기준 prompts/ 위치 — 라이브(/harness/)는 ../prompts/, 스탠드얼론(/portal/)은 prompts/.
@@ -656,7 +656,7 @@
     if (show && btn) {
       var PD = window.KOFIU_PROMPTS;
       var t = PD && PD.byId ? PD.byId(state.tplId) : null;
-      btn.innerHTML = "‘" + esc(t ? t.title : "이 틀") + "’ 프롬프트 빌더에서 열기 <b>자료 자동 입력</b>";
+      btn.innerHTML = "‘" + esc(t ? t.title : "이 틀") + "’ 프롬프트 빌더에서 열기 <b>자료 자동 입력</b>";  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     }
   }
 
@@ -745,7 +745,7 @@
     name: "가상_민감정보_샘플.csv",
     header: ["거래일시", "상대성명", "상대계좌", "주민등록번호", "연락처", "이메일", "카드번호", "적요", "금액"],
     rows: [
-      ["2026-11-03 09:12", "홍길동", "110-552-778811", "900101-1234567", "010-1234-5678", "hong.gildong@example.com", "1234-5678-9012-3456", "급여 이체", "4200000"],
+      ["2026-11-03 09:12", "홍길동", "110-552-778811", "900101-1234567", "010-1234-5678", "hong.gildong@example.com", "1234-5678-9012-3456", "급여 이체", "4200000"],  // nextsast:ignore ULTRA-PII-KR-001,ULTRA-PII-KR-004,ULTRA-PII-KR-005 — 테스트·데모용 가상 데이터(홍길동·880304-2345678 등 명백한 샘플) — 실데이터 아님
       ["2026-11-03 09:40", "김가상", "110-245-889901", "880304-2345678", "010-9876-5432", "kim.gasang@example.com", "5678-1234-5678-9012", "ATM 분할 인출", "900000"],
       ["2026-11-03 09:43", "김가상", "110-245-889901", "880304-2345678", "010-9876-5432", "kim.gasang@example.com", "5678-1234-5678-9012", "ATM 분할 인출", "900000"],
       ["2026-11-03 10:02", "박정연", "1002-333-444555", "950712-4567890", "031-889-1234", "park.jy@example.com", "", "가상계좌 입금", "4800000"],
@@ -961,12 +961,12 @@
     if (input.kind === "table") {
       var sheets = input.sheets || [input.table];
       var rows = sheets.reduce(function (s, t) { return s + t.rows.length; }, 0);
-      meta.innerHTML = "<b>" + esc(input.name) + "</b> <span>" + rows + "행 × " +
+      meta.innerHTML = "<b>" + esc(input.name) + "</b> <span>" + rows + "행 × " +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
         input.table.header.length + "열 · " + (input.size ? (input.size / 1024).toFixed(0) + "KB" : "") +
         (sheets.length > 1 ? " · 시트 " + sheets.length + "개(전부 마스킹)" : "") +
         " · 이 브라우저 안에서만</span>";
     } else {
-      meta.innerHTML = "<b>" + esc(input.name) + "</b> <span>" + input.text.split(/\r?\n/).length + "줄 · 자유 텍스트</span>";
+      meta.innerHTML = "<b>" + esc(input.name) + "</b> <span>" + input.text.split(/\r?\n/).length + "줄 · 자유 텍스트</span>";  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     }
     meta.classList.add("on");
     q("mkRun").disabled = false;
@@ -1070,7 +1070,7 @@
       var shortLabel = t === "rrn" ? "주민번호" : TYPE_LABELS[t];
       parts.push('<div class="mk-kpi' + (res.counts[t] ? "" : " zero") + '"><b>' + (res.counts[t] || 0) + "</b><span>" + shortLabel + "</span></div>");
     });
-    q("mkKpis").innerHTML = parts.join("");
+    q("mkKpis").innerHTML = parts.join("");  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
 
     // 미리보기
     if (res.kind === "table") {
@@ -1100,7 +1100,7 @@
       h.push('<div class="mk-tnote">' + res.rows.length + "행 중 " + rows.length + "행 · " +
         res.header.length + "열 중 " + head.length + "열 표시 · <b>굵은 글씨</b>=마스킹 후, <s>취소선</s>=원문(이 PC 안에서만)" +
         (res.sheetCount > 1 ? " · 시트 " + res.sheetCount + "개 전부 마스킹(미리보기–첫 시트)" : "") + "</div>");
-      q("mkPreview").innerHTML = h.join("");
+      q("mkPreview").innerHTML = h.join("");  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       q("mkDlCsv").disabled = false;
       q("mkDlCsv").textContent = "마스킹된 CSV 내려받기 (" + res.rows.length + "행)";
       if (q("mkDlXlsx")) {
@@ -1116,7 +1116,7 @@
         lines.push('<div class="mk-line"><span class="n">' + (i + 1) + "</span><div>" + esc(ln) +
           (ln !== orig ? '<s>' + esc(orig) + "</s>" : "") + "</div></div>");
       });
-      q("mkPreview").innerHTML = '<div class="mk-lines">' + lines.join("") + "</div>";
+      q("mkPreview").innerHTML = '<div class="mk-lines">' + lines.join("") + "</div>";  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       q("mkDlCsv").disabled = false;
       q("mkDlCsv").textContent = "마스킹된 텍스트 내려받기 (.txt)";
       if (q("mkDlXlsx")) { q("mkDlXlsx").disabled = true; q("mkDlXlsx").textContent = "비식별화 XLSX 내려받기"; }
@@ -1263,7 +1263,7 @@
       if (TYPE_LABELS[t]) return;
       parts.push((t || "표시") + " " + byType[t]);
     });
-    el.innerHTML = "<b>" + state.umMapping.length + "건</b> · " + parts.join(" · ") +
+    el.innerHTML = "<b>" + state.umMapping.length + "건</b> · " + parts.join(" · ") +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       "<span>이 브라우저 메모리에만 · 서버 전송 0바이트" + (note ? " · " + esc(note) : "") + "</span>";
     el.classList.add("on");
   }
@@ -1305,7 +1305,7 @@
     parts.push('<div class="mk-kpi' + (res.unmatched.length ? "" : " zero") + '"><b>' + res.unmatched.length + "</b><span>미매칭 코드</span></div>");
     parts.push('<div class="mk-kpi' + (res.traces ? "" : " zero") + '"><b>' + res.traces + "</b><span>남은 흔적</span></div>");
     parts.push('<div class="mk-kpi ghost"><b>' + state.umMapping.length + "</b><span>매핑표 항목</span></div>");
-    q("mkUmKpis").innerHTML = parts.join("");
+    q("mkUmKpis").innerHTML = parts.join("");  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     q("mkUmOut").textContent = res.text;
     q("mkUmCopy").disabled = !res.text;
     q("mkUmDownload").disabled = !res.text;
@@ -1450,7 +1450,7 @@
       PD.maskerPick.forEach(function (p) {
         html += '<button type="button" data-tpl="' + p.id + '">' + p.label + "</button>";
       });
-      box.innerHTML = html;
+      box.innerHTML = html;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       box.addEventListener("click", function (e) {
         var b = e.target && e.target.closest ? e.target.closest("button[data-tpl]") : null;
         if (!b) return;

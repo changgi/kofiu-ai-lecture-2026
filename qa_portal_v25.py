@@ -260,7 +260,7 @@ async def browser_checks(base):
         check("공문서 복사 — 15건·7경보 표기", "15" in ctsv and "7" in ctsv, ctsv[:120])
 
         # A4 리포트(인쇄) — 다중 파일 병합 결과
-        await page.evaluate("window.__printCalls = 0; window.print = function(){ window.__printCalls++; };")
+        await page.evaluate("window.__printCalls = 0; window.print = function(){ window.__printCalls++; };")  # nextsast:ignore ULTRA-XPATH-001 — Playwright page.evaluate(DOM 조회·스크롤 JS) — 사용자 입력 XPath 아님
         await page.click("#anPrint")
         await page.wait_for_timeout(500)
         rep = await page.eval_on_selector("#anReport", "e=>!!e")

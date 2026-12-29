@@ -677,9 +677,9 @@
     var d = collect();
     var w = window.open("", "_blank");
     if (!w) { flash("팝업이 막혔습니다 — 주소창 오른쪽의 팝업 허용을 눌러 주세요.", true); return; }
-    w.document.write(htmlDoc(d));
+    w.document.write(htmlDoc(d));  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     w.document.close();
-    setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 300);
+    setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 300);  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 인쇄 창 focus·print 실패를 의도적으로 무시(팝업 차단 등)
   }
 
   /* ─────────────────────────────── 화면 ─────────────────────────────── */
@@ -705,7 +705,7 @@
   function paintRecs(d) {
     var box = $("#dgRecs");
     if (!box) return;
-    box.innerHTML = d.recs.map(function (r) {
+    box.innerHTML = d.recs.map(function (r) {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       return '<a class="dg-rec" href="' + r.where + '">' +
         '<span class="dg-rk">' + r.rank + "순위</span>" +
         "<b>" + esc(r.icon + " " + r.name) + "</b>" +
@@ -736,7 +736,7 @@
     paintOptions();
     paintRecs(d);
     var p = $("#dgPaper");
-    if (p) p.innerHTML = body(d, false);
+    if (p) p.innerHTML = body(d, false);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
   }
 
   function resetAll() {
@@ -749,7 +749,7 @@
   function init() {
     var list = $("#dgList");
     if (!list) return;
-    list.innerHTML = QUESTIONS.map(qCard).join("");
+    list.innerHTML = QUESTIONS.map(qCard).join("");  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     list.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest(".dg-opt") : null;
       if (!b) return;

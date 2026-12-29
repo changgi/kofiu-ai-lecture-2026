@@ -83,7 +83,7 @@ def main() -> int:
 
     # 1 · 표지 · NEWS · 섹션1 · 본문 … · 무전송 분석기(26) · Z3(28) · 나머지
     desired = [old[0], news] + old[1:26] + [z3] + old[26:]
-    assert len(desired) == TOTAL, len(desired)
+    assert len(desired) == TOTAL, len(desired)  # nextsast:ignore KR-GOV-KISA-4-03-ASSERT — 일회성 패치·QA 도구의 패치 전제/결과 확인 단정문 — 보안 assert 아님
     for e in list(ids):
         ids.remove(e)
     for e in desired:

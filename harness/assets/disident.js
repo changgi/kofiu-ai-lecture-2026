@@ -612,7 +612,7 @@
     if (!canIssue(d)) return null;
     var w = window.open("", "_blank");
     if (!w) { msg("팝업이 막혔습니다 — 주소창 오른쪽의 팝업 허용을 눌러 주세요.", true); return null; }
-    w.document.write(html(d));
+    w.document.write(html(d));  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     w.document.close();
     setTimeout(function () { try { w.focus(); w.print(); } catch (e) { /* noop */ } }, 300);
     return d;
@@ -627,7 +627,7 @@
     });
     var note = $("#mkDocNote");
     if (!note) return;
-    note.innerHTML = d.has
+    note.innerHTML = d.has  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       ? "발급 준비 — <b>" + esc(d.name) + "</b> · " + esc(sizeLine(d)) + " · " + esc(ruleLine(d)) +
         " · <b>" + num(d.total) + "건</b> · 처리 일시 " + esc(kst(d.at)) + "<br>문서번호 " + esc(d.docNo) + " · 확인 코드 " + esc(d.code) +
         " · 원문은 문서에 들어가지 않습니다"

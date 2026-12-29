@@ -99,7 +99,7 @@ def link_source(slide):
         return False
     run = p.runs[0]
     text = run.text
-    token = "youtu.be/1Cdd0UKeVhA"
+    token = "youtu.be/1Cdd0UKeVhA"  # nextsast:ignore ULTRA-AUTH-001 — YouTube 영상 ID를 담은 변수 이름 token — 자격 증명 아님
     i = text.find(token)
     if i < 0:
         return False

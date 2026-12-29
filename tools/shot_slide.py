@@ -69,7 +69,7 @@ def main() -> int:
                     return 2
                 path = outdir / f"slide_{n:02d}.png"
                 el.screenshot(path=str(path), scale="css")
-                print(f"{path.relative_to(ROOT)}  ·  {el.evaluate('e=>e.className')}")
+                print(f"{path.relative_to(ROOT)}  ·  {el.evaluate('e=>e.className')}")  # nextsast:ignore NONTECHTEAM-PII-LOG — 슬라이드 캡처 도구가 상대 경로·className만 출력 — 개인정보 없음
             if errs:
                 print("콘솔 오류:", errs[:5], file=sys.stderr)
             b.close()

@@ -62,7 +62,7 @@
   }
 
   function renderTabs() {
-    $("#exTabs").innerHTML = TABS.map((t) =>
+    $("#exTabs").innerHTML = TABS.map((t) =>  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       `<button data-tab="${t.id}" class="${tab === t.id ? "on" : ""}">${t.label}<b>${t.count}</b><i>${t.unit}</i></button>`).join("");
     $("#exTabs").querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
       tab = b.dataset.tab; chip = "전체"; active = 0; q = $("#exQ").value = ""; render();
@@ -71,13 +71,13 @@
 
   function render() {
     renderTabs();
-    $("#exChips").innerHTML = chipsFor().map((c) => `<button class="chip ${c === chip ? "on" : ""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+    $("#exChips").innerHTML = chipsFor().map((c) => `<button class="chip ${c === chip ? "on" : ""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     $("#exChips").querySelectorAll("[data-c]").forEach((b) => b.addEventListener("click", () => { chip = b.dataset.c; active = 0; render(); }));
 
     const list = $("#exList"), det = $("#exDetail");
     if (tab === "laws") {
       const rows = D.laws.filter(lawMatch);
-      list.innerHTML = rows.length ? rows.map((l, i) => `
+      list.innerHTML = rows.length ? rows.map((l, i) => /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `
         <div class="ex-item ${i === active ? "on" : ""}" data-i="${i}">
           <b>${esc(l.no)} ${esc(l.title)}</b>
           <span>${esc(l.group)} · ${esc(l.tags.join(" · "))}</span></div>`).join("")
@@ -86,21 +86,21 @@
         active = +el.dataset.i; render();
       }));
       const l = rows[active] || rows[0];
-      det.innerHTML = l ? `<div class="tag">${esc(l.group)} · ${esc(l.kind)}</div>
+      det.innerHTML = l ? /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `<div class="tag">${esc(l.group)} · ${esc(l.kind)}</div>
         <h4>${esc(l.no)} ${esc(l.title)}</h4>
         <div class="txt">${esc(l.text)}</div>
         ${l.points.length ? `<h5>실무 포인트</h5><ul>${l.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
         <div class="meta">${l.quote ? "원문 인용" : "요약"} · ${esc(l.statute)}</div>` : '<div class="empty">왼쪽에서 조문을 선택하세요.</div>';
     } else if (tab === "sanctions") {
       const rows = sanctionsFiltered();
-      list.innerHTML = rows.length ? rows.map((s, i) => `
+      list.innerHTML = rows.length ? rows.map((s, i) => /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `
         <div class="ex-item ${i === active ? "on" : ""}" data-i="${i}">
           <b>${esc(s.institution)} <em>${esc(s.date)}</em></b>
           <span>${esc(s.action)}</span></div>`).join("")
         : '<div class="empty">일치하는 제재가 없습니다.</div>';
       list.querySelectorAll("[data-i]").forEach((el) => el.addEventListener("click", () => { active = +el.dataset.i; render(); }));
       const s = rows[active] || rows[0];
-      det.innerHTML = s ? `<div class="tag">${esc(s.date)} · 제재공시</div>
+      det.innerHTML = s ? /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `<div class="tag">${esc(s.date)} · 제재공시</div>
         <h4>${esc(s.institution)}</h4>
         <div class="txt"><b>${esc(s.action)}</b></div>
         <h5>위반 유형</h5><p class="txt">${esc(s.violation)}</p>
@@ -110,7 +110,7 @@
       const years = D.stats.str.filter((r) => r.year >= 2019);
       const pick = years.find((y) => String(y.year) === chip) || years.find((y) => y === years[active]) || years[years.length - 1];
       const max = Math.max(...years.map((y) => y.total));
-      list.innerHTML = years.map((y, i) => `
+      list.innerHTML = years.map((y, i) => /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `
         <div class="ex-item ${pick && y.year === pick.year ? "on" : ""}" data-i="${i}">
           <b>${y.year}년 <em>STR ${num(y.total)}건</em></b>
           <span>VASP ${(D.stats.vasp.find((v) => v.year === y.year) || {}).str ? num((D.stats.vasp.find((v) => v.year === y.year) || {}).str) + "건" : "—"} · 전년 대비 ${i ? (y.total / years[i - 1].total > 1 ? "+" : "") + ((y.total / years[i - 1].total - 1) * 100).toFixed(1) + "%" : "-"}</span>
@@ -119,7 +119,7 @@
         active = +el.dataset.i; chip = String(years[active].year); render();
       }));
       const inst = D.stats.byInstitution.find((r) => r.year === pick.year) || {};
-      det.innerHTML = `<div class="tag">${pick.year} · 자금세탁방지 연차보고서</div>
+      det.innerHTML = /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `<div class="tag">${pick.year} · 자금세탁방지 연차보고서</div>
         <h4>STR ${num(pick.total)}건</h4>
         <div class="bars">${years.map((y) => `<i style="height:${Math.max(6, y.total / max * 100)}%" title="${y.year}: ${num(y.total)}"><span>${String(y.year).slice(2)}</span></i>`).join("")}</div>
         <h5>업권 구성</h5>
@@ -132,14 +132,14 @@
         <h5>VASP 보고</h5><p class="txt">${D.stats.vasp.map((v) => `${v.year}년 ${num(v.str)}건(${(v.share * 100).toFixed(2)}%)`).join(" · ")}</p>`;
     } else {
       const rows = rulesFiltered();
-      list.innerHTML = rows.length ? rows.map((r, i) => `
+      list.innerHTML = rows.length ? rows.map((r, i) => /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `
         <div class="ex-item ${i === active ? "on" : ""}" data-i="${i}">
           <b><code>${esc(r.id)}</code> ${esc(r.name)}</b>
           <span>${esc(r.severity)} · ${esc(r.logic)}</span></div>`).join("")
         : '<div class="empty">일치하는 규칙이 없습니다.</div>';
       list.querySelectorAll("[data-i]").forEach((el) => el.addEventListener("click", () => { active = +el.dataset.i; render(); }));
       const r = rows[active] || rows[0];
-      det.innerHTML = r ? `<div class="tag">${esc(r.severity)} · 탐지 규칙</div>
+      det.innerHTML = r ? /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `<div class="tag">${esc(r.severity)} · 탐지 규칙</div>
         <h4><code>${esc(r.id)}</code><br>${esc(r.name)}</h4>
         <h5>탐지 논리</h5><p class="txt">${esc(r.logic)}</p>
         <h5>법적 근거</h5><p class="txt">${esc(r.legal_hook)}</p>

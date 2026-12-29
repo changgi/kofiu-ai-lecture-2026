@@ -113,12 +113,12 @@ def static_checks():
     check("문서 — 페이지 나눔 방지(keepNext)", "w:keepNext" in js)
 
     # 검색 인덱스
-    ok = os.system(f'cd "{ROOT}" && python3 tools/build_search_index.py --check >/dev/null 2>&1') == 0
+    ok = os.system(f'cd "{ROOT}" && python3 tools/build_search_index.py --check >/dev/null 2>&1') == 0  # nextsast:ignore KR-GOV-KISA-1-05-CMD-001 — QA 스크립트가 저장소 내부 도구(상수 명령)를 os.system으로 실행해 --check 통과 확인 — 외부 입력 없음
     check("검색 인덱스 --check 통과", ok)
 
 
 # ── 브라우저 공통 ─────────────────────────────────────────────────────────
-LOCAL_HOST = "http://kofiu.local"
+LOCAL_HOST = "http://kofiu.local"  # nextsast:ignore ULTRA-TLS-002 — QA 서버의 로컬 테스트 호스트 이름(hosts 매핑) — 외부 통신 아님
 
 
 async def install_static_route(ctx):

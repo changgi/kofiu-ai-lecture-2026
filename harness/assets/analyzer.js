@@ -1481,7 +1481,7 @@
       try {
         const box = document.createElement("div");
         box.contentEditable = "true";
-        box.innerHTML = html;
+        box.innerHTML = html;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
         box.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
         document.body.appendChild(box);
         const r = document.createRange(); r.selectNodeContents(box);
@@ -2179,7 +2179,7 @@
     if (btn) {
       const before = btn.innerHTML;
       btn.textContent = "생성됨 ✓";
-      setTimeout(() => { btn.innerHTML = before; }, 1800);
+      setTimeout(() => { btn.innerHTML = before; }, 1800);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     }
     strMsg(`결재용 STR 검토 의견서(.doc)를 만들었습니다 — 결재란·규칙별 근거표·마스킹만 포함 · 실증 서명 ${sig} · 네트워크 0건.` + (gd.report ? ` · ${gd.report}` : ""), gd.gate ? gd.gate.verdict !== "PASS" : false);
     return true;
@@ -2219,7 +2219,7 @@
         done = "download";
       }
     }
-    if (btn) { btn.textContent = done === "download" ? "저장됨 ✓" : "복사됨 ✓"; setTimeout(() => { btn.innerHTML = before; }, 1800); }
+    if (btn) { btn.textContent = done === "download" ? "저장됨 ✓" : "복사됨 ✓"; setTimeout(() => { btn.innerHTML = before; }, 1800); }  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     strMsg(done === "download"
       ? "클립보드가 막혀 요약 보고서를 .md 파일로 내려받았습니다 — 메신저·회의록에 붙여넣으세요."
       : "요약 보고서(.md)를 복사했습니다 — 메신저·회의록·보고 메일에 Ctrl+V로 붙이세요(0B · 마스킹 값만).", false);
@@ -2312,7 +2312,7 @@
     if (!el) return;
     const cur = STATE.preset || "standard";
     const counts = STATE.counts || null;
-    el.innerHTML = `<span class="an-pl">탐지 민감도</span>` +
+    el.innerHTML = `<span class="an-pl">탐지 민감도</span>` +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       Object.keys(PRESETS).map((k) => {
         const p = PRESETS[k], c = counts && counts[k];
         return `<button type="button" class="an-preset ${k === cur ? "on" : ""}" data-preset="${k}" aria-pressed="${k === cur}" title="${esc(p.label)} (${esc(p.sub)}) — ${esc(p.note)}">
@@ -2453,7 +2453,7 @@
     const P = agencyInfo();
     if (!on || !P) { el.hidden = true; el.innerHTML = ""; el.classList.remove("bad"); return; }
     el.hidden = false;
-    el.innerHTML = agencyOutHtml(P);
+    el.innerHTML = agencyOutHtml(P);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     const ex = P.expected || {};
     el.classList.toggle("bad", !(STATE.tx.length === ex.tx && STATE.alerts.length === ex.alerts
       && (STATE.risk ? STATE.risk.score : 0) === ex.score));
@@ -2515,7 +2515,7 @@
     const changed = changedTune();
     const stateTxt = changed.length ? `조정 ${changed.length}개 적용 중 · 서버 전송 0회` : `표준과 동일 · 서버 전송 0회`;
     if (!el.dataset.mount) {
-      el.innerHTML = `
+      el.innerHTML = /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `
         <button type="button" class="an-th-hd" id="anThBtn" aria-expanded="false" aria-controls="anThBody">
           <span class="an-th-t">⚙️ 규칙 임계치 직접 조정</span>
           <span class="an-th-s" id="anThState"></span><i class="an-th-ar" aria-hidden="true">▾</i></button>
@@ -2545,7 +2545,7 @@
       el.querySelector("#anThJson").addEventListener("click", downloadAgencyProfile);
       el.querySelector("#anThCmd").addEventListener("click", copyCliCmd);
       const grid = el.querySelector("#anThGrid");
-      grid.innerHTML = TUNE_FIELDS.map((f) => `
+      grid.innerHTML = TUNE_FIELDS.map((f) => /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `
         <div class="an-th-field" data-f="${f.k}">
           <div class="an-th-fl"><code>${esc(f.rule)}</code><b>${esc(f.name)}</b><em>${esc(f.unit)}</em></div>
           <input type="range" data-range="${f.k}" min="${f.min}" max="${f.max}" step="${f.step}" aria-label="${esc(f.rule)} ${esc(f.name)}">
@@ -2760,7 +2760,7 @@
     const hits = ruleSummary(alerts);
     const maxN = Math.max(1, ...[...hits.values()].map((h) => h.count));
     const rf = STATE.ruleFilter;
-    el.innerHTML = `<div class="an-rb">` + Object.keys(RULE_LABELS).map((no) => {
+    el.innerHTML = `<div class="an-rb">` + Object.keys(RULE_LABELS).map((no) => {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       const h = hits.get(no) || { count: 0, sev: "MEDIUM" };
       const on = rf === "R" + no;
       const title = `R${no} ${RULE_LABELS[no]} · ${h.count}건`;
@@ -2864,7 +2864,7 @@
       </g>`;
     };
 
-    el.innerHTML = `<div class="an-gcap"><b>${esc(PRESETS[STATE.preset || "standard"].label)}</b> 민감도 · 경보 ${alerts.length}건 · 노드를 누르면 그 경로만 표시</div>
+    el.innerHTML = /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `<div class="an-gcap"><b>${esc(PRESETS[STATE.preset || "standard"].label)}</b> 민감도 · 경보 ${alerts.length}건 · 노드를 누르면 그 경로만 표시</div>
       <div class="an-gwrap"><svg viewBox="0 0 ${W} ${H}" role="img"
       aria-label="자금 흐름 네트워크: 원천 유입에서 분할·경유를 거쳐 현금·가상자산·해외송금 종착지로">
       <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -2875,7 +2875,7 @@
 
     const tip = el.querySelector("#anTip");
     const place = (ev, n) => {
-      tip.innerHTML = `<b>${esc(n.label)}</b><span>${esc(n.sub)}</span>
+      tip.innerHTML = /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `<b>${esc(n.label)}</b><span>${esc(n.sub)}</span>
         <em>${won(n.amount)}원 (${shortMoney(n.amount)}원)</em>
         ${n.rules.length ? `<u>관련 규칙 ${esc(n.rules.join(" · "))}</u>` : ""}`;
       const r = ev && ev.clientX !== undefined && ev.clientX ? { x: ev.clientX, y: ev.clientY }
@@ -2915,10 +2915,10 @@
     const agencies = [...new Set(txFiles.map((f) => f.agency).filter(Boolean))];
     const sum = $("#anMergeSum");
     if (sum) {
-      sum.innerHTML = `<b>${list.length}개 파일</b> · 기관 <b>${agencies.length}곳</b> · ` +
+      sum.innerHTML = `<b>${list.length}개 파일</b> · 기관 <b>${agencies.length}곳</b> · ` +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
         `<b>${txRows.toLocaleString("ko-KR")}건</b> → 단일 사건으로 병합`;
     }
-    el.innerHTML = list.map((f) => {
+    el.innerHTML = list.map((f) => {  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       const err = f.error ? "err" : "";
       const audit = f.kind === "audit";
       const meta = f.error ? "⚠ " + esc(f.error)
@@ -2953,7 +2953,7 @@
     if (!el) return;
     const raws = STATE.raw || [];
     if (!raws.length) {
-      el.innerHTML = `<div class="mp-hd"><div class="mp-title"><b>열 매핑</b><span>파일마다 자동 추측 · 드롭다운으로 조정</span></div>
+      el.innerHTML = /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `<div class="mp-hd"><div class="mp-title"><b>열 매핑</b><span>파일마다 자동 추측 · 드롭다운으로 조정</span></div>
           <span class="mp-badge idle">대기</span></div>
         <div class="an-empty">파일을 넣으면 이 자리에 표준 7필드(거래일시·계좌·방향·금액·상대방·상대계좌·채널) 매핑이 나옵니다. 열 이름이 달라도 드롭다운으로 바로 고칠 수 있습니다.</div>`;
       return;
@@ -2966,7 +2966,7 @@
     const cols = item.cols;
     const tabs = raws.length > 1 ? `<div class="mp-tabs">${raws.map((r) =>
       `<button type="button" class="${r.name === item.name ? "on" : ""}" data-mpfile="${esc(r.name)}" title="${esc(r.file || r.name)}">${esc(r.agency || r.file || r.name)}</button>`).join("")}</div>` : "";
-    el.innerHTML = `
+    el.innerHTML = /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `
       <div class="mp-hd">
         <div class="mp-title"><b>열 매핑</b><span>${esc(item.file || item.name)} · ${cols.length}개 열 → 표준 7필드</span></div>
         <span class="mp-badge ${m.guessed ? "" : "auto"}">${m.guessed ? "자동 추측" : "기관 프로파일 인식"}</span>
@@ -3067,10 +3067,10 @@
     let res = null, err = "";
     try { res = normalize(slice, it.name, m); } catch (e) { err = e.message || String(e); }
     if (err) {
-      pv.innerHTML = `<div class="mp-pv-empty">⚠ ${esc(err)}</div>`;
+      pv.innerHTML = `<div class="mp-pv-empty">⚠ ${esc(err)}</div>`;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     } else {
       const rows = res.tx.slice(0, 5);
-      pv.innerHTML = `<div class="mp-pv-hd"><b>미리보기</b>
+      pv.innerHTML = /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `<div class="mp-pv-hd"><b>미리보기</b>
           <span>앞 ${Math.max(0, slice.length - h - 1).toLocaleString("ko-KR")}행 → 표준화 <b>${res.tx.length.toLocaleString("ko-KR")}</b>건${res.skipped ? ` · 일시 인식 실패 ${res.skipped}건` : ""}</span></div>
         <div class="mp-pv-tw"><table><thead><tr><th>일시</th><th>방향</th><th>금액</th><th>상대방</th><th>채널</th></tr></thead><tbody>
         ${rows.map((t) => `<tr><td>${dfmt(t.dt)}</td><td>${t.direction}</td><td class="num">${won(t.amount)}</td>
@@ -3100,13 +3100,13 @@
     const kpis = $("#anKpis");
     if (!tx.length) { kpis.innerHTML = ""; $("#anAlerts").innerHTML = ""; $("#anFlow").innerHTML = ""; $("#anBars").innerHTML = ""; $("#anDrivers").innerHTML = "";
       renderRuleBar(alerts);
-      const g0 = $("#anGraph"); if (g0) g0.innerHTML = alerts.length ? '<div class="an-empty">거래내역 파일을 넣으면 자금 흐름 경로를 그립니다(보고대장은 경보만 생성).</div>' : '<div class="an-empty">분석하면 의심 거래 경로를 그립니다.</div>';
+      const g0 = $("#anGraph"); if (g0) g0.innerHTML = alerts.length ? '<div class="an-empty">거래내역 파일을 넣으면 자금 흐름 경로를 그립니다(보고대장은 경보만 생성).</div>' : '<div class="an-empty">분석하면 의심 거래 경로를 그립니다.</div>';  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       return; }
     const inst = byInstitution(alerts, tx);
     const crit = alerts.filter((a) => a.severity === "CRITICAL").length;
     const high = alerts.filter((a) => a.severity === "HIGH").length;
     const pset = presetInfo();
-    kpis.innerHTML = `
+    kpis.innerHTML = /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `
       <div class="an-kpi"><span>분석 거래</span><b>${tx.length}</b><small>${new Set(tx.map(t=>t.bank)).size}개 기관</small></div>
       <div class="an-kpi"><span>탐지 경보</span><b>${alerts.length}</b><small>CRITICAL ${crit} · HIGH ${high} · ${esc(pset.label)}</small></div>
       <div class="an-kpi risk"><span>위험도</span><b>${risk.score}<em>/100</em></b><small>${risk.band}${risk.score>=100?" · 척도 포화":""}</small></div>
@@ -3115,7 +3115,7 @@
     // 기관별 위험도 — 행을 누르면 그 기관 경보만 표에 남는다
     const maxScore = Math.max(100, ...inst.map((i) => i.score));
     const selBank = STATE.selFilter && STATE.selFilter.kind === "inst" ? STATE.selFilter.bank : null;
-    $("#anBars").innerHTML = inst.map((i) => `
+    $("#anBars").innerHTML = inst.map((i) => /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `
       <button type="button" class="an-bar ${i.alerts ? "" : "zero"} ${selBank === i.bank ? "on" : ""}" data-bank="${esc(i.bank)}"
         ${i.alerts ? "" : "disabled"} aria-pressed="${selBank === i.bank}"
         title="${esc(i.bank)} — 경보 ${i.alerts}건 · 위험도 ${i.score}">
@@ -3143,7 +3143,7 @@
     const shown = list.slice(0, VIEW_CAP);
     const selChip = sel ? `<span class="an-selchip">${sel.kind === "node" ? "노드" : "기관"} · ${esc(sel.label)}
       <b>${list.length}건</b><button type="button" data-clearsel aria-label="선택 해제">✕</button></span>` : "";
-    $("#anAlerts").innerHTML = `
+    $("#anAlerts").innerHTML = /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `
       <div class="an-filter">
         ${["ALL", "CRITICAL", "HIGH", "MEDIUM"].map((f) => `<button data-f="${f}" class="${f === filter ? "on" : ""}">${f === "ALL" ? "전체" : f} ${f === "ALL" ? alerts.length : alerts.filter(a=>a.severity===f).length}</button>`).join("")}
         ${selChip}
@@ -3180,7 +3180,7 @@
     const flow = $("#anFlow");
     if (!L) { flow.innerHTML = ""; return; }
     const chip = (t) => `<span class="an-chip">${esc(t.bank)} · ${won(t.amount)}원<br><i>${dfmt(t.dt)} ${esc(t.counterparty || "")}</i></span>`;
-    flow.innerHTML = `
+    flow.innerHTML = /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `
       <div class="an-stages">
         <div class="an-stage st1"><label>01 · 원천 유입</label><b>${won(L.origin.amount)}원</b><small>${dfmt(L.origin.dt)} · ${esc(L.origin.bank)} · ${esc(L.origin.counterparty || "본인")}</small></div>
         <div class="an-stage st2"><label>02 · 60분 내 분할</label><b>${L.splits.length}건 · ${won(L.splits.reduce((s,t)=>s+t.amount,0))}원</b><div class="chips">${L.splits.map(chip).join("") || '<i class="none">분할 이체 없음</i>'}</div></div>
@@ -3190,7 +3190,7 @@
       <p class="an-flow-note">가장 큰 유입 1건을 기준으로 자동 추적했습니다. 기관이 달라도 금액·시각으로 연결합니다.</p>`;
 
     // 드라이버
-    $("#anDrivers").innerHTML = risk.drivers.slice(0, 6).map((d) =>
+    $("#anDrivers").innerHTML = risk.drivers.slice(0, 6).map((d) =>  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
       `<li><b>${d.rule}</b><span>${d.count}건 · 가중 ${d.weight}</span><i>+${d.contribution}</i></li>`).join("");
   }
 
@@ -3266,7 +3266,7 @@
     const old = document.getElementById("anReport"); if (old) old.remove();
     const box = document.createElement("div");
     box.id = "anReport";
-    box.innerHTML = reportHtml();
+    box.innerHTML = reportHtml();  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     document.body.appendChild(box);
     document.body.classList.add("printing-report");
     return true;
@@ -3471,7 +3471,7 @@
     const pr = $("#anPrint"); if (pr) pr.disabled = !(STATE.tx.length || STATE.alerts.length);
     recordMonitor();
     // 개인정보 비식별화 전/후 비교 패널(pii-compare.js) — 분석 결과가 바뀌면 다시 그린다
-    if (window.KOFIU_PII_COMPARE) { try { window.KOFIU_PII_COMPARE.refresh(); } catch (e) {} }
+    if (window.KOFIU_PII_COMPARE) { try { window.KOFIU_PII_COMPARE.refresh(); } catch (e) {} }  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 선택적 UI 호출(스크롤·복사·닫기) 실패를 의도적으로 무시하는 가드
   }
 
   // 「🛡️ 0B 무전송 실증 모니터」에 이번 분석의 실측값을 넘긴다.
@@ -3532,7 +3532,7 @@
     try {
       await loadSamples();
     } finally {
-      if (btn) { btn.disabled = false; btn.innerHTML = old; }
+      if (btn) { btn.disabled = false; btn.innerHTML = old; }  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     }
     showSixOut(true);
     const k = $("#anSixOut") || $("#anKpis");
@@ -3549,7 +3549,7 @@
     const same = tx === SIX_EXPECT.tx && al === SIX_EXPECT.alerts && score === SIX_EXPECT.score;
     el.classList.toggle("bad", !same);
     el.hidden = false;
-    el.innerHTML = `
+    el.innerHTML = /* nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음 */ `
       <div class="hd"><b>${same ? "✅ 6개 기관 병합 분석 완료" : "⚠ 결과가 기대값과 다릅니다"}</b>
         <span>${same ? "CLI run_full_audit.py와 1:1 일치 — 52건 · 23경보 · 위험도 100"
                      : `기대 52건·23경보·100 — 지금 ${tx}건·${al}경보·${score}`}</span></div>

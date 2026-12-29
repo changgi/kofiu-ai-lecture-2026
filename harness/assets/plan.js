@@ -726,9 +726,9 @@
     if (!canIssue(d)) return null;
     var w = window.open("", "_blank");
     if (!w) { flash("팝업이 막혔습니다 — 주소창 오른쪽의 팝업 허용을 눌러 주세요.", true); return null; }
-    w.document.write(htmlDoc(d));
+    w.document.write(htmlDoc(d));  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
     w.document.close();
-    setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 300);
+    setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 300);  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 인쇄 창 focus·print 실패를 의도적으로 무시(팝업 차단 등)
     return d;
   }
 
@@ -783,24 +783,24 @@
     var d = collect();
     var stEl = $("#plState");
     if (stEl) {
-      stEl.innerHTML = "<span><b>부서</b> " + esc(d.dept.label) + "</span>" +
+      stEl.innerHTML = "<span><b>부서</b> " + esc(d.dept.label) + "</span>" +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
         "<span><b>과제</b> " + d.tasks.length + "건</span>" +
         "<span><b>등급</b> " + esc(d.gradeKey) + "</span>" +
         "<span><b>기간</b> " + esc(mdOf(d.start) + " ~ " + mdOf(d.end)) + "</span>" +
         "<span><b>외부 전송</b> " + num(d.zeroBytes) + " B</span>";
     }
     var p = $("#plPaper");
-    if (p) p.innerHTML = planBody(d, true);
+    if (p) p.innerHTML = planBody(d, true);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
   }
 
   function init() {
     st = loadState();
 
     var deptBox = $("#plDept"), gradeBox = $("#plGrade"), flowBox = $("#plFlows"), promptBox = $("#plPrompts");
-    if (deptBox) deptBox.innerHTML = DEPT_ORDER.map(chipDept).join("");
-    if (gradeBox) gradeBox.innerHTML = GRADE_ORDER.map(chipGrade).join("");
-    if (flowBox) flowBox.innerHTML = FLOW_ORDER.map(chipFlow).join("");
-    if (promptBox) promptBox.innerHTML = P_ORDER.map(chipPrompt).join("");
+    if (deptBox) deptBox.innerHTML = DEPT_ORDER.map(chipDept).join("");  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
+    if (gradeBox) gradeBox.innerHTML = GRADE_ORDER.map(chipGrade).join("");  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
+    if (flowBox) flowBox.innerHTML = FLOW_ORDER.map(chipFlow).join("");  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
+    if (promptBox) promptBox.innerHTML = P_ORDER.map(chipPrompt).join("");  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc() 이스케이프·정적 HTML 골격 템플릿(로컬 분석기, 서버 전송 0) — 외부 입력 없음
 
     if (deptBox) deptBox.addEventListener("click", function (e) {
       var b = e.target.closest("[data-dept]");

@@ -42,9 +42,9 @@ passed, failed = 0, []
 
 # 샘플(가상_민감정보_샘플.csv)의 원문 — 확인서에 이 값이 하나라도 있으면 실패
 SAMPLE_PII = ["홍길동", "김가상", "박정연", "김민수", "응우옌", "최민서", "정하람",
-              "900101-1234567", "880304-2345678", "950712-4567890", "910203-1234567",
-              "110-552-778811", "110-245-889901", "1002-333-444555",
-              "010-1234-5678", "010-9876-5432", "hong.gildong@example.com", "kim.gasang@example.com",
+              "900101-1234567", "880304-2345678", "950712-4567890", "910203-1234567",  # nextsast:ignore ULTRA-PII-KR-001 — 테스트·데모용 가상 데이터(홍길동·880304-2345678 등 명백한 샘플) — 실데이터 아님
+              "110-552-778811", "110-245-889901", "1002-333-444555",  # nextsast:ignore ULTRA-PII-KR-005 — 테스트·데모용 가상 데이터(홍길동·880304-2345678 등 명백한 샘플) — 실데이터 아님
+              "010-1234-5678", "010-9876-5432", "hong.gildong@example.com", "kim.gasang@example.com",  # nextsast:ignore ULTRA-PII-KR-004 — 테스트·데모용 가상 데이터(홍길동·880304-2345678 등 명백한 샘플) — 실데이터 아님
               "park.jy@example.com", "1234-5678-9012-3456", "5678-1234-5678-9012"]
 SECTIONS = ["개인정보 비식별 처리 확인서", "1. 처리 개요", "2. 대상 자료 및 처리 결과",
             "3. 항목별 탐지·치환 건수", "4. 원문 비전송(0바이트) 확인", "5. 확인 사항", "6. 유의사항",
@@ -276,7 +276,7 @@ async def run(base):
                 await page.wait_for_timeout(200)
                 check("초기화 — 발급 다시 차단",
                       await page.evaluate("document.getElementById('mkDocWml').disabled"))
-                await page.fill("#mkPaste", "성명: 홍길동\n계좌 110-552-778811\n연락처 010-1234-5678")
+                await page.fill("#mkPaste", "성명: 홍길동\n계좌 110-552-778811\n연락처 010-1234-5678")  # nextsast:ignore ULTRA-PII-KR-005 — 테스트·데모용 가상 데이터(홍길동·880304-2345678 등 명백한 샘플) — 실데이터 아님
                 await page.click("#mkPasteRun")
                 await page.wait_for_timeout(250)
                 await page.click("#mkRun")
